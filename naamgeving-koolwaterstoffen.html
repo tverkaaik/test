@@ -1066,17 +1066,21 @@ nav{background:var(--inkt);position:sticky;top:0;z-index:5}
 #menu a[aria-current]{background:var(--geel)}
 #menu a:focus-visible{outline-offset:-3px}
 #menu .nr{flex:none;width:1.1em}
-#menu .st{margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
 #menu [aria-current] .st{color:var(--inkt)}
 #menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 #menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
 /* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
 @media(min-width:960px){
 html{scroll-padding-top:20px}
-.vlak{display:grid;grid-template-columns:minmax(0,860px) 250px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
 .vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
 .vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
-header .wrap,footer .wrap{max-width:1184px}
+header .wrap,footer .wrap{max-width:1224px}
 #menuknop{display:none}
 #menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
 }
@@ -1407,12 +1411,17 @@ const tabs = () => [['start', 'Start', ''],
   ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
   ['inleveren', 'Inleveren', '']];
 
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
 function tekenMenu() {
-  const lijst = tabs(), nu = lijst.find(t => t[0] === pagina);
-  $('#menuknop').innerHTML = `<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
-  $('#menu').innerHTML = lijst.map(([id, naam, st]) => {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
     const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
-    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}"${af ? ' aria-label="klaar"' : ''}>${af ? '✓' : st}</span>` : ''}</a>`;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
   }).join('');
 }
 // Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
