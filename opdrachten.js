@@ -28,7 +28,7 @@ const OPDRACHTEN = [
     bestand: 'molverhouding.html',
     onderwerp: 'Rekenen aan reacties',
     klas: '4 havo',
-    omschrijving: 'Lees de molverhouding af en reken van mol naar mol, van gram naar gram en met overmaat. Met exitticket. Hoort bij § 3.3.'
+    omschrijving: 'Lees de molverhouding af en reken van mol naar mol, van gram naar gram en met overmaat. Met exitticket.'
   },
 
   {
@@ -36,7 +36,7 @@ const OPDRACHTEN = [
     bestand: 'naamgeving-koolwaterstoffen.html',
     onderwerp: 'Koolstofchemie',
     klas: '4 havo',
-    omschrijving: 'Geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket. Hoort bij hoofdstuk 6.'
+    omschrijving: 'Geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket.'
   },
 
 ];
