@@ -447,6 +447,13 @@ const ONDERDELEN = [
       'Een uitgang met een plaatsnummer, zoals -1-een, krijgt het laagste nummer dat kan. Daarmee ligt vast vanaf welke kant je telt. Groepen voor de stamnaam, zoals methyl, volgen die nummering, ook als ze daardoor een hoger nummer krijgen.',
       'Eindigt de naam op -aan, dan heeft de uitgang geen nummer. Dan bepalen de groepen voor de stamnaam samen de nummering.'
     ],
+    regelVoorbeeld: {
+      structuur: 'CC(C)CC=CC', nummers: [6, 5, 0, 4, 3, 2, 1],
+      regels: [
+        'Vanaf links geteld zou methyl nummer 2 krijgen en de dubbele binding nummer 4. Vanaf rechts krijgt de dubbele binding nummer 2.',
+        'De uitgang -een staat achteraan en heeft voorrang. Je telt dus vanaf rechts: **5-methylhex-2-een**.'
+      ]
+    },
     verken: {
       alleH: true,
       tekst: 'De keten van 5 C-atomen blijft staan. Kies aan welk C-atoom, van links geteld, de extra {CH3} komt. Welke namen komen twee keer voor?',
@@ -617,8 +624,15 @@ const ONDERDELEN = [
     regel: [
       '**Ook hier: wat achteraan in de naam staat, heeft voorrang.**',
       'Bij een halogeenalkaan staat achteraan -aan, zonder nummer. Halogenen en vertakkingen staan allebei voor de stamnaam en zijn even belangrijk. Samen bepalen ze de nummering.',
-      'Zit er ook een dubbele binding in de keten, dan heeft -een voorrang. Het halogeen volgt dan die nummering: 3-chloorprop-1-een.'
+      'Zit er ook een dubbele binding in de keten, dan heeft -een voorrang. Het halogeen volgt dan die nummering.'
     ],
+    regelVoorbeeld: {
+      structuur: 'C=CCCCl', nummers: [1, 2, 3, 4, 0],
+      regels: [
+        'Vanaf rechts geteld zou chloor nummer 1 krijgen. Vanaf links krijgt de dubbele binding nummer 1.',
+        'De uitgang -een staat achteraan en heeft voorrang. Je telt dus vanaf links: **4-chloorbut-1-een**.'
+      ]
+    },
     verken: {
       alleH: true,
       tekst: 'Verplaats het chlooratoom langs een keten van 4 C-atomen. Hoeveel verschillende stoffen zijn er?',
@@ -758,6 +772,13 @@ const ONDERDELEN = [
       'Het achtervoegsel -ol, -zuur of -amine staat achteraan en bepaalt dus de nummering. Die karakteristieke groep krijgt het laagste nummer dat kan.',
       'Vertakkingen en halogenen staan voor de stamnaam. Zij volgen die nummering, ook als ze daardoor een hoger nummer krijgen.'
     ],
+    regelVoorbeeld: {
+      structuur: 'C=CCC(=O)O', nummers: [4, 3, 2, 1, 0, 0],
+      regels: [
+        'Vanaf links geteld zou de dubbele binding nummer 1 krijgen. Vanaf rechts is het C-atoom van de carboxylgroep nummer 1.',
+        'In de naam staat -zuur nog achter -een. De carboxylgroep heeft dus voorrang op de dubbele binding. Je telt vanaf rechts: **but-3-eenzuur**.'
+      ]
+    },
     verken: {
       alleH: true,
       tekst: 'De keten heeft steeds 3 C-atomen. Verander de karakteristieke groep en kijk wat er met de naam gebeurt.',
@@ -926,6 +947,14 @@ const ONDERDELEN = [
       '**Ook hier: wat achteraan in de naam staat, heeft voorrang.**',
       'De twee stoffen eindigen op -zuur en -ol. In het zuur is het C-atoom van de C=O daarom altijd nummer 1. In de alkanol krijgt het C-atoom waar het O-atoom aan vastzit het laagste nummer dat kan, zoals bij propaan-1-ol.'
     ],
+    regelVoorbeeld: {
+      structuur: 'CC(=O)OCCC=C', nummers: [2, 1, 0, 0, 1, 2, 3, 4],
+      regels: [
+        'Links staat het zuur: ethaanzuur. Het deel rechts komt van een alcohol met een dubbele binding.',
+        'In de naam van dat alcohol staat -ol nog achter -een en heeft dus voorrang. Het C-atoom naast het O-atoom is nummer 1: but-3-een-1-ol.',
+        'Dit is de **ester van ethaanzuur en but-3-een-1-ol**.'
+      ]
+    },
     verken: {
       alleH: true,
       tekst: 'Bekijk drie esters. De twee stukken keten zijn geel en apart genummerd.',
@@ -1170,6 +1199,7 @@ input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);bor
 .fb.let{background:var(--let-bg);color:var(--let)}
 .fb.info{background:var(--teal-licht);color:#07484b}
 .regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
 .verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .klein{font-size:.93rem;color:var(--zacht)}
@@ -1565,7 +1595,7 @@ function paginaDeel(m, d) {
   const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
   const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
   m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
-    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('')) : ''}</div>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld</b></p>${beeld(d.regelVoorbeeld, true)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
     ${d.kabouter ? '<div class="blok" id="kabouter"></div>' : ''}
     ${d.verken ? '<div class="blok" id="verken"></div>' : ''}
     ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}</h3><p>${tekst(v.vraag)}</p>
