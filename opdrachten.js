@@ -31,4 +31,12 @@ const OPDRACHTEN = [
     omschrijving: 'Lees de molverhouding af en reken van mol naar mol, van gram naar gram en met overmaat. Met exitticket. Hoort bij § 3.3.'
   },
 
+  {
+    titel: 'Naamgeving koolwaterstoffen',
+    bestand: 'naamgeving-koolwaterstoffen.html',
+    onderwerp: 'Koolstofchemie',
+    klas: '4 havo',
+    omschrijving: 'Geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket. Hoort bij hoofdstuk 6.'
+  },
+
 ];
