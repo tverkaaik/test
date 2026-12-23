@@ -32,6 +32,7 @@
      'CC(=O)OCC'    een ester
 
    alleH: true      tekent elk H-atoom aan een C-atoom apart, met een eigen binding
+                    Bij verken krijgt de leerling dan ook een knop om naar de verkorte notatie te wisselen.
    nummers: [...]   het plaatsnummer van elk atoom, in de volgorde waarin je de atomen typt.
                     Atomen buiten de langste keten krijgen 0. Bij een opgave verschijnen de nummers pas als die klaar is.
 
@@ -941,6 +942,7 @@ main{padding:34px 0 60px}
 .tek text{font-weight:600;font-size:20px;fill:var(--inkt)}.tek .n{font-size:14px;font-weight:800;fill:var(--teal-donker)}
 .tek .h{fill:var(--geel)}.tek line.h{stroke:var(--geel);stroke-width:26}
 .opts .tek{margin:2px 0}
+.knop.wissel{border-color:var(--teal-donker);color:var(--teal-donker)}
 .kab{display:flex;flex-wrap:wrap;gap:0 40px;align-items:flex-start}
 .kab figure{margin:0;max-width:100%}.kab figcaption{font-weight:700}.kab .tek{margin:0 0 6px;overflow:visible}
 .kabzeg{min-height:3.3em}
@@ -1062,19 +1064,17 @@ function leesStructuur(s) {
 }
 // Tekent de structuur als plaatje (SVG). Met nummers wordt de keten geel en genummerd.
 function tekening(s, { alleH = false, nummers = null, plek = null, boven: extra = 0 } = {}) {
-  const { at, bind } = leesStructuur(s), H = 52, kolom = [0];
+  const { at, bind } = leesStructuur(s), kolom = [0];
   const X = a => kolom[a.x], Y = a => a.y * H, los = a => alleH && a.el === 'C';
   // Het eerste atoom krijgt zijn H-atomen links (H₃C), de andere rechts (CH₃).
   const voor = a => a.x === 0 && a.y === 0 && at.some(b => b.y === 0 && b.x === 1);
   const breedH = a => los(a) || !a.h ? 0 : a.h === 1 ? 14 : 23;
   const links = a => 10 + (voor(a) ? breedH(a) : 0), rechts = a => (a.el === 'Cl' ? 15 : a.el === 'Br' ? 18 : 10) + (voor(a) ? 0 : breedH(a));
-  // Elke kolom komt zo ver naar rechts dat de bindingen ongeveer even lang zijn.
-  // Staan alle H-atomen er apart bij, dan is naast een vertakking meer ruimte nodig.
-  const tak = k => at.some(a => a.x === k && a.y && a.el === 'C') ? 1 : 0;
-  for (let x = 1; at.some(a => a.x === x); x++) {
-    const breed = (k, f) => Math.max(...at.filter(a => a.x === k).map(f));
-    kolom[x] = kolom[x - 1] + (alleH ? [46, 80, 104][tak(x - 1) + tak(x)] : breed(x - 1, rechts) + 34 + breed(x, links));
-  }
+  // Alle bindingen tussen C-atomen zijn even lang. Met losse H-atomen liggen de C-atomen op een vast rooster,
+  // dat ruimer is als twee C-atomen naast elkaar allebei een vertakking hebben.
+  const tak = k => at.some(a => a.x === k && a.y && a.el === 'C'), naast = at.some(a => tak(a.x) && tak(a.x + 1));
+  const H = !alleH ? 52 : naast ? 100 : 56, rij = (k, f) => f(at.find(a => a.x === k && !a.y));
+  for (let x = 1; at.some(a => a.x === x); x++) kolom[x] = kolom[x - 1] + (alleH ? H : rij(x - 1, rechts) + 34 + rij(x, links));
   const lijn = (x1, y1, x2, y2, k = 'b') => `<line class="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
   let onder = '', boven = '', x0 = 0, x1 = 0, y0 = 0, y1 = 0;
   const ruim = (a, b, c, d) => { x0 = Math.min(x0, a); x1 = Math.max(x1, b); y0 = Math.min(y0, c); y1 = Math.max(y1, d); };
@@ -1376,13 +1376,17 @@ function paginaDeel(m, d) {
 }
 
 // Knoppen waarmee de leerling een structuur verandert en ziet wat er met de naam gebeurt.
+let verkort = false;                                          // blijft staan als de leerling verder klikt
 function tekenVerken(el, ver, kies) {
   const [, s, naam, nummers, opmerking] = ver.keuzes[kies];
   el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(ver.tekst)}</p>
     <div class="keer">${ver.keuzes.map((k, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(k[0])}</button>`).join('')}</div>
-    <div aria-live="polite">${tekening(s, { alleH: ver.alleH, nummers })}
+    ${ver.alleH ? `<p><button class="knop licht klein wissel">${verkort ? '⇄ Toon alle H-atomen' : '⇄ Toon de verkorte notatie'}</button></p>` : ''}
+    <div aria-live="polite">${tekening(s, { alleH: ver.alleH && !verkort, nummers })}
     <p><b>${veilig(naam)}</b></p>${opmerking ? `<p>${tekst(opmerking)}</p>` : ''}</div>`;
-  el.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { tekenVerken(el, ver, i); el.querySelectorAll('button')[i].focus(); }; });
+  el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenVerken(el, ver, i); el.querySelectorAll('.keer button')[i].focus(); }; });
+  const wissel = $('.wissel', el);
+  if (wissel) wissel.onclick = () => { verkort = !verkort; tekenVerken(el, ver, kies); $('.wissel', el).focus(); };
 }
 
 // Het kaboutertje. Het punt (0, 0) ligt bij zijn voeten, hij kijkt naar rechts.
