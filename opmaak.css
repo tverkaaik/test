@@ -19,12 +19,13 @@ button,input{font:inherit;color:inherit}
 header{background:var(--geel);padding:26px 0 22px}
 header p{margin:.35em 0 0;font-weight:500}
 header .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:20px}
-header .logo{grid-row:span 2;align-self:center;width:auto;height:92px}
+header .logo{grid-row:span 2;align-self:center;display:block}
+header .logo img{display:block;width:auto;height:92px}
 header h1{align-self:end}
 header .terug{grid-column:1/-1;justify-self:start}
 header .terug~.logo{grid-row:auto}
 header .terug~h1{align-self:center}
-@media(max-width:560px){header .wrap{column-gap:14px}header .logo{height:72px}}
+@media(max-width:560px){header .wrap{column-gap:14px}header .logo img{height:72px}}
 main{padding:0 0 60px}
 .kies{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding-top:28px}
 .kies label{display:grid;gap:4px;font-weight:600;flex:0 1 300px}
