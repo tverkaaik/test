@@ -1,0 +1,34 @@
+/* =====================================================================
+   DE LIJST MET OPDRACHTEN  -  DIT BESTAND PAS JE ZELF AAN
+   =====================================================================
+   Een opdracht toevoegen:
+     1. Zet het HTML-bestand van de opdracht in dezelfde map als dit bestand.
+     2. Kopieer hieronder een heel blok, van { tot en met },
+     3. Plak het onder het vorige blok en vul je eigen gegevens in.
+
+   titel         de naam die leerlingen zien
+   bestand       de precieze bestandsnaam, ook met dezelfde hoofdletters
+   onderwerp     het kopje waar de opdracht onder komt; een nieuw kopje typ je gewoon
+   klas          '4 havo', of voor meer klassen: ['4 havo', '4 vwo']
+                 Hiermee kiest de site de pagina: mavo, havo of vwo.
+                 Staat er geen niveau bij, dan komt de opdracht op alle drie.
+   omschrijving  een of twee zinnen
+
+   Let op:
+     - Achter elk blok staat een komma:  },
+     - Een apostrof in je tekst schrijf je als ’ en niet als '
+     - {H2O} wordt een formule met kleine cijfers (H₂O)
+     - Zet hier nooit een docentbestand met antwoorden in, en upload dat ook niet.
+   ===================================================================== */
+
+const OPDRACHTEN = [
+
+  {
+    titel: 'Molverhouding',
+    bestand: 'molverhouding.html',
+    onderwerp: 'Rekenen aan reacties',
+    klas: '4 havo',
+    omschrijving: 'Lees de molverhouding af en reken van mol naar mol, van gram naar gram en met overmaat. Met exitticket. Hoort bij § 3.3.'
+  },
+
+];

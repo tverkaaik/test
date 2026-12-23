@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheikunde havo</title>
+<!-- Pagina voor havo. De opdrachten zelf staan in opdrachten.js. -->
+<link rel="stylesheet" href="opmaak.css">
+</head>
+<body data-niveau="havo">
+<header><div class="wrap"><a class="terug" href="index.html">Terug naar de startpagina</a><h1>Scheikunde havo</h1></div></header>
+<main><div class="wrap">
+  <div class="kies" hidden>
+    <label hidden>Zoek een opdracht<input type="search" id="zoek" autocomplete="off"></label>
+    <div class="klassen" role="group" aria-label="Kies je klas" hidden></div>
+  </div>
+  <div id="lijst"></div>
+  <p class="meld" id="melding" role="status" hidden></p>
+</div></main>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script src="opdrachten.js"></script>
+<script src="werking.js"></script>
+</body>
+</html>
