@@ -100,6 +100,7 @@ const ONDERDELEN = [
     },
     voorbeeld: [
       {
+        naam: 'propeen',
         vraag: 'Schrijf deze structuurformule verkort op.',
         structuur: 'C=CC', stijl: 'streepjes',
         regels: [
@@ -222,7 +223,8 @@ const ONDERDELEN = [
     },
     voorbeeld: [
       {
-        vraag: 'Geef de systematische naam van deze stof.',
+        naam: 'butaan',
+        vraag: 'Hoe kom je aan de systematische naam van deze stof?',
         structuur: 'CCCC', alleH: true,
         regels: [
           'Er zijn alleen enkele bindingen, dus het is een alkaan.',
@@ -230,7 +232,8 @@ const ONDERDELEN = [
         ]
       },
       {
-        vraag: 'Geef de systematische naam van deze stof.',
+        naam: 'hex-2-een',
+        vraag: 'Hoe kom je aan de systematische naam van deze stof?',
         structuur: 'CCCC=CC', nummers: [6, 5, 4, 3, 2, 1],
         regels: [
           'De keten heeft 6 C-atomen en een dubbele binding: hexeen.',
@@ -351,6 +354,7 @@ const ONDERDELEN = [
       ]
     },
     voorbeeld: {
+      naam: '3-ethylhexaan',
       vraag: 'Hoe lang is de langste keten, en is dit molecuul vertakt?',
       structuur: 'CCC(CCC)CC', nummers: [0, 0, 3, 4, 5, 6, 2, 1],
       regels: [
@@ -448,6 +452,7 @@ const ONDERDELEN = [
       'Eindigt de naam op -aan, dan heeft de uitgang geen nummer. Dan bepalen de groepen voor de stamnaam samen de nummering.'
     ],
     regelVoorbeeld: {
+      naam: '5-methylhex-2-een',
       structuur: 'CC(C)CC=CC', nummers: [6, 5, 0, 4, 3, 2, 1],
       regels: [
         'Vanaf links geteld zou methyl nummer 2 krijgen en de dubbele binding nummer 4. Vanaf rechts krijgt de dubbele binding nummer 2.',
@@ -467,7 +472,8 @@ const ONDERDELEN = [
     },
     voorbeeld: [
       {
-        vraag: 'Geef de systematische naam van dit vertakte alkaan.',
+        naam: '3-methylhexaan',
+        vraag: 'Hoe kom je aan de systematische naam van dit vertakte alkaan?',
         structuur: 'CCCC(C)CC', nummers: [6, 5, 4, 3, 0, 2, 1],
         regels: [
           '**Stap 1** De langste keten heeft 6 C-atomen: hexaan.',
@@ -476,7 +482,8 @@ const ONDERDELEN = [
         ]
       },
       {
-        vraag: 'Geef de systematische naam van dit vertakte alkeen.',
+        naam: '4-methylpent-2-een',
+        vraag: 'Hoe kom je aan de systematische naam van dit vertakte alkeen?',
         structuur: 'CC(C)C=CC', nummers: [5, 4, 0, 3, 2, 1],
         regels: [
           '**Stap 1** De langste keten heeft 5 C-atomen en een dubbele binding: penteen.',
@@ -627,6 +634,7 @@ const ONDERDELEN = [
       'Zit er ook een dubbele binding in de keten, dan heeft -een voorrang. Het halogeen volgt dan die nummering.'
     ],
     regelVoorbeeld: {
+      naam: '4-chloorbut-1-een',
       structuur: 'C=CCCCl', nummers: [1, 2, 3, 4, 0],
       regels: [
         'Vanaf rechts geteld zou chloor nummer 1 krijgen. Vanaf links krijgt de dubbele binding nummer 1.',
@@ -644,7 +652,8 @@ const ONDERDELEN = [
       ]
     },
     voorbeeld: {
-      vraag: 'Geef de systematische naam van dit halogeenalkaan.',
+      naam: '1-chloor-3-fluorbutaan',
+      vraag: 'Hoe kom je aan de systematische naam van dit halogeenalkaan?',
       structuur: 'CC(F)CCCl', nummers: [4, 3, 0, 2, 1, 0],
       regels: [
         '**Stap 1** De langste keten heeft 4 C-atomen: butaan.',
@@ -773,6 +782,7 @@ const ONDERDELEN = [
       'Vertakkingen en halogenen staan voor de stamnaam. Zij volgen die nummering, ook als ze daardoor een hoger nummer krijgen.'
     ],
     regelVoorbeeld: {
+      naam: 'but-3-eenzuur',
       structuur: 'C=CCC(=O)O', nummers: [4, 3, 2, 1, 0, 0],
       regels: [
         'Vanaf links geteld zou de dubbele binding nummer 1 krijgen. Vanaf rechts is het C-atoom van de carboxylgroep nummer 1.',
@@ -791,7 +801,8 @@ const ONDERDELEN = [
     },
     voorbeeld: [
       {
-        vraag: 'Geef de systematische naam van deze alkanol.',
+        naam: 'pentaan-2-ol',
+        vraag: 'Hoe kom je aan de systematische naam van deze alkanol?',
         structuur: 'CCCC(O)C', nummers: [5, 4, 3, 2, 0, 1],
         regels: [
           '**Stap 1** De langste keten heeft 5 C-atomen: pentaan.',
@@ -800,7 +811,8 @@ const ONDERDELEN = [
         ]
       },
       {
-        vraag: 'Geef de systematische naam van dit alkaanzuur.',
+        naam: 'butaanzuur',
+        vraag: 'Hoe kom je aan de systematische naam van dit alkaanzuur?',
         structuur: 'CCCC(=O)O', nummers: [4, 3, 2, 1, 0, 0],
         regels: [
           '**Stap 1** De langste keten heeft 4 C-atomen, want het C-atoom van de carboxylgroep telt mee: butaan.',
@@ -809,7 +821,8 @@ const ONDERDELEN = [
         ]
       },
       {
-        vraag: 'Deze alkanol heeft ook een vertakking. Geef de systematische naam.',
+        naam: '4-methylpentaan-2-ol',
+        vraag: 'Deze alkanol heeft ook een vertakking. Hoe kom je aan de systematische naam?',
         structuur: 'CC(C)CC(O)C', nummers: [5, 4, 0, 3, 2, 0, 1],
         regels: [
           '**Stap 1** De langste keten heeft 5 C-atomen: pentaan.',
@@ -1595,10 +1608,10 @@ function paginaDeel(m, d) {
   const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
   const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
   m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
-    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld</b></p>${beeld(d.regelVoorbeeld, true)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld, true)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
     ${d.kabouter ? '<div class="blok" id="kabouter"></div>' : ''}
     ${d.verken ? '<div class="blok" id="verken"></div>' : ''}
-    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}</h3><p>${tekst(v.vraag)}</p>
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
       ${beeld(v, true)}${regels(v)}</div>`).join('')}
     <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
     <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
