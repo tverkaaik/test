@@ -1,9 +1,0 @@
-<!-- Icoontje in het browsertabblad: een erlenmeyer in de kleuren van de site. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#FFE094"/>
-  <path d="M25 12V26L12.5 48.5Q10 54 16 54H48Q54 54 51.5 48.5L39 26V12Z" fill="#fff"/>
-  <path d="M20.6 34H43.4L51.5 48.5Q54 54 48 54H16Q10 54 12.5 48.5Z" fill="#0E8A90"/>
-  <circle cx="27" cy="45" r="3.6" fill="#fff"/>
-  <circle cx="37" cy="41" r="2.6" fill="#fff"/>
-  <path d="M25 12V26L12.5 48.5Q10 54 16 54H48Q54 54 51.5 48.5L39 26V12M20.5 11H43.5" fill="none" stroke="#001343" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
