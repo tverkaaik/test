@@ -199,6 +199,23 @@ const ONDERDELEN = [
       'Voor de naam zoek je altijd eerst de **langste onvertakte keten** van C-atomen. Die bepaalt de **stamnaam**, bijvoorbeeld pentaan.',
       'De tekening kan je misleiden. De langste keten hoeft niet recht te lopen, hij mag een bocht maken. Zet je vinger op een uiteinde en volg de C-atomen zonder terug te gaan. Probeer dat vanaf elk uiteinde.'
     ],
+    // De animatie. route = de volgorde waarin het kaboutertje over de atomen springt (het eerste atoom is 0).
+    kabouter: {
+      tekst: 'Het kaboutertje springt over de langste keten, van C-atoom naar C-atoom. Let op of hij ergens moet kiezen.',
+      moleculen: [
+        {
+          naam: 'Onvertakt', structuur: 'CCCCCC', route: [0, 1, 2, 3, 4, 5],
+          start: 'Het kaboutertje begint bij het eerste C-atoom.',
+          eind: 'Hij kon in één keer door, want er was steeds maar één volgend C-atoom. Deze keten is **onvertakt**.'
+        },
+        {
+          naam: 'Vertakt', structuur: 'CCC(C)CC', route: [0, 1, 2, 4, 5],
+          start: 'Nu het tweede molecuul.',
+          splitsing: '**Een splitsing!** Dit C-atoom zit aan drie andere C-atomen vast. Het kaboutertje moet kiezen: rechtdoor of naar beneden?',
+          eind: 'Hij koos de langste keten. De {CH3} waar hij niet is geweest, is de vertakking. Dit molecuul is **vertakt**.'
+        }
+      ]
+    },
     verken: {
       tekst: 'Zoek eerst zelf de langste keten. De pagina maakt hem geel.',
       keuzes: [
@@ -918,6 +935,10 @@ main{padding:34px 0 60px}
 .tek text{font-weight:600;font-size:20px;fill:var(--inkt)}.tek .n{font-size:14px;font-weight:800;fill:var(--teal-donker)}
 .tek .h{fill:var(--geel)}.tek line.h{stroke:var(--geel);stroke-width:26}
 .opts .tek{margin:2px 0}
+.kab{display:flex;flex-wrap:wrap;gap:0 40px;align-items:flex-start}
+.kab figure{margin:0;max-width:100%}.kab figcaption{font-weight:700}.kab .tek{margin:0 0 6px;overflow:visible}
+.kabzeg{min-height:3.3em}
+.keus{fill:none;stroke:var(--teal-donker);stroke-width:2.5;stroke-dasharray:5 4}.keuspijl{fill:none;stroke:var(--teal-donker);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 input[type=text].naam{width:min(17em,100%)}
 .tw{overflow-x:auto;margin:14px 0}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -1034,7 +1055,7 @@ function leesStructuur(s) {
   return { at, bind };
 }
 // Tekent de structuur als plaatje (SVG). Met nummers wordt de keten geel en genummerd.
-function tekening(s, { alleH = false, nummers = null } = {}) {
+function tekening(s, { alleH = false, nummers = null, plek = null, boven: extra = 0 } = {}) {
   const { at, bind } = leesStructuur(s), W = 46, H = 52, kolom = [0];
   const X = a => kolom[a.x], Y = a => a.y * H, los = a => alleH && a.el === 'C';
   // Het eerste atoom krijgt zijn H-atomen links (H₃C), de andere rechts (CH₃).
@@ -1075,6 +1096,9 @@ function tekening(s, { alleH = false, nummers = null } = {}) {
       }
     }
   });
+  // Voor de animatie: extra ruimte boven de keten, en de plek van elk atoom.
+  y0 -= extra;
+  if (plek) at.forEach(a => plek.push([X(a), Y(a)]));
   const b = x1 - x0, h = y1 - y0;
   let k = 0;
   const lees = s.replace(/Cl|Br|[CNOFI]/g, e => { const n = at[k++].h; return e + (n ? 'H' + (n > 1 ? n : '') : '') + ' '; });
@@ -1329,6 +1353,7 @@ function paginaDeel(m, d) {
   const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
   m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
     <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}</div>
+    ${d.kabouter ? '<div class="blok" id="kabouter"></div>' : ''}
     ${d.verken ? '<div class="blok" id="verken"></div>' : ''}
     ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}</h3><p>${tekst(v.vraag)}</p>
       ${beeld(v, true)}${regels(v)}</div>`).join('')}
@@ -1339,6 +1364,7 @@ function paginaDeel(m, d) {
     $('#opg').append(el); koppelOpgave(o, el);
   }
   if (d.verken) tekenVerken($('#verken'), d.verken, 0);
+  if (d.kabouter) tekenKabouter($('#kabouter'), d.kabouter);
 }
 
 // Knoppen waarmee de leerling een structuur verandert en ziet wat er met de naam gebeurt.
@@ -1349,6 +1375,80 @@ function tekenVerken(el, ver, kies) {
     <div aria-live="polite">${tekening(s, { alleH: ver.alleH, nummers })}
     <p><b>${veilig(naam)}</b></p>${opmerking ? `<p>${tekst(opmerking)}</p>` : ''}</div>`;
   el.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { tekenVerken(el, ver, i); el.querySelectorAll('button')[i].focus(); }; });
+}
+
+// Het kaboutertje. Het punt (0, 0) ligt bij zijn voeten, hij kijkt naar rechts.
+const KABOUTER = `<g transform="scale(1.25)">
+  <g><path d="M-5 -10V-3M5 -10V-3" stroke="#5b3a1e" stroke-width="5"/><path d="M-9 0q0 -5 5 -5h3v5zM1 0q0 -5 4 -5q6 0 7 5z" fill="#5b3a1e"/></g>
+  <path d="M-10 -8q-1 -17 10 -17t10 17z" fill="#2f7fb8"/><path d="M-10 -12h20v3.500h-20z" fill="#5b3a1e"/><path d="M-2 -13h5v5h-5z" fill="#FFE094"/>
+  <path d="M-8 -20l-6 7M8 -20l6 7" stroke="#2f7fb8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="0" cy="-29" r="8" fill="#f6cfae"/>
+  <path d="M-8 -28q-1 14 9 15q9 -2 8 -15q-4 4 -8 3q-5 1 -9 -3z" fill="#fff" stroke="#d5d8e2" stroke-width=".8"/>
+  <circle cx="5" cy="-27.5" r="2.6" fill="#e79a7c"/><circle cx="0.5" cy="-31" r="1.2" fill="#001343"/><circle cx="6" cy="-31" r="1.2" fill="#001343"/>
+  <path d="M-10 -33q9 -5 20 0q-3 -13 -14 -23q-1 -2 -3 0q1 3 -1 9q-2 7 -2 14z" fill="#c8362b"/><path d="M-10.5 -32.500q10 -5 21 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>`;
+
+// Animatie: het kaboutertje springt van C-atoom naar C-atoom. Bij een splitsing blijft hij staan om te kiezen.
+function tekenKabouter(el, kab) {
+  el.innerHTML = `<h3>Kijk mee met het kaboutertje</h3><p>${tekst(kab.tekst)}</p>
+    <div class="kab">${kab.moleculen.map((mol, i) => `<figure data-mol="${i}"><figcaption>${veilig(mol.naam)}</figcaption></figure>`).join('')}</div>
+    <p class="kabzeg" aria-live="polite"></p><button class="knop">Start</button>`;
+  const zeg = $('.kabzeg', el), knop = $('button', el), rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const zet = (g, x, y, spiegel = 1, plat = 1) => g.setAttribute('transform', `translate(${x} ${y}) scale(${spiegel} ${plat})`);
+  const film = [], begin = [];                                // film = stukjes van de animatie, op volgorde
+
+  kab.moleculen.forEach((mol, i) => {
+    const plek = [], { bind } = leesStructuur(mol.structuur), figuur = $(`[data-mol="${i}"]`, el);
+    figuur.insertAdjacentHTML('afterbegin', tekening(mol.structuur, { plek, boven: 115 }));
+    const svg = $('svg', figuur), maak = (html, voor) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = html; voor ? svg.prepend(g) : svg.append(g); return g; };
+    const spoor = plek.map(([x, y]) => maak(`<circle class="h" cx="${x}" cy="${y}" r="16"/>`, true));
+    const pop = maak(KABOUTER), grond = ([x, y]) => [x, y - 11], route = mol.route;
+    const buren = a => bind.filter(b => b[0] === a || b[1] === a).map(b => b[0] === a ? b[1] : b[0]);
+    const vraag = {};
+    route.forEach((a, k) => {
+      const keuze = buren(a).filter(b => b !== route[k - 1]);
+      if (keuze.length > 1) {
+        const [x, y] = grond(plek[a]);
+        vraag[a] = maak(keuze.map(b => { const [p, q] = plek[a], [r, s] = plek[b], d = Math.hypot(r - p, s - q), u = (r - p) / d, v = (s - q) / d;
+          return `<circle class="keus" cx="${r}" cy="${s}" r="18"/><path class="keuspijl" d="M${r - u * 20 - v * 6 - u * 9} ${s - v * 20 + u * 6 - v * 9}L${r - u * 20} ${s - v * 20}L${r - u * 20 + v * 6 - u * 9} ${s - v * 20 - u * 6 - v * 9}"/>`; }).join('') +
+          `<circle cx="${x + 26}" cy="${y - 78}" r="13" fill="#fff" stroke="#001343" stroke-width="2"/><text x="${x + 26}" y="${y - 71}" text-anchor="middle">?</text>`);
+      }
+    });
+    begin.push(() => { zet(pop, ...grond(plek[route[0]])); spoor.forEach((s, k) => { s.style.display = k === route[0] ? '' : 'none'; }); for (const v of Object.values(vraag)) v.style.display = 'none'; });
+
+    film.push({ duur: 700, zeg: mol.start });
+    route.forEach((a, k) => {
+      const p = grond(plek[a]);
+      if (vraag[a]) film.push({ duur: 4200, zeg: mol.splitsing, bij: t => { zet(pop, ...p, rustig || Math.floor(t * 6) % 2 === 0 ? 1 : -1); }, aan: () => { vraag[a].style.display = ''; }, uit: () => { vraag[a].style.display = 'none'; zet(pop, ...p); } });
+      if (k === route.length - 1) return;
+      const q = grond(plek[route[k + 1]]);
+      film.push({ duur: 560, bij: t => { if (rustig) return; zet(pop, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - 30 * 4 * t * (1 - t), 1, 1 + .08 * Math.sin(Math.PI * t)); }, uit: () => { zet(pop, ...q); spoor[route[k + 1]].style.display = ''; } });
+      film.push({ duur: rustig ? 500 : 240, bij: t => { if (!rustig) zet(pop, ...q, 1, 1 - .14 * Math.sin(Math.PI * t)); }, uit: () => zet(pop, ...q) });   // even door de knieën
+    });
+    film.push({ duur: 4500, zeg: mol.eind });
+  });
+
+  let nu = 0, tijd = 0, vorige = 0, loopt = false;
+  const terug = () => { nu = 0; tijd = 0; begin.forEach(f => f()); };
+  const stuk = () => { const f = film[nu]; if (f.zeg) zeg.innerHTML = tekst(f.zeg); if (f.aan) f.aan(); };
+  function beeldje(klok) {
+    if (!loopt || !el.isConnected) return;
+    tijd += Math.min(klok - vorige, 100); vorige = klok;       // was het tabblad weg, dan springt de film niet vooruit
+    if (tijd >= film[nu].duur) {
+      if (film[nu].uit) film[nu].uit();
+      tijd = 0;
+      if (++nu === film.length) { loopt = false; nu = 0; knop.textContent = 'Nog een keer'; return; }
+      stuk();
+    } else if (film[nu].bij) film[nu].bij(tijd / film[nu].duur);
+    requestAnimationFrame(beeldje);
+  }
+  knop.onclick = () => {
+    loopt = !loopt; knop.textContent = loopt ? 'Pauze' : 'Ga verder';
+    if (!loopt) return;
+    if (!nu && !tijd) { terug(); stuk(); }
+    vorige = performance.now(); requestAnimationFrame(beeldje);
+  };
+  terug();
 }
 
 function paginaExit(m) {
