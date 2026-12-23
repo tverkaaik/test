@@ -81,6 +81,7 @@ const ONDERDELEN = [
       'Er zijn drie schrijfwijzen die je mag gebruiken, ook op het eindexamen:',
       '**Alle H-atomen** Je tekent elk H-atoom apart, met een streepje naar het C-atoom.',
       '**Verkort** Je schrijft de H-atomen direct bij hun C-atoom, bijvoorbeeld {CH3} of {CH2}. De streepjes tussen C en H laat je weg. De bindingen tussen de C-atomen teken je wel.',
+      'Staat een C-atoom helemaal links, schrijf dan **{H3C}–**. Het streepje begint zo bij het C-atoom, waar de binding echt zit. {CH3}– mag ook en is niet fout, maar maak van {H3C}– een gewoonte. Later schrijf je dan ook vanzelf goed **HO–C** en niet OH–C: het O-atoom zit aan het C-atoom vast, niet het H-atoom.',
       '**Alleen streepjes** Je laat de letters H weg, maar tekent wel alle streepjes. Een streepje zonder letter is dan een binding met een H-atoom.',
       'Wat **niet mag**, is de letters H én de streepjes weglaten. Je ziet dan niet meer dat elk C-atoom vier bindingen heeft.',
       'De letter H weglaten mag alleen bij H-atomen die aan een C-atoom vastzitten. Bij groepen als {–OH} en {–NH2}, die je later tegenkomt, schrijf je de H altijd op.'
@@ -102,7 +103,7 @@ const ONDERDELEN = [
         regels: [
           'Tel bij elk C-atoom de streepjes zonder letter. Zoveel H-atomen zitten eraan vast.',
           'Van links naar rechts zijn dat er 2, 1 en 3.',
-          'Verkort schrijf je dus: **{H2C} = {CH} – {CH3}**. Links zet je de H-atomen vaak voor de C, zodat het streepje bij het C-atoom begint.'
+          'Verkort schrijf je dus: **{H2C} = {CH} – {CH3}**. Links zet je de H-atomen voor de C, zodat het streepje bij het C-atoom begint.'
         ]
       },
       {
@@ -494,7 +495,7 @@ const ONDERDELEN = [
         vraag: 'Geef de systematische naam van deze stof. Let goed op wat de langste keten is.',
         antwoord: '3-methylpentaan',
         hint: 'De langste keten maakt hier een bocht. Volg de C-atomen met je vinger.',
-        uitwerking: 'De langste keten maakt een bocht en heeft 5 C-atomen: pentaan. De {CH3} links is de vertakking, aan C-atoom 3: 3-methylpentaan.',
+        uitwerking: 'De langste keten maakt een bocht en heeft 5 C-atomen: pentaan. De {H3C} links is de vertakking, aan C-atoom 3: 3-methylpentaan.',
         fouten: [
           ['2-ethylbutaan', 'Je hebt de rechte keten van 4 C-atomen gekozen. Er is een langere keten, met een bocht.'],
           ['3-ethylbutaan', 'Je hebt de rechte keten van 4 C-atomen gekozen. Er is een langere keten, met een bocht.'],
@@ -1236,7 +1237,7 @@ function tekening(s, { stijl = '', h: anders = {}, alleH = !!stijl, nummers = nu
   if (plek) at.forEach(a => plek.push([X(a), Y(a)]));
   const b = x1 - x0, h = y1 - y0;
   let k = 0;
-  const lees = s.replace(/Cl|Br|[CNOFI]/g, e => { const n = at[k++].h; return e + (n ? 'H' + (n > 1 ? n : '') : '') + ' '; });
+  const lees = s.replace(/Cl|Br|[CNOFI]/g, e => { const a = at[k++], hs = a.h ? 'H' + (a.h > 1 ? a.h : '') : ''; return (voor(a) ? hs + e : e + hs) + ' '; });
   return `<svg class="tek" role="img" aria-label="Structuurformule: ${lees.trim()}" width="${b}" height="${h}" viewBox="${x0} ${y0} ${b} ${h}">${onder}${boven}</svg>`;
 }
 // Het plaatje bij een vraag of voorbeeld. De nummers verklappen het antwoord, dus die komen er pas bij als dat mag.
