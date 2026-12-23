@@ -6,7 +6,6 @@ body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus
 h1,h2{line-height:1.2;margin:0;text-wrap:balance;font-weight:800}
 h1{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.02em}
 h2{font-size:1.35rem;letter-spacing:-.01em;margin:36px 0 12px}
-.terug{display:inline-block;margin-bottom:10px;padding:6px 0;color:inherit;font-weight:600;text-underline-offset:4px}
 .niveaus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:36px}
 .niveaus a{display:grid;place-items:center;min-height:130px;padding:20px;border-radius:12px;background:var(--inkt);color:#fff;font-size:1.6rem;font-weight:800;text-decoration:none}
 .niveaus a:hover{background:var(--teal-donker)}
@@ -22,9 +21,7 @@ header .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:20px}
 header .logo{grid-row:span 2;align-self:center;display:block}
 header .logo img{display:block;width:auto;height:92px}
 header h1{align-self:end}
-header .terug{grid-column:1/-1;justify-self:start}
-header .terug~.logo{grid-row:auto}
-header .terug~h1{align-self:center}
+header h1:last-child{grid-row:span 2;align-self:center}
 @media(max-width:560px){header .wrap{column-gap:14px}header .logo img{height:72px}}
 main{padding:0 0 60px}
 .kies{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding-top:28px}
