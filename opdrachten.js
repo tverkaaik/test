@@ -36,7 +36,7 @@ const OPDRACHTEN = [
     bestand: 'naamgeving-koolwaterstoffen.html',
     onderwerp: 'Koolstofchemie',
     klas: '4 havo',
-    omschrijving: 'Geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket.'
+    omschrijving: 'Schrijf structuurformules en geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket.'
   },
 
 ];
