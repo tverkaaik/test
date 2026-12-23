@@ -437,10 +437,15 @@ const ONDERDELEN = [
     leerdoel: 'Je kunt de systematische naam geven van vertakte alkanen en alkenen.',
     uitleg: [
       '**Stap 1** Zoek de langste onvertakte keten van C-atomen. Dit geeft de stamnaam.',
-      '**Stap 2** Nummer de C-atomen van die keten. Begin aan de kant waar je het eerst een vertakking tegenkomt. Is er een dubbele binding, dan moet die het laagste nummer krijgen.',
+      '**Stap 2** Nummer de C-atomen van die keten. Bij een alkaan begin je aan de kant waar je het eerst een vertakking tegenkomt. Bij een alkeen begin je aan de kant waar je het eerst de dubbele binding tegenkomt.',
       '**Stap 3** Zet de naam van de vertakking voor de stamnaam, met het plaatsnummer ervoor. {CH3} heet **methyl** en {CH2}–{CH3} heet **ethyl**.',
       'Komt dezelfde vertakking vaker voor, dan zet je er **di** (2), **tri** (3) of **tetra** (4) voor. Elke vertakking krijgt een eigen plaatsnummer: 2,3-dimethylbutaan. Verschillende vertakkingen zet je op alfabetische volgorde.',
       'Tussen twee getallen staat een komma. Tussen een getal en een letter staat een streepje.'
+    ],
+    regel: [
+      '**Wat achteraan in de naam staat, heeft voorrang.**',
+      'Een uitgang met een plaatsnummer, zoals -1-een, krijgt het laagste nummer dat kan. Daarmee ligt vast vanaf welke kant je telt. Groepen voor de stamnaam, zoals methyl, volgen die nummering, ook als ze daardoor een hoger nummer krijgen.',
+      'Eindigt de naam op -aan, dan heeft de uitgang geen nummer. Dan bepalen de groepen voor de stamnaam samen de nummering.'
     ],
     verken: {
       alleH: true,
@@ -465,11 +470,11 @@ const ONDERDELEN = [
       },
       {
         vraag: 'Geef de systematische naam van dit vertakte alkeen.',
-        structuur: 'CC(C)CC=C', nummers: [5, 4, 0, 3, 2, 1],
+        structuur: 'CC(C)C=CC', nummers: [5, 4, 0, 3, 2, 1],
         regels: [
           '**Stap 1** De langste keten heeft 5 C-atomen en een dubbele binding: penteen.',
-          '**Stap 2** Vanaf rechts begint de dubbele binding bij C-atoom 1: pent-1-een.',
-          '**Stap 3** De methylgroep zit dan aan C-atoom 4. De naam is **4-methylpent-1-een**.'
+          '**Stap 2** Vanaf links begint de dubbele binding bij C-atoom 3, vanaf rechts bij C-atoom 2. De uitgang -een staat achteraan en heeft voorrang. Je telt dus vanaf rechts: pent-2-een.',
+          '**Stap 3** De methylgroep volgt die nummering en zit aan C-atoom 4. Dat methyl vanaf links nummer 2 zou krijgen, telt niet. De naam is **4-methylpent-2-een**.'
         ]
       }
     ],
@@ -545,11 +550,11 @@ const ONDERDELEN = [
         vraag: 'Deze stof heeft een vertakking en een dubbele binding. Geef de systematische naam.',
         antwoord: '3-methylbut-1-een',
         ook: [['3-methyl-1-buteen', 'Dit is de oude schrijfwijze. De nieuwe is 3-methylbut-1-een.']],
-        hint: 'De dubbele binding moet het laagste nummer krijgen. Tel dus vanaf de kant van de dubbele binding.',
-        uitwerking: 'Vanaf rechts begint de dubbele binding bij C-atoom 1: but-1-een. De methylgroep zit dan aan C-atoom 3: 3-methylbut-1-een.',
+        hint: 'De uitgang -een staat achteraan in de naam en heeft voorrang. Tel dus vanaf de kant van de dubbele binding.',
+        uitwerking: 'De uitgang -een staat achteraan en heeft voorrang. Vanaf rechts begint de dubbele binding bij C-atoom 1: but-1-een. De methylgroep volgt die nummering en zit aan C-atoom 3: 3-methylbut-1-een.',
         fouten: [
-          ['2-methylbut-3-een', 'Je hebt vanaf links geteld. De dubbele binding moet het laagste nummer krijgen.'],
-          ['2-methyl-3-buteen', 'Je hebt vanaf links geteld. De dubbele binding moet het laagste nummer krijgen.'],
+          ['2-methylbut-3-een', 'Je hebt vanaf links geteld. De uitgang -een staat achteraan en heeft voorrang: de dubbele binding krijgt het laagste nummer.'],
+          ['2-methyl-3-buteen', 'Je hebt vanaf links geteld. De dubbele binding heeft voorrang en krijgt het laagste nummer.'],
           ['2-methylbut-1-een', 'De dubbele binding klopt. Tel vanaf dezelfde kant ook de plaats van de methylgroep.'],
           ['2-methyl-1-buteen', 'De dubbele binding klopt. Tel vanaf dezelfde kant ook de plaats van de methylgroep.'],
           ['3-methylbutaan', 'Kijk nog eens naar de bindingen. Er zit een dubbele binding in.'],
@@ -604,10 +609,15 @@ const ONDERDELEN = [
     ],
     uitlegNa: [
       '**Stap 1** Zoek de langste onvertakte keten van C-atomen. Dit geeft de stamnaam.',
-      '**Stap 2** Nummer de C-atomen. Begin aan de kant waar je het eerst een karakteristieke groep tegenkomt.',
+      '**Stap 2** Nummer de C-atomen. Begin aan de kant waar je het eerst een halogeen of een vertakking tegenkomt.',
       '**Stap 3** Zet de halogenen met hun plaatsnummer voor de stamnaam. Gebruik di, tri of tetra als hetzelfde halogeen vaker voorkomt: 1,2-dichloorpropaan.',
       'Verschillende halogenen zet je op alfabetische volgorde: broom, chloor, fluor, jood. De letters van di en tri tellen daarbij niet mee.',
       'Is er maar één plaats mogelijk, dan laat je het nummer weg: chloormethaan.'
+    ],
+    regel: [
+      '**Ook hier: wat achteraan in de naam staat, heeft voorrang.**',
+      'Bij een halogeenalkaan staat achteraan -aan, zonder nummer. Halogenen en vertakkingen staan allebei voor de stamnaam en zijn even belangrijk. Samen bepalen ze de nummering.',
+      'Zit er ook een dubbele binding in de keten, dan heeft -een voorrang. Het halogeen volgt dan die nummering: 3-chloorprop-1-een.'
     ],
     verken: {
       alleH: true,
@@ -743,6 +753,11 @@ const ONDERDELEN = [
       'Met 1 of 2 C-atomen is er ook geen nummer nodig: methanol, ethanol, methaanamine en ethaanamine.',
       'Sommige stoffen hebben ook een triviale naam, zoals alcohol voor ethanol en azijnzuur voor ethaanzuur. Dat zijn geen systematische namen. Je vindt ze in Binas-tabel 66A.'
     ],
+    regel: [
+      '**Ook hier: wat achteraan in de naam staat, heeft voorrang.**',
+      'Het achtervoegsel -ol, -zuur of -amine staat achteraan en bepaalt dus de nummering. Die karakteristieke groep krijgt het laagste nummer dat kan.',
+      'Vertakkingen en halogenen staan voor de stamnaam. Zij volgen die nummering, ook als ze daardoor een hoger nummer krijgen.'
+    ],
     verken: {
       alleH: true,
       tekst: 'De keten heeft steeds 3 C-atomen. Verander de karakteristieke groep en kijk wat er met de naam gebeurt.',
@@ -770,6 +785,16 @@ const ONDERDELEN = [
           '**Stap 1** De langste keten heeft 4 C-atomen, want het C-atoom van de carboxylgroep telt mee: butaan.',
           '**Stap 2** Er is een carboxylgroep: het achtervoegsel is -zuur.',
           '**Stap 3** Een plaatsnummer is niet nodig. De naam is **butaanzuur**.'
+        ]
+      },
+      {
+        vraag: 'Deze alkanol heeft ook een vertakking. Geef de systematische naam.',
+        structuur: 'CC(C)CC(O)C', nummers: [5, 4, 0, 3, 2, 0, 1],
+        regels: [
+          '**Stap 1** De langste keten heeft 5 C-atomen: pentaan.',
+          '**Stap 2** Er is een hydroxylgroep: het achtervoegsel is -ol.',
+          '**Stap 3** Vanaf links zit de hydroxylgroep aan C-atoom 4, vanaf rechts aan C-atoom 2. Het achtervoegsel -ol staat achteraan en heeft voorrang. Je telt dus vanaf rechts: pentaan-2-ol.',
+          'De methylgroep volgt die nummering en zit aan C-atoom 4. De naam is **4-methylpentaan-2-ol**.'
         ]
       }
     ],
@@ -870,10 +895,10 @@ const ONDERDELEN = [
         vraag: 'Extra uitdaging: deze alkanol heeft ook een vertakking. Geef de systematische naam.',
         antwoord: '2-methylpropaan-1-ol',
         ook: [['2-methyl-1-propanol', 'Dit is de oude schrijfwijze. De nieuwe is 2-methylpropaan-1-ol.'], ['2-methylpropan-1-ol', 'Bijna: in het Nederlands schrijf je 2-methylpropaan-1-ol.']],
-        hint: 'De vertakking komt voor de stamnaam, het achtervoegsel erachter. Tel vanaf de kant van de {OH}-groep.',
-        uitwerking: 'De langste keten heeft 3 C-atomen: propaan. Vanaf rechts zit de {OH}-groep aan C-atoom 1 en de methylgroep aan C-atoom 2: 2-methylpropaan-1-ol.',
+        hint: 'Het achtervoegsel -ol staat achteraan in de naam en heeft voorrang. Tel dus vanaf de kant van de {OH}-groep. De vertakking komt voor de stamnaam.',
+        uitwerking: 'De langste keten heeft 3 C-atomen: propaan. Het achtervoegsel -ol heeft voorrang. Je telt dus vanaf rechts: de {OH}-groep zit aan C-atoom 1 en de methylgroep aan C-atoom 2. De naam is 2-methylpropaan-1-ol.',
         fouten: [
-          ['2-methylpropaan-3-ol', 'Begin te tellen aan de kant waar je het eerst de {OH}-groep tegenkomt.'],
+          ['2-methylpropaan-3-ol', 'Het achtervoegsel -ol staat achteraan en heeft voorrang. Tel vanaf de kant van de {OH}-groep.'],
           ['butaan-1-ol', 'Er zijn 4 C-atomen, maar ze zitten niet allemaal in één keten.'],
           ['propaan-1-ol', 'Noem ook de vertakking.'],
           ['2-methylpropanol', 'Het plaatsnummer van de {OH}-groep mist nog.'],
@@ -896,6 +921,10 @@ const ONDERDELEN = [
       '**Stap 2** Het deel met de C=O komt van het **alkaanzuur**. Tel de C-atomen, ook die van de C=O.',
       '**Stap 3** Het deel aan de andere kant van het O-atoom komt van de **alkanol**. Tel de C-atomen en kijk aan welk C-atoom het O-atoom vastzit.',
       'Let op: het zuur kan in de tekening links of rechts staan.'
+    ],
+    regel: [
+      '**Ook hier: wat achteraan in de naam staat, heeft voorrang.**',
+      'De twee stoffen eindigen op -zuur en -ol. In het zuur is het C-atoom van de C=O daarom altijd nummer 1. In de alkanol krijgt het C-atoom waar het O-atoom aan vastzit het laagste nummer dat kan, zoals bij propaan-1-ol.'
     ],
     verken: {
       alleH: true,
@@ -1140,6 +1169,7 @@ input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);bor
 .fb.fout{background:var(--fout-bg);color:var(--fout)}
 .fb.let{background:var(--let-bg);color:var(--let)}
 .fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
 .verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .klein{font-size:.93rem;color:var(--zacht)}
@@ -1535,7 +1565,7 @@ function paginaDeel(m, d) {
   const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
   const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
   m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
-    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}</div>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabel ? tabel(d.tabel) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('')) : ''}</div>
     ${d.kabouter ? '<div class="blok" id="kabouter"></div>' : ''}
     ${d.verken ? '<div class="blok" id="verken"></div>' : ''}
     ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}</h3><p>${tekst(v.vraag)}</p>
