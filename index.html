@@ -22,7 +22,9 @@
    titel         de naam die leerlingen zien
    bestand       de precieze bestandsnaam, ook met dezelfde hoofdletters
    onderwerp     het kopje waar de opdracht onder komt; een nieuw kopje typ je gewoon
-   klas          '4 havo', of voor meer klassen: ['4 havo', '4 vwo']
+   klas          '4 havo', of voor meer klassen: ['4 mavo', '4 havo']
+                Hiermee kiest de pagina ook het gedeelte: met mavo in de klas
+                komt de opdracht onder Mavo, met havo onder Havo.
    omschrijving  een of twee zinnen
 
    Let op:
@@ -36,6 +38,9 @@ const SITE = {
   titel: 'Scheikunde',
   ondertitel: 'Oefenopdrachten voor in de les en thuis'
 };
+
+// De gedeelten van de pagina, in deze volgorde.
+const GEDEELTEN = ['Mavo', 'Havo'];
 
 const OPDRACHTEN = [
 
@@ -56,9 +61,12 @@ const OPDRACHTEN = [
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
-h1,h2{line-height:1.2;margin:0;text-wrap:balance;font-weight:800}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance;font-weight:800}
 h1{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.02em}
-h2{font-size:1.35rem;letter-spacing:-.01em;margin:36px 0 12px}
+h2{font-size:1.7rem;letter-spacing:-.015em;padding-bottom:8px;border-bottom:4px solid var(--geel)}
+h3{font-size:1.25rem;letter-spacing:-.01em;margin:22px 0 12px}
+.gedeelte{margin-top:44px}
+.leeg{margin:16px 0 0;color:var(--zacht)}
 sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px}
@@ -109,7 +117,7 @@ const $ = s => document.querySelector(s);
 const meld = t => { $('#melding').textContent = t; $('#melding').hidden = !t; };
 
 // Een typefout in DEEL 1 zorgt dat de browser de hele lijst overslaat.
-if (typeof OPDRACHTEN === 'undefined' || typeof SITE === 'undefined') {
+if (typeof OPDRACHTEN === 'undefined' || typeof GEDEELTEN === 'undefined' || typeof SITE === 'undefined') {
   meld('De lijst met opdrachten kan niet worden gelezen. Er staat een typefout in DEEL 1 van index.html. Kijk of er achter elke regel en elk blok een komma staat en of alle aanhalingstekens gesloten zijn.');
   return;
 }
@@ -120,6 +128,7 @@ const klassenVan = o => [].concat(o.klas || []);
 const zoekbaar = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f{}]/g, '');
 
 const lijst = OPDRACHTEN.filter(Boolean);
+const hoortBij = (o, g) => klassenVan(o).some(k => zoekbaar(k).includes(zoekbaar(g)));
 const klassen = [...new Set(lijst.flatMap(klassenVan))].sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }));
 let klas = '';
 
@@ -127,19 +136,29 @@ document.title = SITE.titel;
 $('h1').textContent = SITE.titel;
 $('header p').textContent = SITE.ondertitel;
 
+function gedeelte(naam, opdrachten) {
+  const kopjes = [...new Set(opdrachten.map(o => o.onderwerp || 'Overig'))];
+  return `<section class="gedeelte"><h2>${tekst(naam)}</h2>${kopjes.map(k => `<h3>${tekst(k)}</h3><ul>${
+    opdrachten.filter(o => (o.onderwerp || 'Overig') === k).map(o => `<li><a class="opdracht" href="${veilig(encodeURI(o.bestand))}">
+      <b>${tekst(o.titel)}</b><span class="klas">${veilig(klassenVan(o).join(' en '))}</span>
+      <span class="oms">${tekst(o.omschrijving)}</span></a></li>`).join('')
+  }</ul>`).join('') || '<p class="leeg">Hier staan nog geen opdrachten.</p>'}</section>`;
+}
+
 function toon() {
   const woorden = zoekbaar($('#zoek').value).split(/\s+/).filter(Boolean);
   const over = lijst.filter(o => {
     const alles = zoekbaar([o.titel, o.onderwerp, o.omschrijving, ...klassenVan(o)].join(' '));
     return (!klas || klassenVan(o).includes(klas)) && woorden.every(w => alles.includes(w));
   });
-  const kopjes = [...new Set(over.map(o => o.onderwerp || 'Overig'))];
-  $('#lijst').innerHTML = kopjes.map(k => `<section><h2>${tekst(k)}</h2><ul>${
-    over.filter(o => (o.onderwerp || 'Overig') === k).map(o => `<li><a class="opdracht" href="${veilig(encodeURI(o.bestand))}">
-      <b>${tekst(o.titel)}</b><span class="klas">${veilig(klassenVan(o).join(' en '))}</span>
-      <span class="oms">${tekst(o.omschrijving)}</span></a></li>`).join('')
-  }</ul></section>`).join('');
-  meld(over.length ? '' : lijst.length ? 'Geen opdracht gevonden. Kies een andere klas of zoek op een ander woord.' : 'Er staan nog geen opdrachten op deze pagina.');
+  const gefilterd = klas || woorden.length;
+  // Een opdracht zonder herkenbaar gedeelte komt onderaan, zodat hij niet ongemerkt verdwijnt.
+  const rest = over.filter(o => !GEDEELTEN.some(g => hoortBij(o, g)));
+  $('#lijst').innerHTML = GEDEELTEN.map(g => {
+    const hier = over.filter(o => hoortBij(o, g));
+    return hier.length || !gefilterd ? gedeelte(g, hier) : '';
+  }).join('') + (rest.length ? gedeelte('Overige opdrachten', rest) : '');
+  meld(over.length || !gefilterd ? '' : 'Geen opdracht gevonden. Kies een andere klas of zoek op een ander woord.');
 }
 
 if (klassen.length > 1) {
