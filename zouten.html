@@ -27,17 +27,20 @@
      eq: 'NaCl (s) -> Na^+ (aq) + Cl^- (aq)'     een vergelijking
      groot: 'SO4^2-'                             een grote formule
      blokken: '2 Al^3+ + 3 SO4^2-'               ladingsblokken: een ion met lading 3+ is 3 vakjes breed
-     mini: [['Ba^2+', 'Na^+'], ['Cl^-', 'SO4^2-']]   een klein stukje van de oplosbaarheidstabel
+     breuk: ['links', 'teller', 'noemer', 'uitkomst']   een berekening met een breuk; de uitkomst mag weg
+     mini: [['Ba^2+', 'Na^+'], ['Cl^-', 'SO4^2-']]      een stukje van de oplosbaarheidstabel
      oplos: true                                 een knop die de hele oplosbaarheidstabel opent
 
    Soorten vragen (type):
      formule      antwoord: 'Al2(SO4)3', ionen: ['Al^3+', 'SO4^2-']
                   De pagina ziet dan zelf of haakjes missen, de lading niet nul is of de verhouding kleiner kan.
                   Met ion: true is het antwoord een ion, bijvoorbeeld 'SO4^2-'.
+                  Een zouthydraat is ook goed: antwoord: 'CuSO4·5H2O', met de ionen van het zout.
      vergelijking antwoord: 'NaCl (s) -> Na^+ (aq) + Cl^- (aq)', vakken: [1, 2]
                   vakken = aantal formules voor en na de pijl
      naam         antwoord: 'natriumsulfaat', ook: [ ['andere goede naam', 'opmerking'], ... ]
-     getal        antwoord: 2, eenheid: ''
+     getal        antwoord: 0.25, eenheid: 'mol/L', signif: 2
+                  Met signif krijgt de leerling een opmerking als het aantal significante cijfers niet klopt.
      keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
      stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
 
@@ -50,16 +53,16 @@
 const INSTELLINGEN = {
   titel: 'Formules en vergelijkingen van zouten',
   ondertitel: 'Havo 4 · Zouten',
-  intro: 'Je leert formules van zouten en dubbelzouten opstellen, en vergelijkingen schrijven voor oplossen en neerslaan. Elk onderdeel heeft uitleg, voorbeelden en opgaven. Werk de onderdelen op volgorde door, want ze bouwen op elkaar voort.',
+  intro: 'Je stelt formules op van zouten en dubbelzouten, je leert wat zouthydraten zijn, en je schrijft vergelijkingen voor oplossen, indampen en neerslaan. Elk onderdeel heeft uitleg, voorbeelden en opgaven. Werk de onderdelen op volgorde door, want ze bouwen op elkaar voort.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 en 6 weg om neerslagreacties te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 7 en 8 weg om neerslagreacties te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-h4-v2'.
-  versie: 'zouten-h4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-h4-v3'.
+  versie: 'zouten-h4-v2'
 };
 
 // De oplosbaarheidstabel: g = goed, m = matig, s = slecht, - = komt in deze opgaven niet voor.
@@ -498,6 +501,132 @@ const ONDERDELEN = [
   /* ------------------------------ 4 ------------------------------ */
   {
     nr: 4,
+    kort: 'Zouthydraten',
+    titel: 'Zouthydraten en kristalwater',
+    leerdoel: 'Je kunt uitleggen wat een zouthydraat is, de verhoudingsformule ervan opstellen en een vergelijking geven voor het opnemen en afstaan van kristalwater.',
+    uitleg: [
+      'Sommige zouten kunnen water opnemen zonder op te lossen. De watermoleculen gaan dan op vaste plaatsen tussen de ionen in het ionrooster zitten. Dat water heet **kristalwater**.',
+      'Een zout met kristalwater heet een **zouthydraat**. Het is nog steeds een **vaste stof**, die er droog uitziet. Een zout zonder kristalwater noem je **watervrij**.',
+      'Per zout is de hoeveelheid kristalwater vast. In gips zitten bijvoorbeeld 2 watermoleculen bij elk calcium-ion en elk sulfaat-ion.',
+      'Zo schrijf je de formule op:',
+      '**Stap 1** Schrijf de verhoudingsformule van het zout op.',
+      '**Stap 2** Zet er een punt achter, halverwege de regel.',
+      '**Stap 3** Schrijf daarachter het aantal watermoleculen, gevolgd door {H2O}.',
+      'Watervrij koper(II)sulfaat is wit. Met kristalwater wordt het blauw. Daarom kun je met wit koper(II)sulfaat water aantonen. Een stof waarmee je een andere stof aantoont, heet een **reagens**.',
+      'Het **opnemen** van water kun je in een vergelijking zetten. Voor de pijl staan het watervrije zout (s) en water (l), na de pijl staat het zouthydraat (s). Bij **verwarmen** gebeurt het omgekeerde en komt het water vrij als waterdamp (g). Het getal achter de punt is dan de coëfficiënt voor {H2O}.'
+    ],
+    regel: ['**Het getal achter de punt hoort bij {H2O} en vertelt hoeveel watermoleculen er per formule van het zout zijn.**'],
+    regelVoorbeeld: {
+      naam: 'gips',
+      groot: 'CaSO4·2H2O',
+      regels: ['Gips is calciumsulfaat met kristalwater.', '1 mol gips bevat 1 mol calcium-ionen, 1 mol sulfaat-ionen en **2 mol water**.']
+    },
+    kristal: {
+      tekst: 'Voeg water toe aan het watervrije zout en verwarm het daarna weer. Je ziet steeds twee keer de formule van het zout.',
+      formules: ['CuSO4', 'CaSO4', 'ZnSO4'],
+      // naam, positief ion, negatief ion, aantal water, kleur zonder water, kleur met water
+      keuzes: [
+        ['koper(II)sulfaat', 'Cu^2+', 'SO4^2-', 5, 'wit', 'blauw'],
+        ['calciumsulfaat', 'Ca^2+', 'SO4^2-', 2, 'wit', 'wit'],
+        ['zinksulfaat', 'Zn^2+', 'SO4^2-', 7, 'wit', 'wit']
+      ]
+    },
+    voorbeeld: [
+      {
+        naam: 'glauberzout',
+        vraag: 'Glauberzout is natriumsulfaat dat per mol 10 mol kristalwater heeft opgenomen. Geef de verhoudingsformule.',
+        groot: 'Na2SO4·10H2O',
+        regels: ['De ionen zijn {Na^+} en {SO4^2-}, dus het zout is {Na2SO4}.', 'Daarachter komt een punt en dan 10 {H2O}: **{Na2SO4·10H2O}**.']
+      },
+      {
+        naam: 'zinksulfaat verwarmen',
+        vraag: 'Je verwarmt {ZnSO4·7H2O} tot al het kristalwater weg is. Geef de vergelijking.',
+        eq: 'ZnSO4·7H2O (s) -> ZnSO4 (s) + 7 H2O (g)',
+        regels: ['Het zouthydraat staat nu voor de pijl.', 'Het water komt vrij als waterdamp, dus met (g).']
+      }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'keuze',
+        vraag: 'Welke formule is van een zouthydraat?',
+        opties: [
+          ['{Ca(OH)2}', 'Hier zitten hydroxide-ionen in, geen watermoleculen. Dit is calciumhydroxide.'],
+          ['{NiSO4·6H2O}', 'Klopt. Bij elke {NiSO4} zitten 6 watermoleculen in het ionrooster.'],
+          ['{Ca(HCO3)2}', 'De H-atomen horen hier bij de waterstofcarbonaat-ionen.'],
+          ['{Ni^2+} (aq) + {SO4^2-} (aq)', 'Dit zijn opgeloste ionen. Een zouthydraat is een vaste stof.']
+        ],
+        antwoord: 'B',
+        hint: 'Zoek naar {H2O} achter een punt.',
+        uitwerking: 'In een zouthydraat staat het kristalwater achter een punt: {NiSO4·6H2O}.'
+      },
+      {
+        id: '4.2', type: 'formule',
+        vraag: 'Magnesiumchloride neemt per mol 6 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.',
+        antwoord: 'MgCl2·6H2O', ionen: ['Mg^2+', 'Cl^-'], kristalwater: true,
+        hint: 'Stel eerst de formule van magnesiumchloride op.',
+        uitwerking: 'Magnesiumchloride is {MgCl2}. Met 6 watermoleculen: {MgCl2·6H2O}.'
+      },
+      {
+        id: '4.3', type: 'formule',
+        vraag: 'Aluminiumnitraat komt meestal voor met 9 mol kristalwater per mol zout. Geef de verhoudingsformule van dit zouthydraat.',
+        antwoord: 'Al(NO3)3·9H2O', ionen: ['Al^3+', 'NO3^-'], kristalwater: true,
+        hint: 'Let op de haakjes in de formule van aluminiumnitraat.',
+        uitwerking: 'Aluminiumnitraat is {Al(NO3)3}. Met 9 watermoleculen: {Al(NO3)3·9H2O}.'
+      },
+      {
+        id: '4.4', type: 'keuze',
+        vraag: 'Wat is het verschil tussen een zouthydraat en een zoutoplossing?',
+        opties: [
+          ['In een zouthydraat zijn de ionen los van elkaar, in een oplossing niet.', 'Het is andersom. In een oplossing zijn de ionen los van elkaar.'],
+          ['Een zouthydraat bevat geen water.', 'Een zouthydraat bevat juist wel water: het kristalwater.'],
+          ['Er is geen verschil, het zijn twee namen voor hetzelfde.', 'Kijk naar de toestand. Een zouthydraat is een vaste stof.'],
+          ['In een zouthydraat zitten de ionen en het water vast in een rooster, in een oplossing bewegen ze vrij.', 'Klopt. Een zouthydraat is een vaste stof, met toestandsaanduiding (s).']
+        ],
+        antwoord: 'D',
+        hint: 'Denk aan de toestandsaanduidingen (s) en (aq).',
+        uitwerking: 'Een zouthydraat is een vaste stof (s). In een oplossing zijn de ionen gehydrateerd en vrij: (aq).'
+      },
+      {
+        id: '4.5', type: 'getal',
+        vraag: 'Hoeveel mol water zit er in 0,50 mol {FeCl3·6H2O}?',
+        antwoord: 3.0, eenheid: 'mol', signif: 2,
+        hint: 'Hoeveel mol water zit er in 1 mol van dit zouthydraat?',
+        uitwerking: '1 mol bevat 6 mol water. In 0,50 mol zit dus 0,50 × 6 = 3,0 mol water.',
+        fouten: [[6, 'Dit is de hoeveelheid water in 1 mol. Je hebt 0,50 mol.'], [12, 'Je hebt gedeeld. Je moet met 0,50 vermenigvuldigen.']]
+      },
+      {
+        id: '4.6', type: 'keuze',
+        vraag: 'Je wilt weten of een kleurloze vloeistof water bevat. Je doet er wit koper(II)sulfaat bij. Wat zie je als er water in zit?',
+        opties: [
+          ['Het koper(II)sulfaat wordt blauw.', 'Klopt. Het witte zout neemt water op en wordt blauw.'],
+          ['Het koper(II)sulfaat blijft wit.', 'Dan zit er juist geen water in.'],
+          ['Het blauwe koper(II)sulfaat wordt wit.', 'Dat gebeurt als je het hydraat verwarmt en het water verdwijnt.'],
+          ['Er ontstaat altijd een wit neerslag.', 'Het gaat om de kleur van het zout zelf, niet om een neerslag.']
+        ],
+        antwoord: 'A',
+        hint: 'Welke kleur heeft koper(II)sulfaat zonder water, en welke met water?',
+        uitwerking: 'Wit koper(II)sulfaat is een reagens op water. Met water wordt het blauw.'
+      },
+      {
+        id: '4.7', type: 'vergelijking', vakken: [2, 1], water: true, kristalwater: true, ionen: ['Cu^2+', 'SO4^2-'],
+        vraag: 'Wit koper(II)sulfaat neemt per mol 5 mol water op en wordt blauw. Geef de vergelijking.',
+        antwoord: 'CuSO4 (s) + 5 H2O (l) -> CuSO4·5H2O (s)',
+        hint: 'Voor de pijl staan het watervrije zout en vloeibaar water.',
+        uitwerking: '{CuSO4} (s) + 5 {H2O} (l) → {CuSO4·5H2O} (s)'
+      },
+      {
+        id: '4.8', type: 'vergelijking', vakken: [1, 2], water: true, kristalwater: true, ionen: ['Ba^2+', 'Cl^-'],
+        vraag: 'Je verwarmt {BaCl2·2H2O} tot al het kristalwater als waterdamp is verdwenen. Geef de vergelijking.',
+        antwoord: 'BaCl2·2H2O (s) -> BaCl2 (s) + 2 H2O (g)',
+        hint: 'Welke twee stoffen houd je over als het kristalwater vrijkomt?',
+        uitwerking: '{BaCl2·2H2O} (s) → {BaCl2} (s) + 2 {H2O} (g)'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
     kort: 'Oplosvergelijkingen',
     titel: 'Oplosvergelijkingen van zouten',
     leerdoel: 'Je kunt het oplossen van een zout in water weergeven met een kloppende vergelijking, met toestandsaanduidingen.',
@@ -552,14 +681,14 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '4.1', type: 'vergelijking', vakken: [1, 2],
+        id: '5.1', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Geef de oplosvergelijking van kaliumjodide, {KI}.',
         antwoord: 'KI (s) -> K^+ (aq) + I^- (aq)',
         hint: 'Voor de pijl staat het vaste zout, na de pijl staan de twee losse ionen.',
         uitwerking: '{KI} (s) → {K^+} (aq) + {I^-} (aq)'
       },
       {
-        id: '4.2', type: 'vergelijking', vakken: [1, 2],
+        id: '5.2', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Bij gladheid wordt soms calciumchloride gestrooid, {CaCl2}. Geef de oplosvergelijking.',
         antwoord: 'CaCl2 (s) -> Ca^2+ (aq) + 2 Cl^- (aq)',
         hint: 'De index 2 wordt een coëfficiënt.',
@@ -567,7 +696,7 @@ const ONDERDELEN = [
         fouten: [['Cl2', 'De chloride-ionen zitten niet aan elkaar vast. Schrijf {Cl^-} en zet het aantal ervoor.']]
       },
       {
-        id: '4.3', type: 'keuze',
+        id: '5.3', type: 'keuze',
         vraag: 'Welke oplosvergelijking van natriumcarbonaat is goed?',
         opties: [
           ['{Na2CO3} (s) → {2 Na^+} (aq) + {C^4+} (aq) + {3 O^2-} (aq)', 'Een samengesteld ion blijft heel. Het carbonaat-ion valt niet uit elkaar.'],
@@ -580,21 +709,21 @@ const ONDERDELEN = [
         uitwerking: 'C is goed: het vaste zout voor de pijl, en 2 natrium-ionen en 1 carbonaat-ion na de pijl.'
       },
       {
-        id: '4.4', type: 'vergelijking', vakken: [1, 2],
+        id: '5.4', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Ammoniumsulfaat is een kunstmest die goed oplost in water. Geef de oplosvergelijking.',
         antwoord: '(NH4)2SO4 (s) -> 2 NH4^+ (aq) + SO4^2- (aq)',
         hint: 'Stel eerst de verhoudingsformule van ammoniumsulfaat op.',
         uitwerking: '{(NH4)2SO4} (s) → 2 {NH4^+} (aq) + {SO4^2-} (aq)'
       },
       {
-        id: '4.5', type: 'vergelijking', vakken: [1, 2],
+        id: '5.5', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Geef de oplosvergelijking van ijzer(III)nitraat.',
         antwoord: 'Fe(NO3)3 (s) -> Fe^3+ (aq) + 3 NO3^- (aq)',
         hint: 'Stel eerst de formule op. Hoeveel nitraat-ionen horen er bij één ijzer(III)-ion?',
         uitwerking: '{Fe(NO3)3} (s) → {Fe^3+} (aq) + 3 {NO3^-} (aq)'
       },
       {
-        id: '4.6', type: 'keuze',
+        id: '5.6', type: 'keuze',
         vraag: 'Je hebt een oplossing van magnesiumjodide in water. Hoe noteer je welke deeltjes er zijn opgelost?',
         opties: [
           ['{MgI2} (aq)', 'De ionen zijn in de oplossing los van elkaar. Schrijf ze dus apart op.'],
@@ -609,9 +738,104 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 5 ------------------------------ */
+  /* ------------------------------ 6 ------------------------------ */
   {
-    nr: 5,
+    nr: 6,
+    kort: 'Indampen',
+    titel: 'Indampvergelijkingen',
+    leerdoel: 'Je kunt het indampen van een zoutoplossing weergeven met een kloppende vergelijking, met toestandsaanduidingen.',
+    uitleg: [
+      'Bij **indampen** verwarm je een zoutoplossing tot al het water is verdampt. De ionen kunnen dan niet meer los van elkaar blijven. Ze vormen weer een ionrooster, en je houdt vast zout over. Zo wint men bijvoorbeeld zout uit zeewater.',
+      'Indampen is dus het **omgekeerde van oplossen**. Dat zie je ook in de vergelijking:',
+      '**Stap 1** Zet voor de pijl de losse ionen, elk met hun lading en met (aq).',
+      '**Stap 2** Zet na de pijl de verhoudingsformule van het vaste zout, met (s).',
+      '**Stap 3** Maak de vergelijking kloppend. De indexen in de formule van het zout worden de coëfficiënten voor de ionen.',
+      'Het water dat verdampt, zet je niet in de vergelijking. Het was alleen het oplosmiddel.'
+    ],
+    regel: ['**Voor de pijl staan de losse ionen (aq), na de pijl staat het vaste zout (s).**'],
+    regelVoorbeeld: {
+      naam: 'magnesiumbromide-oplossing',
+      eq: 'Mg^2+ (aq) + 2 Br^- (aq) -> MgBr2 (s)',
+      regels: ['In {MgBr2} zitten 2 bromide-ionen, dus voor {Br^-} komt een 2.', 'Draai je de vergelijking om, dan heb je de oplosvergelijking van magnesiumbromide.']
+    },
+    beker: {
+      soort: 'indampen',
+      tekst: 'Kies een oplossing en damp die in. Wat gebeurt er met de ionen?',
+      keuzes: [
+        ['kaliumbromide-oplossing', 'K^+ (aq) + Br^- (aq) -> KBr (s)', 6],
+        ['zinkchloride-oplossing', 'Zn^2+ (aq) + 2 Cl^- (aq) -> ZnCl2 (s)', 4],
+        ['natriumcarbonaatoplossing', '2 Na^+ (aq) + CO3^2- (aq) -> Na2CO3 (s)', 4]
+      ]
+    },
+    voorbeeld: {
+      naam: 'ammoniumsulfaatoplossing',
+      vraag: 'Je dampt een oplossing van ammoniumsulfaat in. Geef de indampvergelijking.',
+      eq: '2 NH4^+ (aq) + SO4^2- (aq) -> (NH4)2SO4 (s)',
+      regels: [
+        'De ionen zijn {NH4^+} en {SO4^2-}. De formule van het zout is {(NH4)2SO4}.',
+        'Er zijn 2 ammonium-ionen in de formule, dus voor {NH4^+} komt een 2.',
+        'Controle van de lading voor de pijl: 2 × 1+ en 2–. Samen is dat 0.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '6.1', type: 'vergelijking', vakken: [2, 1], indampen: true,
+        vraag: 'Je dampt een oplossing van kaliumnitraat in. Geef de indampvergelijking.',
+        antwoord: 'K^+ (aq) + NO3^- (aq) -> KNO3 (s)',
+        hint: 'Voor de pijl staan de losse ionen, na de pijl het vaste zout.',
+        uitwerking: '{K^+} (aq) + {NO3^-} (aq) → {KNO3} (s)'
+      },
+      {
+        id: '6.2', type: 'vergelijking', vakken: [2, 1], indampen: true,
+        vraag: 'Een blauwgroene oplossing van koper(II)chloride wordt ingedampt. Geef de indampvergelijking.',
+        antwoord: 'Cu^2+ (aq) + 2 Cl^- (aq) -> CuCl2 (s)',
+        hint: 'Stel eerst de verhoudingsformule van koper(II)chloride op.',
+        uitwerking: '{Cu^2+} (aq) + 2 {Cl^-} (aq) → {CuCl2} (s)',
+        fouten: [['Cl2', 'De chloride-ionen zitten in de oplossing niet aan elkaar vast. Schrijf {Cl^-} en zet het aantal ervoor.']]
+      },
+      {
+        id: '6.3', type: 'keuze',
+        vraag: 'Je dampt een natriumfluoride-oplossing in. Welke vergelijking hoort daarbij?',
+        opties: [
+          ['{NaF} (s) → {Na^+} (aq) + {F^-} (aq)', 'Dit is de oplosvergelijking. Bij indampen is de richting omgekeerd.'],
+          ['{NaF} (aq) → {NaF} (s)', 'In de oplossing zijn de ionen los van elkaar. Schrijf ze apart op.'],
+          ['{Na^+} (aq) + {F^-} (aq) → {NaF} (s)', 'Klopt. De losse ionen vormen samen weer een vast zout.'],
+          ['{Na^+} (aq) + {F^-} (aq) → {NaF} (s) + {H2O} (g)', 'Het water verdampt wel, maar staat niet in de indampvergelijking.']
+        ],
+        antwoord: 'C',
+        hint: 'Bij indampen begin je met de opgeloste ionen en houd je vast zout over.',
+        uitwerking: 'De losse ionen staan voor de pijl en het vaste zout erna. Water laat je weg.'
+      },
+      {
+        id: '6.4', type: 'vergelijking', vakken: [2, 1], indampen: true,
+        vraag: 'Geef de indampvergelijking van een aluminiumsulfaatoplossing.',
+        antwoord: '2 Al^3+ (aq) + 3 SO4^2- (aq) -> Al2(SO4)3 (s)',
+        hint: 'Hoeveel aluminium-ionen en sulfaat-ionen zitten er in de formule van het zout?',
+        uitwerking: '2 {Al^3+} (aq) + 3 {SO4^2-} (aq) → {Al2(SO4)3} (s)'
+      },
+      {
+        id: '6.5', type: 'stappen',
+        vraag: 'Je lost calciumbromide op in water. Daarna damp je de oplossing weer in.',
+        hint: 'De tweede vergelijking is het omgekeerde van de eerste.',
+        stappen: [
+          {
+            label: 'Geef de oplosvergelijking.',
+            type: 'vergelijking', vakken: [1, 2], antwoord: 'CaBr2 (s) -> Ca^2+ (aq) + 2 Br^- (aq)',
+            uitwerking: '{CaBr2} (s) → {Ca^2+} (aq) + 2 {Br^-} (aq)'
+          },
+          {
+            label: 'Geef de indampvergelijking.',
+            type: 'vergelijking', vakken: [2, 1], indampen: true, antwoord: 'Ca^2+ (aq) + 2 Br^- (aq) -> CaBr2 (s)',
+            uitwerking: '{Ca^2+} (aq) + 2 {Br^-} (aq) → {CaBr2} (s)'
+          }
+        ]
+      }
+    ]
+  },
+
+  /* ------------------------------ 7 ------------------------------ */
+  {
+    nr: 7,
     kort: 'Neerslag voorspellen',
     titel: 'Voorspellen of er een neerslag ontstaat',
     leerdoel: 'Je kunt met een oplosbaarheidstabel voorspellen of er een neerslag ontstaat als je twee zoutoplossingen mengt.',
@@ -670,7 +894,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '5.1', type: 'keuze', oplos: true,
+        id: '7.1', type: 'keuze', oplos: true,
         vraag: 'In gips zit calciumsulfaat. Hoe goed lost calciumsulfaat op in water?',
         opties: [
           ['goed', 'Kijk nog eens in de rij van {Ca^2+} en de kolom van {SO4^2-}.'],
@@ -682,7 +906,7 @@ const ONDERDELEN = [
         uitwerking: 'In de rij van {Ca^2+} en de kolom van {SO4^2-} staat een m: matig oplosbaar.'
       },
       {
-        id: '5.2', type: 'stappen', oplos: true,
+        id: '7.2', type: 'stappen', oplos: true,
         vraag: 'Je mengt een oplossing van ijzer(III)nitraat met een oplossing van natriumfosfaat. Er ontstaat een neerslag.',
         hint: 'De vier ionen zijn {Fe^3+}, {NO3^-}, {Na^+} en {PO4^3-}. Maak een tabelletje.',
         stappen: [
@@ -706,7 +930,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '5.3', type: 'keuze', oplos: true,
+        id: '7.3', type: 'keuze', oplos: true,
         vraag: 'Bij welke combinatie van oplossingen ontstaat een neerslag?',
         opties: [
           ['natriumchloride en kaliumnitraat', 'Natriumzouten en kaliumzouten lossen allemaal goed op.'],
@@ -719,7 +943,7 @@ const ONDERDELEN = [
         uitwerking: 'Alleen bij C zit een combinatie met een s: {Fe^3+} en {OH^-}. De neerslag is {Fe(OH)3}.'
       },
       {
-        id: '5.4', type: 'formule', oplos: true,
+        id: '7.4', type: 'formule', oplos: true,
         vraag: 'Je mengt oplossingen van zilvernitraat en natriumfosfaat. Geef de formule van de neerslag.',
         antwoord: 'Ag3PO4', ionen: ['Ag^+', 'PO4^3-'],
         hint: 'Zoek eerst welke twee ionen neerslaan. Stel daarna de verhoudingsformule op.',
@@ -727,7 +951,7 @@ const ONDERDELEN = [
         fouten: [['NaNO3', 'Natriumnitraat lost goed op. Zoek de combinatie met een s.'], ['AgNO3', 'Dit is een van de zouten waarmee je begint. Dat zout lost goed op.'], ['Na3PO4', 'Dit is een van de zouten waarmee je begint. Dat zout lost goed op.']]
       },
       {
-        id: '5.5', type: 'keuze', oplos: true,
+        id: '7.5', type: 'keuze', oplos: true,
         vraag: 'Je mengt oplossingen van magnesiumnitraat en kaliumhydroxide. Welke ionen slaan niet neer en blijven opgelost?',
         opties: [
           ['{Mg^2+} en {OH^-}', 'Dit zijn juist de ionen die neerslaan.'],
@@ -740,7 +964,7 @@ const ONDERDELEN = [
         uitwerking: '{Mg^2+} en {OH^-} vormen de neerslag {Mg(OH)2}. {K^+} en {NO3^-} blijven opgelost.'
       },
       {
-        id: '5.6', type: 'keuze', oplos: true,
+        id: '7.6', type: 'keuze', oplos: true,
         vraag: 'Je wilt vast koper(II)carbonaat maken met een neerslagreactie. Welke twee oplossingen meng je?',
         opties: [
           ['oplossingen van koper(II)chloride en natriumnitraat', 'Hier zitten geen carbonaat-ionen in.'],
@@ -753,7 +977,7 @@ const ONDERDELEN = [
         uitwerking: 'Met een nitraat en een natriumzout zit je goed: die lossen op, en natrium-ionen en nitraat-ionen vormen samen geen neerslag.'
       },
       {
-        id: '5.7', type: 'keuze', oplos: true,
+        id: '7.7', type: 'keuze', oplos: true,
         vraag: 'Een oplossing bevat óf natriumchloride óf natriumsulfaat. Welke oplossing voeg je toe om erachter te komen welk zout het is?',
         opties: [
           ['een bariumnitraatoplossing', 'Klopt. {Ba^2+} geeft een neerslag met {SO4^2-}, maar niet met {Cl^-}.'],
@@ -768,9 +992,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 6 ------------------------------ */
+  /* ------------------------------ 8 ------------------------------ */
   {
-    nr: 6,
+    nr: 8,
     kort: 'Neerslag\u00ADvergelijkingen',
     titel: 'Neerslagvergelijkingen opstellen',
     leerdoel: 'Je kunt een neerslagreactie weergeven met een kloppende vergelijking, met toestandsaanduidingen.',
@@ -815,28 +1039,28 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '6.1', type: 'vergelijking', vakken: [2, 1], oplos: true,
+        id: '8.1', type: 'vergelijking', vakken: [2, 1], oplos: true,
         vraag: 'Je mengt oplossingen van koper(II)chloride en kaliumcarbonaat. Geef de neerslagvergelijking.',
         antwoord: 'Cu^2+ (aq) + CO3^2- (aq) -> CuCO3 (s)',
         hint: 'De ionen zijn {Cu^2+}, {Cl^-}, {K^+} en {CO3^2-}. Bij welke combinatie staat een s?',
         uitwerking: '{Cu^2+} (aq) + {CO3^2-} (aq) → {CuCO3} (s)'
       },
       {
-        id: '6.2', type: 'vergelijking', vakken: [2, 1], oplos: true,
+        id: '8.2', type: 'vergelijking', vakken: [2, 1], oplos: true,
         vraag: 'Je mengt oplossingen van zilvernitraat en natriumcarbonaat. Geef de neerslagvergelijking.',
         antwoord: '2 Ag^+ (aq) + CO3^2- (aq) -> Ag2CO3 (s)',
         hint: 'Stel eerst de formule van de neerslag op. Kijk daarna naar de indexen.',
         uitwerking: '2 {Ag^+} (aq) + {CO3^2-} (aq) → {Ag2CO3} (s)'
       },
       {
-        id: '6.3', type: 'vergelijking', vakken: [2, 1], oplos: true,
+        id: '8.3', type: 'vergelijking', vakken: [2, 1], oplos: true,
         vraag: 'Je mengt oplossingen van ijzer(III)chloride en kaliumhydroxide. Er ontstaat een roestbruine neerslag. Geef de neerslagvergelijking.',
         antwoord: 'Fe^3+ (aq) + 3 OH^- (aq) -> Fe(OH)3 (s)',
         hint: 'Hoeveel hydroxide-ionen zijn nodig bij één ijzer(III)-ion?',
         uitwerking: '{Fe^3+} (aq) + 3 {OH^-} (aq) → {Fe(OH)3} (s)'
       },
       {
-        id: '6.4', type: 'keuze', oplos: true,
+        id: '8.4', type: 'keuze', oplos: true,
         vraag: 'Je mengt oplossingen van magnesiumsulfaat en natriumhydroxide. Welke neerslagvergelijking is goed?',
         opties: [
           ['{Mg^2+} (aq) + {2 OH^-} (aq) → {Mg(OH)2} (s)', 'Klopt. Alleen de ionen die neerslaan staan erin, en de vergelijking is kloppend.'],
@@ -849,7 +1073,7 @@ const ONDERDELEN = [
         uitwerking: 'De neerslag is {Mg(OH)2}. De losse ionen staan voor de pijl, dus A is goed.'
       },
       {
-        id: '6.5', type: 'stappen', oplos: true,
+        id: '8.5', type: 'stappen', oplos: true,
         vraag: 'Te veel fosfaat in water is slecht voor het milieu. In een proef haal je fosfaat-ionen uit een natriumfosfaatoplossing door een magnesiumchloride-oplossing toe te voegen.',
         hint: 'Zoek het kleinste getal dat in de tafel van 2 én in de tafel van 3 zit.',
         stappen: [
@@ -866,7 +1090,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '6.6', type: 'stappen', oplos: true,
+        id: '8.6', type: 'stappen', oplos: true,
         vraag: 'Alles bij elkaar: je lost zinknitraat op in water. In een ander bekerglas los je natriumcarbonaat op. Daarna voeg je de oplossingen samen.',
         hint: 'Schrijf eerst de ionen van beide zouten op, met hun lading.',
         stappen: [
@@ -903,9 +1127,6 @@ const ONDERDELEN = [
   }
 ];
 
-/* Exitticket: elke vraag mag één keer worden ingevuld en wordt pas bij de docent nagekeken.
-   Zet hier dus GEEN antwoorden neer. Die horen in DEEL 1B van het docentbestand.
-   "bij" is het onderdeel waar de vraag bij hoort. Staat dat onderdeel uit, dan vervalt de vraag. */
 const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'formule', ion: true, vraag: 'Geef de formule van het fosfaat-ion.' },
   { id: 'E2', bij: 2, type: 'formule', vraag: 'Geef de verhoudingsformule van koper(II)nitriet.' },
@@ -913,13 +1134,15 @@ const EXITTICKET = [
   { id: 'E4', bij: 2, type: 'naam', groot: 'FeSO4', vraag: 'Geef de systematische naam van dit zout.' },
   { id: 'E5', bij: 3, type: 'getal', eenheid: '', vraag: 'Hydrotalciet is een dubbelzout met de formule {Mg6Al2(OH)_nCO3}. Bepaal de waarde van n.' },
   { id: 'E6', bij: 3, type: 'formule', vraag: 'Een dubbelzout bestaat uit natrium-ionen, zink-ionen en sulfaat-ionen. Er zijn twee keer zoveel natrium-ionen als zink-ionen. Geef de verhoudingsformule.' },
-  { id: 'E7', bij: 4, type: 'vergelijking', vakken: [1, 2], vraag: 'Geef de oplosvergelijking van natriumsulfiet.' },
+  { id: 'E7', bij: 4, type: 'formule', kristalwater: true, vraag: 'IJzer(II)sulfaat neemt per mol 7 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.' },
+  { id: 'E8', bij: 5, type: 'vergelijking', vakken: [1, 2], vraag: 'Geef de oplosvergelijking van natriumsulfiet.' },
+  { id: 'E9', bij: 6, type: 'vergelijking', vakken: [2, 1], vraag: 'Geef de indampvergelijking van een kaliumfosfaatoplossing.' },
   {
-    id: 'E8', bij: 5, type: 'keuze', oplos: true,
+    id: 'E10', bij: 7, type: 'keuze', oplos: true,
     vraag: 'Bij welke combinatie van oplossingen ontstaat een neerslag?',
     opties: [['ammoniumsulfaat en koper(II)chloride'], ['bariumchloride en kaliumnitraat'], ['magnesiumnitraat en natriumsulfaat'], ['zinksulfaat en kaliumhydroxide']]
   },
-  { id: 'E9', bij: 6, type: 'vergelijking', vakken: [2, 1], oplos: true, vraag: 'Je mengt oplossingen van bariumnitraat en natriumfosfaat. Geef de neerslagvergelijking.' }
+  { id: 'E11', bij: 8, type: 'vergelijking', vakken: [2, 1], oplos: true, vraag: 'Je mengt oplossingen van bariumnitraat en natriumfosfaat. Geef de neerslagvergelijking.' }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -968,6 +1191,15 @@ input.form{width:9.5em}
 .beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
 .bekzeg{min-height:3.3em}
 @media(prefers-reduced-motion:reduce){.beker g{transition:none}}
+.beker .water{transition:opacity 1.4s}.beker .water.weg{opacity:0}
+.beker .korrel{stroke:var(--zacht);stroke-width:1.5}.beker .h2o circle{fill:#fff;stroke:#2A7F9E;stroke-width:1.5}.beker .h2o text{font-size:9px}
+.breuk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.1rem;font-weight:600}
+.br{display:inline-flex;flex-direction:column;text-align:center}.br span{padding:2px 8px}.br span+span{border-top:2px solid var(--inkt)}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:18px 0}
+.vakje{border:2px solid var(--inkt);border-radius:9px;background:var(--geel);padding:10px 14px;font-weight:700;text-align:center;max-width:9.5em}
+.pijlen{display:flex;flex-direction:column;gap:6px;font-size:.95rem}.heen::before{content:'→'}.terug::before{content:'←'}
+@media(max-width:560px){.schema{flex-direction:column;align-items:stretch}.vakje{max-width:none}.pijlen{align-items:center}.heen::before{content:'↓'}.terug::before{content:'↑'}}
+@media(prefers-reduced-motion:reduce){.beker .water{transition:none}}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--teal-donker)}
 :focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
@@ -1146,17 +1378,23 @@ const oplosTabel = (pos = Object.keys(OPLOSBAARHEID.positief), neg = OPLOSBAARHE
     `<tr><th scope="row">${formule(p)}</th>${neg.map(n => `<td class="l${letter(p, n)}">${letter(p, n).replace('-', '–')}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const legenda = '<p class="klein">g = goed oplosbaar, m = matig oplosbaar, s = slecht oplosbaar</p>';
 
+// Een berekening met een breuk, en een rij vakken met bewerkingen ertussen (heen en terug).
+const breuk = (links, teller, noemer, uitkomst) => `<div class="breuk"><span>${tekst(links)} =</span><span class="br"><span>${tekst(teller)}</span><span>${tekst(noemer)}</span></span>${uitkomst ? `<span>${tekst(uitkomst)}</span>` : ''}</div>`;
+const schema = s => `<div class="schema">${s.vakken.map((v, i) => (i ? `<div class="pijlen"><span>${veilig(s.heen[i - 1])} <b class="heen"></b></span><span><b class="terug"></b> ${veilig(s.terug[i - 1])}</span></div>` : '') + `<div class="vakje">${veilig(v)}</div>`).join('')}</div>`;
+
 // Het plaatje bij een vraag of voorbeeld.
 const beeld = (v, accent) => (v.groot ? `<div class="groot">${formule(v.groot)}</div>` : '') + (v.blokken ? blokken(leesBlokken(v.blokken)) : '') +
-  (v.mini ? oplosTabel(...v.mini) : '') + (v.eq ? vergelijking(v.eq, accent) : '');
+  (v.mini ? oplosTabel(...v.mini) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.eq ? vergelijking(v.eq, accent) : '');
 const tabelKnop = v => v.oplos ? `<details class="tabelknop"><summary>Oplosbaarheidstabel</summary>${oplosTabel()}${legenda}</details>` : '';
 
 /* ---------- B. Nakijken ---------- */
 
-// Leest "0,25", "0.25" en "3". Een + of - achter het getal mag. Geeft null als het geen getal is.
+// Leest "0,25", "0.25", "2,5·10^-1" en "3". Een eenheid, of een + of - achter het getal, mag. Geeft null als het geen getal is.
 function leesGetal(invoer) {
-  const s = String(invoer).trim().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^n=/i, '').replace(/[+-]$/, '').replace(',', '.');
-  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? { waarde: Number(s) } : null;
+  let s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^n=/, '');
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]);
+  s = s.replace(/(mol\/l|moll\^?-1|mol|ml|gram|g|l|m|%)$/, '').replace(/[·*x×]10\^?\(?([-+]?\d+)\)?$/, 'e$1').replace(/[+-]$/, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s) ? { waarde: Number(s), cijfers: s.replace(/e.*$/, '').replace(/[-+.]/g, '').replace(/^0+/, '').length } : null;
 }
 const ongeveer = (a, b, marge = 0.005) => Math.abs(a - b) <= Math.abs(b) * marge + 1e-9;
 
@@ -1178,6 +1416,7 @@ function kijkNaamNa(v, waarde) {
 function schoon(invoer) {
   let s = String(invoer).trim().replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[−–—‐‑₋]/g, '-')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => '^' + [...m].map(c => '0123456789+-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c)]).join('')).replace(/\[/g, '(').replace(/\]/g, ')');
+  s = s.replace(/\s+(\d+)\s*(h2o)$/i, '·$1$2').replace(/\s*[.,*•∙⋅]\s*/g, '·').replace(/·+/g, '·');   // de punt voor kristalwater
   if (!s.includes('^')) s = s.replace(/\s+(\d*[+-]\d?)$/, '^$1');
   s = s.replace(/\s+/g, '').replace(/\^+/g, '^');
   if (s.includes('^') || !/[+-]\d?$/.test(s)) return s;
@@ -1221,6 +1460,16 @@ const deler = (a, b) => b ? deler(b, a % b) : a;
 function kijkZoutNa(antwoord, ionen, waarde) {
   if (waarde === antwoord) return { goed: true, uitleg: '' };
   const fout = uitleg => ({ goed: false, uitleg });
+  if (antwoord.includes('·')) {                                         // zouthydraat: eerst het zout, dan het kristalwater
+    const [zout, water] = antwoord.split('·'), [mijnZout, ...rest] = waarde.split('·'), mijn = rest.join('·');
+    if (!rest.length) return fout(/h2o/i.test(waarde) ? 'Zet een punt tussen het zout en het kristalwater. Typ daarvoor een gewone punt.' : 'Het kristalwater ontbreekt nog. Dat komt achter een punt.');
+    const z = kijkZoutNa(zout, ionen, mijnZout);
+    if (!z.goed) return fout(`Kijk nog eens naar het zout voor de punt. ${z.uitleg}`);
+    if (mijn === water) return z;
+    if (!/^\d*H2O$/i.test(mijn)) return fout('Het zout klopt. Achter de punt hoort het aantal watermoleculen, gevolgd door {H2O}.');
+    return fout(mijn.toLowerCase() === water.toLowerCase() ? HOOFDLETTER : 'Het zout klopt, maar het aantal watermoleculen niet.');
+  }
+  if (waarde.includes('·')) return fout('Hier hoort het zout zonder kristalwater.');
   if (/[+^-]/.test(waarde)) return fout('In de verhoudingsformule van een zout schrijf je geen ladingen.');
   if (waarde.toLowerCase() === antwoord.toLowerCase()) return fout(HOOFDLETTER);
   const d = leesZout(waarde, ionen);
@@ -1251,8 +1500,8 @@ const leesVergelijking = s => String(s).split('->').map(z => z.split(' + ').map(
 function kijkVergelijkingNa(v, waarde) {
   const goed = leesVergelijking(v.antwoord), mijn = leesVergelijking(waarde), fout = uitleg => ({ goed: false, uitleg });
   if (mijn.length !== 2) return fout('');
-  const ionen = goed.flat().map(x => x.f).filter(f => lading(f)), zout = goed.flat().map(x => x.f).find(f => !lading(f)), oplossen = !lading(goed[0][0].f);
-  const past = (a, b) => a.f === b.f || (lading(b.f) ? kijkIonNa(b.f, a.f) : kijkZoutNa(b.f, ionen, a.f)).goed;
+  const formules = goed.flat().map(x => x.f), ionen = v.ionen || formules.filter(f => lading(f)), zout = formules.find(f => f.includes('·')) || formules.find(f => !lading(f)), oplossen = !lading(goed[0][0].f);
+  const past = (a, b) => a.f === b.f || b.f !== 'H2O' && (lading(b.f) ? kijkIonNa(b.f, a.f) : kijkZoutNa(b.f, ionen, a.f)).goed;
   const paren = [];                                                     // [ingevuld, bedoeld]
   for (const k of [0, 1]) {
     const over = [...goed[k]];
@@ -1262,7 +1511,13 @@ function kijkVergelijkingNa(v, waarde) {
   if (mis) {
     const [x, , k, over] = mis, doel = over[0].f, vast = (v.fouten || []).find(([f]) => f === x.f);
     if (vast) return fout(vast[1]);
-    if (goed[1 - k].some(y => past(x, y))) return fout(oplossen ? 'Kijk wat er voor en na de pijl hoort. Bij oplossen begin je met het vaste zout.' : 'Kijk wat er voor en na de pijl hoort, en of elk ion er één keer staat. Bij neerslaan begin je met de losse ionen.');
+    if (v.water) {                                                      // opnemen of afstaan van kristalwater
+      if (goed[1 - k].some(y => past(x, y))) return fout('Kijk wat er voor en na de pijl hoort. Wat heb je aan het begin, en wat ontstaat er?');
+      const z = over.find(y => y.f !== 'H2O');
+      if (!z || /^\d*h2o$/i.test(x.f)) return fout(z && !over.some(y => y.f === 'H2O') ? 'Aan deze kant van de pijl hoort geen los water.' : 'Het water schrijf je als {H2O}. Zet het aantal in het smalle vak ervoor.');
+      return fout(`Kijk nog eens naar {${x.f}}. ` + kijkZoutNa(z.f, ionen, x.f).uitleg);
+    }
+    if (goed[1 - k].some(y => past(x, y))) return fout(oplossen ? 'Kijk wat er voor en na de pijl hoort. Bij oplossen begin je met het vaste zout.' : 'Kijk wat er voor en na de pijl hoort, en of elk ion er één keer staat. ' + (v.indampen ? 'Bij indampen begin je met de losse ionen.' : 'Bij neerslaan begin je met de losse ionen.'));
     const wie = `Kijk nog eens naar {${x.f}}. `;
     if (over.every(y => lading(y.f))) {
       const bijna = over.map(y => kijkIonNa(y.f, x.f).uitleg).find(Boolean);
@@ -1270,14 +1525,14 @@ function kijkVergelijkingNa(v, waarde) {
       if (oplossen && over.some(y => x.f.replace(/[()]/g, '').startsWith(romp(y.f)))) return fout(wie + 'Schrijf het losse ion op en zet het aantal ervoor, niet als index.');
       return fout(wie + (lading(x.f) ? 'Dit ion hoort hier niet.' : 'Hier hoort een ion, met zijn lading.'));
     }
-    return fout(wie + (kijkZoutNa(doel, ionen, x.f).uitleg || (oplossen ? 'Dit is niet de formule van het zout.' : 'Dit is niet de formule van de neerslag.')));
+    return fout(wie + (kijkZoutNa(doel, ionen, x.f).uitleg || (oplossen || v.indampen ? 'Dit is niet de formule van het zout.' : 'Dit is niet de formule van de neerslag.')));
   }
   if (paren.some(([a, b]) => a.t !== b.t)) {
     const [a, b] = paren.find(([a, b]) => a.t !== b.t);
-    return fout(`De formules kloppen. Kijk nog eens naar de toestandsaanduiding van {${a.f}}. ${b.t === 's' ? 'Dit is een vaste stof.' : 'Dit ion is opgelost in water.'}`);
+    return fout(`De formules kloppen. Kijk nog eens naar de toestandsaanduiding van {${a.f}}. ${{ s: 'Dit is een vaste stof.', l: 'Dit is vloeibaar water.', g: 'Dit is waterdamp.', aq: 'Dit ion is opgelost in water.' }[b.t]}`);
   }
   const factor = paren[0][0].n / paren[0][1].n;
-  if (paren.some(([a, b]) => !(a.n > 0) || !ongeveer(a.n, b.n * factor))) return fout(`De formules en toestandsaanduidingen kloppen. De vergelijking is nog niet kloppend. Tel hoeveel ionen er in {${zout}} zitten.`);
+  if (paren.some(([a, b]) => !(a.n > 0) || !ongeveer(a.n, b.n * factor))) return fout(`De formules en toestandsaanduidingen kloppen. De vergelijking is nog niet kloppend. Tel hoeveel ${v.water ? 'watermoleculen' : 'ionen'} er in {${zout}} zitten.`);
   if (factor !== 1) return { goed: true, uitleg: 'De vergelijking is kloppend. Gebruik wel de kleinste hele getallen.' };
   const anders = paren.find(([a, b]) => a.f !== b.f);
   return { goed: true, uitleg: anders ? `Je schrijft meestal {${anders[1].f}} in plaats van {${anders[0].f}}.` : '' };
@@ -1299,14 +1554,17 @@ function kijkNa(v, waarde) {
   }
   const g = leesGetal(waarde);
   if (!g) return { goed: false, uitleg: '' };
-  if (ongeveer(g.waarde, v.antwoord)) return { goed: true, uitleg: '' };
-  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w));
-  return { goed: false, uitleg: f ? f[1] : '' };
+  const marge = v.marge || (v.signif ? 0.02 : 0.005);
+  if (ongeveer(g.waarde, v.antwoord, marge)) return { goed: true, uitleg: v.signif && g.cijfers !== v.signif ? `Je getal klopt. Noteer het in ${v.signif} significante cijfers.` : '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w, marge));
+  if (f) return { goed: false, uitleg: f[1] };
+  const tien = v.signif && [10, 100, 1000].find(k => ongeveer(g.waarde * k, v.antwoord, marge) || ongeveer(g.waarde / k, v.antwoord, marge));
+  return { goed: false, uitleg: tien ? `Je zit er precies een factor ${tien} naast. Controleer de komma en het omrekenen van eenheden.` : '' };
 }
 
 const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
 // Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
-const toonWaarde = (v, w) => v.type === 'formule' ? formule(schoon(w)) : v.type === 'getal' ? veilig(komma(w).replace(/[+-]$/, '') + v.eenheid)
+const toonWaarde = (v, w) => v.type === 'formule' ? formule(schoon(w)) : v.type === 'getal' ? veilig(komma(w).replace(/[+-]$/, '') + (/^[a-z]/i.test(v.eenheid) ? ' ' : '') + v.eenheid)
   : v.type === 'vergelijking' ? leesVergelijking(w).map(z => z.map(x => `${x.n === 1 ? '' : veilig(x.n) + ' '}${formule(x.f)} (${veilig(x.t)})`).join(' + ')).join(' → ') : veilig(w);
 const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
 
@@ -1423,8 +1681,8 @@ function invoerveld(v, naam) {
   }
   return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
 }
-const typtip = v => v.type === 'formule' ? `<p class="klein">${v.ion ? 'Typ de lading er gewoon achter, bijvoorbeeld Mg2+ of SO42-. Rechts zie je hoe de pagina je antwoord leest.' : 'Typ de cijfers gewoon, bijvoorbeeld H2O. Rechts zie je hoe de pagina je antwoord leest.'}</p>`
-  : v.type === 'vergelijking' ? '<p class="klein">Zet het getal in het smalle vak. Is het 1, dan mag je dat leeg laten. Typ een ion als Mg2+ of SO42-.</p>' : '';
+const typtip = v => v.type === 'formule' ? `<p class="klein">${v.ion ? 'Typ de lading er gewoon achter, bijvoorbeeld Mg2+ of SO42-. Rechts zie je hoe de pagina je antwoord leest.' : 'Typ de cijfers gewoon, bijvoorbeeld H2O. Rechts zie je hoe de pagina je antwoord leest.'}${v.kristalwater ? ' Voor kristalwater typ je een gewone punt.' : ''}</p>`
+  : v.type === 'vergelijking' ? `<p class="klein">Zet het getal in het smalle vak. Is het 1, dan mag je dat leeg laten. ${v.kristalwater ? 'Voor kristalwater typ je een gewone punt.' : 'Typ een ion als Mg2+ of SO42-.'}</p>` : '';
 
 // Leest de vakken van een vergelijking en maakt er één regel tekst van.
 function leesVakken(el) {
@@ -1450,7 +1708,7 @@ function leesInvoer(v, el) {
     return { waarde: alsRegel(z) };
   }
   const w = $('input', el).value.trim();
-  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '').replace(/^n=/i, '') } : { melding: 'Vul een getal in, bijvoorbeeld 3.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '').replace(/^n=/i, '') } : { melding: 'Vul een getal in, bijvoorbeeld 3 of 0,25.' };
 }
 // Laat tijdens het typen zien hoe de pagina de formule leest.
 function werkVoorbeeldBij(el) {
@@ -1556,8 +1814,8 @@ function paginaDeel(m, d) {
   const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
   const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
   m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
-    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${d.oplosTabel ? oplosTabel() + legenda : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld, true)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
-    ${d.verken || d.bouwen || d.beker ? '<div class="blok" id="spelen"></div>' : ''}
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${d.oplosTabel ? oplosTabel() + legenda : ''}${d.schema ? schema(d.schema) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld, true)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${d.verken || d.bouwen || d.beker || d.kristal || d.oplossing ? '<div class="blok" id="spelen"></div>' : ''}
     ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
       ${beeld(v, true)}${regels(v)}</div>`).join('')}
     <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
@@ -1569,6 +1827,8 @@ function paginaDeel(m, d) {
   if (d.verken) tekenVerken($('#spelen'), d.verken, 0);
   if (d.bouwen) tekenBouwen($('#spelen'), d.bouwen);
   if (d.beker) tekenBeker($('#spelen'), d.beker);
+  if (d.kristal) tekenKristal($('#spelen'), d.kristal);
+  if (d.oplossing) tekenOplossing($('#spelen'), d.oplossing);
 }
 
 // Knoppen om formules van ionen te bekijken.
@@ -1602,11 +1862,11 @@ function tekenBouwen(el, bouw, kies = 0, aantal = null) {
   }; });
 }
 
-// Bekerglas met ionen. Bij oplossen laat het rooster los, bij neerslaan vormt zich een rooster op de bodem.
+// Bekerglas met ionen. Bij oplossen laat het rooster los, bij indampen en neerslaan vormt zich een rooster op de bodem.
 const inSvg = ion => romp(ion).replace(/\d+/g, '<tspan dy="3" font-size="9">$&</tspan><tspan dy="-3">\u200b</tspan>') +
   `<tspan dy="-5" font-size="9">${ion.split('^')[1].replace('-', '–')}</tspan>`;
 function tekenBeker(el, bek, kies = 0) {
-  const k = bek.keuzes[kies], neer = bek.soort === 'neerslag', B = 640, H = 300, R = 17;
+  const k = bek.keuzes[kies], neer = bek.soort === 'neerslag', damp = bek.soort === 'indampen', B = 640, H = 300, R = 17;
   // Vaste, door elkaar gehusselde plekken in een vak.
   const strooi = (n, x, y, b, h) => { const kol = Math.ceil(Math.sqrt(n * b / h)), rij = Math.ceil(n / kol), uit = [];
     for (let i = 0; i < kol * rij; i++) uit.push([x + (i % kol + .5) * b / kol + ((i * 7) % 5 - 2) * 2.5, y + (Math.floor(i / kol) + .5) * h / rij + ((i * 11) % 5 - 2) * 2.5]);
@@ -1634,18 +1894,23 @@ function tekenBeker(el, bek, kies = 0) {
       neerslag ? `Er ontstaat een **neerslag** van {${neerslag[0]}} en {${neerslag[1]}}, want daar staat een s. De andere ionen blijven opgelost.` : 'Er gebeurt niets: **geen neerslag**. Nergens staat een s, dus alle ionen blijven opgelost.'];
     knopnaam = 'Voeg samen';
   } else {
-    const [zout, los] = leesVergelijking(k[1]), keer = k[2];
+    const zijden = leesVergelijking(k[1]), [zout, los] = damp ? [zijden[1], zijden[0]] : zijden, keer = k[2];
     ionen = los.flatMap(x => Array(x.n * keer).fill(x.f));
     begin = rooster(ionen.map((x, i) => lading(x) > 0 ? i : -1).filter(i => i >= 0), ionen.map((x, i) => lading(x) < 0 ? i : -1).filter(i => i >= 0), 320, 280);
     eind = strooi(ionen.length, 135, 72, 370, 200);
     tekening = `<g>${glas(120, 25, 400, 257)}</g>`;
     zinnen = [`{${zout[0].f}} (s): de ionen zitten vast in een ionrooster.`, '', 'Het zout is opgelost. De ionen zijn los van elkaar en kunnen vrij bewegen. Om elk ion zitten watermoleculen, die hier niet zijn getekend.'];
     knopnaam = 'Los op';
+    if (damp) {
+      [begin, eind] = [eind, begin];
+      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`];
+      knopnaam = 'Damp in';
+    }
   }
   el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(bek.tekst)}</p>
     <div class="keer">${bek.keuzes.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(x[0])}</button>`).join('')}</div>
     ${neer ? oplosTabel([k[1][0][0], k[2][0][0]], [k[1][1][0], k[2][1][0]]) : ''}
-    <svg class="beker" viewBox="${neer ? `0 0 ${B} ${H}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : 'Bekerglas met water en een zout'}">${tekening}${ionen.map((ion, i) =>
+    <svg class="beker" viewBox="${neer ? `0 0 ${B} ${H}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : damp ? 'Bekerglas met een zoutoplossing' : 'Bekerglas met water en een zout'}">${tekening}${ionen.map((ion, i) =>
       `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${begin[i][0]}px,${begin[i][1]}px)"><circle r="${R}"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}</svg>
     <p class="bekzeg" aria-live="polite">${tekst(zinnen[0])}</p><div class="bekeq" hidden>${neer ? '' : vergelijking(k[1])}</div><button class="knop doe">${knopnaam}</button>`;
   const zet = plek => el.querySelectorAll('.ion').forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
@@ -1656,10 +1921,56 @@ function tekenBeker(el, bek, kies = 0) {
     if (klaarMet) { tekenBeker(el, bek, kies); $('.doe', el).focus(); return; }
     knop.disabled = true;
     const af = () => { if (!knop.isConnected) return; zet(eind); zeg(zinnen[2]); if (!neer) $('.bekeq', el).hidden = false; klaarMet = true; knop.disabled = false; knop.textContent = 'Begin opnieuw'; };
+    if (damp) { $('.water', el).classList.add('weg'); zeg(zinnen[1]); setTimeout(af, 1500); return; }
     if (!neer) return af();
     $('.voor', el).style.opacity = 0; $('.na', el).style.opacity = 1; zet(halverwege); zeg(zinnen[1]);
     setTimeout(af, 1900);
   };
+}
+
+// Een zout dat water in het rooster opneemt en bij verwarmen weer afstaat. Je ziet twee keer de formule van het zout.
+function tekenKristal(el, kr, kies = 0) {
+  const [naam, plus, min, n, zonder, met] = kr.keuzes[kies], ionen = [plus, min, min, plus], totaal = 4 + 2 * n, S = 46;
+  const kol = totaal <= 8 ? 4 : totaal <= 15 ? 5 : 6, rij = Math.ceil(totaal / kol), X = i => 320 + (i % kol - (kol - 1) / 2) * S, Y = i => 235 - (rij - 1 - Math.floor(i / kol)) * S;
+  const ionplek = ionen.map((_, i) => Math.round((i + .5) * totaal / 4 - .5)), vrij = Array.from({ length: totaal }, (_, i) => i).filter(i => !ionplek.includes(i));
+  const droog = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => [320 + x * 18, 225 + y * 18]), nat = ionplek.map(i => [X(i), Y(i)]);
+  const buiten = vrij.map((_, i) => [(i % 2 ? 478 : 162) + (i % 2 ? 1 : -1) * (Math.floor(i / 2) % 2) * 34, 215 - Math.floor(i / 4) * 38]), binnen = vrij.map(i => [X(i), Y(i)]), weg = binnen.map(([x], i) => [x, -30 - (i % 3) * 20]);
+  const formuleZout = kr.formules[kies], hydraat = `${formuleZout}·${n}H2O`, kleur = k => k === 'blauw' ? '#8FB8F2' : '#F1F3F8';
+  const vlak = (p, r) => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) - Math.min(...xs) + 2 * r, Math.max(...ys) - Math.min(...ys) + 2 * r]; };
+  const zetVlak = ([x, y, b, h], k) => `x="${x}" y="${y}" width="${b}" height="${h}" fill="${kleur(k)}"`, vDroog = vlak(droog, 26), vNat = vlak([...nat, ...binnen], 26);
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(kr.tekst)}</p>
+    <div class="keer">${kr.keuzes.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(x[0])}</button>`).join('')}</div>
+    <svg class="beker" viewBox="105 78 430 197" role="img" aria-label="Ionrooster van ${veilig(naam)} met watermoleculen">
+      <g class="vdroog"><rect rx="12" class="korrel" ${zetVlak(vDroog, zonder)}/></g><g class="vnat" style="opacity:0"><rect rx="12" class="korrel" ${zetVlak(vNat, met)}/></g>
+      ${ionen.map((ion, i) => `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${droog[i][0]}px,${droog[i][1]}px)"><circle r="17"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}
+      ${buiten.map(([x, y]) => `<g class="h2o" style="transform:translate(${x}px,${y}px)"><circle r="14"/><text y="3">H<tspan dy="3" font-size="7">2</tspan><tspan dy="-3">O</tspan></text></g>`).join('')}</svg>
+    <p class="bekzeg" aria-live="polite"></p><button class="knop doe">Voeg water toe</button>`;
+  const zet = (kies, plek) => el.querySelectorAll(kies).forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
+  const zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); }, knop = $('.doe', el), toon = natNu => { $('.vdroog', el).style.opacity = natNu ? 0 : 1; $('.vnat', el).style.opacity = natNu ? 1 : 0; };
+  el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenKristal(el, kr, i); el.querySelectorAll('.keer button')[i].focus(); }; });
+  let stap = 0;
+  zeg(`Watervrij ${naam}: {${formuleZout}} (s). Het is ${zonder}. De watermoleculen zitten nog niet in het rooster.`);
+  knop.onclick = () => {
+    stap++;
+    if (stap === 1) { zet('.ion', nat); zet('.h2o', binnen); toon(true); zeg(`Het zouthydraat {${hydraat}} (s). Het is ${met}. Per {${formuleZout}} zitten er **${n} watermoleculen** in het rooster.`); knop.textContent = 'Verwarm'; }
+    else if (stap === 2) { zet('.ion', droog); zet('.h2o', weg); el.querySelectorAll('.h2o').forEach(g => { g.style.opacity = 0; }); toon(false); zeg(`Het kristalwater is als waterdamp verdwenen. Je houdt watervrij {${formuleZout}} (s) over. Dat is ${zonder}.`); knop.textContent = 'Begin opnieuw'; }
+    else { tekenKristal(el, kr, kies); $('.doe', el).focus(); }
+  };
+}
+
+// Een blauwe oplossing: de leerling verandert het aantal mol en het volume en ziet de molariteit.
+function tekenOplossing(el, opl, mol = 2, vol = 2) {
+  const M = mol / 10 / (vol / 2), hoogte = vol * 48, getal = (g, d) => komma(g.toFixed(d));
+  const teller = (naam, wat, waarde, laag, hoog) => `<div class="teller"><span>${naam}</span><button class="knop licht" data-w="${wat}" data-d="-1" aria-label="minder ${naam}"${laag ? ' disabled' : ''}>–</button><output>${waarde}</output><button class="knop licht" data-w="${wat}" data-d="1" aria-label="meer ${naam}"${hoog ? ' disabled' : ''}>+</button></div>`;
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(opl.tekst)}</p>
+    <div class="tellers">${teller('zout', 'mol', getal(mol / 10, 2) + ' mol', mol <= 1, mol >= 6)}${teller('oplossing', 'vol', getal(vol / 2, 1) + ' L', vol <= 1, vol >= 4)}</div>
+    <svg class="beker" style="max-width:300px" viewBox="0 0 300 230" role="img" aria-label="Bekerglas met een blauwe oplossing"><rect x="62" y="${218 - hoogte}" width="146" height="${hoogte}" fill="#1F6FD6" opacity="${(0.12 + 0.75 * Math.min(M / 1.2, 1)).toFixed(2)}"/>
+      ${[1, 2, 3, 4].map(i => `<path class="glas" style="stroke-width:2" d="M190 ${218 - i * 48}h18"/><text x="217" y="${222 - i * 48}" style="text-anchor:start;font-size:13px">${getal(i / 2, 1)} L</text>`).join('')}<path class="glas" d="M55 8h5v212h150v-212h5"/></svg>
+    <div aria-live="polite">${breuk('molariteit', `${getal(mol / 10, 2)} mol`, `${getal(vol / 2, 1)} L`, `= ${getal(M, 2)} mol/L`)}</div>`;
+  el.querySelectorAll('[data-d]').forEach(b => { b.onclick = () => {
+    const { w, d } = b.dataset; tekenOplossing(el, opl, mol + (w === 'mol' ? Number(d) : 0), vol + (w === 'vol' ? Number(d) : 0));
+    const zelf = $(`[data-w="${w}"][data-d="${d}"]`, el); (zelf.disabled ? $(`[data-w="${w}"][data-d="${-d}"]`, el) : zelf).focus();
+  }; });
 }
 
 function paginaExit(m) {

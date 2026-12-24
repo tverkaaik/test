@@ -44,7 +44,15 @@ const OPDRACHTEN = [
     bestand: 'zouten.html',
     onderwerp: 'Zouten',
     klas: '4 havo',
-    omschrijving: 'Stel formules op van zouten en dubbelzouten, schrijf oplosvergelijkingen en voorspel neerslagreacties. Met exitticket.'
+    omschrijving: 'Stel formules op van zouten, dubbelzouten en zouthydraten, schrijf oplos- en indampvergelijkingen en voorspel neerslagreacties. Met exitticket.'
+  },
+
+  {
+    titel: 'Molariteit van ionen in zoutoplossingen',
+    bestand: 'molariteit-zoutoplossingen.html',
+    onderwerp: 'Zouten',
+    klas: '4 havo',
+    omschrijving: 'Bereken de molariteit van een zoutoplossing en van de ionen daarin, vanuit mol of gram. Met exitticket.'
   },
 
 ];
