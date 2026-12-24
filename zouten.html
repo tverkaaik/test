@@ -2136,7 +2136,7 @@ function tekenBeker(el, bek, kies = 0) {
         begin = strooi(ionen.length, 135, 72, 370, 200);
       }
       eind = film[film.length - 1];
-      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt: watermoleculen (de blauwe puntjes) gaan naar de gasfase. De ionen komen steeds dichter bij elkaar…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`];
+      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt: watermoleculen (de blauwe puntjes) gaan naar de gasfase. De ionen komen steeds dichter bij elkaar…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`, 'Er komt water bij. De ionen laten elkaar los…', 'Het zout is weer opgelost. De ionen zijn los van elkaar, net als aan het begin.'];
       knopnaam = 'Damp in';
     }
   }
@@ -2166,29 +2166,60 @@ function tekenBeker(el, bek, kies = 0) {
       if (zichtbaar) { punten[i].setAttribute('cx', d.x + zwaai * Math.sin(d.fase + deel * 5)); punten[i].setAttribute('cy', d.y - deel * stijging); }
     });
   };
-  // Speelt de film af: het water zakt, er ontsnapt waterdamp en de ionen bewegen mee.
+  const rustig = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Eén moment uit de film: t = 0 is de oplossing, t = 1 is de droge vaste stof.
+  const toonFilm = t => {
+    const water = $('.water', el), { top, bodem, stappen } = DAMP, n = Math.min(Math.floor(t * stappen), stappen - 1), deel = t * stappen - n, vlak = top + (bodem - top) * t;
+    water.setAttribute('y', vlak); water.setAttribute('height', bodem - vlak);
+    zet(film[n].map(([x, y], i) => [x + (film[n + 1][i][0] - x) * deel, y + (film[n + 1][i][1] - y) * deel]));
+    return vlak;
+  };
+  // Indampen: het water zakt, er ontsnapt waterdamp en de ionen bewegen mee.
   const dampIn = klaarDan => {
-    const water = $('.water', el), { top, bodem, stappen } = DAMP, duur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 10000, start = performance.now();
+    const { top, bodem } = DAMP, duur = rustig() ? 0 : 10000, start = performance.now();
+    el.querySelectorAll('.damp').forEach(c => c.remove());
     el.querySelectorAll('.ion').forEach(g => { g.style.transition = 'none'; });
     const tekenDamp = duur ? maakDamp(duur, tijd => top + (bodem - top) * tijd / duur) : () => {}; let droog = false;
     const stap = nu => {
       if (!knop.isConnected) return;
       tekenDamp(nu - start);
       if (droog) { if (nu - start < duur + 1800) requestAnimationFrame(stap); return; }        // de laatste damp trekt nog weg
-      const t = duur ? Math.min(Math.max((nu - start) / duur, 0), 1) : 1, n = Math.min(Math.floor(t * stappen), stappen - 1), deel = t * stappen - n, vlak = top + (bodem - top) * t;
-      water.setAttribute('y', vlak); water.setAttribute('height', bodem - vlak);
-      zet(film[n].map(([x, y], i) => [x + (film[n + 1][i][0] - x) * deel, y + (film[n + 1][i][1] - y) * deel]));
+      const t = duur ? Math.min(Math.max((nu - start) / duur, 0), 1) : 1;
+      toonFilm(t);
       if (t === 1) { droog = true; klaarDan(); }
       requestAnimationFrame(stap);
     };
     requestAnimationFrame(stap);
   };
-  let klaarMet = false;
+  // Water toevoegen: een straal vult het glas en de film loopt terug, tot de ionen weer op hun beginplek zijn.
+  const gietBij = klaarDan => {
+    const duur = rustig() ? 0 : 6000, val = duur ? 400 : 0, start = performance.now(), boven = -40;
+    $('.water', el).insertAdjacentHTML('afterend', '<rect class="water straal" x="146" width="9" y="-40" height="0"/>');
+    const straal = $('.straal', el);
+    const stap = nu => {
+      if (!knop.isConnected) return;
+      const tijd = Math.max(nu - start, 0), t = duur ? Math.min(Math.max((tijd - val) / duur, 0), 1) : 1, vlak = toonFilm(1 - t);
+      const van = t < 1 ? boven : boven + (vlak - boven) * Math.min((tijd - val - duur) / val, 1), tot = tijd < val ? boven + (vlak - boven) * tijd / val : vlak;
+      if (t === 1 && (!val || van >= vlak)) { straal.remove(); klaarDan(); return; }
+      straal.setAttribute('y', van); straal.setAttribute('height', Math.max(tot - van, 0) + .5);
+      requestAnimationFrame(stap);
+    };
+    requestAnimationFrame(stap);
+  };
+  let klaarMet = false, droog = false;
   knop.onclick = () => {
     if (klaarMet) { tekenBeker(el, bek, kies); $('.doe', el).focus(); return; }
     knop.disabled = true;
     const af = () => { if (!knop.isConnected) return; zet(eind); zeg(zinnen[2]); if (!neer) $('.bekeq', el).hidden = false; klaarMet = true; knop.disabled = false; knop.textContent = 'Begin opnieuw'; };
-    if (damp) { zeg(zinnen[1]); dampIn(af); return; }
+    if (damp) {
+      const erin = droog, vgl = erin ? k[1].split(' -> ').reverse().join(' -> ') : k[1];
+      $('.bekeq', el).hidden = true; zeg(zinnen[erin ? 3 : 1]);
+      (erin ? gietBij : dampIn)(() => {
+        droog = !erin; zeg(zinnen[erin ? 4 : 2]); $('.bekeq', el).innerHTML = vergelijking(vgl); $('.bekeq', el).hidden = false;
+        knop.disabled = false; knop.textContent = erin ? 'Damp in' : 'Voeg water toe';
+      });
+      return;
+    }
     if (!neer) return af();
     $('.voor', el).style.opacity = 0; $('.na', el).style.opacity = 1; zet(halverwege); zeg(zinnen[1]);
     setTimeout(af, 1900);
