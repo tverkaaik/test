@@ -470,7 +470,7 @@ input.form{width:9.5em}
 .beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
 .bekzeg{min-height:3.3em}
 @media(prefers-reduced-motion:reduce){.beker g{transition:none}}
-.beker .water{transition:opacity 1.4s}.beker .water.weg{opacity:0}
+.beker .water.donker{fill:#7DBBEA}
 .beker .korrel{stroke:var(--zacht);stroke-width:1.5}.beker .h2o circle{fill:#fff;stroke:#2A7F9E;stroke-width:1.5}.beker .h2o text{font-size:9px}
 .breuk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.1rem;font-weight:600}
 .br{display:inline-flex;flex-direction:column;text-align:center}.br span{padding:2px 8px}.br span+span{border-top:2px solid var(--inkt)}
@@ -478,7 +478,6 @@ input.form{width:9.5em}
 .vakje{border:2px solid var(--inkt);border-radius:9px;background:var(--geel);padding:10px 14px;font-weight:700;text-align:center;max-width:9.5em}
 .pijlen{display:flex;flex-direction:column;gap:6px;font-size:.95rem}.heen::before{content:'→'}.terug::before{content:'←'}
 @media(max-width:560px){.schema{flex-direction:column;align-items:stretch}.vakje{max-width:none}.pijlen{align-items:center}.heen::before{content:'↓'}.terug::before{content:'↑'}}
-@media(prefers-reduced-motion:reduce){.beker .water{transition:none}}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--teal-donker)}
 :focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
@@ -1156,10 +1155,19 @@ const inSvg = ion => romp(ion).replace(/\d+/g, '<tspan dy="3" font-size="9">$&</
   `<tspan dy="-5" font-size="9">${ion.split('^')[1].replace('-', '–')}</tspan>`;
 function tekenBeker(el, bek, kies = 0) {
   const k = bek.keuzes[kies], neer = bek.soort === 'neerslag', damp = bek.soort === 'indampen', B = 640, H = 300, R = 17;
-  // Vaste, door elkaar gehusselde plekken in een vak.
-  const strooi = (n, x, y, b, h) => { const kol = Math.ceil(Math.sqrt(n * b / h)), rij = Math.ceil(n / kol), uit = [];
-    for (let i = 0; i < kol * rij; i++) uit.push([x + (i % kol + .5) * b / kol + ((i * 7) % 5 - 2) * 2.5, y + (Math.floor(i / kol) + .5) * h / rij + ((i * 11) % 5 - 2) * 2.5]);
-    const v = uit.map((p, i) => [p, (i * 7919 + 13) % 101]).sort((a, b) => a[1] - b[1]).map(p => p[0]); return v.slice(0, n); };
+  // Willekeurige plekken in een vak, elke keer anders, die elkaar niet raken.
+  const strooi = (n, x, y, b, h) => {
+    const uit = [], rand = 10; let afstand = 3.4 * R;
+    while (uit.length < n) {
+      let plek = null;
+      for (let k = 0; k < 150 && !plek; k++) {
+        const p = [x + rand + Math.random() * (b - 2 * rand), y + rand + Math.random() * (h - 2 * rand)];
+        if (uit.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) >= afstand)) plek = p;
+      }
+      if (plek) uit.push(plek); else afstand *= .95;
+    }
+    return uit;
+  };
   // Een rooster op de bodem: om en om positief en negatief, in de verhouding van het zout.
   const rooster = (plus, min, midden, bodem) => { const n = plus.length + min.length, kol = n > 9 ? 6 : Math.ceil(n / 2), volgorde = [], p = [...plus], m = [...min], plek = [];
     while (p.length || m.length) volgorde.push(p.length * (min.length + 1) >= m.length * (plus.length + 1) ? p.shift() : m.shift());
@@ -1192,7 +1200,7 @@ function tekenBeker(el, bek, kies = 0) {
     knopnaam = 'Los op';
     if (damp) {
       [begin, eind] = [eind, begin];
-      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`];
+      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt. De ionen komen steeds dichter bij elkaar…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`];
       knopnaam = 'Damp in';
     }
   }
@@ -1205,12 +1213,61 @@ function tekenBeker(el, bek, kies = 0) {
   const zet = plek => el.querySelectorAll('.ion').forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
   const zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); }, knop = $('.doe', el);
   el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenBeker(el, bek, i); el.querySelectorAll('.keer button')[i].focus(); }; });
+  if (damp) $('.water', el).classList.add('donker');
+  // Het water zakt langzaam. Opgeloste ionen blijven onder water en raken elkaar niet. Eén voor één sluiten ze aan bij het rooster.
+  const dampIn = klaarDan => {
+    const water = $('.water', el), top = Number(water.getAttribute('y')), diep = Number(water.getAttribute('height')), bodem = top + diep, groepen = [...el.querySelectorAll('.ion')];
+    groepen.forEach(g => { g.style.transition = 'none'; });
+    const klem = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b)), plek = begin.map(p => [...p]), doel = ionen.map(() => null), vast = ionen.map(() => false), beurt = [];
+    const vakjes = eind.map((p, i) => ({ p, ion: ionen[i] })).sort((a, b) => b.p[1] - a.p[1] || Math.abs(a.p[0] - 320) - Math.abs(b.p[0] - 320));
+    // Duwt ion i weg van ion j als ze te dicht bij elkaar komen.
+    const duw = (i, j, ruimte, deel) => {
+      const dx = plek[i][0] - plek[j][0], dy = plek[i][1] - plek[j][1], d = Math.hypot(dx, dy) || .01;
+      if (d < ruimte) { plek[i][0] += dx / d * (ruimte - d) * deel; plek[i][1] += dy / d * (ruimte - d) * deel; }
+    };
+    const duur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 8000, start = performance.now(); let vorige = start, gestart = 0;
+    const stap = nu => {
+      if (!knop.isConnected) return;
+      const t = duur ? Math.min((nu - start) / duur, 1) : 1, dt = Math.min(nu - vorige, 50), vlak = top + diep * t; vorige = nu;
+      water.setAttribute('y', vlak); water.setAttribute('height', Math.max(bodem - vlak, 0));
+      if (t === 1) { if (duur) doel.forEach((d, i) => { eind[i] = d; }); zet(eind); return klaarDan(); }
+      if (gestart < vakjes.length && t > .15 + .3 * gestart / vakjes.length && doel.filter((d, i) => d && !vast[i]).length < 1) {      // het dichtstbijzijnde passende ion gaat naar het volgende vakje
+        const v = vakjes[gestart++], ver = i => Math.hypot(plek[i][0] - v.p[0], plek[i][1] - v.p[1]);
+        const wie = ionen.map((x, i) => i).filter(i => ionen[i] === v.ion && !doel[i]).sort((a, b) => ver(a) - ver(b))[0];
+        doel[wie] = v.p; beurt[wie] = gestart;
+      }
+      doel.forEach((d, i) => {
+        if (!d || vast[i]) return;
+        // Eerst omhoog tot boven het rooster, dan opzij, dan zakken.
+        const ernaast = Math.abs(d[0] - plek[i][0]) > 6, hoog = Math.max(d[1] - 2 * R - 4, vlak + R + 1), laag = ernaast && plek[i][1] > hoog + 2;
+        const dx = laag ? 0 : d[0] - plek[i][0], dy = (ernaast ? hoog : d[1]) - plek[i][1], ver = Math.hypot(dx, dy) || .01, s = Math.min(ver, dt * .5);
+        if (!ernaast && ver < 1.5) { plek[i] = [...d]; vast[i] = true; return; }
+        plek[i][0] += dx / ver * s; plek[i][1] += dy / ver * s;
+        plek.forEach((_, j) => { if (j !== i && doel[j] && (vast[j] || beurt[j] < beurt[i])) duw(i, j, vast[j] ? 2 * R - .5 : 2 * R + 4, 1); });
+      });
+      // De plek waar het rooster komt, wordt eerst vrijgemaakt.
+      const grens = vakjes[Math.min(gestart, vakjes.length - 1)].p[1] - 2 * R - 6;
+      if (t > .12) plek.forEach((p, i) => {
+        if (doel[i] || Math.abs(p[0] - 320) > 8 * R || p[1] <= grens) return;
+        p[1] -= Math.min(dt * .12, p[1] - grens);
+        if (grens < vlak + 3 * R) p[0] += Math.sign(p[0] - 320 || 1) * dt * .15;
+      });
+      for (let k = 0; k < 50; k++) plek.forEach((p, i) => {
+        if (doel[i]) return;
+        plek.forEach((_, j) => { if (j !== i) duw(i, j, 2 * R + 6, doel[j] ? 1 : .5); });
+        p[0] = klem(p[0], 141, 499); p[1] = klem(p[1], vlak + R + 2, bodem - R - 2);
+      });
+      plek.forEach((_, i) => { if (doel[i] && !vast[i]) plek.forEach((_, j) => { if (!doel[j]) duw(i, j, 2 * R + 2, 1); }); });
+      zet(plek); requestAnimationFrame(stap);
+    };
+    requestAnimationFrame(stap);
+  };
   let klaarMet = false;
   knop.onclick = () => {
     if (klaarMet) { tekenBeker(el, bek, kies); $('.doe', el).focus(); return; }
     knop.disabled = true;
     const af = () => { if (!knop.isConnected) return; zet(eind); zeg(zinnen[2]); if (!neer) $('.bekeq', el).hidden = false; klaarMet = true; knop.disabled = false; knop.textContent = 'Begin opnieuw'; };
-    if (damp) { $('.water', el).classList.add('weg'); zeg(zinnen[1]); setTimeout(af, 1500); return; }
+    if (damp) { zeg(zinnen[1]); dampIn(af); return; }
     if (!neer) return af();
     $('.voor', el).style.opacity = 0; $('.na', el).style.opacity = 1; zet(halverwege); zeg(zinnen[1]);
     setTimeout(af, 1900);
