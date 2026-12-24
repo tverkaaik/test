@@ -2089,9 +2089,21 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
     stand.gestart = true;
     if (!stand.klaar && van.every(compleet)) stand.klaar = tijd;
   };
+  // De vrije ruimte recht omhoog voor een los ion bij de bodem, tussen het glas en de bezonken deeltjes: [links, rechts, deeltje links, deeltje rechts].
+  const schacht = (i, groep) => {
+    let l = vak[0], r = vak[1], gl = null, gr = null;
+    groep.forEach(q => { if (q.rust) q.leden.forEach(j => {
+      if (plek[j][0] < plek[i][0]) { if (plek[j][0] + 2 * R + 5 > l) { l = plek[j][0] + 2 * R + 5; gl = q; } } else if (plek[j][0] - 2 * R - 5 < r) { r = plek[j][0] - 2 * R - 5; gr = q; }
+    }); });
+    return [l, r, gl, gr];
+  };
   const stap = dt => {
     tijd += dt;
     const haast = Math.min(tijd / 2000, 1), groep = groepen.filter(g => g.leden.length);
+    groep.forEach(g => {
+      g.opzij = 0;
+      if (g.rust && !g.leden.some(i => plek[i][1] > bodem - R - 1.5 || groep.some(q => q !== g && q.rust && q.leden.some(j => afstand(plek[i], plek[j]) < 2 * R + 6)))) g.rust = false;       // de steun is weg: verder zinken
+    });
     groep.forEach(g => {
       const n = g.leden.length, c = midden(g), wens = [0, 0], opbodem = Math.max(...g.leden.map(i => plek[i][1])) > bodem - R - 1.5;
       g.koers += (Math.random() - .5) * .5 * Math.sqrt(dt / 20);
@@ -2120,11 +2132,18 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
         const m = midden(q), dx = c[0] - m[0], breed = Math.max(...q.leden.map(i => Math.abs(plek[i][0] - m[0]))) + 2 * R + 6;
         if (c[1] > m[1] && c[1] - m[1] < 90 && Math.abs(dx) < breed) wens[0] += (dx < 0 ? -.06 : .06);
       });
+      // Zit een los ion klem bij de bodem, dan schuiven de bezonken deeltjes ernaast een stukje op en gaat het ion omhoog.
+      if (n === 1 && c[1] > bodem - 4 * R) {
+        const [l, r, gl, gr] = schacht(g.leden[0], groep);
+        if (r - l < 40) { wens[0] = (Math.min(Math.max(c[0], l), r) + (l + r) / 2 - 2 * c[0]) / 600; wens[1] = -.035; }
+        if (r - l < 6) { if (gl) gl.opzij -= .02; if (gr) gr.opzij += .02; }
+      }
       const rem = Math.min(1, .048 / (Math.hypot(...wens) || 1)), mee = Math.min(dt / 260, 1);
       g.vaart = g.vaart.map((v, k) => v + (wens[k] * rem - v) * mee);
     });
     groep.forEach(g => {
       const n = g.leden.length;
+      if (g.rust) g.vaart = [g.vaart[0] + (g.opzij - g.vaart[0]) * Math.min(dt / 260, 1), .008];
       g.leden.forEach(i => { plek[i] = [plek[i][0] + g.vaart[0] * dt, plek[i][1] + g.vaart[1] * dt]; });
       if (n === 1) return;
       // Het deeltje draait langzaam zo dat het plat op de bodem terechtkomt, en de ionen schuiven naar hun plaats in het deeltje.
