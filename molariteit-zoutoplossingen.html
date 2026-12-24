@@ -1349,9 +1349,9 @@ function tekenBeker(el, bek, kies = 0) {
     const af = () => { if (!knop.isConnected) return; zet(eind); zeg(zinnen[2]); if (!neer) $('.bekeq', el).hidden = false; klaarMet = true; knop.disabled = false; knop.textContent = 'Begin opnieuw'; };
     if (damp) {
       const erin = droog, vgl = erin ? k[1].split(' -> ').reverse().join(' -> ') : k[1];
-      $('.bekeq', el).hidden = true; zeg(zinnen[erin ? 3 : 1]);
+      $('.bekeq', el).innerHTML = vergelijking(vgl); $('.bekeq', el).hidden = false; zeg(zinnen[erin ? 3 : 1]);
       (erin ? gietBij : dampIn)(() => {
-        droog = !erin; zeg(zinnen[erin ? 4 : 2]); $('.bekeq', el).innerHTML = vergelijking(vgl); $('.bekeq', el).hidden = false;
+        droog = !erin; zeg(zinnen[erin ? 4 : 2]);
         knop.disabled = false; knop.textContent = erin ? 'Damp in' : 'Voeg water toe';
       });
       return;
