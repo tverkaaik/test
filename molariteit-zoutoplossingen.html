@@ -429,7 +429,7 @@ const EXITTICKET = [
 <style>
 :root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
 *{box-sizing:border-box}
-html{color-scheme:light;scroll-padding-top:76px}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
 body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
@@ -485,10 +485,9 @@ a{color:var(--teal-donker)}
 .breed{max-width:1240px}
 header{background:var(--geel);padding:26px 0 22px}
 header p{margin:.35em 0 0;font-weight:500}
-header .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:20px}
-header .logo{grid-row:span 2;align-self:center;display:block}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
 header .logo img{display:block;width:auto;height:92px}
-header h1{align-self:end}
 @media(max-width:560px){header .wrap{column-gap:14px}header .logo img{height:72px}}
 nav{background:var(--inkt);position:sticky;top:0;z-index:5}
 #menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
@@ -517,7 +516,7 @@ html{scroll-padding-top:20px}
 .vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
 .vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
 .vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
-header .wrap,footer .wrap{max-width:1224px}
+footer .wrap{max-width:1224px}
 #menuknop{display:none}
 #menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
 }

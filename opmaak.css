@@ -1,7 +1,7 @@
 /* Opmaak van de startpagina en de pagina's mavo, havo en vwo. Hier hoef je niets aan te veranderen. */
 :root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--let:#7A4B00;--let-bg:#FFF0C9}
 *{box-sizing:border-box}
-html{color-scheme:light}
+html{color-scheme:light;overflow-y:scroll}
 body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
 h1,h2{line-height:1.2;margin:0;text-wrap:balance;font-weight:800}
 h1{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.02em}
@@ -14,14 +14,12 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px}
 [hidden]{display:none!important}
 .f{white-space:nowrap}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1224px;margin:0 auto;padding:0 20px}
 header{background:var(--geel);padding:26px 0 22px}
 header p{margin:.35em 0 0;font-weight:500}
-header .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:20px}
-header .logo{grid-row:span 2;align-self:center;display:block}
+header .wrap{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
 header .logo img{display:block;width:auto;height:92px}
-header h1{align-self:end}
-header h1:last-child{grid-row:span 2;align-self:center}
 @media(max-width:560px){header .wrap{column-gap:14px}header .logo img{height:72px}}
 main{padding:0 0 60px}
 .kies{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding-top:28px}
