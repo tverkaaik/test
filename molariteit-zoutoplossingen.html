@@ -1679,12 +1679,13 @@ function tekenBeker(el, bek, kies = 0) {
   const gietBij = klaarDan => {
     const duur = rustig() ? 0 : 10000, val = duur ? 400 : 0, start = performance.now(), boven = -40;
     $('.water', el).insertAdjacentHTML('afterend', '<rect class="water straal" x="146" width="9" y="-40" height="0"/>');
-    const straal = $('.straal', el);
+    const straal = $('.straal', el); let vrij = false;
     const stap = nu => {
       if (!knop.isConnected) return;
-      const tijd = Math.max(nu - start, 0), t = duur ? Math.min(Math.max((tijd - val) / duur, 0), 1) : 1, vlak = toonFilm(1 - t);
+      const tijd = Math.max(nu - start, 0), t = duur ? Math.min(Math.max((tijd - val) / duur, 0), 1) : 1, vlak = vrij ? DAMP.top : toonFilm(1 - t);
+      if (t === 1 && !vrij) { vrij = true; begin = film[0].map(p => [...p]); vaart = vaart.map(([a, b]) => [-a, -b]); beweeg(); }      // de ionen bewegen al verder terwijl het laatste water nog valt
       const van = t < 1 ? boven : boven + (vlak - boven) * Math.min((tijd - val - duur) / val, 1), tot = tijd < val ? boven + (vlak - boven) * tijd / val : vlak;
-      if (t === 1 && (!val || van >= vlak)) { straal.remove(); begin = film[0].map(p => [...p]); vaart = vaart.map(([a, b]) => [-a, -b]); beweeg(); klaarDan(); return; }
+      if (t === 1 && (!val || van >= vlak)) { straal.remove(); klaarDan(); return; }
       straal.setAttribute('y', van); straal.setAttribute('height', Math.max(tot - van, 0) + .5);
       requestAnimationFrame(stap);
     };
