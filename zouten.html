@@ -2056,7 +2056,7 @@ function houdLos(plek, vlak, los, keer, vak = () => [141, 499]) {
     });
   }
 }
-// Neerslag. Komen twee ionen van het slecht oplosbare zout elkaar tegen, dan vormen ze meteen een vast deeltje, dat direct begint te zinken.
+// Neerslag. De ionen van het slecht oplosbare zout bewegen na het mengen naar elkaar toe. Zijn ze in de juiste verhouding bij elkaar, dan vormen ze een vast deeltje, dat direct begint te zinken.
 // De beweging volgt de wetten van Newton. Op een vast deeltje werken alleen de zwaartekracht, de weerstand van het water en botsingen. Bij een botsing
 // krijgen beide een stoot, ook opzij, en kan het vaste deeltje gaan draaien. De losse ionen zwerven willekeurig rond.
 // kern en rand = de nummers van de ionen die samen het vaste zout vormen. Bij 1 : 2 is de kern het ion dat het minst voorkomt.
@@ -2072,11 +2072,22 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
   const compleet = g => g.leden.length === 1 ? !isKern(g.leden[0]) && !isRand(g.leden[0]) : per === 1 || g.leden.length === 3;
   const past = (i, j) => {
     const g = van[i], h = van[j], a = g.leden.length, b = h.leden.length;
-    if (g === h || !(isKern(i) && isRand(j) || isRand(i) && isKern(j)) || a + b > GROOTST) return false;
-    return per === 1 ? a === b : [...g.leden, ...h.leden].filter(isKern).length === 1;
+    return g !== h && (isKern(i) && isRand(j) || isRand(i) && isKern(j)) && a === b && (a === 1 || per === 1) && a + b <= GROOTST;
   };
   let tijd = 0; const stand = { nieuw: [], gestart: false, klaar: kern.length ? 0 : 1 };
   const ligt = g => g.leden.length > 1 && g.leden.some(i => plek[i][1] > GROND - 2);
+
+  // Welke losse ionen horen bij elkaar? Elke kern krijgt het juiste aantal andere ionen, zo dat de afstanden samen zo klein mogelijk zijn.
+  const maat = plek.map(() => []), ver = (i, j) => Math.hypot(plek[i][0] - plek[j][0], plek[i][1] - plek[j][1]), los = i => van[i].leden.length === 1;
+  const koppel = () => {
+    const k = kern.filter(los).flatMap(i => Array(per).fill(i)), r = rand.filter(los); maat.forEach(m => m.splice(0));
+    for (let keer = 0, beter = true; keer < 50 && beter; keer++) {
+      beter = false;
+      for (let a = 0; a < r.length; a++) for (let b = 0; b < a; b++) if (ver(k[a], r[b]) ** 2 + ver(k[b], r[a]) ** 2 < ver(k[a], r[a]) ** 2 + ver(k[b], r[b]) ** 2 - .01) { [r[a], r[b]] = [r[b], r[a]]; beter = true; }
+    }
+    r.forEach((j, n) => { maat[j].push(k[n]); maat[k[n]].push(j); });
+  };
+  const BIJ = RAND + 6;                                                // zo dichtbij horen twee losse ionen bij elkaar
 
   // Twee lichamen worden er een. De ionen schuiven door naar de dichtstbijzijnde plaats in het rooster, waar plus en min om en om zitten.
   const verbind = (i, j) => {
@@ -2163,9 +2174,15 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
         const rem = Math.exp(-dt / 300); g.v[0] *= Math.exp(-dt / 600); g.v[1] = g.zink + (g.v[1] - g.zink) * rem; g.w *= Math.exp(-dt / 600); return;
       }
       // Los ion: zwerft met een vaste snelheid in een richting die steeds willekeurig verandert. Passende ionen draaien heel geleidelijk naar elkaar toe.
-      const i = g.leden[0]; g.koers += (Math.random() - .5) * .5 * Math.sqrt(dt / 20);
-      let doel = null, ver = 1e9; plek.forEach((q, j) => { const d = Math.hypot(q[0] - plek[i][0], q[1] - plek[i][1]); if (d < ver && past(i, j)) { ver = d; doel = q; } });
-      if (doel) g.koers += Math.sin(Math.atan2(doel[1] - plek[i][1], doel[0] - plek[i][0]) - g.koers) * Math.min(.0012 + tijd * 1e-7, .003) * dt;
+      // Ionen die samen een vaste stof vormen, draaien rustig naar elkaar toe. Hun snelheid blijft gelijk.
+      const i = g.leden[0], doel = maat[i].filter(j => ver(i, j) > BIJ).sort((a, b) => ver(i, a) - ver(i, b))[0];
+      g.koers += (Math.random() - .5) * (doel === undefined ? .5 : .3) * Math.sqrt(dt / 20);
+      if (doel !== undefined) g.koers += Math.sin(Math.atan2(plek[doel][1] - plek[i][1], plek[doel][0] - plek[i][0]) - g.koers) * .003 * dt;
+      else if (isRand(i) && maat[i].length) {                          // al bij de kern: samen verder, tot de verhouding klopt
+        const k = van[maat[i][0]], d = ver(i, maat[i][0]), naar = Math.min((d - RAND) * .002, .01), mee = 1 - Math.exp(-dt / 260);
+        const ander = maat[maat[i][0]].find(j => j !== i), af = ander === undefined ? 200 : ver(i, ander), weg = Math.max(0, 1 - af / 130) * .03;      // twee gelijke ladingen stoten elkaar af en gaan elk aan een andere kant zitten
+        g.v = g.v.map((v, as) => v + (k.v[as] + (k.m[as] - g.m[as]) / d * naar + (weg && (g.m[as] - plek[ander][as]) / af * weg) - v) * mee); g.koers = Math.atan2(g.v[1], g.v[0]); return;
+      }
       const mee = 1 - Math.exp(-dt / 260); g.v[0] += (TEMPO * Math.cos(g.koers) - g.v[0]) * mee; g.v[1] += (TEMPO * Math.sin(g.koers) - g.v[1]) * mee;
     });
     // Botsingen: gelijke en tegengestelde stoten.
@@ -2176,7 +2193,8 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
       if (g.leden.length < 2) return;
       if (ligt(g)) {                                                   // zit er een ion onder de rand van een deeltje dat al ligt, dan geeft het deeltje mee
         const c = cs.find(c => c.g.leden.length === 1 && c.h === g && c.n[1] > .3); g.kant = 0;
-        if (c) g.v[0] += GLIJ * dt * (c.g.m[0] < g.m[0] ? 1 : -1);
+        g.onder = c ? (g.onder || 0) + dt : 0;
+        if (c) g.v[0] += GLIJ * (1 + Math.min(g.onder / 2000, 3)) * dt * (c.g.m[0] < g.m[0] ? 1 : -1);
         return;
       }
       if (!cs.some(c => (c.g === g && c.h && c.n[1] < -.5) || (c.h === g && c.n[1] > .5))) return;
@@ -2184,7 +2202,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
       g.vast = Math.abs(g.v[0]) < .002 ? (g.vast || 0) + dt : 0; if (g.vast > 2500) { g.kant *= -1; g.vast = 0; }      // kan het die kant niet op, dan de andere
       g.v[0] += GLIJ * dt * g.kant;
     });
-    cs.forEach(c => { const u = nader(c); c.p = 0; c.terug = u < -.006 ? -u * (c.h || c.g.leden.length === 1 ? .5 : 0) : 0; });
+    cs.forEach(c => { const u = nader(c); c.p = 0; c.terug = u < -.006 && !(c.h && maat[c.i].includes(c.j)) ? -u * (c.h || c.g.leden.length === 1 ? .5 : 0) : 0; });
     for (let k = 0; k < 12; k++) cs.forEach(c => { const p = Math.max(0, c.p + (c.terug - nader(c)) / c.k); stoot(c, p - c.p); c.p = p; });
     cs.forEach(c => [c.g, c.h].forEach(g => { if (g && g.leden.length === 1 && c.p > 1e-4) g.koers = Math.atan2(g.v[1], g.v[0]); }));      // na een botsing beweegt een ion in de nieuwe richting verder
     lijf.forEach(g => {
@@ -2207,7 +2225,13 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
       });
       lijf.forEach(zetPlek);
     }
-    for (let i = 0; i < plek.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(plek[i][0] - plek[j][0], plek[i][1] - plek[j][1]) < RAND + [1.5, 5, 12][(van[i].leden.length > 1) + (van[j].leden.length > 1)] && past(i, j)) verbind(i, j);
+    let opnieuw = tijd === dt;
+    if (per === 2) kern.filter(los).forEach(i => {                     // pas een vast deeltje als er genoeg ionen bij de kern zijn
+      const bij = rand.filter(j => los(j) && ver(i, j) < BIJ).sort((a, b) => ver(i, a) - ver(i, b)).slice(0, 2);
+      if (bij.length === 2) { if (bij.some(j => maat[j][0] !== i)) opnieuw = true; bij.forEach(j => verbind(i, j)); }
+    });
+    else for (let i = 0; i < plek.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(plek[i][0] - plek[j][0], plek[i][1] - plek[j][1]) < RAND + [1.5, 5, 12][(van[i].leden.length > 1) + (van[j].leden.length > 1)] && past(i, j)) { if (los(i) && maat[i][0] !== j) opnieuw = true; verbind(i, j); }
+    if (opnieuw || Math.floor(tijd / 4000) > Math.floor((tijd - dt) / 4000)) koppel();
     lijf.forEach(g => { g.rust = ligt(g) && Math.hypot(...g.v) < .004 && Math.abs(g.w) < 1e-4; });
   };
   const stap = dt => { const n = Math.max(1, Math.ceil(dt / 17)); for (let k = 0; k < n; k++) klein(dt / n); };
@@ -2456,14 +2480,12 @@ function tekenBeker(el, bek, kies = 0) {
       if (kern.length) tekenStof(per === 2 ? kern.map((i, n) => ({ leden: [i, rand[2 * n], rand[2 * n + 1]] })) : kern.filter((_, n) => n % 2 === 0).map((i, n) => ({ leden: [i, rand[2 * n], kern[2 * n + 1], rand[2 * n + 1]].filter(x => x !== undefined) })));
       klaarDan(); return;
     }
-    const start = performance.now(); let mix = 0, gemeld = false;
+    const start = performance.now(); let mix = 0;
     schuif.stap = nu => {
       const t = Math.min(Math.max((nu - start) / 1800, 0), 1);
       if (schuif.s < 1) { schuifNaar(t * t * (3 - 2 * t)); if (t === 1) wanden(); return; }
-      if (nu - start < 2500) return;
-      if (!mix) { mix = nu; schuif.mengsel = maakNeerslag(begin, vaart, kern, rand, TOP2, HEEL); return; }
+      if (!mix) { mix = nu; schuif.mengsel = maakNeerslag(begin, vaart, kern, rand, TOP2, HEEL); if (neerslag) zeg(zinnen[3]); return; }
       const { gestart, klaar } = schuif.mengsel.stand;
-      if (gestart && !gemeld) { gemeld = true; zeg(zinnen[3]); }
       if (neerslag ? (klaar && nu - mix > 7000) || (gestart && nu - mix > 14000) : nu - mix > 7000) { schuif.stap = null; klaarDan(); }
     };
   };
@@ -2518,7 +2540,7 @@ function tekenBeker(el, bek, kies = 0) {
       return;
     }
     if (!neer) return af();
-    zinnen[3] = neerslag ? `Komen {${neerslag[0]}} en {${neerslag[1]}} elkaar tegen, dan vormen ze meteen een klein vast deeltje…` : ''; zeg(zinnen[1]); voegSamen(af);
+    zinnen[3] = neerslag ? `{${neerslag[0]}} en {${neerslag[1]}} trekken elkaar aan. Zijn ze in de verhouding ${rand.length === kern.length ? '1 : 1' : ionen[kern[0]] === neerslag[0] ? '1 : 2' : '2 : 1'} bij elkaar, dan vormen ze een klein vast deeltje…` : ''; zeg(zinnen[1]); voegSamen(af);
   };
 }
 
