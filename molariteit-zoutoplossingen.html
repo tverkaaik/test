@@ -1221,10 +1221,30 @@ function tekenBeker(el, bek, kies = 0) {
     }
     return uit;
   };
-  // Een rooster op de bodem: om en om positief en negatief, in de verhouding van het zout.
-  const rooster = (plus, min, midden, bodem) => { const n = plus.length + min.length, kol = n > 9 ? 6 : Math.ceil(n / 2), volgorde = [], p = [...plus], m = [...min], plek = [];
-    while (p.length || m.length) volgorde.push(p.length * (min.length + 1) >= m.length * (plus.length + 1) ? p.shift() : m.shift());
-    volgorde.forEach((ion, i) => { const r = Math.floor(i / kol), c = r % 2 ? kol - 1 - i % kol : i % kol; plek[ion] = [midden + (c - (kol - 1) / 2) * 2 * R, bodem - R - r * 2 * R]; }); return plek; };
+  // Een rooster op de bodem waarin nergens twee gelijke ionen tegen elkaar liggen.
+  // Bij 1 : 1 een dambordpatroon. Anders liggen de ionen die het minst voorkomen in de holtes tussen rijen van de andere soort, met wat ruimte binnen elke rij.
+  const rooster = (plus, min, midden, bodem) => {
+    const [veel, weinig] = plus.length > min.length ? [plus, min] : [min, plus], n = weinig.length, plek = [];
+    if (veel.length === n) {
+      const kol = n > 4 ? 6 : n;
+      for (let i = 0; i < 2 * n; i++) {
+        const r = Math.floor(i / kol), k = i % kol;
+        plek[(r + k) % 2 ? min[Math.floor(i / 2)] : plus[Math.floor(i / 2)]] = [midden + (k - (kol - 1) / 2) * 2 * R, bodem - R - r * 2 * R];
+      }
+      return plek;
+    }
+    const a = 2 * R * Math.SQRT2, leg = (ion, k, rij) => { plek[ion] = [midden + k * a, bodem - R - rij * a / 2]; };
+    if (n === 3 && veel.length === 9) {                                 // [plaats in de rij, rij]
+      [[-1.5, 0], [-.5, 0], [.5, 0], [1.5, 0], [-1.5, 2], [-.5, 2], [.5, 2], [-.5, 4], [.5, 4]].forEach(([k, r], i) => leg(veel[i], k, r));
+      [[-1, 1], [1, 1], [0, 3]].forEach(([k, r], i) => leg(weinig[i], k, r));
+      return plek;
+    }
+    // De bovenste rij ligt recht boven de onderste, zodat het rooster een rechte vorm heeft.
+    const onder = Math.ceil(veel.length / 2), links = -(onder - .5) / 2;
+    veel.forEach((ion, i) => leg(ion, links + i % onder, i < onder ? 0 : 2));
+    weinig.forEach((ion, i) => leg(ion, links + i + .5, 1));
+    return plek;
+  };
   const glas = (x, y, b, h) => `<rect class="water" x="${x + 2}" y="${y + 26}" width="${b - 4}" height="${h - 28}"/><path class="glas" d="M${x - 5} ${y}h5v${h}h${b}v${-h}h5"/>`;
   let ionen, begin, film, eind = [], halverwege, tekening, zinnen, knopnaam, neerslag = null;
   if (neer) {
@@ -1253,14 +1273,6 @@ function tekenBeker(el, bek, kies = 0) {
     knopnaam = 'Los op';
     if (damp) {
       [begin, eind] = [eind, begin];
-      // Bij een verhouding van 1 : 2 een versprongen stapeling: de ionen die het minst voorkomen liggen in de holtes tussen twee rijen van de andere soort.
-      // Binnen een rij is er ruimte tussen de ionen, zodat nergens twee gelijke ionen tegen elkaar liggen. Bij 1 : 1 blijft het dambordpatroon.
-      const plus = ionen.map((x, i) => i).filter(i => lading(ionen[i]) > 0), min = ionen.map((x, i) => i).filter(i => lading(ionen[i]) < 0), [veel, weinig] = plus.length > min.length ? [plus, min] : [min, plus], n = weinig.length;
-      if (veel.length === 2 * n) {
-        const a = 2 * R * Math.SQRT2, leg = (ion, k, rij) => { eind[ion] = [320 + (k - n / 2) * a, 280 - R - rij * a / 2]; };
-        veel.forEach((ion, i) => leg(ion, i < n ? i : i - n + 1, i < n ? 0 : 2));
-        weinig.forEach((ion, i) => leg(ion, i + .5, 1));
-      }
       for (let k = 0; k < 40; k++) {                                     // nieuwe beginplekken tot de film goed verloopt
         const poging = dampFilm(ionen, begin, eind, k === 39);
         film = poging.film;
