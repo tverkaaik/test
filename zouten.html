@@ -1762,8 +1762,7 @@ function bewaar() {
 // Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
 const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
 const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
-function noteer(sid, waarde, goed) {
-  const l = log(sid);
+function noteer(sid, waarde, goed, l = log(sid)) {
   l.n++; if (goed) l.g = 1;
   l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
   if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
@@ -1783,6 +1782,10 @@ addEventListener('pagehide', bewaar);
 /* ---------- D. Leerlingpagina ---------- */
 
 const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
 const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
 const tabs = () => [['start', 'Start', ''],
   ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
@@ -1872,7 +1875,7 @@ function tekenOpgave(o, el) {
   let open = true;
   for (const s of stappen) {
     if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
-    const l = staat.a[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
     html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
     if (af) {
       const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
@@ -1890,16 +1893,18 @@ function tekenOpgave(o, el) {
     }
     html += '</div>';
   }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
   el.innerHTML = html;
 }
 
 function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
   tekenOpgave(o, el);
   const controleer = (s, vak) => {
     const inv = leesInvoer(s, vak), mld = $('.mld', vak);
     if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
     const r = kijkNa(s, inv.waarde);
-    noteer(s.sid, inv.waarde, r.goed);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
     const tabelOpen = !!$('.tabelknop[open]', el), waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
     tekenOpgave(o, el); tekenMenu();
     if (tabelOpen) $('.tabelknop', el).open = true;
@@ -1916,9 +1921,14 @@ function koppelOpgave(o, el) {
   };
   el.addEventListener('click', e => {
     const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
     const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
     if (k.dataset.doe === 'check') return controleer(s, vak);
-    if (k.dataset.doe === 'hint') log(s.sid).h = 1; else log(s.sid).u = 1;
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
     const tabelOpen = !!$('.tabelknop[open]', el), waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
     bewaar(); tekenOpgave(o, el); tekenMenu();
     if (tabelOpen) $('.tabelknop', el).open = true;
