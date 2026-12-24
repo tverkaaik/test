@@ -1331,7 +1331,7 @@ input.form{width:9.5em}
 .vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
 .vgl .op{font-weight:700;font-size:1.2rem}
 .beker{display:block;width:100%;max-width:600px;height:auto;margin:14px 0}
-.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .knipper circle{animation:knipper .7s ease-in-out 3}@keyframes knipper{50%{fill:#fff;stroke:#D9480F;stroke-width:6}}.beker .knipper text{animation:knippertekst .7s ease-in-out 3}@keyframes knippertekst{50%{fill:var(--inkt)}}.beker .vast circle{stroke-width:2.5}.beker .pos.vast circle{fill:#A84A08}.beker .neg.vast circle{fill:#0A6468}.beker .vast text{fill:#fff}.kleuren{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}.kleuren i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--inkt);background:var(--geel)}.kleuren i+i{background:#BFE3E5}.kleuren .vast i{border-width:2.5px;background:#A84A08}.kleuren .vast i+i{background:#0A6468}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
+.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .knipper circle{animation:knipper .7s ease-in-out 3}@keyframes knipper{50%{fill:#fff;stroke:#D9480F;stroke-width:6}}.beker .knipper text{animation:knippertekst .7s ease-in-out 3}@keyframes knippertekst{50%{fill:var(--inkt)}}.beker .stof path{stroke-linejoin:round}.beker .korreltje{animation:verschijn .5s}@keyframes verschijn{from{opacity:0}}.beker .stofnaam text{font-size:15px;opacity:0;transition:opacity .6s}.beker .stofnaam text.zichtbaar{opacity:1}@media(max-width:600px){.beker .stofnaam text{font-size:20px}}.beker .vast circle{stroke-width:2.5}.beker .pos.vast circle{fill:#A84A08}.beker .neg.vast circle{fill:#0A6468}.beker .vast text{fill:#fff}.kleuren{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}.kleuren i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--inkt);background:var(--geel)}.kleuren i+i{background:#BFE3E5}.kleuren .vast i{border-width:2.5px;background:#A84A08}.kleuren .vast i+i{background:#0A6468}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
 .beker g{transition:transform 1.4s ease-in-out,opacity .7s}
 .beker .ion circle{stroke:var(--inkt);stroke-width:1.5}.beker .pos circle{fill:var(--geel)}.beker .neg circle{fill:#BFE3E5}
 .beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
@@ -2060,8 +2060,9 @@ function houdLos(plek, vlak, los, keer, vak = () => [141, 499]) {
 // De beweging volgt de wetten van Newton. Op een vast deeltje werken alleen de zwaartekracht, de weerstand van het water en botsingen. Bij een botsing
 // krijgen beide een stoot, ook opzij, en kan het vaste deeltje gaan draaien. De losse ionen zwerven willekeurig rond.
 // kern en rand = de nummers van de ionen die samen het vaste zout vormen. Bij 1 : 2 is de kern het ion dat het minst voorkomt.
+const KORREL = 4;                                               // zo ver steekt het gekleurde vlak van een vast deeltje buiten de ionen uit
 function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
-  const { bodem, R } = DAMP, per = kern.length ? rand.length / kern.length : 0, GROOTST = per === 2 ? 3 : 4, RAND = 2 * R + 4, ZWAAR = 4, GLIJ = 1.6e-5;      // vaste stof is zwaarder dan een opgelost ion
+  const { bodem, R } = DAMP, per = kern.length ? rand.length / kern.length : 0, GROOTST = per === 2 ? 3 : 4, RAND = 2 * R + 4, GROND = bodem - R - KORREL, ZWAAR = 4, GLIJ = 1.6e-5;      // vaste stof is zwaarder dan een opgelost ion
   const isKern = i => kern.includes(i), isRand = i => rand.includes(i), kort = h => Math.atan2(Math.sin(h), Math.cos(h));
   // Een lichaam is een los ion of een vast deeltje: midden m, stand h, snelheid v, draaisnelheid w, en de plaats van elk ion ten opzichte van het midden (lok).
   const maak = (leden, m, v) => ({ leden, m, v, h: 0, w: 0, lok: leden.map(() => [0, 0]), doel: null, rooster: leden.map(() => [0, 0]), massa: 1, traag: 1e9, koers: Math.atan2(v[1], v[0]) });
@@ -2075,7 +2076,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
     return per === 1 ? a === b : [...g.leden, ...h.leden].filter(isKern).length === 1;
   };
   let tijd = 0; const stand = { nieuw: [], gestart: false, klaar: kern.length ? 0 : 1 };
-  const ligt = g => g.leden.length > 1 && g.leden.some(i => plek[i][1] > bodem - R - 2);
+  const ligt = g => g.leden.length > 1 && g.leden.some(i => plek[i][1] > GROND - 2);
 
   // Twee lichamen worden er een. De ionen schuiven door naar de dichtstbijzijnde plaats in het rooster, waar plus en min om en om zitten.
   const verbind = (i, j) => {
@@ -2124,11 +2125,12 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
         if (van[j] === g || Math.abs(dx) > RAND + ruim || Math.abs(dy) > RAND + ruim) continue;
         const d = Math.hypot(dx, dy) || .01; if (d < RAND + ruim) lijst.push({ g, h: van[j], i, j, n: [dx / d, dy / d], diep: RAND - d });
       }
-      [[vak[0] - x, 1, 0], [x - vak[1], -1, 0], [vlak + R + 2 - y, 0, 1], [y - bodem + R, 0, -1]].forEach(([diep, a, b]) => { if (diep > -ruim) lijst.push({ g, h: null, i, n: [a, b], diep }); });
+      [[vak[0] - x, 1, 0], [x - vak[1], -1, 0], [vlak + R + 2 - y, 0, 1], [y - GROND, 0, -1]].forEach(([diep, a, b]) => { if (diep > -ruim) lijst.push({ g, h: null, i, n: [a, b], diep }); });
     }
     // Een vast deeltje is een gladde korrel, waar andere deeltjes en ionen langs glijden: het gaat om de buitenrand om alle ionen van het deeltje heen.
     const vast = groepen.filter(g => g.leden.length > 1);
     groepen.forEach(g => g.leden.length && vast.forEach(h => {
+      const rand2 = 2 * R + (g.leden.length > 1 ? 2 * KORREL + 2 : KORREL + 3);
       if (g === h || Math.hypot(g.m[0] - h.m[0], g.m[1] - h.m[1]) > 160) return;
       g.leden.forEach(i => {
         let d = 1e9, punt; const [x, y] = plek[i];
@@ -2136,7 +2138,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
           const [ax, ay] = plek[a], bx = plek[b][0] - ax, by = plek[b][1] - ay, t = Math.min(Math.max(((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by), 0), 1), e = Math.hypot(x - ax - t * bx, y - ay - t * by);
           if (e < d) { d = e || .01; punt = [ax + t * bx, ay + t * by]; }
         }));
-        if (d < RAND + ruim) lijst.push({ g, h, i, punt, n: [(x - punt[0]) / d, (y - punt[1]) / d], diep: RAND - d });
+        if (d < rand2 + ruim) lijst.push({ g, h, i, punt, n: [(x - punt[0]) / d, (y - punt[1]) / d], diep: rand2 - d });
       });
     }));
     // De arm van elke stoot, en hoe makkelijk de lichamen daardoor bewegen.
@@ -2205,7 +2207,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
       });
       lijf.forEach(zetPlek);
     }
-    for (let i = 0; i < plek.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(plek[i][0] - plek[j][0], plek[i][1] - plek[j][1]) < RAND + (van[i].leden.length > 1 ? 8 : 1.5) && past(i, j)) verbind(i, j);
+    for (let i = 0; i < plek.length; i++) for (let j = 0; j < i; j++) if (Math.hypot(plek[i][0] - plek[j][0], plek[i][1] - plek[j][1]) < RAND + [1.5, 5, 12][(van[i].leden.length > 1) + (van[j].leden.length > 1)] && past(i, j)) verbind(i, j);
     lijf.forEach(g => { g.rust = ligt(g) && Math.hypot(...g.v) < .004 && Math.abs(g.w) < 1e-4; });
   };
   const stap = dt => { const n = Math.max(1, Math.ceil(dt / 17)); for (let k = 0; k < n; k++) klein(dt / n); };
@@ -2265,6 +2267,14 @@ function dampFilm(ionen, begin, eind, beginvaart, maxTempo) {
   return film;
 }
 
+// Slecht oplosbare stoffen: de formule en de echte kleur.
+const STOFFEN = { AgCl: ['AgCl', '#fff'], BaSO4: ['BaSO4', '#fff'], CuOH: ['Cu(OH)2', '#3F7FF2'] };
+// Zet de punten van een deeltje op volgorde langs de buitenrand.
+const omtrek = punten => {
+  const p = [...punten].sort((a, b) => a[0] - b[0] || a[1] - b[1]), draai = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const kant = rij => { const uit = []; rij.forEach(q => { while (uit.length > 1 && draai(uit[uit.length - 2], uit[uit.length - 1], q) <= 0) uit.pop(); uit.push(q); }); return uit.slice(0, -1); };
+  return [...kant(p), ...kant([...p].reverse())];
+};
 // Bekerglas met ionen. Bij oplossen laat het rooster los, bij indampen en neerslaan vormt zich een rooster op de bodem.
 const inSvg = ion => romp(ion).replace(/\d+/g, '<tspan dy="3" font-size="9">$&</tspan><tspan dy="-3">\u200b</tspan>') +
   `<tspan dy="-5" font-size="9">${ion.split('^')[1].replace('-', '–')}</tspan>`;
@@ -2333,8 +2343,8 @@ function tekenBeker(el, bek, kies = 0) {
   el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(bek.tekst)}</p>
     <div class="keer">${bek.keuzes.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(x[0])}</button>`).join('')}</div>
     ${neer ? oplosTabel([k[1][0][0], k[2][0][0]], [k[1][1][0], k[2][1][0]]) : ''}
-    <svg class="beker" viewBox="${neer ? `0 -18 ${B} ${H + 18}` : damp ? `105 -40 430 ${H + 38}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : damp ? 'Bekerglas met een zoutoplossing' : 'Bekerglas met water en een zout'}">${tekening}${ionen.map((ion, i) =>
-      `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${begin[i][0]}px,${begin[i][1]}px)"><circle r="${R}"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}</svg>${neer ? '<p class="kleuren"><span><i></i><i></i> lichte kleur: opgelost (aq)</span><span class="vast"><i></i><i></i> donkere kleur: vaste stof (s)</span></p>' : ''}
+    <svg class="beker" viewBox="${neer ? `0 -18 ${B} ${H + 48}` : damp ? `105 -40 430 ${H + 38}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : damp ? 'Bekerglas met een zoutoplossing' : 'Bekerglas met water en een zout'}">${tekening}${neer ? '<g class="stof"></g><g class="stofnaam"></g>' : ''}${ionen.map((ion, i) =>
+      `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${begin[i][0]}px,${begin[i][1]}px)"><circle r="${R}"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}</svg>${neer ? '<p class="kleuren"><span><i></i><i></i> lichte kleur: opgelost (aq)</span><span class="vast"><i></i><i></i> donker, in een vlak: vaste stof (s)</span></p>' : ''}
     <p class="bekzeg" aria-live="polite">${tekst(zinnen[0])}</p><div class="bekeq" hidden>${neer ? '' : vergelijking(k[1])}</div><button class="knop doe">${knopnaam}</button>`;
   const zet = plek => el.querySelectorAll('.ion').forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
   const zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); }, knop = $('.doe', el);
@@ -2397,6 +2407,29 @@ function tekenBeker(el, bek, kies = 0) {
   bollen.forEach(g => g.addEventListener('animationend', () => g.classList.remove('knipper')));
   const wordtVast = i => bollen[i].classList.add('vast');               // vaste stof krijgt een donkere kleur
   const knipper = i => { wordtVast(i); bollen[i].classList.add('knipper'); };
+  // Om elk vast deeltje komt een vlak in de echte kleur van de stof. Ligt het deeltje op de bodem, dan staat de formule eronder.
+  const [formule, stofkleur] = STOFFEN[(neerslag || []).map(romp).join('')] || ['', '#fff'], laag = $('.stof', el), namen = $('.stofnaam', el), DIK = 2 * (R + KORREL);
+  const tekenStof = lijst => {
+    const onder = [];
+    lijst.forEach(g => {
+      if (g.leden.length < 2) { if (g.vorm) { g.vorm.remove(); g.naam.remove(); g.vorm = null; } return; }
+      if (!g.vorm) {
+        laag.insertAdjacentHTML('beforeend', `<g class="korreltje"><path stroke="var(--inkt)" stroke-width="${DIK + 3}"/><path stroke="${stofkleur}" fill="${stofkleur}" stroke-width="${DIK}"/></g>`); g.vorm = laag.lastChild;
+        namen.insertAdjacentHTML('beforeend', `<text y="${282 + 21}">${formule.replace(/\d/g, '<tspan dy=".25em" font-size=".75em">$&</tspan><tspan dy="-.19em">​</tspan>')} (s)</text>`); g.naam = namen.lastChild; g.breed = g.naam.getBBox().width / 2 + 5;
+      }
+      const p = g.leden.map(i => begin[i]), m = [0, 1].map(k => p.reduce((s, q) => s + q[k], 0) / p.length);
+      const rij = p.length === 4 ? omtrek(p) : p, d = 'M' + rij.map(q => q.map(x => x.toFixed(1)).join(' ')).join('L') + 'Z';
+      g.vorm.querySelectorAll('path').forEach(x => x.setAttribute('d', d));
+      if (Math.max(...p.map(q => q[1])) > 280 - R - KORREL - 3) { onder.push(g); g.wens = m[0]; }
+    });
+    // De formules schuiven opzij als ze anders over elkaar heen staan.
+    onder.sort((a, b) => a.wens - b.wens);
+    for (let k = 0; k < 40; k++) onder.forEach((g, i) => {
+      if (i) { const v = onder[i - 1], te = v.breed + g.breed - (g.wens - v.wens); if (te > 0) { g.wens += te / 2; v.wens -= te / 2; } }
+      g.wens = Math.min(Math.max(g.wens, 40 + g.breed), 600 - g.breed);
+    });
+    onder.forEach(g => { g.x = g.x === undefined ? g.wens : g.x + (g.wens - g.x) * .08; g.naam.setAttribute('x', g.x.toFixed(1)); g.naam.classList.add('zichtbaar'); });
+  };
   const beweegNeer = () => {
     let vorige = performance.now();
     const stap = nu => {
@@ -2404,7 +2437,7 @@ function tekenBeker(el, bek, kies = 0) {
       const dt = Math.min(Math.max(nu - vorige, 0), 40), los = () => true; vorige = nu;
       if (schuif.mengsel) { schuif.mengsel.stap(dt); schuif.mengsel.stand.nieuw.splice(0).forEach(knipper); } else { dwaal(begin, vaart, dt, TOP2, los, vakVan); houdLos(begin, TOP2, los, 8, vakVan); }
       if (schuif.stap) schuif.stap(nu);
-      zet(begin);
+      zet(begin); if (schuif.mengsel) tekenStof(schuif.mengsel.groepen);
       requestAnimationFrame(stap);
     };
     requestAnimationFrame(stap);
@@ -2415,11 +2448,13 @@ function tekenBeker(el, bek, kies = 0) {
       schuifNaar(1); wanden();
       const per = kern.length ? rand.length / kern.length : 0, a = R * Math.SQRT2, breed = per === 2 ? 2 : 3, vast = [];
       kern.forEach((i, n) => {                                         // per 2: een deeltje van drie ionen, anders van vier
-        const x = per === 2 ? 180 + n * 130 : 150 + Math.floor(n / 2) * 140 + (n % 2) * 2 * a, y = 280 - R;
+        const x = per === 2 ? 180 + n * 130 : 150 + Math.floor(n / 2) * 140 + (n % 2) * 2 * a, y = 280 - R - KORREL;
         if (per === 2) { vast[i] = [x + a, y - a]; vast[rand[2 * n]] = [x, y]; vast[rand[2 * n + 1]] = [x + breed * a, y]; } else { vast[i] = [x, y]; vast[rand[n]] = [x + a, y - a]; }
       });
       const vrij = strooi(ionen.filter((_, i) => !vast[i]).length, 95, 87, 450, kern.length ? 110 : 180);
-      begin = ionen.map((_, i) => vast[i] || vrij.pop()); zet(begin); vast.forEach((_, i) => wordtVast(i)); klaarDan(); return;
+      begin = ionen.map((_, i) => vast[i] || vrij.pop()); zet(begin); vast.forEach((_, i) => wordtVast(i));
+      if (kern.length) tekenStof(per === 2 ? kern.map((i, n) => ({ leden: [i, rand[2 * n], rand[2 * n + 1]] })) : kern.filter((_, n) => n % 2 === 0).map((i, n) => ({ leden: [i, rand[2 * n], kern[2 * n + 1], rand[2 * n + 1]].filter(x => x !== undefined) })));
+      klaarDan(); return;
     }
     const start = performance.now(); let mix = 0, gemeld = false;
     schuif.stap = nu => {
