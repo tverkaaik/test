@@ -1331,7 +1331,7 @@ input.form{width:9.5em}
 .vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
 .vgl .op{font-weight:700;font-size:1.2rem}
 .beker{display:block;width:100%;max-width:600px;height:auto;margin:14px 0}
-.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
+.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .knipper circle{animation:knipper .7s ease-in-out 3}@keyframes knipper{50%{fill:#fff;stroke:#D9480F;stroke-width:6}}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
 .beker g{transition:transform 1.4s ease-in-out,opacity .7s}
 .beker .ion circle{stroke:var(--inkt);stroke-width:1.5}.beker .pos circle{fill:var(--geel)}.beker .neg circle{fill:#BFE3E5}
 .beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
@@ -2074,7 +2074,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
   // De ionen waarmee groep g kan groeien.
   const open = g => per === 2 && g.leden.length === 2 ? g.leden.filter(isKern) : g.leden.length < (per === 1 ? 3 : 2) ? g.leden.filter(i => isKern(i) || isRand(i)) : [];
   const past = (i, j) => van[i] !== van[j] && isKern(i) !== isKern(j) && open(van[i]).includes(i) && open(van[j]).includes(j) && (per === 1 ? van[i].leden.length === van[j].leden.length : van[i].leden.length + van[j].leden.length < 4);
-  let tijd = 0; const stand = { gestart: false, klaar: kern.length ? 0 : 1 };
+  let tijd = 0; const stand = { nieuw: [], gestart: false, klaar: kern.length ? 0 : 1 };
   const verbind = (i, j) => {
     const g = van[i], h = van[j], a = g.leden.indexOf(i) === g.leden.length - 1 ? [...g.leden] : [...g.leden].reverse(), b = h.leden.indexOf(j) === 0 ? h.leden : [...h.leden].reverse();
     g.vaart = g.vaart.map((v, k) => (v * a.length + h.vaart[k] * b.length) / (a.length + b.length));
@@ -2086,7 +2086,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
       g.leden.forEach((k, n) => { const x = plek[k][0] - m[0], y = plek[k][1] - m[1]; c += v[n][0] * x + v[n][1] * y; s += v[n][0] * y - v[n][1] * x; });
       if (Math.hypot(s, c) > past) { past = Math.hypot(s, c); g.op = op; g.hoek = Math.atan2(s, c); }
     });
-    stand.gestart = true;
+    stand.gestart = true; stand.nieuw.push(...g.leden);                 // deze ionen knipperen even
     if (!stand.klaar && van.every(compleet)) stand.klaar = tijd;
   };
   // De vrije ruimte recht omhoog voor een los ion bij de bodem, tussen het glas en de bezonken deeltjes: [links, rechts, deeltje links, deeltje rechts].
@@ -2277,7 +2277,7 @@ function tekenBeker(el, bek, kies = 0) {
     for (const p of [een[0][0], twee[0][0]]) for (const n of [een[1][0], twee[1][0]]) if (letter(p, n) === 's') neerslag = [p, n];
     if (neerslag) [kern, rand] = neerslag.map(nr).sort((a, b) => a.length - b.length);
     // Twee glazen die naar elkaar toe schuiven. De wanden die elkaar dan raken, verdwijnen. Zo blijft er evenveel water.
-    const half = (x, naam, spiegel) => `<g class="${naam}"><g${spiegel ? ` transform="matrix(-1 0 0 1 ${2 * x} 0)"` : ''}><rect class="water" x="${x - 118}" y="76" width="238" height="204"/><path class="glas" d="M${x - 125} 50h5v232h240"/><path class="glas wand" d="M${x + 120} 282v-232h5"/></g><text class="bij naam" x="${x}" y="8">oplossing van<tspan x="${x}" dy="1.25em">${k[0].split(' + ')[spiegel ? 1 : 0]}</tspan></text></g>`;
+    const half = (x, naam, spiegel) => `<g class="${naam}"><g${spiegel ? ` transform="matrix(-1 0 0 1 ${2 * x} 0)"` : ''}><rect class="water" x="${x - 118}" y="76" width="239" height="204"/><path class="glas" d="M${x - 125} 50h5v232h240"/><path class="glas wand" d="M${x + 120} 282v-232h5"/></g><text class="bij naam" x="${x}" y="8">oplossing van<tspan x="${x}" dy="1.25em">${k[0].split(' + ')[spiegel ? 1 : 0]}</tspan></text></g>`;
     tekening = half(160, 'glas1', false) + half(480, 'glas2', true);
     const [a, b] = [een[0][0], twee[0][0]], [c, d] = [een[1][0], twee[1][0]];
     zinnen = [`Er zijn vier soorten ionen: {${a}}, {${c}}, {${b}} en {${d}}.`, 'Alle ionen komen door elkaar te zitten…',
@@ -2360,12 +2360,15 @@ function tekenBeker(el, bek, kies = 0) {
     begin.forEach((p, i) => { p[0] += i < links ? stuk : -stuk; });
     ['.glas1', '.glas2'].forEach((naam, i) => { $(naam, el).style.transform = `translate(${(i ? -40 : 40) * s}px,0)`; });
   };
+  const bollen = [...el.querySelectorAll('.ion')];
+  bollen.forEach(g => g.addEventListener('animationend', () => g.classList.remove('knipper')));
+  const knipper = i => bollen[i].classList.add('knipper');
   const beweegNeer = () => {
     let vorige = performance.now();
     const stap = nu => {
       if (!knop.isConnected) return;
       const dt = Math.min(Math.max(nu - vorige, 0), 40), los = () => true; vorige = nu;
-      if (schuif.mengsel) schuif.mengsel.stap(dt); else { dwaal(begin, vaart, dt, TOP2, los, vakVan); houdLos(begin, TOP2, los, 8, vakVan); }
+      if (schuif.mengsel) { schuif.mengsel.stap(dt); schuif.mengsel.stand.nieuw.splice(0).forEach(knipper); } else { dwaal(begin, vaart, dt, TOP2, los, vakVan); houdLos(begin, TOP2, los, 8, vakVan); }
       if (schuif.stap) schuif.stap(nu);
       zet(begin);
       requestAnimationFrame(stap);
