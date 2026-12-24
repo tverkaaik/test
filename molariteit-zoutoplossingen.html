@@ -1150,22 +1150,55 @@ function tekenBouwen(el, bouw, kies = 0, aantal = null) {
 }
 
 // Rekent de film van het indampen vooraf uit: per 20 ms de plek van elk ion. Het water zakt van y = 51 naar y = 280.
-// Opgeloste ionen blijven onder water en raken elkaar niet. Eén voor één sluiten ze aan bij het rooster. Lukt dat bij deze beginplekken niet, dan is goed false.
+// Opgeloste ionen blijven onder water en raken elkaar niet. Eén voor één sluiten ze aan bij het rooster. Lukt dat niet, dan is de uitkomst null.
 const DAMP = { top: 51, bodem: 280, stappen: 500, R: 17 };
-function dampFilm(ionen, begin, eind, laatste) {
-  const { top, bodem, stappen, R } = DAMP, dt = 20, klem = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b)), kant = x => Math.sign(x - 320) || 1;
+const TEMPO = .032;                                             // snelheid van een opgelost ion, per ms
+const nieuweVaart = () => { const h = Math.random() * 2 * Math.PI; return [TEMPO * Math.cos(h), TEMPO * Math.sin(h)]; };
+// Duwt ion i weg van ion j als ze te dicht bij elkaar komen.
+function duwIon(plek, i, j, ruimte, deel) {
+  const d = Math.hypot(plek[i][0] - plek[j][0], plek[i][1] - plek[j][1]) || .01, f = (ruimte - d) * deel / d;
+  if (d < ruimte) plek[i] = [plek[i][0] + (plek[i][0] - plek[j][0]) * f, plek[i][1] + (plek[i][1] - plek[j][1]) * f];
+}
+// Opgeloste ionen bewegen door elkaar: elk ion verandert steeds een beetje van richting en keert om bij het glas, het wateroppervlak of een ander ion.
+function dwaal(plek, vaart, dt, vlak, los) {
+  const { bodem, R } = DAMP;
+  plek.forEach((p, i) => {
+    if (!los(i)) return;
+    const h = (Math.random() - .5) * .5 * Math.sqrt(dt / 20), [a, b] = vaart[i], v = [a * Math.cos(h) - b * Math.sin(h), a * Math.sin(h) + b * Math.cos(h)];
+    if (p[0] < 143) v[0] = Math.abs(v[0]); if (p[0] > 497) v[0] = -Math.abs(v[0]);
+    if (p[1] < vlak + R + 4) v[1] = Math.abs(v[1]); if (p[1] > bodem - R - 4) v[1] = -Math.abs(v[1]);
+    plek.forEach((q, j) => {
+      const dx = p[0] - q[0], dy = p[1] - q[1], d = Math.hypot(dx, dy) || .01, naar = (v[0] * dx + v[1] * dy) / d;
+      if (j !== i && d < 2 * R + 8 && naar < 0) { v[0] -= 2 * naar * dx / d; v[1] -= 2 * naar * dy / d; }
+    });
+    vaart[i] = v;
+  });
+  plek.forEach((p, i) => { if (los(i)) plek[i] = [p[0] + vaart[i][0] * dt, p[1] + vaart[i][1] * dt]; });
+}
+// Houdt opgeloste ionen los van elkaar en binnen het water.
+function houdLos(plek, vlak, los, keer) {
+  const { bodem, R } = DAMP, klem = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b));
+  for (let k = 0, klaar = false; k < keer && !klaar; k++) {
+    klaar = true;
+    plek.forEach((_, i) => {
+      if (!los(i)) return;
+      const [x, y] = plek[i];
+      for (let j = 0; j < plek.length; j++) if (j !== i && Math.abs(plek[i][0] - plek[j][0]) < 2 * R + 6 && Math.abs(plek[i][1] - plek[j][1]) < 2 * R + 6) duwIon(plek, i, j, 2 * R + 6, los(j) ? .5 : 1);
+      plek[i] = [klem(plek[i][0], 141, 499), klem(plek[i][1], vlak + R + 2, bodem - R - 2)];
+      if (Math.abs(plek[i][0] - x) + Math.abs(plek[i][1] - y) > .01) klaar = false;
+    });
+  }
+}
+function dampFilm(ionen, begin, eind, beginvaart) {
+  const { top, bodem, stappen, R } = DAMP, dt = 20, vaart = beginvaart.map(v => [...v]), kant = x => Math.sign(x - 320) || 1;
   const plek = begin.map(p => [...p]), doel = ionen.map(() => null), vast = ionen.map(() => false), film = [begin.map(p => [...p])];
   const vakjes = eind.map((p, i) => ({ p, ion: ionen[i] })).sort((a, b) => b.p[1] - a.p[1] || Math.abs(a.p[0] - 320) - Math.abs(b.p[0] - 320));
   const afstand = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-  // Duwt ion i weg van ion j als ze te dicht bij elkaar komen.
-  const duw = (i, j, ruimte, deel) => {
-    const d = afstand(plek[i], plek[j]) || .01, f = (ruimte - d) * deel / d;
-    if (d < ruimte) plek[i] = [plek[i][0] + (plek[i][0] - plek[j][0]) * f, plek[i][1] + (plek[i][1] - plek[j][1]) * f];
-  };
+  const duw = (i, j, ruimte, deel) => duwIon(plek, i, j, ruimte, deel), los = i => !doel[i];
   let gestart = 0, m = -1, goed = true;                       // m = het ion dat nu naar zijn vakje gaat
   for (let n = 1; n <= stappen; n++) {
     const t = n / stappen, vlak = top + (bodem - top) * t;
-    if (m < 0 && gestart < vakjes.length && t > .1 + .26 * gestart / vakjes.length) {      // het dichtstbijzijnde passende ion
+    if (m < 0 && gestart < vakjes.length && t > .03 + .24 * gestart / vakjes.length) {      // het dichtstbijzijnde passende ion
       const v = vakjes[gestart++];
       m = ionen.map((x, i) => i).filter(i => ionen[i] === v.ion && !doel[i]).sort((a, b) => afstand(plek[a], v.p) - afstand(plek[b], v.p))[0];
       doel[m] = v.p;
@@ -1175,7 +1208,7 @@ function dampFilm(ionen, begin, eind, laatste) {
       const d = doel[m], [x, y] = plek[m], ernaast = Math.abs(d[0] - x) > 6, bezet = plek.some((p, j) => !doel[j] && afstand(p, d) < 2 * R + 6);
       const hoog = Math.max(d[1] - (bezet ? 4 * R + 10 : 2 * R + 4), vlak + R + 1), laag = ernaast && y > hoog + 2;
       const onder = laag && plek.some((p, j) => vast[j] && p[1] < y && Math.abs(p[0] - x) < 2 * R + 1);
-      const dx = laag ? (onder ? kant(x) * 40 : 0) : d[0] - x, dy = (ernaast || bezet ? hoog : d[1]) - y, ver = Math.hypot(dx, dy) || .01, s = Math.min(ver, dt * .5);
+      const dx = laag ? (onder ? kant(x) * 40 : 0) : d[0] - x, dy = (ernaast || bezet ? hoog : d[1]) - y, ver = Math.hypot(dx, dy) || .01, s = Math.min(ver, dt * .6);
       if (!ernaast && !bezet && ver < 1.5) { plek[m] = [...d]; vast[m] = true; m = -1; }
       else { plek[m] = [x + dx / ver * s, y + dy / ver * s]; vast.forEach((v, j) => { if (v) duw(m, j, 2 * R - .5, 1); }); }
     }
@@ -1184,23 +1217,20 @@ function dampFilm(ionen, begin, eind, laatste) {
     plek.forEach((p, i) => {
       if (doel[i]) return;
       if (m >= 0 && afstand(p, doel[m]) < 2 * R + 8) p[0] += kant(p[0]) * dt * .3;
-      if (t > .08 && Math.abs(p[0] - 320) < 8 * R && p[1] > grens) {
+      if (t > .02 && Math.abs(p[0] - 320) < 8 * R && p[1] > grens) {
         p[1] -= Math.min(dt * .12, p[1] - grens);
         if (grens < vlak + 3 * R) p[0] += kant(p[0]) * dt * .15;
       }
     });
-    for (let k = 0; k < 25; k++) plek.forEach((_, i) => {
-      if (doel[i]) return;
-      plek.forEach((_, j) => { if (j !== i) duw(i, j, 2 * R + 6, doel[j] ? 1 : .5); });
-      plek[i] = [klem(plek[i][0], 141, 499), klem(plek[i][1], vlak + R + 2, bodem - R - 2)];
-    });
+    dwaal(plek, vaart, dt, vlak, los);
+    houdLos(plek, vlak, los, 25);
     if (m >= 0) plek.forEach((_, j) => { if (!doel[j]) duw(m, j, 2 * R + 2, 1); });
     const vorige = film[n - 1];
     if (plek.some((p, i) => afstand(p, vorige[i]) > 1.5 * R || p[0] < 138 || p[0] > 502 || p[1] > bodem - R + .5 || (!vast[i] && p[1] - R < vlak - 1) || plek.some((q, j) => j < i && afstand(p, q) < (doel[i] && doel[j] ? 2 * R - .6 : 2 * R + 1.5)))) goed = false;
-    if (!goed && !laatste) return { goed };                    // meteen een nieuwe poging
+    if (!goed) return null;                                    // meteen een nieuwe poging
     film.push(plek.map(p => [...p]));
   }
-  return { film, goed: goed && vast.every(Boolean) };
+  return vast.every(Boolean) ? film : null;
 }
 
 // Bekerglas met ionen. Bij oplossen laat het rooster los, bij indampen en neerslaan vormt zich een rooster op de bodem.
@@ -1265,13 +1295,6 @@ function tekenBeker(el, bek, kies = 0) {
     knopnaam = 'Los op';
     if (damp) {
       [begin, eind] = [eind, begin];
-      for (let k = 0; k < 40; k++) {                                     // nieuwe beginplekken tot de film goed verloopt
-        const poging = dampFilm(ionen, begin, eind, k === 39);
-        film = poging.film;
-        if (poging.goed) break;
-        begin = strooi(ionen.length, 135, 72, 370, 200);
-      }
-      eind = film[film.length - 1];
       zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt: watermoleculen (de blauwe puntjes) gaan naar de gasfase. De ionen komen steeds dichter bij elkaar…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`, 'Er komt water bij. De ionen laten elkaar los…', 'Het zout is weer opgelost. De ionen zijn los van elkaar, net als aan het begin.'];
       knopnaam = 'Damp in';
     }
@@ -1310,11 +1333,35 @@ function tekenBeker(el, bek, kies = 0) {
     zet(film[n].map(([x, y], i) => [x + (film[n + 1][i][0] - x) * deel, y + (film[n + 1][i][1] - y) * deel]));
     return vlak;
   };
+  // Zolang het zout is opgelost, bewegen de ionen door het water.
+  let vaart = ionen.map(nieuweVaart), beweegt = false;
+  const beweeg = () => {
+    if (rustig()) return;
+    let vorige = performance.now(); beweegt = true;
+    const stap = nu => {
+      if (!beweegt || !knop.isConnected) return;
+      const dt = Math.min(Math.max(nu - vorige, 0), 40), los = () => true; vorige = nu;
+      dwaal(begin, vaart, dt, DAMP.top, los); houdLos(begin, DAMP.top, los, 8); zet(begin);
+      requestAnimationFrame(stap);
+    };
+    requestAnimationFrame(stap);
+  };
+  // Berekent de film vanaf de plekken waar de ionen nu zijn. Lukt dat niet, dan bewegen ze nog even door en volgt een nieuwe poging.
+  const maakFilm = () => {
+    for (let k = 0; k < 8; k++) {
+      const nieuw = dampFilm(ionen, begin, eind, vaart);
+      if (nieuw) { film = nieuw; eind = film[film.length - 1]; return true; }
+    }
+    return false;
+  };
+  if (damp) { el.querySelectorAll('.ion').forEach(g => { g.style.transition = 'none'; }); beweeg(); }
   // Indampen: het water zakt, er ontsnapt waterdamp en de ionen bewegen mee.
   const dampIn = klaarDan => {
-    const { top, bodem } = DAMP, duur = rustig() ? 0 : 10000, start = performance.now();
+    const { top, bodem } = DAMP, duur = rustig() ? 0 : 10000;
+    if (!maakFilm()) { if (rustig()) begin = strooi(ionen.length, 135, 72, 370, 200); requestAnimationFrame(() => { if (knop.isConnected) dampIn(klaarDan); }); return; }
+    beweegt = false;
+    const start = performance.now();
     el.querySelectorAll('.damp').forEach(c => c.remove());
-    el.querySelectorAll('.ion').forEach(g => { g.style.transition = 'none'; });
     const tekenDamp = duur ? maakDamp(duur, tijd => top + (bodem - top) * tijd / duur) : () => {}; let droog = false;
     const stap = nu => {
       if (!knop.isConnected) return;
@@ -1336,7 +1383,7 @@ function tekenBeker(el, bek, kies = 0) {
       if (!knop.isConnected) return;
       const tijd = Math.max(nu - start, 0), t = duur ? Math.min(Math.max((tijd - val) / duur, 0), 1) : 1, vlak = toonFilm(1 - t);
       const van = t < 1 ? boven : boven + (vlak - boven) * Math.min((tijd - val - duur) / val, 1), tot = tijd < val ? boven + (vlak - boven) * tijd / val : vlak;
-      if (t === 1 && (!val || van >= vlak)) { straal.remove(); klaarDan(); return; }
+      if (t === 1 && (!val || van >= vlak)) { straal.remove(); begin = film[0].map(p => [...p]); vaart = vaart.map(([a, b]) => [-a, -b]); beweeg(); klaarDan(); return; }
       straal.setAttribute('y', van); straal.setAttribute('height', Math.max(tot - van, 0) + .5);
       requestAnimationFrame(stap);
     };
