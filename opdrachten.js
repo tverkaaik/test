@@ -39,4 +39,12 @@ const OPDRACHTEN = [
     omschrijving: 'Schrijf structuurformules en geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket.'
   },
 
+  {
+    titel: 'Formules en vergelijkingen van zouten',
+    bestand: 'zouten.html',
+    onderwerp: 'Zouten',
+    klas: '4 havo',
+    omschrijving: 'Stel formules op van zouten en dubbelzouten, schrijf oplosvergelijkingen en voorspel neerslagreacties. Met exitticket.'
+  },
+
 ];
