@@ -207,15 +207,32 @@ const ONDERDELEN = [
       ['alkeen', '–', 'etheen', 'propeen', 'buteen', 'penteen', 'hexeen']
     ],
     uitlegNa: [
-      'Vanaf 4 C-atomen kan de dubbele binding op verschillende plaatsen zitten. Je nummert de C-atomen dan vanaf de kant waar je **het eerst de dubbele binding** tegenkomt. Het nummer waar de dubbele binding begint, zet je vlak voor de uitgang: but-1-een.',
-      'Je kunt ook de oude schrijfwijze tegenkomen, met het nummer vooraan: 1-buteen. Die is op het examen ook goed.'
+      'Vanaf 4 C-atomen is een naam als buteen niet genoeg. De dubbele binding kan dan aan het uiteinde van de keten zitten of meer naar het midden, en dat zijn verschillende stoffen. Daarom zet je een **plaatsnummer** in de naam, ook wel **plaatsaanduiding** genoemd. Dat getal vertelt bij welk C-atoom de dubbele binding begint.',
+      '**Stap 1** Nummer de C-atomen van de keten. Begin aan de kant waar je **het eerst de dubbele binding** tegenkomt.',
+      '**Stap 2** Kijk tussen welke twee C-atomen de dubbele binding zit. Het laagste van die twee nummers is het plaatsnummer.',
+      '**Stap 3** Zet het plaatsnummer tussen streepjes, vlak voor de uitgang -een: but-**1**-een.',
+      'Bij etheen en propeen is er maar één mogelijkheid. Daar laat je het plaatsnummer weg. Een onvertakt alkaan heeft ook geen plaatsnummer, want er is geen dubbele binding.',
+      'Je kunt ook de oude schrijfwijze tegenkomen, met het plaatsnummer vooraan: **1**-buteen. Die is op het examen ook goed.'
     ],
+    regel: [
+      '**Het plaatsnummer vertelt waar de dubbele binding zit.**'
+    ],
+    regelVoorbeeld: {
+      naam: 'but-2-een',
+      structuur: 'CC=CC', nummers: [1, 2, 3, 4],
+      regels: [
+        '**but** betekent: een keten van 4 C-atomen.',
+        '**2** is het plaatsnummer: de dubbele binding begint bij C-atoom 2.',
+        '**een** betekent: er is een dubbele binding.',
+        'In but-**1**-een begint de dubbele binding bij C-atoom 1. Dat is een andere stof.'
+      ]
+    },
     verken: {
       alleH: true,
       tekst: 'Verplaats de dubbele binding in een keten van 6 C-atomen. Hoeveel verschillende stoffen zijn er?',
       keuzes: [
         ['1e binding', 'C=CCCCC', 'hex-1-een', [1, 2, 3, 4, 5, 6], 'Je telt vanaf links.'],
-        ['2e binding', 'CC=CCCC', 'hex-2-een', [1, 2, 3, 4, 5, 6], 'De dubbele binding zit tussen C-atoom 2 en 3. Je gebruikt het laagste van die twee.'],
+        ['2e binding', 'CC=CCCC', 'hex-2-een', [1, 2, 3, 4, 5, 6], 'De dubbele binding zit tussen C-atoom 2 en 3. Het laagste van die twee is het plaatsnummer: **2**.'],
         ['3e binding', 'CCC=CCC', 'hex-3-een', [1, 2, 3, 4, 5, 6], 'De dubbele binding zit in het midden. Het maakt niet uit vanaf welke kant je telt.'],
         ['4e binding', 'CCCC=CC', 'hex-2-een', [6, 5, 4, 3, 2, 1], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij de 2e binding.'],
         ['5e binding', 'CCCCC=C', 'hex-1-een', [6, 5, 4, 3, 2, 1], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij de 1e binding.']
@@ -237,7 +254,7 @@ const ONDERDELEN = [
         structuur: 'CCCC=CC', nummers: [6, 5, 4, 3, 2, 1],
         regels: [
           'De keten heeft 6 C-atomen en een dubbele binding: hexeen.',
-          'Vanaf rechts kom je het eerst de dubbele binding tegen. Die begint bij C-atoom 2.',
+          'Vanaf rechts kom je het eerst de dubbele binding tegen. Die begint bij C-atoom 2, dus het plaatsnummer is **2**.',
           'De naam is **hex-2-een**.'
         ]
       }
