@@ -2015,7 +2015,7 @@ function tekenBouwen(el, bouw, kies = 0, aantal = null) {
 
 // Rekent de film van het indampen vooraf uit: per 20 ms de plek van elk ion. Het water zakt van y = 51 naar y = 280.
 // Opgeloste ionen blijven onder water en raken elkaar niet. Eén voor één sluiten ze aan bij het rooster. Lukt dat bij deze beginplekken niet, dan is goed false.
-const DAMP = { top: 51, bodem: 280, stappen: 400, R: 17 };
+const DAMP = { top: 51, bodem: 280, stappen: 500, R: 17 };
 function dampFilm(ionen, begin, eind, laatste) {
   const { top, bodem, stappen, R } = DAMP, dt = 20, klem = (x, a, b) => Math.min(Math.max(x, a), Math.max(a, b)), kant = x => Math.sign(x - 320) || 1;
   const plek = begin.map(p => [...p]), doel = ionen.map(() => null), vast = ionen.map(() => false), film = [begin.map(p => [...p])];
@@ -2029,7 +2029,7 @@ function dampFilm(ionen, begin, eind, laatste) {
   let gestart = 0, m = -1, goed = true;                       // m = het ion dat nu naar zijn vakje gaat
   for (let n = 1; n <= stappen; n++) {
     const t = n / stappen, vlak = top + (bodem - top) * t;
-    if (m < 0 && gestart < vakjes.length && t > .15 + .3 * gestart / vakjes.length) {      // het dichtstbijzijnde passende ion
+    if (m < 0 && gestart < vakjes.length && t > .1 + .26 * gestart / vakjes.length) {      // het dichtstbijzijnde passende ion
       const v = vakjes[gestart++];
       m = ionen.map((x, i) => i).filter(i => ionen[i] === v.ion && !doel[i]).sort((a, b) => afstand(plek[a], v.p) - afstand(plek[b], v.p))[0];
       doel[m] = v.p;
@@ -2048,7 +2048,7 @@ function dampFilm(ionen, begin, eind, laatste) {
     plek.forEach((p, i) => {
       if (doel[i]) return;
       if (m >= 0 && afstand(p, doel[m]) < 2 * R + 8) p[0] += kant(p[0]) * dt * .3;
-      if (t > .12 && Math.abs(p[0] - 320) < 8 * R && p[1] > grens) {
+      if (t > .08 && Math.abs(p[0] - 320) < 8 * R && p[1] > grens) {
         p[1] -= Math.min(dt * .12, p[1] - grens);
         if (grens < vlak + 3 * R) p[0] += kant(p[0]) * dt * .15;
       }
@@ -2060,7 +2060,7 @@ function dampFilm(ionen, begin, eind, laatste) {
     });
     if (m >= 0) plek.forEach((_, j) => { if (!doel[j]) duw(m, j, 2 * R + 2, 1); });
     const vorige = film[n - 1];
-    if (plek.some((p, i) => afstand(p, vorige[i]) > 1.5 * R || p[0] < 138 || p[0] > 502 || p[1] > bodem - R + .5 || (bodem - vlak > 6 * R && p[1] - R < vlak - 1) || plek.some((q, j) => j < i && afstand(p, q) < (doel[i] && doel[j] ? 2 * R - .6 : 2 * R + 1.5)))) goed = false;
+    if (plek.some((p, i) => afstand(p, vorige[i]) > 1.5 * R || p[0] < 138 || p[0] > 502 || p[1] > bodem - R + .5 || (!vast[i] && p[1] - R < vlak - 1) || plek.some((q, j) => j < i && afstand(p, q) < (doel[i] && doel[j] ? 2 * R - .6 : 2 * R + 1.5)))) goed = false;
     if (!goed && !laatste) return { goed };                    // meteen een nieuwe poging
     film.push(plek.map(p => [...p]));
   }
@@ -2086,21 +2086,13 @@ function tekenBeker(el, bek, kies = 0) {
     return uit;
   };
   // Een rooster op de bodem waarin nergens twee gelijke ionen tegen elkaar liggen.
-  // Bij 1 : 1 een dambordpatroon. Anders liggen de ionen die het minst voorkomen in de holtes tussen rijen van de andere soort, met wat ruimte binnen elke rij.
+  // Elke rij bestaat uit één soort ionen, met wat ruimte ertussen. De volgende rij is een half ion verschoven en ligt in de holtes.
   const rooster = (plus, min, midden, bodem) => {
     const [veel, weinig] = plus.length > min.length ? [plus, min] : [min, plus], n = weinig.length, plek = [];
-    if (veel.length === n) {
-      const kol = n > 4 ? 6 : n;
-      for (let i = 0; i < 2 * n; i++) {
-        const r = Math.floor(i / kol), k = i % kol;
-        plek[(r + k) % 2 ? min[Math.floor(i / 2)] : plus[Math.floor(i / 2)]] = [midden + (k - (kol - 1) / 2) * 2 * R, bodem - R - r * 2 * R];
-      }
-      return plek;
-    }
     const a = 2 * R * Math.SQRT2, leg = (ion, k, rij) => { plek[ion] = [midden + k * a, bodem - R - rij * a / 2]; };
-    if (n === 3 && veel.length === 9) {                                 // [plaats in de rij, rij]
-      [[-1.5, 0], [-.5, 0], [.5, 0], [1.5, 0], [-1.5, 2], [-.5, 2], [.5, 2], [-.5, 4], [.5, 4]].forEach(([k, r], i) => leg(veel[i], k, r));
-      [[-1, 1], [1, 1], [0, 3]].forEach(([k, r], i) => leg(weinig[i], k, r));
+    if (veel.length === n) {                                            // rijen positief en negatief om en om
+      const kol = n > 4 ? 3 : n;
+      [plus, min].forEach((soort, s) => soort.forEach((ion, i) => { const rij = 2 * Math.floor(i / kol) + s; leg(ion, i % kol - (kol - .5) / 2 + (rij % 2) / 2, rij); }));
       return plek;
     }
     // De bovenste rij ligt recht boven de onderste, zodat het rooster een rechte vorm heeft.
@@ -2119,7 +2111,7 @@ function tekenBeker(el, bek, kies = 0) {
     halverwege = strooi(ionen.length, 135, 85, 370, 190);
     for (const p of [een[0][0], twee[0][0]]) for (const n of [een[1][0], twee[1][0]]) if (letter(p, n) === 's') neerslag = [p, n];
     if (neerslag) {
-      const vast = rooster(nr(neerslag[0]), nr(neerslag[1]), 320, 280), boven = strooi(ionen.length - Object.keys(vast).length, 135, 72, 370, 100); let j = 0;
+      const vast = rooster(nr(neerslag[0]), nr(neerslag[1]), 320, 280), boven = strooi(ionen.length - Object.keys(vast).length, 135, 72, 370, Math.min(100, Math.min(...Object.values(vast).map(p => p[1])) - 104)); let j = 0;
       eind = ionen.map((_, i) => vast[i] || boven[j++]);
     } else eind = halverwege;
     tekening = `<g class="voor">${glas(40, 50, 240, 232)}${glas(360, 50, 240, 232)}<text class="bij" x="160" y="34">oplossing 1</text><text class="bij" x="480" y="34">oplossing 2</text></g><g class="na" style="opacity:0">${glas(120, 25, 400, 257)}</g>`;
@@ -2159,7 +2151,7 @@ function tekenBeker(el, bek, kies = 0) {
   el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenBeker(el, bek, i); el.querySelectorAll('.keer button')[i].focus(); }; });
   // Speelt de film af: het water zakt en de ionen bewegen mee.
   const dampIn = klaarDan => {
-    const water = $('.water', el), { top, bodem, stappen } = DAMP, duur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 8000, start = performance.now();
+    const water = $('.water', el), { top, bodem, stappen } = DAMP, duur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 10000, start = performance.now();
     el.querySelectorAll('.ion').forEach(g => { g.style.transition = 'none'; });
     const stap = nu => {
       if (!knop.isConnected) return;
