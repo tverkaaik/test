@@ -464,7 +464,7 @@ input.form{width:9.5em}
 .vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
 .vgl .op{font-weight:700;font-size:1.2rem}
 .beker{display:block;width:100%;max-width:600px;height:auto;margin:14px 0}
-.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}
+.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}
 .beker g{transition:transform 1.4s ease-in-out,opacity .7s}
 .beker .ion circle{stroke:var(--inkt);stroke-width:1.5}.beker .pos circle{fill:var(--geel)}.beker .neg circle{fill:#BFE3E5}
 .beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
@@ -1272,29 +1272,50 @@ function tekenBeker(el, bek, kies = 0) {
         begin = strooi(ionen.length, 135, 72, 370, 200);
       }
       eind = film[film.length - 1];
-      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt. De ionen komen steeds dichter bij elkaar…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`];
+      zinnen = ['De ionen zijn opgelost. Ze zijn los van elkaar en bewegen vrij door het water.', 'Het water verdampt: watermoleculen (de blauwe puntjes) gaan naar de gasfase. De ionen komen steeds dichter bij elkaar…', `Al het water is verdampt. De ionen vormen weer een ionrooster: {${zout[0].f}} (s).`];
       knopnaam = 'Damp in';
     }
   }
   el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(bek.tekst)}</p>
     <div class="keer">${bek.keuzes.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(x[0])}</button>`).join('')}</div>
     ${neer ? oplosTabel([k[1][0][0], k[2][0][0]], [k[1][1][0], k[2][1][0]]) : ''}
-    <svg class="beker" viewBox="${neer ? `0 0 ${B} ${H}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : damp ? 'Bekerglas met een zoutoplossing' : 'Bekerglas met water en een zout'}">${tekening}${ionen.map((ion, i) =>
+    <svg class="beker" viewBox="${neer ? `0 0 ${B} ${H}` : damp ? `105 -40 430 ${H + 38}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : damp ? 'Bekerglas met een zoutoplossing' : 'Bekerglas met water en een zout'}">${tekening}${ionen.map((ion, i) =>
       `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${begin[i][0]}px,${begin[i][1]}px)"><circle r="${R}"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}</svg>
     <p class="bekzeg" aria-live="polite">${tekst(zinnen[0])}</p><div class="bekeq" hidden>${neer ? '' : vergelijking(k[1])}</div><button class="knop doe">${knopnaam}</button>`;
   const zet = plek => el.querySelectorAll('.ion').forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
   const zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); }, knop = $('.doe', el);
   el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenBeker(el, bek, i); el.querySelectorAll('.keer button')[i].focus(); }; });
-  // Speelt de film af: het water zakt en de ionen bewegen mee.
+  // Waterdamp: puntjes die op een willekeurige plek uit het water ontsnappen, opstijgen en vervagen. Ze raken elkaar niet en mijden het deel van de vaste stof dat boven water ligt.
+  const maakDamp = (duur, vlakOp) => {
+    const r = 1.8, leven = 1700, stijging = 102, zwaai = 4, damp = [];
+    for (let k = 0; k < 260; k++) for (let poging = 0; poging < 30; poging++) {
+      const x = 134 + Math.random() * 372, van = (k + Math.random()) / 260 * duur * .99, y = Math.min(vlakOp(van) + r, DAMP.bodem - r - 2);
+      if (eind.some(p => Math.abs(p[0] - x) < R + r + zwaai + 1 && p[1] - R < y + r)) continue;
+      if (damp.some(d => Math.abs(d.x - x) < 2 * (r + zwaai) + 1 && Math.abs(van - d.van) / leven * stijging < 2 * r + 10)) continue;
+      damp.push({ x, y, van, fase: Math.random() * 6.3 }); break;
+    }
+    $('.water', el).insertAdjacentHTML('afterend', damp.map(() => `<circle class="damp" r="${r}" opacity="0"/>`).join(''));
+    const punten = el.querySelectorAll('.damp');
+    return tijd => damp.forEach((d, i) => {
+      const deel = (tijd - d.van) / leven, zichtbaar = deel > 0 && deel < 1;
+      punten[i].setAttribute('opacity', zichtbaar ? Math.min(1, 1.5 * (1 - deel)) : 0);
+      if (zichtbaar) { punten[i].setAttribute('cx', d.x + zwaai * Math.sin(d.fase + deel * 5)); punten[i].setAttribute('cy', d.y - deel * stijging); }
+    });
+  };
+  // Speelt de film af: het water zakt, er ontsnapt waterdamp en de ionen bewegen mee.
   const dampIn = klaarDan => {
     const water = $('.water', el), { top, bodem, stappen } = DAMP, duur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 10000, start = performance.now();
     el.querySelectorAll('.ion').forEach(g => { g.style.transition = 'none'; });
+    const tekenDamp = duur ? maakDamp(duur, tijd => top + (bodem - top) * tijd / duur) : () => {}; let droog = false;
     const stap = nu => {
       if (!knop.isConnected) return;
+      tekenDamp(nu - start);
+      if (droog) { if (nu - start < duur + 1800) requestAnimationFrame(stap); return; }        // de laatste damp trekt nog weg
       const t = duur ? Math.min(Math.max((nu - start) / duur, 0), 1) : 1, n = Math.min(Math.floor(t * stappen), stappen - 1), deel = t * stappen - n, vlak = top + (bodem - top) * t;
       water.setAttribute('y', vlak); water.setAttribute('height', bodem - vlak);
       zet(film[n].map(([x, y], i) => [x + (film[n + 1][i][0] - x) * deel, y + (film[n + 1][i][1] - y) * deel]));
-      if (t < 1) requestAnimationFrame(stap); else klaarDan();
+      if (t === 1) { droog = true; klaarDan(); }
+      requestAnimationFrame(stap);
     };
     requestAnimationFrame(stap);
   };
