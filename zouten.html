@@ -2071,7 +2071,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
   const midden = g => [0, 1].map(k => g.leden.reduce((s, i) => s + plek[i][k], 0) / g.leden.length);
   const compleet = g => g.leden.length === 1 ? !isKern(g.leden[0]) && !isRand(g.leden[0]) : per === 1 || g.leden.length === 3;
   // De ionen waarmee groep g kan groeien.
-  const open = g => per === 2 && g.leden.length === 2 ? g.leden.filter(isKern) : g.leden.length < (per === 1 ? 3 : 2) ? g.leden.filter(i => isKern(i) || isRand(i)) : [];
+  const open = g => g.x !== undefined ? [] : per === 2 && g.leden.length === 2 ? g.leden.filter(isKern) : g.leden.length < (per === 1 ? 3 : 2) ? g.leden.filter(i => isKern(i) || isRand(i)) : [];
   const past = (i, j) => van[i] !== van[j] && isKern(i) !== isKern(j) && open(van[i]).includes(i) && open(van[j]).includes(j) && (per === 1 ? van[i].leden.length === van[j].leden.length : van[i].leden.length + van[j].leden.length < 4);
   let tijd = 0; const stand = { nieuw: [], gestart: false, klaar: kern.length ? 0 : 1 };
   const verbind = (i, j) => {
@@ -2088,66 +2088,96 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
     stand.gestart = true; stand.nieuw.push(...g.leden);                 // deze ionen knipperen even
     if (!stand.klaar && van.every(compleet)) stand.klaar = tijd;
   };
-  // De vrije ruimte recht omhoog voor een los ion bij de bodem, tussen het glas en de bezonken deeltjes: [links, rechts, deeltje links, deeltje rechts].
-  const schacht = (i, groep) => {
-    let l = vak[0], r = vak[1], gl = null, gr = null;
-    groep.forEach(q => { if (q.rust) q.leden.forEach(j => {
-      if (plek[j][0] < plek[i][0]) { if (plek[j][0] + 2 * R + 5 > l) { l = plek[j][0] + 2 * R + 5; gl = q; } } else if (plek[j][0] - 2 * R - 5 < r) { r = plek[j][0] - 2 * R - 5; gr = q; }
-    }); });
-    return [l, r, gl, gr];
+  // Een deeltje kan op elke kant komen te liggen waarop het stabiel is, dus ook schuin of ondersteboven. Hoeken ten opzichte van de vorm hierboven.
+  const standen = g => g.leden.length === 2 ? [0, Math.PI] : g.leden.length === 3 ? [0, Math.PI * .75, Math.PI * 1.25] : [0, Math.PI, g.op * Math.PI / 4, g.op * Math.PI * 1.25];
+  const legKlaar = g => {                                              // kies de ligging die het dichtst bij de huidige stand komt
+    g.x = midden(g)[0]; g.van = tijd;
+    g.ligging = standen(g).sort((a, b) => Math.abs(kort(a - g.hoek)) - Math.abs(kort(b - g.hoek)))[0];
+    const p = vorm(g.leden.length, g.op).map(([x, y]) => [x * Math.cos(g.ligging) - y * Math.sin(g.ligging), x * Math.sin(g.ligging) + y * Math.cos(g.ligging)]);
+    g.half = R + Math.max(...p.map(q => Math.abs(q[0]))); g.hoog = Math.max(...p.map(q => q[1])) - Math.min(...p.map(q => q[1]));
+  };
+  const breedte = g => g.half;
+  // Elk zinkend deeltje krijgt een eigen plek op de bodem. Is er te weinig ruimte, dan schuiven de plekken een stukje op, zodat er nooit deeltjes op elkaar komen te liggen.
+  const verdeel = lijst => {
+    const rij = lijst.sort((a, b) => a.x - b.x);
+    for (let k = 0; k < 60; k++) {
+      rij.forEach((g, i) => { if (i) { const te = breedte(rij[i - 1]) + breedte(g) + 8 - (g.x - rij[i - 1].x); if (te > 0) { g.x += te / 2; rij[i - 1].x -= te / 2; } } });
+      rij.forEach(g => { g.x = Math.min(Math.max(g.x, vak[0] - R + breedte(g)), vak[1] + R - breedte(g)); });
+    }
+    // De stroken waar een opgelost ion klem zou raken: op en vlak naast de deeltjes, en smalle openingen ertussen.
+    const stroken = [];
+    [[vak[0] - R, vak[0] - R], ...rij.map(g => [g.x - breedte(g), g.x + breedte(g)]), [vak[1] + R, vak[1] + R]].forEach(([a, b]) => {
+      const v = stroken[stroken.length - 1]; if (v && a - v[1] < 88) v[1] = Math.max(v[1], b); else stroken.push([a, b]);
+    });
+    return stroken;
   };
   const stap = dt => {
     tijd += dt;
     const haast = Math.min(tijd / 2000, 1), groep = groepen.filter(g => g.leden.length);
-    groep.forEach(g => {
-      g.opzij = 0;
-      if (g.rust && !g.leden.some(i => plek[i][1] > bodem - R - 1.5 || groep.some(q => q !== g && q.rust && q.leden.some(j => afstand(plek[i], plek[j]) < 2 * R + 6)))) g.rust = false;       // de steun is weg: verder zinken
+    // Als alle ionen zijn gebonden (of na een tijdje) beginnen de deeltjes te zinken.
+    groep.forEach(g => { if (g.x === undefined && g.leden.length > 1 && compleet(g) && tijd > g.sinds + 2000 && (stand.klaar ? tijd > stand.klaar + 500 : tijd > 11000)) legKlaar(g); });
+    const vast = groep.filter(g => g.x !== undefined), stroken = vast.length ? verdeel(vast) : [], laagste = g => Math.max(...g.leden.map(i => plek[i][1])), TOP = bodem - 3 * R - 8 - Math.max(0, ...vast.map(g => g.hoog));      // boven TOP is een ion vrij van de bezonken deeltjes
+    // Een deeltje zakt pas het laatste stuk als het recht boven zijn plek hangt, daar geen opgelost ion meer zit en er vlakbij geen ander deeltje aan het landen is.
+    const los = groep.filter(g => g.leden.length === 1), stil = g => Math.abs(midden(g)[0] - g.x) < 4;
+    vast.sort((a, b) => laagste(b) - laagste(a)).forEach(g => {
+      if (g.rust) return;
+      const vrij = !los.some(q => { const [x, y] = plek[q.leden[0]]; return y > laagste(g) - 10 && Math.abs(x - g.x) < breedte(g) + (g.landt ? 0 : R + 6); }), h = q => breedte(q) + breedte(g) + 30;
+      if (g.landt) { g.landt = vrij; return; }                         // zit er toch nog een ion onder, dan wacht het deeltje weer even
+      g.landt = vrij && stil(g) && Math.abs(g.scheef || 0) < .05 && !vast.some(q => q !== g && Math.abs(q.x - g.x) < h(q) && (q.landt && !q.rust || q.rust && !stil(q)));
     });
     groep.forEach(g => {
-      const n = g.leden.length, c = midden(g), wens = [0, 0], opbodem = Math.max(...g.leden.map(i => plek[i][1])) > bodem - R - 1.5;
+      const n = g.leden.length, c = midden(g), wens = [0, 0], opbodem = laagste(g) > bodem - R - 1.5;
       g.koers += (Math.random() - .5) * .5 * Math.sqrt(dt / 20);
       if (g.leden.some(i => plek[i][0] < vak[0] + 3 || plek[i][0] > vak[1] - 3 || plek[i][1] < vlak + R + 5 || (n === 1 && plek[i][1] > bodem - R - 5))) g.koers = hoek(c, [(vak[0] + vak[1]) / 2, (vlak + bodem) / 2]) + (Math.random() - .5) * 2;
       let beste = null, ver = 1e9;
       open(g).forEach(i => plek.forEach((q, j) => { const d = afstand(plek[i], q); if (d < ver && past(i, j)) { ver = d; beste = [i, j]; } }));
-      const zinkt = n > 1 && compleet(g), oud = zinkt ? Math.min(Math.max(tijd - Math.max(g.sinds, stand.klaar ? stand.klaar - 2000 : 12000), 0) / 7000, 1) : 0, w = beste ? haast * (zinkt ? .5 * (1 - oud) : 1) : 0, tempo = TEMPO * (n > 1 ? .45 * (1 - .7 * oud) : 1 - .4 * w);
-      const x0 = Math.min(...g.leden.map(i => plek[i][0])), x1 = Math.max(...g.leden.map(i => plek[i][0])), liggend = zinkt ? groep.filter(q => q.rust && q !== g) : [];
-      if (zinkt && !g.rust && Math.abs(g.scheef || 0) < .05 && (opbodem || (oud === 1 && g.leden.some(i => liggend.some(q => q.leden.some(j => afstand(plek[i], plek[j]) < 2 * R + 5)))))) g.rust = opbodem || !g.vrij;
+      const zinkt = g.x !== undefined, oud = zinkt ? Math.min((tijd - g.van) / 3000, 1) : 0, w = beste ? haast * (n > 1 && compleet(g) ? .5 : 1) : 0, tempo = TEMPO * (n > 1 ? .45 * (1 - .8 * oud) : 1 - .4 * w);
+      if (g.landt && opbodem) g.rust = true;
       if (!g.rust) { wens[0] = tempo * Math.cos(g.koers); wens[1] = tempo * Math.sin(g.koers); }
       if (beste && !g.rust) { const h = hoek(plek[beste[0]], plek[beste[1]]) + (.4 + Math.min(Math.max(tijd - 5000, 0) / 5000, 1)) * Math.sin(tijd / 1100 + g.leden[0]);      // met een omweg, zodat ze om andere ionen heen komen
-        wens[0] += .045 * w * Math.cos(h); wens[1] += .045 * w * Math.sin(h); }
-      if (zinkt && !g.rust) {                                          // zinken, en opzij naar een vrije plek op de bodem
-        const bezet = liggend.map(q => { const x = q.leden.map(i => plek[i][0]); return [Math.min(...x) - 2 * R - 5 - (x1 - c[0]), Math.max(...x) + 2 * R + 5 + (c[0] - x0)]; });
-        const goed = [c[0], ...bezet.flat()].filter(x => x - (c[0] - x0) >= vak[0] && x + (x1 - c[0]) <= vak[1] && !bezet.some(([a, b]) => x > a + .01 && x < b - .01)).sort((a, b) => Math.abs(a - c[0]) - Math.abs(b - c[0]))[0];
-        g.vrij = goed !== undefined; wens[1] += .02 * oud;
-        if (g.vrij) wens[0] += Math.sign(goed - c[0]) * Math.min(Math.abs(goed - c[0]) / 300, .018) * oud;
+        wens[0] += .052 * w * Math.cos(h); wens[1] += .052 * w * Math.sin(h); }
+      if (zinkt && !g.rust) {                                          // zinken, en opzij tot boven de eigen plek op de bodem
+        const over = (g.landt ? bodem - R : bodem - R - 112) - laagste(g);
+        wens[0] += Math.sign(g.x - c[0]) * Math.min(Math.abs(g.x - c[0]) / 250, .024) * oud;
+        wens[1] = g.landt ? .028 : wens[1] + Math.min(Math.max(over / 400, -.02), .02) * oud;
       }
       g.leden.forEach(i => plek.forEach((q, j) => {                    // op tijd uitwijken
         if (van[j] === g || past(i, j)) return;
         const p = plek[i], d = afstand(p, q) || .01, zwaar = van[j].leden.length > 1, f = .05 * (2 * R + 22 - d) / 22 / n * (g.rust ? 0 : n > 1 && !zwaar ? .15 : beste && !zinkt ? 1 - .75 * haast : 1);
         if (f > 0) { wens[0] += (p[0] - q[0]) / d * f * (n > 1 && zwaar ? 1.6 : 1); wens[1] += (p[1] - q[1]) / d * f; }
       }));
-      if (n === 1 && !beste) groep.forEach(q => {                       // plaatsmaken voor een deeltje dat van boven komt
-        if (q.leden.length === 1 || q.rust) return;
-        const m = midden(q), dx = c[0] - m[0], breed = Math.max(...q.leden.map(i => Math.abs(plek[i][0] - m[0]))) + 2 * R + 6;
-        if (c[1] > m[1] && c[1] - m[1] < 90 && Math.abs(dx) < breed) wens[0] += (dx < 0 ? -.06 : .06);
-      });
-      // Zit een los ion klem bij de bodem, dan schuiven de bezonken deeltjes ernaast een stukje op en gaat het ion omhoog.
-      if (n === 1 && c[1] > bodem - 4 * R) {
-        const [l, r, gl, gr] = schacht(g.leden[0], groep);
-        if (r - l < 40) { wens[0] = (Math.min(Math.max(c[0], l), r) + (l + r) / 2 - 2 * c[0]) / 600; wens[1] = -.035; }
-        if (r - l < 6) { if (gl) gl.opzij -= .02; if (gr) gr.opzij += .02; }
+      // Een los ion blijft weg uit de stroken bij de bodem waar een deeltje ligt of gaat landen, en komt er zo nodig zelf weer uit.
+      if (n === 1 && c[1] > TOP - 30) {
+        const strook = stroken.find(([a, b]) => c[0] > a - R - 6 && c[0] < b + R + 6);
+        if (strook) {
+          const boven = vast.filter(q => !q.rust && midden(q)[1] < c[1] && Math.abs(midden(q)[0] - c[0]) < breedte(q) + R + 6).sort((p, q) => laagste(q) - laagste(p))[0];
+          if (!boven && c[1] < TOP) wens[1] = Math.min(wens[1], -.01);
+          else if (!boven) { wens[1] = -.045; wens[0] *= .4; }
+          else {                                                       // onder een deeltje door naar de dichtstbijzijnde open kant
+            const m = midden(boven)[0], b = breedte(boven) + R + 8, dicht = x => x < vak[0] || x > vak[1] || vast.some(q => q.rust && Math.abs(midden(q)[0] - x) < breedte(q) + R - 8), buiten = x => x < vak[0] || x > vak[1], links = dicht(m - b), rechts = dicht(m + b);
+            g.kant = buiten(m - b) ? 1 : buiten(m + b) ? -1 : links !== rechts ? (links ? 1 : -1) : g.kant || (c[0] < m ? -1 : 1);
+            const diep = laagste(boven) + 2 * R + 6;                     // liggen er aan beide kanten deeltjes, dan eerst omhoog en er dan overheen
+            if ((g.kant < 0 ? links : rechts) && c[1] > diep + 5) { wens[0] *= .3; wens[1] = -.045; } else { wens[0] = .05 * g.kant; wens[1] = (Math.min(diep, c[1]) - c[1]) / 300; }
+          }
+        } else g.kant = 0;
+        // Zit het toch klem tussen bezonken deeltjes, dan schuiven die een stukje op.
+        let l = vak[0], r = vak[1], gl = null, gr = null;
+        vast.forEach(q => { if (q.rust) q.leden.forEach(j => {
+          if (plek[j][0] < c[0]) { if (plek[j][0] + 2 * R + 5 > l) { l = plek[j][0] + 2 * R + 5; gl = q; } } else if (plek[j][0] - 2 * R - 5 < r) { r = plek[j][0] - 2 * R - 5; gr = q; }
+        }); });
+        if (c[1] > TOP && r - l < 40) { wens[0] = (Math.min(Math.max(c[0], l), r) + (l + r) / 2 - 2 * c[0]) / 600; wens[1] = -.035; if (r - l < 6) { if (gl) gl.x -= .03 * dt; if (gr) gr.x += .03 * dt; } }
       }
-      const rem = Math.min(1, .048 / (Math.hypot(...wens) || 1)), mee = Math.min(dt / 260, 1);
+      const rem = Math.min(1, (n === 1 && beste ? .056 : .048) / (Math.hypot(...wens) || 1)), mee = Math.min(dt / 260, 1);
       g.vaart = g.vaart.map((v, k) => v + (wens[k] * rem - v) * mee);
     });
     groep.forEach(g => {
       const n = g.leden.length;
-      if (g.rust) g.vaart = [g.vaart[0] + (g.opzij - g.vaart[0]) * Math.min(dt / 260, 1), .008];
+      if (g.rust) g.vaart = [g.vaart[0] + (Math.sign(g.x - midden(g)[0]) * Math.min(Math.abs(g.x - midden(g)[0]) / 300, .02) - g.vaart[0]) * Math.min(dt / 260, 1), .008];
       g.leden.forEach(i => { plek[i] = [plek[i][0] + g.vaart[0] * dt, plek[i][1] + g.vaart[1] * dt]; });
       if (n === 1) return;
-      // Het deeltje draait langzaam zo dat het plat op de bodem terechtkomt, en de ionen schuiven naar hun plaats in het deeltje.
-      const op = (h, m) => Math.abs(kort(h - g.hoek)) <= Math.abs(kort(m - g.hoek)) ? h : m, doel = n === 3 && isKern(g.leden[1]) ? 0 : op(0, Math.PI);
-      g.scheef = kort(doel - g.hoek); g.hoek += Math.min(Math.max(g.scheef, -.00035 * dt), .00035 * dt);
+      // Een zwevend deeltje draait langzaam rond. Bij het zinken draait het naar de ligging waarin het op de bodem terechtkomt. De ionen schuiven naar hun plaats in het deeltje.
+      if (g.x === undefined) { g.draai = Math.min(Math.max((g.draai || (Math.random() < .5 ? -1 : 1) * .0004) + (Math.random() - .5) * .00006, -.0006), .0006); g.hoek += g.draai * dt; }
+      else { g.scheef = kort(g.ligging - g.hoek); g.hoek += Math.min(Math.max(g.scheef, -.0006 * dt), .0006 * dt); }
       const m = midden(g), cos = Math.cos(g.hoek), sin = Math.sin(g.hoek);
       vorm(n, g.op).forEach(([x, y], k) => {
         const i = g.leden[k], dx = m[0] + x * cos - y * sin - plek[i][0], dy = m[1] + x * sin + y * cos - plek[i][1], d = Math.hypot(dx, dy), s = d ? Math.min(d, .03 * dt) / d : 0;
