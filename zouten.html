@@ -1331,7 +1331,7 @@ input.form{width:9.5em}
 .vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
 .vgl .op{font-weight:700;font-size:1.2rem}
 .beker{display:block;width:100%;max-width:600px;height:auto;margin:14px 0}
-.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .knipper circle{animation:knipper .7s ease-in-out 3}@keyframes knipper{50%{fill:#fff;stroke:#D9480F;stroke-width:6}}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
+.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .knipper circle{animation:knipper .7s ease-in-out 3}@keyframes knipper{50%{fill:#fff;stroke:#D9480F;stroke-width:6}}.beker .knipper text{animation:knippertekst .7s ease-in-out 3}@keyframes knippertekst{50%{fill:var(--inkt)}}.beker .vast circle{stroke-width:2.5}.beker .pos.vast circle{fill:#A84A08}.beker .neg.vast circle{fill:#0A6468}.beker .vast text{fill:#fff}.kleuren{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}.kleuren i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--inkt);background:var(--geel)}.kleuren i+i{background:#BFE3E5}.kleuren .vast i{border-width:2.5px;background:#A84A08}.kleuren .vast i+i{background:#0A6468}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
 .beker g{transition:transform 1.4s ease-in-out,opacity .7s}
 .beker .ion circle{stroke:var(--inkt);stroke-width:1.5}.beker .pos circle{fill:var(--geel)}.beker .neg circle{fill:#BFE3E5}
 .beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
@@ -2334,7 +2334,7 @@ function tekenBeker(el, bek, kies = 0) {
     <div class="keer">${bek.keuzes.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(x[0])}</button>`).join('')}</div>
     ${neer ? oplosTabel([k[1][0][0], k[2][0][0]], [k[1][1][0], k[2][1][0]]) : ''}
     <svg class="beker" viewBox="${neer ? `0 -18 ${B} ${H + 18}` : damp ? `105 -40 430 ${H + 38}` : `105 10 430 ${H - 12}`}" role="img" aria-label="${neer ? 'Twee bekerglazen met zoutoplossingen' : damp ? 'Bekerglas met een zoutoplossing' : 'Bekerglas met water en een zout'}">${tekening}${ionen.map((ion, i) =>
-      `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${begin[i][0]}px,${begin[i][1]}px)"><circle r="${R}"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}</svg>
+      `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${begin[i][0]}px,${begin[i][1]}px)"><circle r="${R}"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}</svg>${neer ? '<p class="kleuren"><span><i></i><i></i> lichte kleur: opgelost (aq)</span><span class="vast"><i></i><i></i> donkere kleur: vaste stof (s)</span></p>' : ''}
     <p class="bekzeg" aria-live="polite">${tekst(zinnen[0])}</p><div class="bekeq" hidden>${neer ? '' : vergelijking(k[1])}</div><button class="knop doe">${knopnaam}</button>`;
   const zet = plek => el.querySelectorAll('.ion').forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
   const zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); }, knop = $('.doe', el);
@@ -2395,7 +2395,8 @@ function tekenBeker(el, bek, kies = 0) {
   };
   const bollen = [...el.querySelectorAll('.ion')];
   bollen.forEach(g => g.addEventListener('animationend', () => g.classList.remove('knipper')));
-  const knipper = i => bollen[i].classList.add('knipper');
+  const wordtVast = i => bollen[i].classList.add('vast');               // vaste stof krijgt een donkere kleur
+  const knipper = i => { wordtVast(i); bollen[i].classList.add('knipper'); };
   const beweegNeer = () => {
     let vorige = performance.now();
     const stap = nu => {
@@ -2418,7 +2419,7 @@ function tekenBeker(el, bek, kies = 0) {
         if (per === 2) { vast[i] = [x + a, y - a]; vast[rand[2 * n]] = [x, y]; vast[rand[2 * n + 1]] = [x + breed * a, y]; } else { vast[i] = [x, y]; vast[rand[n]] = [x + a, y - a]; }
       });
       const vrij = strooi(ionen.filter((_, i) => !vast[i]).length, 95, 87, 450, kern.length ? 110 : 180);
-      begin = ionen.map((_, i) => vast[i] || vrij.pop()); zet(begin); klaarDan(); return;
+      begin = ionen.map((_, i) => vast[i] || vrij.pop()); zet(begin); vast.forEach((_, i) => wordtVast(i)); klaarDan(); return;
     }
     const start = performance.now(); let mix = 0, gemeld = false;
     schuif.stap = nu => {
