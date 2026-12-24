@@ -58,11 +58,11 @@ const INSTELLINGEN = {
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 7 en 8 weg om neerslagreacties te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 8 en 9 weg om neerslagreacties te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-h4-v3'.
-  versie: 'zouten-h4-v2'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-h4-v4'.
+  versie: 'zouten-h4-v3'
 };
 
 // De oplosbaarheidstabel: g = goed, m = matig, s = slecht, - = komt in deze opgaven niet voor.
@@ -88,60 +88,64 @@ const ONDERDELEN = [
   /* ------------------------------ 1 ------------------------------ */
   {
     nr: 1,
-    kort: 'Ionen',
-    titel: 'Namen en formules van ionen',
-    leerdoel: 'Je kent de namen en formules van veelvoorkomende ionen, met hun lading.',
+    kort: 'Enkelvoudige ionen',
+    titel: 'Enkelvoudige ionen',
+    leerdoel: 'Je kent de namen, formules en ladingen van veelvoorkomende enkelvoudige ionen, ook van metalen met een Romeins cijfer in de naam.',
     uitleg: [
-      'Een zout bestaat uit **ionen**. Een ion is een deeltje met een elektrische lading. Een **positief ion** heeft elektronen afgestaan, een **negatief ion** heeft elektronen opgenomen.',
+      'Een zout bestaat uit **ionen**. Een ion is een deeltje met een elektrische lading. Een ion van één atoom heet een **enkelvoudig ion**.',
+      'Een atoom heeft evenveel protonen (plus) als elektronen (min) en is daarom neutraal. Staat een atoom elektronen af, dan ontstaat een **positief ion**. Neemt een atoom elektronen op, dan ontstaat een **negatief ion**.',
       'De lading schrijf je rechtsboven, met het getal voor het teken: {Mg^2+}. Is de lading 1+ of 1–, dan laat je de 1 weg: {Na^+} en {Cl^-}.',
-      'Een **enkelvoudig ion** bestaat uit één atoom, zoals {Mg^2+}. Een **samengesteld ion** bestaat uit meer atomen die aan elkaar vastzitten, zoals {NO3^-}. De lading hoort dan bij het hele groepje.',
-      'Sommige metalen kunnen ionen met verschillende ladingen vormen. Dan staat de lading als **Romeins cijfer** in de naam: {Fe^2+} is het ijzer(II)-ion en {Fe^3+} is het ijzer(III)-ion.',
-      'Deze ionen gebruik je op deze pagina. Leer ze uit je hoofd, dan gaat de rest een stuk sneller.'
+      '**Metalen** vormen positieve ionen. De naam is de naam van het metaal met -ion erachter. **Niet-metalen** vormen meestal negatieve ionen. Hun naam eindigt op **-ide**: van chloor komt het chloride-ion.',
+      'Sommige metalen kunnen ionen met verschillende ladingen vormen. Van ijzer bestaan bijvoorbeeld {Fe^2+} en {Fe^3+}. De naam ijzer-ion is dan niet duidelijk genoeg.',
+      'Daarom zet je de lading als **Romeins cijfer** tussen haakjes in de naam. {Fe^2+} is het ijzer(II)-ion en {Fe^3+} is het ijzer(III)-ion.',
+      'Bij metalen met maar één soort ion, zoals natrium, magnesium en aluminium, gebruik je geen Romeins cijfer.'
     ],
     tabellen: [
       { kop: 'Positieve ionen', rijen: [
         ['naam', 'formule'],
-        ['natrium-ion', '{Na^+}'], ['kalium-ion', '{K^+}'], ['zilver-ion', '{Ag^+}'], ['ammonium-ion', '{NH4^+}'],
+        ['natrium-ion', '{Na^+}'], ['kalium-ion', '{K^+}'], ['zilver-ion', '{Ag^+}'],
         ['magnesium-ion', '{Mg^2+}'], ['calcium-ion', '{Ca^2+}'], ['barium-ion', '{Ba^2+}'], ['zink-ion', '{Zn^2+}'],
-        ['koper(II)-ion', '{Cu^2+}'], ['lood(II)-ion', '{Pb^2+}'], ['ijzer(II)-ion', '{Fe^2+}'], ['ijzer(III)-ion', '{Fe^3+}'], ['aluminium-ion', '{Al^3+}']
+        ['aluminium-ion', '{Al^3+}'],
+        ['koper(II)-ion', '{Cu^2+}'], ['lood(II)-ion', '{Pb^2+}'], ['ijzer(II)-ion', '{Fe^2+}'], ['ijzer(III)-ion', '{Fe^3+}']
       ] },
       { kop: 'Negatieve ionen', rijen: [
         ['naam', 'formule'],
         ['fluoride-ion', '{F^-}'], ['chloride-ion', '{Cl^-}'], ['bromide-ion', '{Br^-}'], ['jodide-ion', '{I^-}'],
-        ['hydroxide-ion', '{OH^-}'], ['nitraat-ion', '{NO3^-}'], ['nitriet-ion', '{NO2^-}'], ['waterstofcarbonaat-ion', '{HCO3^-}'],
-        ['oxide-ion', '{O^2-}'], ['sulfide-ion', '{S^2-}'], ['carbonaat-ion', '{CO3^2-}'], ['sulfaat-ion', '{SO4^2-}'], ['sulfiet-ion', '{SO3^2-}'], ['fosfaat-ion', '{PO4^3-}']
-      ] }
+        ['oxide-ion', '{O^2-}'], ['sulfide-ion', '{S^2-}']
+      ] },
+      { kop: 'Romeinse cijfers', rijen: [['cijfer', 'lading'], ['I', '1+'], ['II', '2+'], ['III', '3+'], ['IV', '4+']] }
     ],
     regel: ['**Een ion schrijf je altijd met zijn lading.** Zonder lading staat er iets anders: {Na} is een natriumatoom, {Na^+} is een natrium-ion.'],
     regelVoorbeeld: {
-      naam: 'sulfaat-ion',
-      groot: 'SO4^2-',
-      regels: [
-        'De **4 rechtsonder** is de index: er zitten 4 O-atomen in het ion. Bij S staat niets, dus er is 1 S-atoom.',
-        'De **2– rechtsboven** is de lading van het hele ion samen.'
-      ]
+      naam: 'magnesium-ion',
+      groot: 'Mg^2+',
+      regels: ['Een magnesiumatoom heeft 12 protonen en 12 elektronen.', 'Het staat 2 elektronen af en houdt er 10 over. Er zijn dan 2 plusladingen te veel, dus de lading is **2+**.']
     },
     verken: {
-      tekst: 'Klik op een ion. Wat vertelt elk stukje van de formule?',
+      tekst: 'Klik op een ion. Wat vertelt de formule?',
       keuzes: [
-        ['K^+', 'kalium-ion', 'Enkelvoudig ion met lading 1+. De 1 schrijf je niet op.'],
-        ['S^2-', 'sulfide-ion', 'Enkelvoudig ion met lading 2–. Bij één atoom eindigt de naam van een negatief ion op -ide.'],
-        ['NO2^-', 'nitriet-ion', 'Samengesteld ion: 1 N-atoom en 2 O-atomen, samen met lading 1–.'],
-        ['NO3^-', 'nitraat-ion', 'Samengesteld ion: 1 N-atoom en 3 O-atomen, samen met lading 1–. Een nitraat-ion heeft één O-atoom meer dan een nitriet-ion.'],
-        ['Cu^2+', 'koper(II)-ion', 'Enkelvoudig ion met lading 2+. Het Romeinse cijfer in de naam vertelt de lading.'],
-        ['NH4^+', 'ammonium-ion', 'Samengesteld ion: 1 N-atoom en 4 H-atomen, samen met lading 1+. Dit is het enige samengestelde positieve ion in de tabel.']
+        ['K^+', 'kalium-ion', 'Lading 1+: het kaliumatoom heeft 1 elektron afgestaan. De 1 schrijf je niet op.'],
+        ['Ca^2+', 'calcium-ion', 'Lading 2+: het calciumatoom heeft 2 elektronen afgestaan.'],
+        ['Al^3+', 'aluminium-ion', 'Lading 3+: het aluminiumatoom heeft 3 elektronen afgestaan.'],
+        ['F^-', 'fluoride-ion', 'Lading 1–: het fluoratoom heeft 1 elektron opgenomen.'],
+        ['S^2-', 'sulfide-ion', 'Lading 2–: het zwavelatoom heeft 2 elektronen opgenomen. De naam komt van sulfur, de Latijnse naam van zwavel.']
       ]
     },
     voorbeeld: [
       {
-        vraag: 'Geef de formule van het ijzer(III)-ion.',
-        groot: 'Fe^3+',
-        regels: ['Het symbool van ijzer is Fe.', 'De Romeinse III betekent: lading 3+. De formule is dus **{Fe^3+}**.']
+        vraag: 'Geef de formule van het barium-ion.',
+        groot: 'Ba^2+',
+        regels: ['Het symbool van barium is Ba.', 'Barium is een metaal en vormt een positief ion. De lading is 2+, dus de formule is **{Ba^2+}**.']
       },
       {
         vraag: 'Geef de naam van dit ion.',
-        groot: 'SO3^2-',
-        regels: ['Dit is een samengesteld ion met 1 S-atoom en 3 O-atomen.', 'Pas op: {SO4^2-} is het sulfaat-ion. Met één O-atoom minder heet het **sulfiet-ion**.']
+        groot: 'Br^-',
+        regels: ['Br is het symbool van broom.', 'Het is een negatief ion van één atoom, dus de naam eindigt op -ide: **bromide-ion**.']
+      },
+      {
+        vraag: 'Geef de formule van het ijzer(III)-ion.',
+        groot: 'Fe^3+',
+        regels: ['Het symbool van ijzer is Fe.', 'De Romeinse III betekent: lading 3+. De formule is dus **{Fe^3+}**.']
       }
     ],
     opgaven: [
@@ -154,44 +158,49 @@ const ONDERDELEN = [
       },
       {
         id: '1.2', type: 'formule', ion: true,
-        vraag: 'Geef de formule van het waterstofcarbonaat-ion.',
-        antwoord: 'HCO3^-',
-        hint: 'Het lijkt op het carbonaat-ion, maar er zit nog een andere atoomsoort in.',
-        uitwerking: '1 H-atoom, 1 C-atoom, 3 O-atomen en lading 1–: {HCO3^-}.',
-        fouten: [
-          ['CO3^2-', 'Dit is het carbonaat-ion. Waterstof vertelt dat er ook een H-atoom in zit.'],
-          ['HCO3^2-', 'De atomen kloppen. Door het H-atoom is de lading anders dan bij carbonaat.'],
-          ['HCO^3-', 'De 3 hoort hier een index te zijn, geen lading. Er zijn 3 O-atomen en de lading is 1–. Typ HCO3-.']
-        ]
+        vraag: 'Geef de formule van het kalium-ion.',
+        antwoord: 'K^+',
+        hint: 'Het symbool van kalium is één letter. De lading is 1+.',
+        uitwerking: 'Het symbool is K en de lading is 1+. De 1 schrijf je niet op: {K^+}.',
+        fouten: [['Ca^2+', 'Ca is calcium. Zoek het symbool van kalium op.'], ['Ka^+', 'Het symbool van kalium is één letter.']]
       },
       {
         id: '1.3', type: 'keuze',
-        vraag: 'Welk ion is een samengesteld ion?',
+        vraag: 'Welke formule hoort bij het oxide-ion?',
         opties: [
-          ['{Fe^3+}', 'De 3 is hier de lading. Er is maar één atoom.'],
-          ['{O^2-}', 'De 2 is hier de lading. Er is maar één atoom.'],
-          ['{OH^-}', 'Klopt. Dit ion bestaat uit een O-atoom en een H-atoom.'],
-          ['{Cl^-}', 'Cl is het symbool van één atoom: chloor.']
+          ['{OH^-}', 'Dit is het hydroxide-ion. Daar zit ook een H-atoom in.'],
+          ['{O2}', 'Hier staat geen lading. De 2 is een index: dit is een zuurstofmolecuul.'],
+          ['{O^-}', 'Het symbool klopt, maar de lading van een oxide-ion is 2–.'],
+          ['{O^2-}', 'Klopt. Eén O-atoom met lading 2–.']
         ],
-        antwoord: 'C',
-        hint: 'Elk symbool begint met een hoofdletter. Tel de atomen in het ion.',
-        uitwerking: '{OH^-} bestaat uit twee atomen, een O-atoom en een H-atoom. De andere ionen bestaan uit één atoom.'
+        antwoord: 'D',
+        hint: 'Let op het verschil tussen een index rechtsonder en een lading rechtsboven.',
+        uitwerking: 'Een oxide-ion is één O-atoom met lading 2–: {O^2-}.'
       },
       {
         id: '1.4', type: 'naam',
-        groot: 'NO3^-',
+        groot: 'I^-',
         vraag: 'Geef de naam van dit ion.',
-        antwoord: 'nitraat-ion', ook: [['nitraat', 'Volledig is het: nitraat-ion.']],
-        hint: 'Zoek het ion op in de tabel met negatieve ionen.',
-        uitwerking: '{NO3^-} is het nitraat-ion.',
-        fouten: [
-          ['nitriet-ion', 'Een nitriet-ion heeft maar 2 O-atomen: {NO2^-}.'],
-          ['nitriet', 'Een nitriet-ion heeft maar 2 O-atomen: {NO2^-}.'],
-          ['nitride-ion', 'De uitgang -ide hoort hier bij een ion van alleen een N-atoom. Dit ion bevat ook O-atomen.']
-        ]
+        antwoord: 'jodide-ion', ook: [['jodide', 'Volledig is het: jodide-ion.'], ['iodide-ion', 'In het Nederlands schrijf je meestal: jodide-ion.']],
+        hint: 'I is het symbool van jood. Hoe eindigt de naam van een negatief ion van één atoom?',
+        uitwerking: 'I is jood en de naam eindigt op -ide: jodide-ion.',
+        fouten: [['jood-ion', 'Het is een negatief ion van één atoom. De naam eindigt dan op -ide.'], ['jood', 'Dit is de naam van het atoom. Het ion heeft een andere naam.']]
       },
       {
-        id: '1.5', type: 'naam',
+        id: '1.5', type: 'keuze',
+        vraag: 'Een calciumatoom heeft 20 protonen en 20 elektronen. Hoeveel elektronen heeft een {Ca^2+}-ion?',
+        opties: [
+          ['22', 'Een positief ion heeft juist elektronen afgestaan.'],
+          ['20', 'Dan zou het deeltje neutraal zijn.'],
+          ['18', 'Klopt. Er zijn 2 elektronen afgestaan. Met 20 plus en 18 min is de lading 2+.'],
+          ['2', 'De 2 is het aantal afgestane elektronen, niet het aantal dat overblijft.']
+        ],
+        antwoord: 'C',
+        hint: 'Bij een positief ion zijn er elektronen afgestaan.',
+        uitwerking: 'Het atoom heeft 2 elektronen afgestaan: 20 – 2 = 18.'
+      },
+      {
+        id: '1.6', type: 'naam',
         groot: 'Fe^2+',
         vraag: 'Geef de naam van dit ion.',
         antwoord: 'ijzer(II)-ion', ook: [['ijzer(II)', 'Volledig is het: ijzer(II)-ion.'], ['ijzerII-ion', 'Zet het Romeinse cijfer tussen haakjes: ijzer(II)-ion.']],
@@ -206,17 +215,34 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '1.6', type: 'keuze',
-        vraag: 'Welke formule hoort bij het oxide-ion?',
+        id: '1.7', type: 'formule', ion: true,
+        vraag: 'Geef de formule van het koper(II)-ion.',
+        antwoord: 'Cu^2+',
+        hint: 'Wat betekent de Romeinse II?',
+        uitwerking: 'Het symbool is Cu en de II betekent lading 2+: {Cu^2+}.',
+        fouten: [['Co^2+', 'Co is kobalt. Zoek het symbool van koper op.'], ['Cu^+', 'Dit is het koper(I)-ion.'], ['Cu2^+', 'De II is de lading, niet het aantal atomen.']]
+      },
+      {
+        id: '1.8', type: 'naam',
+        groot: 'Pb^2+',
+        vraag: 'Geef de naam van dit ion.',
+        antwoord: 'lood(II)-ion', ook: [['lood(II)', 'Volledig is het: lood(II)-ion.'], ['loodII-ion', 'Zet het Romeinse cijfer tussen haakjes: lood(II)-ion.']],
+        hint: 'Pb is het symbool van lood. Vergeet de lading niet in de naam.',
+        uitwerking: 'Pb is lood en de lading is 2+: lood(II)-ion.',
+        fouten: [['lood-ion', 'Er zijn twee soorten lood-ionen. Zet de lading als Romeins cijfer in de naam.'], ['lood(IV)-ion', 'Kijk nog eens naar de lading. Die is 2+.'], ['lood(2)-ion', 'Gebruik een Romeins cijfer in plaats van een gewone 2.']]
+      },
+      {
+        id: '1.9', type: 'keuze',
+        vraag: 'Welke naam is goed geschreven?',
         opties: [
-          ['{OH^-}', 'Dit is het hydroxide-ion. Daar zit ook een H-atoom in.'],
-          ['{O2}', 'Hier staat geen lading. De 2 is een index: dit is een zuurstofmolecuul.'],
-          ['{O^-}', 'Het symbool klopt, maar de lading van een oxide-ion is 2–.'],
-          ['{O^2-}', 'Klopt. Eén O-atoom met lading 2–.']
+          ['natrium(I)-ion', 'Natrium heeft maar één soort ion. Dan gebruik je geen Romeins cijfer.'],
+          ['aluminium-ion', 'Klopt. Aluminium vormt alleen {Al^3+}, dus een Romeins cijfer is niet nodig.'],
+          ['ijzer(3+)-ion', 'Schrijf de lading als Romeins cijfer, zonder plusteken: ijzer(III)-ion.'],
+          ['koper-ion', 'Er zijn twee soorten koper-ionen. De lading moet dus in de naam.']
         ],
-        antwoord: 'D',
-        hint: 'Let op het verschil tussen een index rechtsonder en een lading rechtsboven.',
-        uitwerking: 'Een oxide-ion is één O-atoom met lading 2–: {O^2-}.'
+        antwoord: 'B',
+        hint: 'Bij welke metalen heb je wel een Romeins cijfer nodig, en bij welke niet?',
+        uitwerking: 'Aluminium vormt maar één soort ion. De naam is dus gewoon aluminium-ion.'
       }
     ]
   },
@@ -224,6 +250,123 @@ const ONDERDELEN = [
   /* ------------------------------ 2 ------------------------------ */
   {
     nr: 2,
+    kort: 'Samengestelde ionen',
+    titel: 'Samengestelde ionen',
+    leerdoel: 'Je kent de namen, formules en ladingen van veelvoorkomende samengestelde ionen.',
+    uitleg: [
+      'Een **samengesteld ion** bestaat uit meer atomen die aan elkaar vastzitten, zoals {NO3^-}. Het groepje blijft altijd bij elkaar en heeft samen één lading.',
+      'In de formule staan twee soorten cijfers. Rechtsonder staat de **index**: hoeveel atomen er van die soort zijn. Rechtsboven staat de **lading** van het hele ion.',
+      'Veel namen eindigen op **-aat** of **-iet**. In beide gevallen zitten er O-atomen in. Het ion op -iet heeft één O-atoom minder dan het ion op -aat: nitraat is {NO3^-} en nitriet is {NO2^-}.',
+      'Verwar dat niet met **-ide**. Bij nitride en sulfide zitten er geen O-atomen in het ion.'
+    ],
+    tabellen: [
+      { kop: 'Lading 1+ of 1–', rijen: [
+        ['naam', 'formule'],
+        ['ammonium-ion', '{NH4^+}'], ['hydroxide-ion', '{OH^-}'], ['nitraat-ion', '{NO3^-}'], ['nitriet-ion', '{NO2^-}'], ['waterstofcarbonaat-ion', '{HCO3^-}']
+      ] },
+      { kop: 'Lading 2– of 3–', rijen: [
+        ['naam', 'formule'],
+        ['carbonaat-ion', '{CO3^2-}'], ['sulfaat-ion', '{SO4^2-}'], ['sulfiet-ion', '{SO3^2-}'], ['fosfaat-ion', '{PO4^3-}']
+      ] }
+    ],
+    regel: ['**Rechtsonder staat het aantal atomen, rechtsboven de lading van het hele ion.**'],
+    regelVoorbeeld: {
+      naam: 'sulfaat-ion',
+      groot: 'SO4^2-',
+      regels: [
+        'De **4 rechtsonder** is de index: er zitten 4 O-atomen in het ion. Bij S staat niets, dus er is 1 S-atoom.',
+        'De **2– rechtsboven** is de lading van het hele ion samen.'
+      ]
+    },
+    verken: {
+      tekst: 'Klik op een ion. Wat vertelt elk stukje van de formule?',
+      keuzes: [
+        ['NH4^+', 'ammonium-ion', '1 N-atoom en 4 H-atomen, samen met lading 1+. Dit is het enige positieve ion in de tabellen hierboven.'],
+        ['OH^-', 'hydroxide-ion', '1 O-atoom en 1 H-atoom, samen met lading 1–. De naam eindigt op -ide, maar het is toch een samengesteld ion.'],
+        ['CO3^2-', 'carbonaat-ion', '1 C-atoom en 3 O-atomen, samen met lading 2–.'],
+        ['HCO3^-', 'waterstofcarbonaat-ion', 'Een carbonaat-ion met een H-atoom erbij. De lading is daardoor 1– in plaats van 2–.'],
+        ['PO4^3-', 'fosfaat-ion', '1 P-atoom en 4 O-atomen, samen met lading 3–.']
+      ]
+    },
+    voorbeeld: {
+      vraag: 'Geef de naam van dit ion.',
+      groot: 'SO3^2-',
+      regels: ['Dit is een samengesteld ion met 1 S-atoom en 3 O-atomen.', 'Pas op: {SO4^2-} is het sulfaat-ion. Met één O-atoom minder heet het **sulfiet-ion**.']
+    },
+    opgaven: [
+      {
+        id: '2.1', type: 'keuze',
+        vraag: 'Welk ion is een samengesteld ion?',
+        opties: [
+          ['{Fe^3+}', 'De 3 is hier de lading. Er is maar één atoom.'],
+          ['{O^2-}', 'De 2 is hier de lading. Er is maar één atoom.'],
+          ['{OH^-}', 'Klopt. Dit ion bestaat uit een O-atoom en een H-atoom.'],
+          ['{Cl^-}', 'Cl is het symbool van één atoom: chloor.']
+        ],
+        antwoord: 'C',
+        hint: 'Elk symbool begint met een hoofdletter. Tel de atomen in het ion.',
+        uitwerking: '{OH^-} bestaat uit twee atomen, een O-atoom en een H-atoom. De andere ionen bestaan uit één atoom.'
+      },
+      {
+        id: '2.2', type: 'naam',
+        groot: 'NO3^-',
+        vraag: 'Geef de naam van dit ion.',
+        antwoord: 'nitraat-ion', ook: [['nitraat', 'Volledig is het: nitraat-ion.']],
+        hint: 'Zoek het ion op in de tabel met negatieve ionen.',
+        uitwerking: '{NO3^-} is het nitraat-ion.',
+        fouten: [
+          ['nitriet-ion', 'Een nitriet-ion heeft maar 2 O-atomen: {NO2^-}.'],
+          ['nitriet', 'Een nitriet-ion heeft maar 2 O-atomen: {NO2^-}.'],
+          ['nitride-ion', 'De uitgang -ide hoort hier bij een ion van alleen een N-atoom. Dit ion bevat ook O-atomen.']
+        ]
+      },
+      {
+        id: '2.3', type: 'formule', ion: true,
+        vraag: 'Geef de formule van het waterstofcarbonaat-ion.',
+        antwoord: 'HCO3^-',
+        hint: 'Het lijkt op het carbonaat-ion, maar er zit nog een andere atoomsoort in.',
+        uitwerking: '1 H-atoom, 1 C-atoom, 3 O-atomen en lading 1–: {HCO3^-}.',
+        fouten: [
+          ['CO3^2-', 'Dit is het carbonaat-ion. Waterstof vertelt dat er ook een H-atoom in zit.'],
+          ['HCO3^2-', 'De atomen kloppen. Door het H-atoom is de lading anders dan bij carbonaat.'],
+          ['HCO^3-', 'De 3 hoort hier een index te zijn, geen lading. Er zijn 3 O-atomen en de lading is 1–. Typ HCO3-.']
+        ]
+      },
+      {
+        id: '2.4', type: 'formule', ion: true,
+        vraag: 'Geef de formule van het ammonium-ion.',
+        antwoord: 'NH4^+',
+        hint: 'Het is een positief ion met één N-atoom.',
+        uitwerking: '1 N-atoom, 4 H-atomen en lading 1+: {NH4^+}.',
+        fouten: [['NH3', 'Dit is ammoniak, een molecuul zonder lading. Een ammonium-ion heeft één H-atoom meer en een lading.'], ['NH4^-', 'De atomen kloppen. Het ammonium-ion is juist een positief ion.'], ['Am^+', 'Een ammonium-ion bestaat uit N-atomen en H-atomen.']]
+      },
+      {
+        id: '2.5', type: 'keuze',
+        vraag: 'Welke formule hoort bij het nitriet-ion?',
+        opties: [
+          ['{NO3^-}', 'Dit is het nitraat-ion. Een nitriet-ion heeft één O-atoom minder.'],
+          ['{N^3-}', 'Dit is het nitride-ion. In een ion op -iet zitten O-atomen.'],
+          ['{NO2}', 'De atomen kloppen, maar de lading ontbreekt.'],
+          ['{NO2^-}', 'Klopt. Eén O-atoom minder dan nitraat, met lading 1–.']
+        ],
+        antwoord: 'D',
+        hint: 'Vergelijk met nitraat. Wat verandert er als -aat -iet wordt?',
+        uitwerking: 'Nitraat is {NO3^-}. Met één O-atoom minder krijg je nitriet: {NO2^-}.'
+      },
+      {
+        id: '2.6', type: 'formule', ion: true,
+        vraag: 'Geef de formule van het sulfaat-ion.',
+        antwoord: 'SO4^2-',
+        hint: 'Er zitten 4 O-atomen in.',
+        uitwerking: '1 S-atoom, 4 O-atomen en lading 2–: {SO4^2-}.',
+        fouten: [['SO3^2-', 'Dit is het sulfiet-ion. Een sulfaat-ion heeft één O-atoom meer.'], ['S^2-', 'Dit is het sulfide-ion. Een sulfaat-ion bevat ook O-atomen.']]
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
     kort: 'Formules van zouten',
     titel: 'Formules van zouten',
     leerdoel: 'Je kunt de verhoudingsformule van een zout opstellen en een zout een systematische naam geven.',
@@ -280,21 +423,21 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '2.1', type: 'formule',
+        id: '3.1', type: 'formule',
         vraag: 'Geef de verhoudingsformule van kaliumbromide.',
         antwoord: 'KBr', ionen: ['K^+', 'Br^-'],
         hint: 'Schrijf eerst de twee ionen op, met hun lading.',
         uitwerking: '{K^+} en {Br^-} heffen elkaar één op één op: {KBr}.'
       },
       {
-        id: '2.2', type: 'formule',
+        id: '3.2', type: 'formule',
         vraag: 'Geef de verhoudingsformule van bariumjodide.',
         antwoord: 'BaI2', ionen: ['Ba^2+', 'I^-'],
         hint: 'Een barium-ion heeft lading 2+. Hoeveel jodide-ionen heb je nodig om op nul uit te komen?',
         uitwerking: '{Ba^2+} heeft 2 {I^-}-ionen nodig: {BaI2}.'
       },
       {
-        id: '2.3', type: 'formule',
+        id: '3.3', type: 'formule',
         vraag: 'Geef de verhoudingsformule van natriumsulfide.',
         antwoord: 'Na2S', ionen: ['Na^+', 'S^2-'],
         hint: 'Let op de uitgang: -ide is iets anders dan -aat.',
@@ -302,7 +445,7 @@ const ONDERDELEN = [
         fouten: [['Na2SO4', 'Dit is natriumsulfaat. Een sulfide-ion bevat geen O-atomen.'], ['Na2SO3', 'Dit is natriumsulfiet. Een sulfide-ion bevat geen O-atomen.']]
       },
       {
-        id: '2.4', type: 'formule',
+        id: '3.4', type: 'formule',
         vraag: 'Bariumnitraat geeft vuurwerk een groene kleur. Geef de verhoudingsformule.',
         antwoord: 'Ba(NO3)2', ionen: ['Ba^2+', 'NO3^-'],
         hint: 'Je hebt meer dan één nitraat-ion nodig. Wat betekent dat voor de formule?',
@@ -310,7 +453,7 @@ const ONDERDELEN = [
         fouten: [['Ba(NO2)2', 'Dit is bariumnitriet. Een nitraat-ion heeft 3 O-atomen.'], ['Ba3N2', 'Dit is bariumnitride. Een nitraat-ion bevat ook O-atomen.']]
       },
       {
-        id: '2.5', type: 'formule',
+        id: '3.5', type: 'formule',
         vraag: 'Geef de verhoudingsformule van magnesiumfosfaat.',
         antwoord: 'Mg3(PO4)2', ionen: ['Mg^2+', 'PO4^3-'],
         hint: 'Welk getal zit in de tafel van 2 én in de tafel van 3?',
@@ -318,7 +461,7 @@ const ONDERDELEN = [
         fouten: [['Mg3P2', 'Dit is magnesiumfosfide. Een fosfaat-ion bevat ook O-atomen.'], ['Mg2(PO4)3', 'De aantallen zijn omgedraaid. Reken de lading na: 2 × 2+ en 3 × 3–.']]
       },
       {
-        id: '2.6', type: 'formule',
+        id: '3.6', type: 'formule',
         vraag: 'Geef de verhoudingsformule van ijzer(III)sulfaat.',
         antwoord: 'Fe2(SO4)3', ionen: ['Fe^3+', 'SO4^2-'],
         hint: 'De Romeinse III is de lading van het ijzer-ion, niet het aantal.',
@@ -326,7 +469,7 @@ const ONDERDELEN = [
         fouten: [['FeSO4', 'Dit is ijzer(II)sulfaat. Het ijzer-ion heeft hier lading 3+.'], ['Fe3SO4', 'De III in de naam is de lading, niet het aantal ijzer-ionen.'], ['Fe2S3', 'Dit is ijzer(III)sulfide. Een sulfaat-ion bevat ook O-atomen.'], ['Fe2(SO3)3', 'Dit is ijzer(III)sulfiet. Een sulfaat-ion heeft 4 O-atomen.']]
       },
       {
-        id: '2.7', type: 'naam',
+        id: '3.7', type: 'naam',
         groot: 'BaCO3',
         vraag: 'Geef de systematische naam van dit zout.',
         antwoord: 'bariumcarbonaat',
@@ -340,7 +483,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '2.8', type: 'naam',
+        id: '3.8', type: 'naam',
         groot: 'FeBr3',
         vraag: 'Geef de systematische naam van dit zout.',
         antwoord: 'ijzer(III)bromide',
@@ -355,7 +498,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '2.9', type: 'keuze',
+        id: '3.9', type: 'keuze',
         vraag: 'Welke verhoudingsformule is goed geschreven?',
         opties: [
           ['{ZnOH2}', 'De 2 hoort nu alleen bij de H. Zet haakjes om het hele hydroxide-ion.'],
@@ -370,9 +513,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 3 ------------------------------ */
+  /* ------------------------------ 4 ------------------------------ */
   {
-    nr: 3,
+    nr: 4,
     kort: 'Dubbelzouten',
     titel: 'Formules van dubbelzouten',
     leerdoel: 'Je kunt een onbekende index of lading in de formule van een dubbelzout afleiden.',
@@ -426,7 +569,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '3.1', type: 'keuze',
+        id: '4.1', type: 'keuze',
         vraag: 'Welke formule is van een dubbelzout?',
         opties: [
           ['{(NH4)2SO4}', 'Er staan vier atoomsoorten in, maar het zijn maar twee soorten ionen: {NH4^+} en {SO4^2-}.'],
@@ -439,7 +582,7 @@ const ONDERDELEN = [
         uitwerking: '{Na3AlF6} bevat {Na^+}, {Al^3+} en {F^-}. Dat zijn meer dan twee soorten ionen.'
       },
       {
-        id: '3.2', type: 'getal',
+        id: '4.2', type: 'getal',
         vraag: 'Het groene laagje op oude koperen daken bestaat voor een deel uit malachiet, {Cu2CO3(OH)_n}. Het bevat koper(II)-ionen. Bepaal de waarde van n.',
         antwoord: 2, eenheid: '',
         hint: 'Bereken eerst de totale pluslading. Hoeveel minlading levert het carbonaat-ion?',
@@ -447,7 +590,7 @@ const ONDERDELEN = [
         fouten: [[4, 'Je hebt het carbonaat-ion niet meegeteld. Dat levert al 2–.'], [1, 'Een hydroxide-ion heeft lading 1–. Hoeveel heb je er nodig voor 2–?'], [3, 'Kijk nog eens naar de lading van het carbonaat-ion. De 3 daarin is een index.']]
       },
       {
-        id: '3.3', type: 'getal',
+        id: '4.3', type: 'getal',
         vraag: 'Tandglazuur wordt sterker door fluoride. Er ontstaat dan fluorapatiet, {Ca5(PO4)_nF}. Bepaal de waarde van n.',
         antwoord: 3, eenheid: '',
         hint: 'De 5 calcium-ionen geven samen 10+. Trek daar de lading van het fluoride-ion van af.',
@@ -455,7 +598,7 @@ const ONDERDELEN = [
         fouten: [[9, 'Je hebt nog 9– nodig, maar één fosfaat-ion levert al 3–.'], [4, 'De 4 in {PO4^3-} is het aantal O-atomen. Kijk naar de lading.'], [2, 'Reken na: 2 fosfaat-ionen en 1 fluoride-ion geven samen 7–.']]
       },
       {
-        id: '3.4', type: 'stappen',
+        id: '4.4', type: 'stappen',
         vraag: 'Langbeiniet wordt gebruikt als kunstmest. De formule is {K2Mg2(SO4)_n}.',
         hint: 'Schrijf bij elk ion de lading op en vermenigvuldig die met het aantal.',
         stappen: [
@@ -474,7 +617,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '3.5', type: 'formule', ion: true,
+        id: '4.5', type: 'formule', ion: true,
         vraag: 'Het paarse dubbelzout {NH4Fe(SO4)2} wordt in laboratoria gebruikt. Geef de formule van het ijzer-ion in dit zout, met de lading.',
         antwoord: 'Fe^3+',
         hint: 'Bereken eerst de totale lading van de sulfaat-ionen. Trek daar de lading van het ammonium-ion van af.',
@@ -482,14 +625,14 @@ const ONDERDELEN = [
         fouten: [['Fe^2+', 'Reken na: 2 sulfaat-ionen geven samen 4– en het ammonium-ion geeft 1+. Wat mist er nog?'], ['Fe^4+', 'Vergeet de lading van het ammonium-ion niet.']]
       },
       {
-        id: '3.6', type: 'formule',
+        id: '4.6', type: 'formule',
         vraag: 'Een dubbelzout bestaat uit kalium-ionen, magnesium-ionen en chloride-ionen. Er zijn evenveel kalium-ionen als magnesium-ionen. Geef de verhoudingsformule.',
         antwoord: 'KMgCl3', ionen: ['K^+', 'Mg^2+', 'Cl^-'],
         hint: 'Begin met 1 kalium-ion en 1 magnesium-ion. Hoeveel pluslading is dat samen?',
         uitwerking: '1+ en 2+ is samen 3+. Daarvoor zijn 3 chloride-ionen nodig: {KMgCl3}.'
       },
       {
-        id: '3.7', type: 'formule',
+        id: '4.7', type: 'formule',
         vraag: 'Het mineraal spinel bestaat uit magnesium-ionen, aluminium-ionen en oxide-ionen. Er zijn twee keer zoveel aluminium-ionen als magnesium-ionen. Geef de verhoudingsformule.',
         antwoord: 'MgAl2O4', ionen: ['Mg^2+', 'Al^3+', 'O^2-'],
         hint: 'Begin met 1 magnesium-ion en 2 aluminium-ionen en tel de plusladingen op.',
@@ -498,9 +641,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 4 ------------------------------ */
+  /* ------------------------------ 5 ------------------------------ */
   {
-    nr: 4,
+    nr: 5,
     kort: 'Zouthydraten',
     titel: 'Zouthydraten en kristalwater',
     leerdoel: 'Je kunt uitleggen wat een zouthydraat is, de verhoudingsformule ervan opstellen en een vergelijking geven voor het opnemen en afstaan van kristalwater.',
@@ -547,7 +690,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '4.1', type: 'keuze',
+        id: '5.1', type: 'keuze',
         vraag: 'Welke formule is van een zouthydraat?',
         opties: [
           ['{Ca(OH)2}', 'Hier zitten hydroxide-ionen in, geen watermoleculen. Dit is calciumhydroxide.'],
@@ -560,21 +703,21 @@ const ONDERDELEN = [
         uitwerking: 'In een zouthydraat staat het kristalwater achter een punt: {NiSO4·6H2O}.'
       },
       {
-        id: '4.2', type: 'formule',
+        id: '5.2', type: 'formule',
         vraag: 'Magnesiumchloride neemt per mol 6 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.',
         antwoord: 'MgCl2·6H2O', ionen: ['Mg^2+', 'Cl^-'], kristalwater: true,
         hint: 'Stel eerst de formule van magnesiumchloride op.',
         uitwerking: 'Magnesiumchloride is {MgCl2}. Met 6 watermoleculen: {MgCl2·6H2O}.'
       },
       {
-        id: '4.3', type: 'formule',
+        id: '5.3', type: 'formule',
         vraag: 'Aluminiumnitraat komt meestal voor met 9 mol kristalwater per mol zout. Geef de verhoudingsformule van dit zouthydraat.',
         antwoord: 'Al(NO3)3·9H2O', ionen: ['Al^3+', 'NO3^-'], kristalwater: true,
         hint: 'Let op de haakjes in de formule van aluminiumnitraat.',
         uitwerking: 'Aluminiumnitraat is {Al(NO3)3}. Met 9 watermoleculen: {Al(NO3)3·9H2O}.'
       },
       {
-        id: '4.4', type: 'keuze',
+        id: '5.4', type: 'keuze',
         vraag: 'Wat is het verschil tussen een zouthydraat en een zoutoplossing?',
         opties: [
           ['In een zouthydraat zijn de ionen los van elkaar, in een oplossing niet.', 'Het is andersom. In een oplossing zijn de ionen los van elkaar.'],
@@ -587,7 +730,7 @@ const ONDERDELEN = [
         uitwerking: 'Een zouthydraat is een vaste stof (s). In een oplossing zijn de ionen gehydrateerd en vrij: (aq).'
       },
       {
-        id: '4.5', type: 'getal',
+        id: '5.5', type: 'getal',
         vraag: 'Hoeveel mol water zit er in 0,50 mol {FeCl3·6H2O}?',
         antwoord: 3.0, eenheid: 'mol', signif: 2,
         hint: 'Hoeveel mol water zit er in 1 mol van dit zouthydraat?',
@@ -595,7 +738,7 @@ const ONDERDELEN = [
         fouten: [[6, 'Dit is de hoeveelheid water in 1 mol. Je hebt 0,50 mol.'], [12, 'Je hebt gedeeld. Je moet met 0,50 vermenigvuldigen.']]
       },
       {
-        id: '4.6', type: 'keuze',
+        id: '5.6', type: 'keuze',
         vraag: 'Je wilt weten of een kleurloze vloeistof water bevat. Je doet er wit koper(II)sulfaat bij. Wat zie je als er water in zit?',
         opties: [
           ['Het koper(II)sulfaat wordt blauw.', 'Klopt. Het witte zout neemt water op en wordt blauw.'],
@@ -608,14 +751,14 @@ const ONDERDELEN = [
         uitwerking: 'Wit koper(II)sulfaat is een reagens op water. Met water wordt het blauw.'
       },
       {
-        id: '4.7', type: 'vergelijking', vakken: [2, 1], water: true, kristalwater: true, ionen: ['Cu^2+', 'SO4^2-'],
+        id: '5.7', type: 'vergelijking', vakken: [2, 1], water: true, kristalwater: true, ionen: ['Cu^2+', 'SO4^2-'],
         vraag: 'Wit koper(II)sulfaat neemt per mol 5 mol water op en wordt blauw. Geef de vergelijking.',
         antwoord: 'CuSO4 (s) + 5 H2O (l) -> CuSO4·5H2O (s)',
         hint: 'Voor de pijl staan het watervrije zout en vloeibaar water.',
         uitwerking: '{CuSO4} (s) + 5 {H2O} (l) → {CuSO4·5H2O} (s)'
       },
       {
-        id: '4.8', type: 'vergelijking', vakken: [1, 2], water: true, kristalwater: true, ionen: ['Ba^2+', 'Cl^-'],
+        id: '5.8', type: 'vergelijking', vakken: [1, 2], water: true, kristalwater: true, ionen: ['Ba^2+', 'Cl^-'],
         vraag: 'Je verwarmt {BaCl2·2H2O} tot al het kristalwater als waterdamp is verdwenen. Geef de vergelijking.',
         antwoord: 'BaCl2·2H2O (s) -> BaCl2 (s) + 2 H2O (g)',
         hint: 'Welke twee stoffen houd je over als het kristalwater vrijkomt?',
@@ -624,9 +767,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 5 ------------------------------ */
+  /* ------------------------------ 6 ------------------------------ */
   {
-    nr: 5,
+    nr: 6,
     kort: 'Oplosvergelijkingen',
     titel: 'Oplosvergelijkingen van zouten',
     leerdoel: 'Je kunt het oplossen van een zout in water weergeven met een kloppende vergelijking, met toestandsaanduidingen.',
@@ -681,14 +824,14 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '5.1', type: 'vergelijking', vakken: [1, 2],
+        id: '6.1', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Geef de oplosvergelijking van kaliumjodide, {KI}.',
         antwoord: 'KI (s) -> K^+ (aq) + I^- (aq)',
         hint: 'Voor de pijl staat het vaste zout, na de pijl staan de twee losse ionen.',
         uitwerking: '{KI} (s) → {K^+} (aq) + {I^-} (aq)'
       },
       {
-        id: '5.2', type: 'vergelijking', vakken: [1, 2],
+        id: '6.2', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Bij gladheid wordt soms calciumchloride gestrooid, {CaCl2}. Geef de oplosvergelijking.',
         antwoord: 'CaCl2 (s) -> Ca^2+ (aq) + 2 Cl^- (aq)',
         hint: 'De index 2 wordt een coëfficiënt.',
@@ -696,7 +839,7 @@ const ONDERDELEN = [
         fouten: [['Cl2', 'De chloride-ionen zitten niet aan elkaar vast. Schrijf {Cl^-} en zet het aantal ervoor.']]
       },
       {
-        id: '5.3', type: 'keuze',
+        id: '6.3', type: 'keuze',
         vraag: 'Welke oplosvergelijking van natriumcarbonaat is goed?',
         opties: [
           ['{Na2CO3} (s) → {2 Na^+} (aq) + {C^4+} (aq) + {3 O^2-} (aq)', 'Een samengesteld ion blijft heel. Het carbonaat-ion valt niet uit elkaar.'],
@@ -709,21 +852,21 @@ const ONDERDELEN = [
         uitwerking: 'C is goed: het vaste zout voor de pijl, en 2 natrium-ionen en 1 carbonaat-ion na de pijl.'
       },
       {
-        id: '5.4', type: 'vergelijking', vakken: [1, 2],
+        id: '6.4', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Ammoniumsulfaat is een kunstmest die goed oplost in water. Geef de oplosvergelijking.',
         antwoord: '(NH4)2SO4 (s) -> 2 NH4^+ (aq) + SO4^2- (aq)',
         hint: 'Stel eerst de verhoudingsformule van ammoniumsulfaat op.',
         uitwerking: '{(NH4)2SO4} (s) → 2 {NH4^+} (aq) + {SO4^2-} (aq)'
       },
       {
-        id: '5.5', type: 'vergelijking', vakken: [1, 2],
+        id: '6.5', type: 'vergelijking', vakken: [1, 2],
         vraag: 'Geef de oplosvergelijking van ijzer(III)nitraat.',
         antwoord: 'Fe(NO3)3 (s) -> Fe^3+ (aq) + 3 NO3^- (aq)',
         hint: 'Stel eerst de formule op. Hoeveel nitraat-ionen horen er bij één ijzer(III)-ion?',
         uitwerking: '{Fe(NO3)3} (s) → {Fe^3+} (aq) + 3 {NO3^-} (aq)'
       },
       {
-        id: '5.6', type: 'keuze',
+        id: '6.6', type: 'keuze',
         vraag: 'Je hebt een oplossing van magnesiumjodide in water. Hoe noteer je welke deeltjes er zijn opgelost?',
         opties: [
           ['{MgI2} (aq)', 'De ionen zijn in de oplossing los van elkaar. Schrijf ze dus apart op.'],
@@ -738,9 +881,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 6 ------------------------------ */
+  /* ------------------------------ 7 ------------------------------ */
   {
-    nr: 6,
+    nr: 7,
     kort: 'Indampen',
     titel: 'Indampvergelijkingen',
     leerdoel: 'Je kunt het indampen van een zoutoplossing weergeven met een kloppende vergelijking, met toestandsaanduidingen.',
@@ -779,14 +922,14 @@ const ONDERDELEN = [
     },
     opgaven: [
       {
-        id: '6.1', type: 'vergelijking', vakken: [2, 1], indampen: true,
+        id: '7.1', type: 'vergelijking', vakken: [2, 1], indampen: true,
         vraag: 'Je dampt een oplossing van kaliumnitraat in. Geef de indampvergelijking.',
         antwoord: 'K^+ (aq) + NO3^- (aq) -> KNO3 (s)',
         hint: 'Voor de pijl staan de losse ionen, na de pijl het vaste zout.',
         uitwerking: '{K^+} (aq) + {NO3^-} (aq) → {KNO3} (s)'
       },
       {
-        id: '6.2', type: 'vergelijking', vakken: [2, 1], indampen: true,
+        id: '7.2', type: 'vergelijking', vakken: [2, 1], indampen: true,
         vraag: 'Een blauwgroene oplossing van koper(II)chloride wordt ingedampt. Geef de indampvergelijking.',
         antwoord: 'Cu^2+ (aq) + 2 Cl^- (aq) -> CuCl2 (s)',
         hint: 'Stel eerst de verhoudingsformule van koper(II)chloride op.',
@@ -794,7 +937,7 @@ const ONDERDELEN = [
         fouten: [['Cl2', 'De chloride-ionen zitten in de oplossing niet aan elkaar vast. Schrijf {Cl^-} en zet het aantal ervoor.']]
       },
       {
-        id: '6.3', type: 'keuze',
+        id: '7.3', type: 'keuze',
         vraag: 'Je dampt een natriumfluoride-oplossing in. Welke vergelijking hoort daarbij?',
         opties: [
           ['{NaF} (s) → {Na^+} (aq) + {F^-} (aq)', 'Dit is de oplosvergelijking. Bij indampen is de richting omgekeerd.'],
@@ -807,14 +950,14 @@ const ONDERDELEN = [
         uitwerking: 'De losse ionen staan voor de pijl en het vaste zout erna. Water laat je weg.'
       },
       {
-        id: '6.4', type: 'vergelijking', vakken: [2, 1], indampen: true,
+        id: '7.4', type: 'vergelijking', vakken: [2, 1], indampen: true,
         vraag: 'Geef de indampvergelijking van een aluminiumsulfaatoplossing.',
         antwoord: '2 Al^3+ (aq) + 3 SO4^2- (aq) -> Al2(SO4)3 (s)',
         hint: 'Hoeveel aluminium-ionen en sulfaat-ionen zitten er in de formule van het zout?',
         uitwerking: '2 {Al^3+} (aq) + 3 {SO4^2-} (aq) → {Al2(SO4)3} (s)'
       },
       {
-        id: '6.5', type: 'stappen',
+        id: '7.5', type: 'stappen',
         vraag: 'Je lost calciumbromide op in water. Daarna damp je de oplossing weer in.',
         hint: 'De tweede vergelijking is het omgekeerde van de eerste.',
         stappen: [
@@ -833,9 +976,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 7 ------------------------------ */
+  /* ------------------------------ 8 ------------------------------ */
   {
-    nr: 7,
+    nr: 8,
     kort: 'Neerslag voorspellen',
     titel: 'Voorspellen of er een neerslag ontstaat',
     leerdoel: 'Je kunt met een oplosbaarheidstabel voorspellen of er een neerslag ontstaat als je twee zoutoplossingen mengt.',
@@ -882,7 +1025,7 @@ const ONDERDELEN = [
         regels: [
           'De ionen zijn {Cu^2+}, {SO4^2-}, {Na^+} en {OH^-}.',
           'Bij {Cu^2+} en {OH^-} staat een s, dus die slaan neer.',
-          'Stel de formule op zoals in onderdeel 2: 1 koper(II)-ion en 2 hydroxide-ionen. De neerslag is **{Cu(OH)2}**, koper(II)hydroxide.'
+          'Stel de formule op zoals in onderdeel 3: 1 koper(II)-ion en 2 hydroxide-ionen. De neerslag is **{Cu(OH)2}**, koper(II)hydroxide.'
         ]
       },
       {
@@ -894,7 +1037,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '7.1', type: 'keuze', oplos: true,
+        id: '8.1', type: 'keuze', oplos: true,
         vraag: 'In gips zit calciumsulfaat. Hoe goed lost calciumsulfaat op in water?',
         opties: [
           ['goed', 'Kijk nog eens in de rij van {Ca^2+} en de kolom van {SO4^2-}.'],
@@ -906,7 +1049,7 @@ const ONDERDELEN = [
         uitwerking: 'In de rij van {Ca^2+} en de kolom van {SO4^2-} staat een m: matig oplosbaar.'
       },
       {
-        id: '7.2', type: 'stappen', oplos: true,
+        id: '8.2', type: 'stappen', oplos: true,
         vraag: 'Je mengt een oplossing van ijzer(III)nitraat met een oplossing van natriumfosfaat. Er ontstaat een neerslag.',
         hint: 'De vier ionen zijn {Fe^3+}, {NO3^-}, {Na^+} en {PO4^3-}. Maak een tabelletje.',
         stappen: [
@@ -930,7 +1073,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '7.3', type: 'keuze', oplos: true,
+        id: '8.3', type: 'keuze', oplos: true,
         vraag: 'Bij welke combinatie van oplossingen ontstaat een neerslag?',
         opties: [
           ['natriumchloride en kaliumnitraat', 'Natriumzouten en kaliumzouten lossen allemaal goed op.'],
@@ -943,7 +1086,7 @@ const ONDERDELEN = [
         uitwerking: 'Alleen bij C zit een combinatie met een s: {Fe^3+} en {OH^-}. De neerslag is {Fe(OH)3}.'
       },
       {
-        id: '7.4', type: 'formule', oplos: true,
+        id: '8.4', type: 'formule', oplos: true,
         vraag: 'Je mengt oplossingen van zilvernitraat en natriumfosfaat. Geef de formule van de neerslag.',
         antwoord: 'Ag3PO4', ionen: ['Ag^+', 'PO4^3-'],
         hint: 'Zoek eerst welke twee ionen neerslaan. Stel daarna de verhoudingsformule op.',
@@ -951,7 +1094,7 @@ const ONDERDELEN = [
         fouten: [['NaNO3', 'Natriumnitraat lost goed op. Zoek de combinatie met een s.'], ['AgNO3', 'Dit is een van de zouten waarmee je begint. Dat zout lost goed op.'], ['Na3PO4', 'Dit is een van de zouten waarmee je begint. Dat zout lost goed op.']]
       },
       {
-        id: '7.5', type: 'keuze', oplos: true,
+        id: '8.5', type: 'keuze', oplos: true,
         vraag: 'Je mengt oplossingen van magnesiumnitraat en kaliumhydroxide. Welke ionen slaan niet neer en blijven opgelost?',
         opties: [
           ['{Mg^2+} en {OH^-}', 'Dit zijn juist de ionen die neerslaan.'],
@@ -964,7 +1107,7 @@ const ONDERDELEN = [
         uitwerking: '{Mg^2+} en {OH^-} vormen de neerslag {Mg(OH)2}. {K^+} en {NO3^-} blijven opgelost.'
       },
       {
-        id: '7.6', type: 'keuze', oplos: true,
+        id: '8.6', type: 'keuze', oplos: true,
         vraag: 'Je wilt vast koper(II)carbonaat maken met een neerslagreactie. Welke twee oplossingen meng je?',
         opties: [
           ['oplossingen van koper(II)chloride en natriumnitraat', 'Hier zitten geen carbonaat-ionen in.'],
@@ -977,7 +1120,7 @@ const ONDERDELEN = [
         uitwerking: 'Met een nitraat en een natriumzout zit je goed: die lossen op, en natrium-ionen en nitraat-ionen vormen samen geen neerslag.'
       },
       {
-        id: '7.7', type: 'keuze', oplos: true,
+        id: '8.7', type: 'keuze', oplos: true,
         vraag: 'Een oplossing bevat óf natriumchloride óf natriumsulfaat. Welke oplossing voeg je toe om erachter te komen welk zout het is?',
         opties: [
           ['een bariumnitraatoplossing', 'Klopt. {Ba^2+} geeft een neerslag met {SO4^2-}, maar niet met {Cl^-}.'],
@@ -992,9 +1135,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 8 ------------------------------ */
+  /* ------------------------------ 9 ------------------------------ */
   {
-    nr: 8,
+    nr: 9,
     kort: 'Neerslag\u00ADvergelijkingen',
     titel: 'Neerslagvergelijkingen opstellen',
     leerdoel: 'Je kunt een neerslagreactie weergeven met een kloppende vergelijking, met toestandsaanduidingen.',
@@ -1039,28 +1182,28 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '8.1', type: 'vergelijking', vakken: [2, 1], oplos: true,
+        id: '9.1', type: 'vergelijking', vakken: [2, 1], oplos: true,
         vraag: 'Je mengt oplossingen van koper(II)chloride en kaliumcarbonaat. Geef de neerslagvergelijking.',
         antwoord: 'Cu^2+ (aq) + CO3^2- (aq) -> CuCO3 (s)',
         hint: 'De ionen zijn {Cu^2+}, {Cl^-}, {K^+} en {CO3^2-}. Bij welke combinatie staat een s?',
         uitwerking: '{Cu^2+} (aq) + {CO3^2-} (aq) → {CuCO3} (s)'
       },
       {
-        id: '8.2', type: 'vergelijking', vakken: [2, 1], oplos: true,
+        id: '9.2', type: 'vergelijking', vakken: [2, 1], oplos: true,
         vraag: 'Je mengt oplossingen van zilvernitraat en natriumcarbonaat. Geef de neerslagvergelijking.',
         antwoord: '2 Ag^+ (aq) + CO3^2- (aq) -> Ag2CO3 (s)',
         hint: 'Stel eerst de formule van de neerslag op. Kijk daarna naar de indexen.',
         uitwerking: '2 {Ag^+} (aq) + {CO3^2-} (aq) → {Ag2CO3} (s)'
       },
       {
-        id: '8.3', type: 'vergelijking', vakken: [2, 1], oplos: true,
+        id: '9.3', type: 'vergelijking', vakken: [2, 1], oplos: true,
         vraag: 'Je mengt oplossingen van ijzer(III)chloride en kaliumhydroxide. Er ontstaat een roestbruine neerslag. Geef de neerslagvergelijking.',
         antwoord: 'Fe^3+ (aq) + 3 OH^- (aq) -> Fe(OH)3 (s)',
         hint: 'Hoeveel hydroxide-ionen zijn nodig bij één ijzer(III)-ion?',
         uitwerking: '{Fe^3+} (aq) + 3 {OH^-} (aq) → {Fe(OH)3} (s)'
       },
       {
-        id: '8.4', type: 'keuze', oplos: true,
+        id: '9.4', type: 'keuze', oplos: true,
         vraag: 'Je mengt oplossingen van magnesiumsulfaat en natriumhydroxide. Welke neerslagvergelijking is goed?',
         opties: [
           ['{Mg^2+} (aq) + {2 OH^-} (aq) → {Mg(OH)2} (s)', 'Klopt. Alleen de ionen die neerslaan staan erin, en de vergelijking is kloppend.'],
@@ -1073,7 +1216,7 @@ const ONDERDELEN = [
         uitwerking: 'De neerslag is {Mg(OH)2}. De losse ionen staan voor de pijl, dus A is goed.'
       },
       {
-        id: '8.5', type: 'stappen', oplos: true,
+        id: '9.5', type: 'stappen', oplos: true,
         vraag: 'Te veel fosfaat in water is slecht voor het milieu. In een proef haal je fosfaat-ionen uit een natriumfosfaatoplossing door een magnesiumchloride-oplossing toe te voegen.',
         hint: 'Zoek het kleinste getal dat in de tafel van 2 én in de tafel van 3 zit.',
         stappen: [
@@ -1090,7 +1233,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '8.6', type: 'stappen', oplos: true,
+        id: '9.6', type: 'stappen', oplos: true,
         vraag: 'Alles bij elkaar: je lost zinknitraat op in water. In een ander bekerglas los je natriumcarbonaat op. Daarna voeg je de oplossingen samen.',
         hint: 'Schrijf eerst de ionen van beide zouten op, met hun lading.',
         stappen: [
@@ -1128,21 +1271,21 @@ const ONDERDELEN = [
 ];
 
 const EXITTICKET = [
-  { id: 'E1', bij: 1, type: 'formule', ion: true, vraag: 'Geef de formule van het fosfaat-ion.' },
-  { id: 'E2', bij: 2, type: 'formule', vraag: 'Geef de verhoudingsformule van koper(II)nitriet.' },
-  { id: 'E3', bij: 2, type: 'formule', vraag: 'Geef de verhoudingsformule van aluminiumsulfiet.' },
-  { id: 'E4', bij: 2, type: 'naam', groot: 'FeSO4', vraag: 'Geef de systematische naam van dit zout.' },
-  { id: 'E5', bij: 3, type: 'getal', eenheid: '', vraag: 'Hydrotalciet is een dubbelzout met de formule {Mg6Al2(OH)_nCO3}. Bepaal de waarde van n.' },
-  { id: 'E6', bij: 3, type: 'formule', vraag: 'Een dubbelzout bestaat uit natrium-ionen, zink-ionen en sulfaat-ionen. Er zijn twee keer zoveel natrium-ionen als zink-ionen. Geef de verhoudingsformule.' },
-  { id: 'E7', bij: 4, type: 'formule', kristalwater: true, vraag: 'IJzer(II)sulfaat neemt per mol 7 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.' },
-  { id: 'E8', bij: 5, type: 'vergelijking', vakken: [1, 2], vraag: 'Geef de oplosvergelijking van natriumsulfiet.' },
-  { id: 'E9', bij: 6, type: 'vergelijking', vakken: [2, 1], vraag: 'Geef de indampvergelijking van een kaliumfosfaatoplossing.' },
+  { id: 'E1', bij: 2, type: 'formule', ion: true, vraag: 'Geef de formule van het fosfaat-ion.' },
+  { id: 'E2', bij: 3, type: 'formule', vraag: 'Geef de verhoudingsformule van koper(II)nitriet.' },
+  { id: 'E3', bij: 3, type: 'formule', vraag: 'Geef de verhoudingsformule van aluminiumsulfiet.' },
+  { id: 'E4', bij: 3, type: 'naam', groot: 'FeSO4', vraag: 'Geef de systematische naam van dit zout.' },
+  { id: 'E5', bij: 4, type: 'getal', eenheid: '', vraag: 'Hydrotalciet is een dubbelzout met de formule {Mg6Al2(OH)_nCO3}. Bepaal de waarde van n.' },
+  { id: 'E6', bij: 4, type: 'formule', vraag: 'Een dubbelzout bestaat uit natrium-ionen, zink-ionen en sulfaat-ionen. Er zijn twee keer zoveel natrium-ionen als zink-ionen. Geef de verhoudingsformule.' },
+  { id: 'E7', bij: 5, type: 'formule', kristalwater: true, vraag: 'IJzer(II)sulfaat neemt per mol 7 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.' },
+  { id: 'E8', bij: 6, type: 'vergelijking', vakken: [1, 2], vraag: 'Geef de oplosvergelijking van natriumsulfiet.' },
+  { id: 'E9', bij: 7, type: 'vergelijking', vakken: [2, 1], vraag: 'Geef de indampvergelijking van een kaliumfosfaatoplossing.' },
   {
-    id: 'E10', bij: 7, type: 'keuze', oplos: true,
+    id: 'E10', bij: 8, type: 'keuze', oplos: true,
     vraag: 'Bij welke combinatie van oplossingen ontstaat een neerslag?',
     opties: [['ammoniumsulfaat en koper(II)chloride'], ['bariumchloride en kaliumnitraat'], ['magnesiumnitraat en natriumsulfaat'], ['zinksulfaat en kaliumhydroxide']]
   },
-  { id: 'E11', bij: 8, type: 'vergelijking', vakken: [2, 1], oplos: true, vraag: 'Je mengt oplossingen van bariumnitraat en natriumfosfaat. Geef de neerslagvergelijking.' }
+  { id: 'E11', bij: 9, type: 'vergelijking', vakken: [2, 1], oplos: true, vraag: 'Je mengt oplossingen van bariumnitraat en natriumfosfaat. Geef de neerslagvergelijking.' }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1473,7 +1616,7 @@ function kijkZoutNa(antwoord, ionen, waarde) {
   if (/[+^-]/.test(waarde)) return fout('In de verhoudingsformule van een zout schrijf je geen ladingen.');
   if (waarde.toLowerCase() === antwoord.toLowerCase()) return fout(HOOFDLETTER);
   const d = leesZout(waarde, ionen);
-  if (!d) return fout('Ga na of de formule van elk ion klopt. Zoek de ionen op in de tabel van onderdeel 1.');
+  if (!d) return fout('Ga na of de formule van elk ion klopt. Zoek de ionen op in de tabellen van onderdeel 1 en 2.');
   if (d.some(x => d.filter(y => y.ion === x.ion).length > 1)) return fout('Zet dezelfde ionen bij elkaar, met een index.');
   const mist = ionen.length - d.length;
   if (mist) return fout(mist === 1 ? 'Er mist een soort ion in je formule.' : 'Er missen soorten ionen in je formule.');
