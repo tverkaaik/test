@@ -958,18 +958,18 @@ const ONDERDELEN = [
       },
       {
         id: '7.5', type: 'stappen',
-        vraag: 'Je lost calciumbromide op in water. Daarna damp je de oplossing weer in.',
-        hint: 'De tweede vergelijking is het omgekeerde van de eerste.',
+        vraag: 'Je dampt een oplossing van calciumbromide in. Daarna los je het vaste zout weer op in water. Geef eerst de indampvergelijking en daarna de oplosvergelijking.',
+        hint: 'Bij indampen beginnen de ionen los van elkaar en eindig je met vast zout. Bij oplossen is dat precies omgekeerd.',
         stappen: [
-          {
-            label: 'Geef de oplosvergelijking.',
-            type: 'vergelijking', vakken: [1, 2], antwoord: 'CaBr2 (s) -> Ca^2+ (aq) + 2 Br^- (aq)',
-            uitwerking: '{CaBr2} (s) → {Ca^2+} (aq) + 2 {Br^-} (aq)'
-          },
           {
             label: 'Geef de indampvergelijking.',
             type: 'vergelijking', vakken: [2, 1], indampen: true, antwoord: 'Ca^2+ (aq) + 2 Br^- (aq) -> CaBr2 (s)',
             uitwerking: '{Ca^2+} (aq) + 2 {Br^-} (aq) → {CaBr2} (s)'
+          },
+          {
+            label: 'Geef de oplosvergelijking.',
+            type: 'vergelijking', vakken: [1, 2], antwoord: 'CaBr2 (s) -> Ca^2+ (aq) + 2 Br^- (aq)',
+            uitwerking: '{CaBr2} (s) → {Ca^2+} (aq) + 2 {Br^-} (aq)'
           }
         ]
       }
