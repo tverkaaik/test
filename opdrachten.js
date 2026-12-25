@@ -84,7 +84,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Reactiesnelheid',
-    bestand: '',
+    bestand: 'reactiesnelheid.html',
     onderwerp: 'Van grondstof naar product',
     klas: '3 mavo',
     omschrijving: 'Voorspel of een reactie sneller of langzamer gaat als je iets verandert, zoals de temperatuur, de concentratie of de verdelingsgraad.'
