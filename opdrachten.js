@@ -60,7 +60,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Fase-overgangen',
-    bestand: '',
+    bestand: 'fase-overgangen.html',
     onderwerp: 'Stoffen en scheiden',
     klas: '3 mavo',
     omschrijving: 'Benoem de overgangen tussen vast, vloeibaar en gas, reken om tussen graden Celsius en kelvin en lees smelt- en kookpunten af uit een diagram.'

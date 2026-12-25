@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase-overgangen</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<!--
+  Oefenpagina fase-overgangen voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {CO2}           wordt een formule met kleine cijfers (CO₂)
+
+   Plaatjes bij een vraag of voorbeeld:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]   een tabel, de eerste rij is de kop
+     fasen: ['g', 's', 'l']                      plaatjes van de deeltjes, genummerd: s = vast, l = vloeibaar, g = gas
+     overgangen: 'namen'                         het schema met de zes fase-overgangen; met 'nummers' staan er nummers in
+     lijn: [178, 329, 150]                       een temperatuurlijn: smeltpunt, kookpunt en temperatuur, in kelvin
+                                                 De temperatuur mag weg. Dan staat er geen pijl.
+     diagram: { punten: [[0, 20], [4, 50], ...], koel: true, nummers: [1, 6, 11], labels: [[2, 25, 'vast'], ...] }
+                                                 een temperatuur-tijd-diagram met punten [tijd in min, temperatuur in °C]
+                                                 koel maakt de lijn blauw. nummers en labels mogen weg.
+
+   Soorten vragen (type):
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+                  De leerling kiest bij elke rij uit een lijstje. De feedback mag weg.
+     naam         antwoord: 'smelten', ook: [ ['ander goed woord', 'opmerking'], ... ]
+     getal        antwoord: 285, eenheid: 'K'
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Fase-overgangen',
+  ondertitel: 'Mavo 3 · Stoffen en scheiden',
+  intro: 'Je leert in welke fasen een stof kan voorkomen en hoe een stof van de ene naar de andere fase gaat. Je rekent met graden Celsius en kelvin. Daarna bepaal je welke fase een stof heeft en of een stof zuiver is. Elk onderdeel heeft uitleg, een animatie, voorbeelden en opgaven.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om de diagrammen te verbergen.
+  onderdelen: [1, 2, 3, 4, 5],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'fasen-m3-v2'.
+  versie: 'fasen-m3-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Fasen',
+    titel: 'Fasen',
+    leerdoel: 'Je kent de drie fasen van een stof en je weet welke letter bij elke fase hoort.',
+    uitleg: [
+      'Een stof kan **vast**, **vloeibaar** of **gasvormig** zijn. Dat zijn de drie **fasen** van een stof.',
+      'De stof zelf blijft hetzelfde. Gesmolten kaarsvet is nog steeds kaarsvet. Alleen de fase is anders.',
+      'Achter de naam van een stof zet je een letter tussen haakjes. Die letter vertelt in welke fase de stof is. Zo’n letter heet een **toestandsaanduiding**.',
+      'Is een stof opgelost in water? Dan schrijf je (aq). Dat is geen fase, maar wel een toestandsaanduiding.'
+    ],
+    tabellen: [
+      { kop: 'Toestandsaanduidingen', rijen: [
+        ['letter', 'betekenis', 'komt van', 'voorbeeld'],
+        ['(s)', 'vast', 'solid', 'goud (s)'],
+        ['(l)', 'vloeibaar', 'liquid', 'olie (l)'],
+        ['(g)', 'gasvormig', 'gas', 'helium (g)'],
+        ['(aq)', 'opgelost in water', 'aqua', 'zout (aq)']
+      ] }
+    ],
+    regel: ['**Eerst de naam, dan de letter tussen haakjes.** Vast goud is goud (s). Vloeibaar goud is goud (l).'],
+    sim: 'fasen',
+    voorbeeld: [
+      {
+        vraag: 'Je roert een schepje zout door een pan water. Het zout is niet meer te zien. Hoe schrijf je dit zout op?',
+        regels: ['Het zout is niet gesmolten. Het is **opgelost** in het water.', 'Bij opgelost hoort (aq). Je schrijft dus: **zout (aq)**.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'koppel', vraag: 'Wat betekenen de letters?',
+        opties: ['vast', 'vloeibaar', 'gasvormig', 'opgelost in water'],
+        rijen: [['(l)', 'vloeibaar', 'De l komt van het Engelse woord liquid.'], ['(aq)', 'opgelost in water', 'Aqua betekent water.'], ['(s)', 'vast', 'De s komt van het Engelse woord solid.'], ['(g)', 'gasvormig']],
+        hint: 'Kijk in de tabel bij de uitleg.',
+        uitwerking: '(l) is vloeibaar, (aq) is opgelost in water, (s) is vast en (g) is gasvormig.'
+      },
+      {
+        id: '1.2', type: 'keuze', vraag: 'Een goudsmid giet gesmolten goud in een vorm voor een ring. Hoe schrijf je dit goud op?',
+        opties: [['goud (s)', 'De s betekent vast. Kun je iets vasts gieten?'], ['goud (l)', 'Gesmolten goud is vloeibaar. Daar hoort de l bij.'], ['goud (aq)', 'De aq betekent opgelost in water. Hier is geen water.'], ['goud (g)', 'De g betekent gasvormig.']],
+        antwoord: 'B',
+        hint: 'Je kunt het goud gieten. In welke fase is het dus?',
+        uitwerking: 'B: gesmolten goud is vloeibaar, dus goud (l).'
+      },
+      {
+        id: '1.3', type: 'koppel', vraag: 'Kies bij elke stof de goede letter.',
+        opties: ['(s)', '(l)', '(g)', '(aq)'],
+        rijen: [
+          ['water in een ijspegel', '(s)', 'IJs is vast water.'],
+          ['helium in een ballon', '(g)', 'Helium vult de hele ballon.'],
+          ['suiker in een kop thee', '(aq)', 'De suiker is opgelost in het water van de thee.'],
+          ['kwik in een oude thermometer', '(l)', 'Het kwik stroomt omhoog door de buis.'],
+          ['ijzer in een spijker', '(s)']
+        ],
+        hint: 'Vraag je bij elke stof af: is hij hard, kun je hem gieten, vult hij de hele ruimte of is hij opgelost?',
+        uitwerking: 'Water in een ijspegel (s), helium in een ballon (g), suiker in thee (aq), kwik in een thermometer (l) en ijzer in een spijker (s).'
+      },
+      {
+        id: '1.4', type: 'koppel', vraag: 'Je ziet drie keer de deeltjes van dezelfde stof. Welke fase hoort bij elk plaatje?',
+        fasen: ['g', 's', 'l'],
+        opties: ['vast', 'vloeibaar', 'gasvormig'],
+        rijen: [['plaatje 1', 'gasvormig', 'De deeltjes zijn ver uit elkaar.'], ['plaatje 2', 'vast', 'De deeltjes zitten netjes naast elkaar op een vaste plek.'], ['plaatje 3', 'vloeibaar', 'De deeltjes zijn dicht bij elkaar, maar zitten niet netjes in rijen.']],
+        hint: 'Bekijk de animatie bij de uitleg nog eens. Klik op vast, vloeibaar en gas.',
+        uitwerking: 'Plaatje 1 is gasvormig, plaatje 2 is vast en plaatje 3 is vloeibaar.'
+      },
+      {
+        id: '1.5', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Als tin smelt, verandert het in een andere stof.', 'onjuist', 'Alleen de fase verandert.'],
+          ['Een stof kan in drie fasen voorkomen.', 'juist'],
+          ['Suiker (aq) is gesmolten suiker.', 'onjuist', 'Kijk goed wat aq betekent.'],
+          ['Water (g) is waterdamp.', 'juist', 'De g betekent gasvormig.']
+        ],
+        hint: 'Let op het verschil tussen smelten en oplossen.',
+        uitwerking: 'Onjuist: het blijft tin. Juist: vast, vloeibaar en gasvormig. Onjuist: suiker (aq) is opgelost in water. Juist: waterdamp is gasvormig water.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Fase-overgangen',
+    titel: 'Fase-overgangen',
+    leerdoel: 'Je kent de namen van de zes fase-overgangen en je kunt een fase-overgang in een schema opschrijven.',
+    uitleg: [
+      'Verwarm je een stof, of koel je hem af? Dan kan de stof naar een andere fase gaan. Dat heet een **fase-overgang**.',
+      'Er zijn zes fase-overgangen. Ze hebben allemaal een eigen naam. Stollen van water noem je meestal **bevriezen**.',
+      'Een fase-overgang schrijf je op met een pijl. Voor de pijl staat het begin, achter de pijl staat het einde. Als water verdampt, schrijf je: water (l) → water (g).'
+    ],
+    tabellen: [
+      { kop: 'Verwarmen', rijen: [['naam', 'van → naar'], ['smelten', 'vast → vloeibaar'], ['verdampen', 'vloeibaar → gas'], ['vervluchtigen', 'vast → gas']] },
+      { kop: 'Afkoelen', rijen: [['naam', 'van → naar'], ['stollen', 'vloeibaar → vast'], ['condenseren', 'gas → vloeibaar'], ['rijpen', 'gas → vast']] }
+    ],
+    regel: ['**De naam van de stof blijft hetzelfde.** Alleen de letter tussen haakjes verandert.'],
+    sim: 'overgang',
+    voorbeeld: [
+      {
+        vraag: 'Na een regenbui ligt er een plas op het schoolplein. De zon schijnt en een paar uur later is de plas weg. Welke fase-overgang is dit? Geef ook het schema.',
+        regels: ['Het water was vloeibaar en is als waterdamp in de lucht gekomen. Van vloeibaar naar gas is **verdampen**.', 'Het schema is: **water (l) → water (g)**.']
+      },
+      {
+        vraag: 'Na een ijskoude nacht zit er een wit laagje ijs op de takken van een boom. Het heeft niet geregend. Welke fase-overgang is dit? Geef ook het schema.',
+        regels: ['Het ijs komt van waterdamp uit de lucht. Van gas direct naar vast is **rijpen**.', 'Het schema is: **water (g) → water (s)**.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'koppel', vraag: 'Welke naam hoort bij elk nummer?',
+        overgangen: 'nummers',
+        opties: ['condenseren', 'rijpen', 'smelten', 'stollen', 'verdampen', 'vervluchtigen'],
+        rijen: [['nummer 1', 'smelten', 'Kijk waar de pijl begint en waar hij eindigt.'], ['nummer 2', 'stollen', 'Kijk waar de pijl begint en waar hij eindigt.'], ['nummer 3', 'verdampen', 'Kijk waar de pijl begint en waar hij eindigt.'], ['nummer 4', 'condenseren', 'Kijk waar de pijl begint en waar hij eindigt.'], ['nummer 5', 'vervluchtigen', 'Deze pijl slaat de vloeibare fase over.'], ['nummer 6', 'rijpen', 'Deze pijl slaat de vloeibare fase over.']],
+        hint: 'Rode pijlen zijn verwarmen, blauwe pijlen zijn afkoelen. Zoek ze op in de tabellen.',
+        uitwerking: '1 smelten, 2 stollen, 3 verdampen, 4 condenseren, 5 vervluchtigen en 6 rijpen.'
+      },
+      {
+        id: '2.2', type: 'naam', vraag: 'In een koude winter spuit de ijsclub water over een veld. De volgende dag kun je er schaatsen. Hoe heet deze fase-overgang?',
+        antwoord: 'stollen', ook: [['bevriezen', 'Bij water zeg je meestal bevriezen. De algemene naam is stollen.']],
+        fouten: [['smelten', 'Smelten is precies andersom: van vast naar vloeibaar.'], ['rijpen', 'Bij rijpen begin je met een gas. Hier begin je met vloeibaar water.'], ['condenseren', 'Bij condenseren ontstaat een vloeistof. Hier ontstaat ijs.']],
+        hint: 'Het water gaat van vloeibaar naar vast.',
+        uitwerking: 'Van vloeibaar naar vast is stollen. Bij water heet dat ook bevriezen.'
+      },
+      {
+        id: '2.3', type: 'koppel', vraag: 'Welke fase-overgang hoort bij elke situatie?',
+        opties: ['condenseren', 'rijpen', 'smelten', 'stollen', 'verdampen', 'vervluchtigen'],
+        rijen: [
+          ['De spiegel in de badkamer beslaat als je doucht.', 'condenseren', 'Waterdamp wordt vloeibaar water op de koude spiegel.'],
+          ['Een ijsklontje in je glas wordt steeds kleiner.', 'smelten', 'Vast water wordt vloeibaar.'],
+          ['Nagellak wordt droog. Je ruikt de vloeistof in de lucht.', 'verdampen', 'De vloeistof komt als gas in de lucht.'],
+          ['Vloeibaar kaarsvet op je tafel wordt hard.', 'stollen', 'Vloeibaar wordt vast.'],
+          ['Een blokje luchtverfrisser wordt kleiner, maar het wordt niet nat.', 'vervluchtigen', 'Er is geen vloeistof. Het blokje wordt direct een gas.']
+        ],
+        hint: 'Bedenk eerst: in welke fase begint de stof, en in welke fase eindigt hij?',
+        uitwerking: 'Spiegel: condenseren. IJsklontje: smelten. Nagellak: verdampen. Kaarsvet: stollen. Luchtverfrisser: vervluchtigen.'
+      },
+      {
+        id: '2.4', type: 'keuze', vraag: 'Je pakt een blikje cola uit de koelkast. Na een paar minuten zitten er druppels op de buitenkant. Welk schema hoort hierbij?',
+        opties: [['water (l) → water (g)', 'Dit is verdampen. Hier ontstaan juist druppels.'], ['cola (g) → cola (l)', 'De druppels zitten aan de buitenkant. Ze komen niet uit het blikje.'], ['water (g) → water (l)', 'Waterdamp uit de lucht condenseert op het koude blikje.'], ['water (g) → water (s)', 'De druppels zijn vloeibaar, niet vast.']],
+        antwoord: 'C',
+        hint: 'De druppels komen uit de lucht. In welke fase zat het water daar?',
+        uitwerking: 'C: waterdamp uit de lucht wordt vloeibaar op het koude blikje.'
+      },
+      {
+        id: '2.5', type: 'stappen', vraag: 'Droogijs is vast koolstofdioxide. In een warme zaal wordt een blok droogijs steeds kleiner. Er ontstaat geen plas.',
+        stappen: [
+          { type: 'naam', label: 'a. Hoe heet deze fase-overgang?', antwoord: 'vervluchtigen', ook: [['sublimeren', 'Sublimeren is een ander woord voor vervluchtigen.']],
+            fouten: [['smelten', 'Bij smelten ontstaat een vloeistof. Er is hier geen plas.'], ['verdampen', 'Bij verdampen begin je met een vloeistof. Droogijs is vast.'], ['rijpen', 'Rijpen is precies andersom: van gas naar vast.']],
+            uitwerking: 'Van vast direct naar gas is vervluchtigen.' },
+          { type: 'keuze', label: 'b. Welk schema hoort hierbij?', opties: [['koolstofdioxide (s) → koolstofdioxide (l)', 'Er ontstaat geen vloeistof.'], ['koolstofdioxide (s) → koolstofdioxide (g)', 'De vaste stof wordt direct een gas.'], ['koolstofdioxide (g) → koolstofdioxide (s)', 'De pijl staat verkeerd om. Dit is rijpen.'], ['koolstofdioxide (s) → water (g)', 'De naam van de stof verandert niet bij een fase-overgang.']], antwoord: 'B',
+            uitwerking: 'B: koolstofdioxide (s) → koolstofdioxide (g).' }
+        ],
+        hint: 'De vloeibare fase wordt overgeslagen.'
+      },
+      {
+        id: '2.6', type: 'koppel', vraag: 'Een waxinelichtje brandt. Welke fase-overgang van het kaarsvet hoort bij elke zin?',
+        opties: ['condenseren', 'smelten', 'stollen', 'verdampen'],
+        rijen: [
+          ['Rond de vlam ontstaat een plasje.', 'smelten', 'Het vaste kaarsvet wordt vloeibaar.'],
+          ['In de hete lont wordt het vloeibare kaarsvet een gas.', 'verdampen', 'Van vloeibaar naar gas.'],
+          ['Je blaast de kaars uit. Het plasje wordt weer hard.', 'stollen', 'Van vloeibaar naar vast.']
+        ],
+        hint: 'Schrijf bij elke zin op: van welke fase naar welke fase?',
+        uitwerking: 'Het plasje ontstaat door smelten. In de lont verdampt het kaarsvet. Na het uitblazen stolt het.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Celsius en kelvin',
+    titel: 'Celsius en kelvin',
+    leerdoel: 'Je kunt een temperatuur omrekenen van graden Celsius naar kelvin en andersom.',
+    uitleg: [
+      'In het dagelijks leven meet je temperatuur in **graden Celsius** (°C). In de wetenschap gebruik je vaak **kelvin** (K).',
+      'Beide schalen hebben even grote stapjes. Wordt het 1 °C warmer, dan wordt het ook 1 K warmer. Alleen het nulpunt ligt ergens anders.',
+      '0 K is de laagste temperatuur die er bestaat. Dat is −273 °C. Een temperatuur in kelvin is dus nooit negatief.'
+    ],
+    regel: ['**Van °C naar K: tel 273 op.**', '**Van K naar °C: trek 273 af.**', 'Bij kelvin zet je geen gradenteken. Je schrijft 300 K.'],
+    sim: 'thermometer',
+    voorbeeld: [
+      { naam: 'van °C naar K', vraag: 'In een koelkast is het 5 °C. Hoeveel kelvin is dat?', regels: ['Van °C naar K tel je 273 op.', '5 + 273 = **278 K**'] },
+      { naam: 'van K naar °C', vraag: 'In een vriezer is het 255 K. Hoeveel graden Celsius is dat?', regels: ['Van K naar °C trek je 273 af.', '255 − 273 = **−18 °C**', 'Het antwoord is negatief. Dat klopt, want in een vriezer vriest het.'] }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'getal', vraag: 'Je lichaam is ongeveer 37 °C. Hoeveel kelvin is dat?', eenheid: 'K', antwoord: 310,
+        fouten: [[-236, 'Je hebt 273 afgetrokken. Van °C naar K tel je 273 op.'], [236, 'Van °C naar K tel je 273 op.']],
+        hint: 'Van °C naar K tel je 273 op.',
+        uitwerking: '37 + 273 = 310 K'
+      },
+      {
+        id: '3.2', type: 'getal', vraag: 'Een wasmachine wast op 333 K. Hoeveel graden Celsius is dat?', eenheid: '°C', antwoord: 60,
+        fouten: [[606, 'Je hebt 273 opgeteld. Van K naar °C trek je 273 af.'], [-60, 'Je getal klopt, maar het minteken niet. Het is 333 − 273.']],
+        hint: 'Van K naar °C trek je 273 af.',
+        uitwerking: '333 − 273 = 60 °C'
+      },
+      {
+        id: '3.3', type: 'stappen', vraag: 'Bij deze temperaturen vriest het. Let goed op het minteken.',
+        stappen: [
+          { type: 'getal', label: 'a. In een koude nacht is het −8 °C. Hoeveel kelvin is dat?', eenheid: 'K', antwoord: 265,
+            fouten: [[281, 'Je hebt met 8 °C gerekend. Het is −8 °C, dus reken uit: −8 + 273.'], [-281, 'Je hebt 273 afgetrokken. Reken uit: −8 + 273.']],
+            uitwerking: '−8 + 273 = 265 K' },
+          { type: 'getal', label: 'b. Droogijs is 195 K. Hoeveel graden Celsius is dat?', eenheid: '°C', antwoord: -78,
+            fouten: [[78, 'Het getal klopt, maar het minteken mist. 195 is kleiner dan 273, dus het antwoord is negatief.'], [468, 'Je hebt 273 opgeteld. Van K naar °C trek je 273 af.']],
+            uitwerking: '195 − 273 = −78 °C' }
+        ],
+        hint: '−8 + 273 is hetzelfde als 273 − 8.'
+      },
+      {
+        id: '3.4', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['0 K is kouder dan 0 °C.', 'juist', '0 K is −273 °C.'],
+          ['Een temperatuur van −20 K bestaat niet.', 'juist', '0 K is de laagste temperatuur die er is.'],
+          ['Je schrijft 290 °K.', 'onjuist', 'Bij kelvin zet je geen gradenteken.'],
+          ['Wordt het 10 °C warmer, dan wordt het 283 K warmer.', 'onjuist', 'De stapjes van beide schalen zijn even groot.']
+        ],
+        hint: 'Probeer het uit met de thermometer bij de uitleg.',
+        uitwerking: 'Juist, juist, onjuist (je schrijft 290 K) en onjuist (het wordt ook 10 K warmer).'
+      },
+      {
+        id: '3.5', type: 'stappen', vraag: 'In lokaal 1 is het 291 K. In lokaal 2 is het 21 °C.',
+        stappen: [
+          { type: 'getal', label: 'a. Reken de temperatuur van lokaal 1 om naar graden Celsius.', eenheid: '°C', antwoord: 18,
+            fouten: [[564, 'Je hebt 273 opgeteld. Van K naar °C trek je 273 af.'], [-18, 'Je getal klopt, maar het minteken niet.']], uitwerking: '291 − 273 = 18 °C' },
+          { type: 'keuze', label: 'b. In welk lokaal is het warmer?', opties: [['lokaal 1', 'Vergelijk de twee temperaturen in °C.'], ['lokaal 2', '21 °C is warmer dan 18 °C.'], ['het is in beide lokalen even warm', 'Vergelijk de twee temperaturen in °C.']], antwoord: 'B', uitwerking: 'B: 21 °C is warmer dan 18 °C.' }
+        ],
+        hint: 'Je kunt temperaturen pas vergelijken als ze dezelfde eenheid hebben.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Fase bepalen',
+    titel: 'Fase bepalen met een temperatuurlijn',
+    leerdoel: 'Je kunt met het smeltpunt en het kookpunt bepalen in welke fase een stof is.',
+    uitleg: [
+      'Een zuivere stof smelt bij een vaste temperatuur: het **smeltpunt**. De stof kookt ook bij een vaste temperatuur: het **kookpunt**. Elke stof heeft een eigen smeltpunt en kookpunt.',
+      'Met een **temperatuurlijn** zie je snel in welke fase een stof is. Zo maak je er een:',
+      '**1.** Teken een lijn en zet het smeltpunt en het kookpunt erop.',
+      '**2.** Schrijf van links naar rechts: vast, vloeibaar, gas.',
+      '**3.** Zet de temperatuur van de stof op de lijn en lees de fase af.'
+    ],
+    regel: ['**Onder het smeltpunt: vast. Tussen smeltpunt en kookpunt: vloeibaar. Boven het kookpunt: gas.**', 'Let op: alle temperaturen moeten dezelfde eenheid hebben. Reken dus eerst om als dat nodig is.'],
+    sim: 'lijn',
+    voorbeeld: [
+      { naam: 'broom', vraag: 'Broom heeft een smeltpunt van 266 K en een kookpunt van 332 K. In welke fase is broom bij 293 K?', lijn: [266, 332, 293], regels: ['293 K ligt tussen het smeltpunt en het kookpunt.', 'Broom is bij 293 K dus **vloeibaar**.'] },
+      { naam: 'eerst omrekenen', vraag: 'Ammoniak heeft een smeltpunt van 195 K en een kookpunt van 240 K. In welke fase is ammoniak bij 20 °C?', lijn: [195, 240, 293], regels: ['Reken eerst om: 20 + 273 = 293 K.', '293 K ligt boven het kookpunt. Ammoniak is bij 20 °C dus een **gas**.'] }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'keuze', vraag: 'Aceton zit in nagellakremover. Je ziet de temperatuurlijn van aceton. In welke fase is aceton bij 150 K?',
+        lijn: [178, 329, 150],
+        opties: [['vast', '150 K ligt onder het smeltpunt.'], ['vloeibaar', 'Dan moet de temperatuur tussen 178 K en 329 K liggen.'], ['gas', 'Dan moet de temperatuur boven 329 K liggen.']], antwoord: 'A',
+        hint: 'Kijk in welk stuk van de lijn de pijl staat.',
+        uitwerking: 'A: 150 K ligt onder het smeltpunt van 178 K, dus aceton is vast.'
+      },
+      {
+        id: '4.2', type: 'koppel', vraag: 'Kwik heeft een smeltpunt van 234 K en een kookpunt van 630 K. In welke fase is kwik bij deze temperaturen?',
+        lijn: [234, 630],
+        opties: ['vast', 'vloeibaar', 'gas'],
+        rijen: [['200 K', 'vast', '200 K ligt onder het smeltpunt.'], ['350 K', 'vloeibaar', '350 K ligt tussen het smeltpunt en het kookpunt.'], ['700 K', 'gas', '700 K ligt boven het kookpunt.'], ['600 K', 'vloeibaar', '600 K ligt nog onder het kookpunt.']],
+        hint: 'Zet elke temperatuur op de lijn. Ligt hij voor, tussen of na de twee punten?',
+        uitwerking: '200 K: vast. 350 K: vloeibaar. 700 K: gas. 600 K: vloeibaar.'
+      },
+      {
+        id: '4.3', type: 'stappen', vraag: 'Glycerol zit in handcrème. Het smeltpunt is 291 K en het kookpunt is 563 K. Een fles glycerol staat in een schuur waar het 10 °C is.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel kelvin is het in de schuur?', eenheid: 'K', antwoord: 283, fouten: [[-263, 'Van °C naar K tel je 273 op.'], [263, 'Van °C naar K tel je 273 op.']], uitwerking: '10 + 273 = 283 K' },
+          { type: 'keuze', label: 'b. In welke fase is de glycerol?', opties: [['vast', '283 K ligt onder het smeltpunt van 291 K.'], ['vloeibaar', 'Vergelijk 283 K nog eens met het smeltpunt.'], ['gas', 'Vergelijk 283 K nog eens met het kookpunt.']], antwoord: 'A', uitwerking: 'A: 283 K ligt onder het smeltpunt van 291 K, dus de glycerol is vast.' }
+        ],
+        hint: 'Reken eerst om naar kelvin. Daarna kun je vergelijken met het smeltpunt en het kookpunt.'
+      },
+      {
+        id: '4.4', type: 'koppel', vraag: 'Je verwarmt vier stoffen tot 400 K. In welke fase is elke stof dan?',
+        tabel: [['stof', 'smeltpunt (K)', 'kookpunt (K)'], ['jodium', '387', '457'], ['tin', '505', '2875'], ['ammoniak', '195', '240'], ['azijnzuur', '290', '391']],
+        opties: ['vast', 'vloeibaar', 'gas'],
+        rijen: [['jodium', 'vloeibaar', '400 K ligt tussen 387 K en 457 K.'], ['tin', 'vast', '400 K ligt onder 505 K.'], ['ammoniak', 'gas', '400 K ligt boven 240 K.'], ['azijnzuur', 'gas', '400 K ligt boven 391 K.']],
+        hint: 'Maak voor elke stof een temperatuurlijn op papier.',
+        uitwerking: 'Jodium is vloeibaar, tin is vast, en ammoniak en azijnzuur zijn gassen.'
+      },
+      {
+        id: '4.5', type: 'stappen', vraag: 'Op een winterdag in Siberië is het −50 °C. Iemand wil dat meten met een kwikthermometer. Kwik smelt bij 234 K.',
+        stappen: [
+          { type: 'getal', label: 'a. Reken −50 °C om naar kelvin.', eenheid: 'K', antwoord: 223, fouten: [[323, 'Je hebt met 50 °C gerekend. Het is −50 °C.'], [-323, 'Je hebt 273 afgetrokken. Reken uit: −50 + 273.']], uitwerking: '−50 + 273 = 223 K' },
+          { type: 'keuze', label: 'b. Waarom werkt de kwikthermometer dan niet?', opties: [['Het kwik is vast en kan niet meer stromen.', '223 K ligt onder het smeltpunt van 234 K.'], ['Het kwik is verdampt.', 'Kwik verdampt niet zo snel bij deze lage temperatuur. Vergelijk met het smeltpunt.'], ['Het kwik is vloeibaar geworden.', 'Vergelijk 223 K met het smeltpunt van 234 K.']], antwoord: 'A', uitwerking: 'A: 223 K ligt onder het smeltpunt van 234 K. Het kwik is vast en stroomt niet meer.' },
+          { type: 'keuze', label: 'c. Welke vloeistof kun je bij −50 °C wel gebruiken?', opties: [['azijnzuur, smeltpunt 290 K', 'Azijnzuur is bij 223 K vast.'], ['aceton, smeltpunt 178 K', 'Aceton is bij 223 K nog vloeibaar.'], ['glycerol, smeltpunt 291 K', 'Glycerol is bij 223 K vast.']], antwoord: 'B', uitwerking: 'B: aceton smelt al bij 178 K en is bij 223 K dus nog vloeibaar.' }
+        ],
+        hint: 'Een thermometer werkt alleen als de stof in de buis vloeibaar is.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Zuivere stof of mengsel',
+    titel: 'Zuivere stof of mengsel',
+    leerdoel: 'Je kunt aan een temperatuur-tijd-diagram zien of een stof zuiver is of een mengsel, en je kunt een smeltpunt aflezen.',
+    uitleg: [
+      'Een **zuivere stof** bestaat uit één stof. Een **mengsel** bestaat uit twee of meer stoffen door elkaar.',
+      'Wil je weten wat je hebt? Laat de stof smelten of stollen en meet steeds de temperatuur. De metingen zet je in een **temperatuur-tijd-diagram**.',
+      '**Zuivere stof:** de temperatuur blijft gelijk zolang de stof smelt. Die temperatuur is het **smeltpunt**. Bij stollen gebeurt dat bij dezelfde temperatuur. Ook tijdens het koken blijft de temperatuur gelijk. Dat is het **kookpunt**.',
+      '**Mengsel:** de temperatuur verandert langzaam tijdens het smelten of stollen. Een mengsel heeft dus geen smeltpunt, maar een **smelttraject**. Bij stollen heet dat een **stoltraject**.'
+    ],
+    regel: ['**Loopt de lijn een stuk vlak? Dan is het een zuivere stof.**', '**Loopt de lijn overal schuin, met een knik? Dan is het een mengsel.**'],
+    sim: 'diagram',
+    voorbeeld: [
+      { naam: 'verwarmen', vraag: 'Je verwarmt een witte vaste stof. Is het een zuivere stof of een mengsel?', diagram: { punten: [[0, 25], [4, 63], [9, 63], [12, 85]], labels: [[1.3, 58, 'vast'], [6.5, 70, 'vast en vloeibaar'], [11, 60, 'vloeibaar']] },
+        regels: ['Van minuut 4 tot minuut 9 loopt de lijn vlak. Het is dus een **zuivere stof**.', 'De stof smelt bij **63 °C**. Dat is het smeltpunt.'] },
+      { naam: 'afkoelen', vraag: 'Je laat gesmolten boter afkoelen. Is boter een zuivere stof of een mengsel?', diagram: { koel: true, punten: [[0, 60], [3, 32], [9, 18], [12, 5]], labels: [[2.9, 48, 'vloeibaar'], [7.2, 32, 'vloeibaar en vast'], [11.2, 20, 'vast']] },
+        regels: ['Tijdens het stollen daalt de temperatuur langzaam verder. De lijn is nergens vlak. Boter is dus een **mengsel**.', 'Het stoltraject loopt van **32 °C tot 18 °C**.'] }
+    ],
+    opgaven: [
+      {
+        id: '5.1', type: 'koppel', vraag: 'Zuivere stof of mengsel?',
+        opties: ['zuivere stof', 'mengsel'],
+        rijen: [['appelsap', 'mengsel', 'In appelsap zitten onder andere water en suiker.'], ['gedestilleerd water', 'zuivere stof', 'Hier zit alleen water in.'], ['zeewater', 'mengsel', 'In zeewater zit zout.'], ['helium in een gasfles', 'zuivere stof', 'Hier zit alleen helium in.'], ['tandpasta', 'mengsel', 'Kijk maar eens naar de ingrediënten op een tube.']],
+        hint: 'Bedenk of er één stof in zit, of meer stoffen.',
+        uitwerking: 'Appelsap, zeewater en tandpasta zijn mengsels. Gedestilleerd water en helium zijn zuivere stoffen.'
+      },
+      {
+        id: '5.2', type: 'stappen', vraag: 'Je verwarmt een vaste stof en meet elke minuut de temperatuur.',
+        diagram: { punten: [[0, 20], [3, 50], [8, 50], [12, 90]] },
+        stappen: [
+          { type: 'keuze', label: 'a. Is dit een zuivere stof of een mengsel?', opties: [['een zuivere stof, want de temperatuur blijft tijdens het smelten gelijk', 'De lijn loopt een stuk vlak.'], ['een zuivere stof, want de temperatuur stijgt', 'De temperatuur stijgt ook bij een mengsel. Kijk naar het stuk waar de stof smelt.'], ['een mengsel, want de lijn heeft een knik', 'Kijk of de lijn ergens vlak loopt.']], antwoord: 'A', uitwerking: 'A: van minuut 3 tot minuut 8 loopt de lijn vlak.' },
+          { type: 'getal', label: 'b. Wat is het smeltpunt?', eenheid: '°C', antwoord: 50, fouten: [[20, 'Dit is de temperatuur aan het begin.'], [90, 'Dit is de temperatuur aan het eind.'], [3, 'Dit is de tijd. Lees de temperatuur af op de staande as.']], uitwerking: 'Het vlakke stuk ligt bij 50 °C.' },
+          { type: 'getal', label: 'c. Hoeveel minuten duurt het smelten?', eenheid: 'min', antwoord: 5, fouten: [[8, 'Het smelten is klaar na 8 minuten, maar wanneer begon het?'], [3, 'Na 3 minuten begint het smelten. Wanneer is het klaar?'], [12, 'Dit is de tijd van de hele proef.']], uitwerking: 'Van minuut 3 tot minuut 8 is 5 minuten.' }
+        ],
+        hint: 'Zoek het vlakke stuk van de lijn. Daar smelt de stof.'
+      },
+      {
+        id: '5.3', type: 'stappen', vraag: 'Je laat gesmolten chocolade afkoelen.',
+        diagram: { koel: true, punten: [[0, 60], [4, 30], [10, 20], [13, 5]] },
+        stappen: [
+          { type: 'keuze', label: 'a. Is chocolade een zuivere stof of een mengsel?', opties: [['zuivere stof', 'Bij een zuivere stof is een stuk van de lijn vlak.'], ['mengsel', 'De lijn is nergens vlak.']], antwoord: 'B', uitwerking: 'B: de lijn is nergens vlak, dus chocolade is een mengsel.' },
+          { type: 'getal', label: 'b. Bij welke temperatuur begint het stollen?', eenheid: '°C', antwoord: 30, fouten: [[60, 'Hier begint de proef. De chocolade is dan nog helemaal vloeibaar.'], [20, 'Hier is het stollen klaar.'], [4, 'Dit is de tijd. Lees de temperatuur af.']], uitwerking: 'Bij de eerste knik begint het stollen: 30 °C.' },
+          { type: 'getal', label: 'c. Bij welke temperatuur is alle chocolade vast?', eenheid: '°C', antwoord: 20, fouten: [[5, 'Hier eindigt de proef. De chocolade was al eerder helemaal vast.'], [30, 'Hier begint het stollen.'], [10, 'Dit is de tijd. Lees de temperatuur af.']], uitwerking: 'Bij de tweede knik is het stollen klaar: 20 °C. Het stoltraject loopt van 30 °C tot 20 °C.' }
+        ],
+        hint: 'De lijn heeft twee knikken. Daartussen stolt de chocolade.'
+      },
+      {
+        id: '5.4', type: 'koppel', vraag: 'Je verwarmt een zuivere stof tot alles een gas is. Wat is er bij elk nummer aanwezig?',
+        diagram: { punten: [[0, 10], [2, 40], [6, 40], [10, 110], [16, 110], [18, 140]], nummers: [1, 4, 8, 13, 17] },
+        opties: ['alleen vast', 'vast en vloeibaar', 'alleen vloeibaar', 'vloeibaar en gas', 'alleen gas'],
+        rijen: [['nummer 1', 'alleen vast', 'De stof is nog niet aan het smelten.'], ['nummer 2', 'vast en vloeibaar', 'Het eerste vlakke stuk: de stof smelt.'], ['nummer 3', 'alleen vloeibaar', 'Het smelten is klaar en het koken is nog niet begonnen.'], ['nummer 4', 'vloeibaar en gas', 'Het tweede vlakke stuk: de stof kookt.'], ['nummer 5', 'alleen gas', 'Het koken is klaar.']],
+        hint: 'De lijn heeft twee vlakke stukken. Bij het eerste smelt de stof, bij het tweede kookt de stof.',
+        uitwerking: '1: alleen vast. 2: vast en vloeibaar. 3: alleen vloeibaar. 4: vloeibaar en gas. 5: alleen gas.'
+      },
+      {
+        id: '5.5', type: 'koppel', vraag: 'Hoort het woord bij een zuivere stof of bij een mengsel?',
+        opties: ['zuivere stof', 'mengsel'],
+        rijen: [['kookpunt', 'zuivere stof', 'Een punt is één vaste temperatuur.'], ['smelttraject', 'mengsel', 'Bij een traject verandert de temperatuur.'], ['stolpunt', 'zuivere stof', 'Een punt is één vaste temperatuur.'], ['kooktraject', 'mengsel', 'Bij een traject verandert de temperatuur.']],
+        hint: 'Een punt is één temperatuur. Een traject loopt van de ene naar de andere temperatuur.',
+        uitwerking: 'Kookpunt en stolpunt horen bij een zuivere stof. Smelttraject en kooktraject horen bij een mengsel.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'keuze', vraag: 'In limonade zit suiker. Je ziet de suiker niet meer. Hoe schrijf je deze suiker op?', opties: [['suiker (s)'], ['suiker (l)'], ['suiker (aq)'], ['suiker (g)']] },
+  { id: 'E2', bij: 2, type: 'naam', vraag: 'Je kookt pasta. Er komen druppels water op het koude keukenraam. Hoe heet deze fase-overgang?' },
+  { id: 'E3', bij: 2, type: 'keuze', vraag: 'In een vriezer ontstaat een laagje ijs uit waterdamp. Welk schema hoort hierbij?', opties: [['water (l) → water (s)'], ['water (g) → water (s)'], ['water (s) → water (g)'], ['water (g) → water (l)']] },
+  { id: 'E4', bij: 3, type: 'getal', eenheid: 'K', vraag: 'In een zwembad is het water 28 °C. Hoeveel kelvin is dat?' },
+  { id: 'E5', bij: 3, type: 'getal', eenheid: '°C', vraag: 'Op een berg is het 250 K. Hoeveel graden Celsius is dat?' },
+  { id: 'E6', bij: 4, type: 'keuze', vraag: 'Jodium heeft een smeltpunt van 387 K en een kookpunt van 457 K. In welke fase is jodium bij 420 K?', opties: [['vast'], ['vloeibaar'], ['gas']] },
+  { id: 'E7', bij: 4, type: 'keuze', vraag: 'Aceton heeft een smeltpunt van 178 K en een kookpunt van 329 K. In welke fase is aceton bij 70 °C?', opties: [['vast'], ['vloeibaar'], ['gas']] },
+  { id: 'E8', bij: 5, type: 'keuze', vraag: 'Je verwarmt een vaste stof. Wat zie je aan het diagram?', diagram: { punten: [[0, 15], [3, 35], [9, 55], [12, 85]] }, opties: [['Het is een zuivere stof, want de temperatuur stijgt steeds.'], ['Het is een zuivere stof, want er is een vlak stuk.'], ['Het is een mengsel, want de temperatuur stijgt ook tijdens het smelten.'], ['Het is een mengsel, want de proef duurt 12 minuten.']] },
+  { id: 'E9', bij: 5, type: 'getal', eenheid: '°C', vraag: 'Je laat een zuivere vloeistof afkoelen tot alles vast is. Lees het stolpunt af.', diagram: { koel: true, punten: [[0, 90], [4, 40], [9, 40], [12, 15]] } }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+:root{--vast:#23407F;--vloeib:#68C1C5;--gas:#FFE094}
+svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg text.r{text-anchor:end}
+rect.fs,circle.fs{fill:var(--vast)}rect.fl,circle.fl{fill:var(--vloeib)}rect.fg,circle.fg{fill:var(--gas)}svg text.fs{fill:#fff}svg text.fs,svg text.fl,svg text.fg{font-weight:700;font-size:16px}
+.overg{display:block;width:100%;max-width:540px;margin:14px 0 6px}
+.overg .fase{stroke:var(--inkt);stroke-width:2}
+.overg .lijntje{fill:none;stroke-width:5}.overg .warm .lijntje{stroke:#C0392B}.overg .koud .lijntje{stroke:#1F6FB5}.overg .raak{fill:none;stroke:transparent;stroke-width:34}
+.overg .aan .lijntje{stroke-width:8}.overg .aan text{font-weight:800}
+.schemabak .pijl{cursor:pointer}.schemabak .pijl:not(.aan){opacity:.5}.schemabak .pijl:hover{opacity:1}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}
+.kleuren i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--inkt)}.kleuren .rood,.kleuren .blauw{width:26px;height:6px;border:0;border-radius:3px;background:#C0392B}.kleuren .blauw{background:#1F6FB5}.kleuren .een{background:var(--vloeib)}.kleuren .twee{background:var(--geel)}
+.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{fill:var(--vloeib);stroke:var(--inkt);stroke-width:1.5}.dl.twee{fill:var(--geel)}
+.platen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px;margin:14px 0}figure{margin:0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.93rem;color:var(--zacht);text-align:center;margin-top:4px;line-height:1.35}
+.film{display:grid;grid-template-columns:200fr 360fr;gap:14px;max-width:600px;margin:14px 0}
+.glasplaat .glas,.glasplaat .dop{fill:none;stroke:var(--inkt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.glasplaat .dop{fill:#C9CFDD;stroke-width:3}
+.vloei{fill:var(--vloeib);opacity:.6}.blokvast{fill:#3F9DA2;stroke:var(--teal-donker);stroke-width:2}.gasvak{fill:var(--vloeib)}.onzicht{transition:opacity .5s;font-size:14px!important}
+.vlam,.kou{opacity:0;transition:opacity .4s}.vlam.aan,.kou.aan{opacity:1}.vlam.aan{animation:flakker .5s ease-in-out infinite alternate;transform-origin:100px 298px}@keyframes flakker{to{transform:scale(.94,1.05)}}.kou path{fill:none;stroke:#1F6FB5;stroke-width:4;stroke-linecap:round}
+.bekzeg{min-height:3.3em}
+.tlijn{display:block;width:100%;max-width:560px;margin:14px 0}.tlijn .streep{stroke:var(--inkt);stroke-width:3;fill:none}.tlijn .wijzer{fill:#C0392B}.tlijn.schaal{margin-bottom:0}
+.schuif{display:block;font-weight:600;max-width:420px}.schuif.lang{max-width:560px}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}.schuif.lang input{width:97%;margin:0 auto}
+.diag{display:block;width:100%;max-width:560px;margin:14px 0}.diag .ruit{stroke:#C6D3E4;stroke-width:1}.diag .as{fill:none;stroke:var(--inkt);stroke-width:2.5}.diag .meet{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.diag .meet.warm{stroke:#C0392B}.diag .meet.koud{stroke:#1F6FB5}
+.diag .lbl,.diag .nu{font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.diag .num{fill:var(--inkt)}.diag .numt{fill:#fff;font-weight:800}.diag .stip{fill:var(--inkt)}
+.thermo{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin:14px 0}.thermo svg{width:210px;flex:none}.thermo>div{flex:1 1 260px}.thermo .buis{fill:#fff;stroke:var(--inkt);stroke-width:2.5}.thermo .bol{fill:#C0392B;stroke:var(--inkt);stroke-width:2.5}.thermo .kolom{fill:#C0392B}.thermo .ruit{stroke:var(--inkt);stroke-width:2}.thermo .wijs{stroke:var(--inkt);stroke-width:3}.thermo .kopje{font-weight:800;font-size:17px}.reken .groot{display:inline-block;font-size:clamp(1.35rem,4vw,1.8rem);margin:0 0 6px}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label span{flex:1 1 13em}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+@media(max-width:560px){svg text{font-size:18px}.overg text,.overg .aan text{font-size:17px!important}.glasplaat text{font-size:21px!important}.film{gap:8px}.sch td,.sch th{white-space:normal;padding-right:12px}.overg text.fnaam{font-size:17px!important}.koppel label span{flex:1 1 auto}.koppel select{flex:0 1 9.7em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="mavo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en plaatjes, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en plaatjes ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formule = s => '<span class="f">' + veilig(s).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>') + '</span>';
+const tekst = s => veilig(s).replace(/(\d) (?=K\b|°C)/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const kaal = s => String(s).replace(/[{}*]/g, '');
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+const FASE = { s: 'vast', l: 'vloeibaar', g: 'gas' };
+// De zes fase-overgangen: [naam, van, naar, voorbeeld]
+const OVERGANGEN = [
+  ['smelten', 's', 'l', 'Kaarsvet bij de vlam van een kaars smelt.'],
+  ['stollen', 'l', 's', 'Een druppel kaarsvet op tafel wordt hard.'],
+  ['verdampen', 'l', 'g', 'Natte haren worden droog.'],
+  ['condenseren', 'g', 'l', 'Je bril beslaat als je de vaatwasser opent.'],
+  ['vervluchtigen', 's', 'g', 'Een blokje luchtverfrisser wordt steeds kleiner.'],
+  ['rijpen', 'g', 's', 'Na een ijskoude nacht zit er ijs op een fietszadel.']
+];
+const isWarm = i => i % 2 === 0;                                 // de even nummers zijn verwarmen
+
+// De vaste stof ligt altijd in dezelfde versprongen stapeling: rijen van 8, elke rij een halve plek opgeschoven. De deeltjes raken elkaar net niet.
+const VAK = { b: 360, h: 300, R: 12, n: 24, kol: 8 };
+const PLEK = Array.from({ length: VAK.n }, (_, i) => { const rij = Math.floor(i / VAK.kol); return [180 + (i % VAK.kol - 3.75 + (rij % 2) / 2) * 30, VAK.h - 8 - VAK.R - 3 - rij * 26]; });
+
+// De pijlen met de zes fase-overgangen. actief = nummer van de pijl die oplicht.
+function schemaOvergangen(soort, actief = -1) {
+  const X = { s: 70, l: 260, g: 450 }, Y = 125;
+  const recht = (i, van, naar, y) => { const r = Math.sign(X[naar] - X[van]); return [`M${X[van] + r * 53} ${y}H${X[naar] - r * 55}`, (X[van] + X[naar]) / 2, y < Y ? y - 12 : y + 24]; };
+  const vorm = [recht(0, 's', 'l', Y - 14), recht(1, 'l', 's', Y + 14), recht(2, 'l', 'g', Y - 14), recht(3, 'g', 'l', Y + 14),
+    ['M70 78V34H450V71', 260, 24], ['M450 172V216H70V179', 260, 238]];
+  const kop = (id, k) => `<marker id="${id}" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="19" markerHeight="19" orient="auto"><path d="M0 0L10 5L0 10z" fill="${k}"/></marker>`;
+  const nr = 'p' + Math.random().toString(36).slice(2, 7);
+  return `<svg class="overg" viewBox="0 0 520 250" role="img" aria-label="Schema met vast, vloeibaar en gas en zes pijlen ertussen"><defs>${kop(nr + 'r', '#C0392B')}${kop(nr + 'b', '#1F6FB5')}</defs>
+    ${vorm.map(([d, x, y], i) => `<g class="pijl ${isWarm(i) ? 'warm' : 'koud'}${i === actief ? ' aan' : ''}" data-ov="${i}"><path class="raak" d="${d}"/><path class="lijntje" d="${d}" marker-end="url(#${nr}${isWarm(i) ? 'r' : 'b'})"/><text x="${x}" y="${y}">${soort === 'nummers' ? i + 1 : OVERGANGEN[i][0]}</text></g>`).join('')}
+    ${Object.entries(X).map(([f, x]) => `<circle class="fase f${f}" cx="${x}" cy="${Y}" r="45"/><text class="fnaam f${f}" x="${x}" y="${Y + 5}">${FASE[f]}</text>`).join('')}</svg>
+    <p class="kleuren"><span><i class="rood"></i> verwarmen</span><span><i class="blauw"></i> afkoelen</span></p>`;
+}
+
+// Stilstaande plaatjes van de deeltjes, steeds in hetzelfde glas.
+const STIL = {
+  l: [[24, 278], [55, 272], [86, 279], [117, 273], [147, 278], [178, 271], [209, 279], [240, 272], [271, 278], [303, 273], [334, 277], [34, 246], [67, 241], [98, 249], [130, 242], [163, 239], [193, 243], [224, 247], [256, 242], [288, 246], [320, 242], [82, 217], [205, 213], [304, 215]],
+  g: [[40, 262], [128, 236], [224, 270], [318, 240], [66, 176], [172, 172], [268, 188], [330, 138], [36, 92], [118, 104], [214, 104], [292, 62], [70, 34], [176, 40], [248, 26]]
+};
+const platen = lijst => `<div class="platen">${lijst.map((f, i) => `<figure><svg viewBox="0 0 360 300" role="img" aria-label="Plaatje ${i + 1} van deeltjes in een glas"><rect class="doos" x="3" y="3" width="354" height="294" rx="10"/>${(f === 's' ? PLEK : STIL[f]).map(([x, y]) => `<circle class="dl" cx="${x}" cy="${y}" r="${VAK.R}"/>`).join('')}</svg><figcaption>plaatje ${i + 1}</figcaption></figure>`).join('')}</div>`;
+
+// Temperatuurlijn in drie even lange stukken: vast, vloeibaar en gas. De pijl staat op de goede plek binnen het stuk.
+function temperatuurlijn([smelt, kook, temp]) {
+  const w = temp === undefined ? 0 : temp < smelt ? temp / smelt : temp < kook ? 1 + (temp - smelt) / (kook - smelt) : 2 + Math.min((temp - kook) / kook * 2, .85), x = 20 + Math.min(Math.max(w, .1), 2.9) * 150;
+  return `<svg class="tlijn" viewBox="0 0 490 118" role="img" aria-label="Temperatuurlijn met smeltpunt ${smelt} K en kookpunt ${kook} K${temp === undefined ? '' : ` en een pijl bij ${temp} K`}">
+    ${['s', 'l', 'g'].map((f, i) => `<rect class="f${f}" x="${20 + i * 150}" y="48" width="150" height="34"/><text class="f${f}" x="${95 + i * 150}" y="71">${FASE[f]}</text>`).join('')}
+    ${[[170, smelt], [320, kook]].map(([p, t]) => `<path class="streep" d="M${p} 42V90"/><text x="${p}" y="110">${t} K</text>`).join('')}
+    ${temp === undefined ? '' : `<path class="wijzer" d="M${x} 46l-8 -14h16z"/><text x="${x}" y="22">${temp} K</text>`}</svg>`;
+}
+
+// Temperatuur-tijd-diagram. tot = tot welk moment de lijn getekend is (voor de animatie).
+function diagram(d) {
+  const tEind = Math.max(...d.punten.map(p => p[0])), hoog = Math.max(...d.punten.map(p => p[1])), tMax = Math.ceil(tEind), stap = hoog > 100 ? 20 : 10, TMax = Math.ceil((hoog + 1) / stap) * stap, tStap = tMax > 14 ? 2 : 1;
+  const X = t => 62 + t / tMax * 400, Y = T => 262 - T / TMax * 232, reeks = (tot, st) => Array.from({ length: Math.floor(tot / st) + 1 }, (_, i) => i * st);
+  const op = t => { const i = Math.max(1, d.punten.findIndex(p => p[0] >= t)), [a, b] = [d.punten[i - 1], d.punten[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); };
+  return `<svg class="diag" viewBox="0 0 480 312" role="img" aria-label="Temperatuur-tijd-diagram${d.zeg ? ': ' + veilig(d.zeg) : ''}">
+    ${reeks(tMax, tStap).map(t => `<path class="ruit" d="M${X(t)} 30V262"/><text x="${X(t)}" y="280">${t}</text>`).join('')}${reeks(TMax, stap).map(T => `<path class="ruit" d="M62 ${Y(T)}H462"/><text class="r" x="54" y="${Y(T) + 5}">${T}</text>`).join('')}
+    <path class="as" d="M62 24V262H466"/><text class="r" x="462" y="304">tijd (min)</text><text style="text-anchor:start" x="8" y="15">temperatuur (°C)</text>
+    <path class="meet ${d.koel ? 'koud' : 'warm'}" d="M${d.punten.map(([t, T]) => `${X(t).toFixed(1)} ${Y(T).toFixed(1)}`).join('L')}"/>
+    ${(d.labels || []).map(([t, T, s]) => `<text class="lbl" x="${X(t)}" y="${Y(T)}">${veilig(s)}</text>`).join('')}
+    ${(d.nummers || []).map((t, i) => `<circle class="num" cx="${X(t)}" cy="${Y(op(t))}" r="13"/><text class="numt" x="${X(t)}" y="${Y(op(t)) + 5}">${i + 1}</text>`).join('')}</svg>`;
+}
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.fasen ? platen(v.fasen) : '') + (v.overgangen ? schemaOvergangen(v.overgangen) : '') + (v.lijn ? temperatuurlijn(v.lijn) : '') + (v.diagram ? diagram(v.diagram) : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "285", "-12", "−12 °C" en "12,5". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  const s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/(°c|°k|graden(celsius)?|kelvin|celsius|minuten|min|c|k|°)$/, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? { waarde: Number(s) } : null;
+}
+const ongeveer = (a, b) => Math.abs(a - b) < 0.05;
+
+// Woorden: hoofdletters, spaties en streepjes maken niet uit.
+const netjes = s => String(s).toLowerCase().replace(/[-‐‑‒–—−\s,.;']/g, '').replace(/^(het|de)(?=\w{4})/, '');
+function kijkNaamNa(v, waarde) {
+  const zelfde = ([x]) => netjes(x) === netjes(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: '' };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${kaal(r[0]).replace(/\.$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'koppel') return kijkKoppelNa(v, waarde);
+  if (v.type === 'naam') return kijkNaamNa(v, waarde);
+  const g = leesGetal(waarde);
+  if (!g) return { goed: false, uitleg: '' };
+  if (ongeveer(g.waarde, v.antwoord)) return { goed: true, uitleg: '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w));
+  return { goed: false, uitleg: f ? f[1] : Math.abs(g.waarde - v.antwoord) <= 2 ? 'Je zit er heel dichtbij. Reken of lees nog eens precies.' : '' };
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonWaarde = (v, w) => v.type === 'getal' ? veilig(komma(leesGetal(w) ? leesGetal(w).waarde : w) + ' ' + v.eenheid)
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${veilig(keuzeVan(v, w, i))}`).join('; ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij het typen in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  const w = $('input', el).value.trim();
+  if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 285 of −12.' };
+}
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste) { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${d.sim ? '<div class="blok" id="spelen"></div>' : ''}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  if (d.sim) SIMS[d.sim]($('#spelen'));
+}
+
+/* ---------- G. Animaties ---------- */
+
+// Een glas met een stof (wat je ziet) en daarnaast de deeltjes van die stof, sterk vergroot.
+// Elk deeltje heeft een toestand: s = vast, l = vloeibaar, g = gas, n = onderweg naar zijn plek in de vaste stof.
+// Je zet met doel() hoeveel deeltjes vast, vloeibaar en gas moeten zijn. De deeltjes gaan dan een voor een over. Ze raken elkaar niet.
+const SNEL = { l: .035, g: .13 };                                // snelheid per ms
+function maakFilm(el, { gemengd = false } = {}) {
+  const { b: B, h: H, R, n: N } = VAK, D = 2 * R + 3, bodem = H - 8;
+  el.innerHTML = `<div class="film"><figure><svg class="glasplaat" viewBox="0 0 200 300" role="img" aria-label="Glas met de stof">
+      <rect class="gasvak" x="33" y="52" width="134" height="180"/><rect class="vloei" x="33" width="134"/><rect class="blokvast" rx="7"/><path class="glas" d="M31 40V226q0 8 8 8H161q8 0 8 -8V40"/><path class="dop" d="M26 32h148v16h-148z"/>
+      <text class="onzicht" x="100" y="120">gas: niet te zien</text>
+      <g class="vlam"><path d="M100 246c14 16 20 24 20 34a20 18 0 0 1 -40 0c0 -10 6 -18 20 -34z" fill="#E8622C"/><path d="M100 266c7 8 10 12 10 18a10 9 0 0 1 -20 0c0 -6 3 -10 10 -18z" fill="#FFD25E"/></g>
+      <g class="kou"><path d="M100 248v46M80 259.500l40 23M120 259.500l-40 23M93 252l7 6l7 -6M93 290l7 -6l7 6"/></g></svg><figcaption>Wat je ziet</figcaption></figure>
+    <figure><svg class="deeltjes" viewBox="0 0 ${B} ${H}" role="img" aria-label="De deeltjes van de stof, sterk vergroot"><rect class="doos" x="3" y="3" width="${B - 6}" height="${H - 6}" rx="10"/>${Array.from({ length: N }, () => `<circle class="dl" r="${R}"/>`).join('')}</svg><figcaption>De deeltjes, sterk vergroot</figcaption></figure></div>`;
+  const rond = [...el.querySelectorAll('.deeltjes .dl')], vloei = $('.vloei', el), blok = $('.blokvast', el), gasvak = $('.gasvak', el), onzicht = $('.onzicht', el);
+  let d = [], T = { s: N, l: 0, g: 0 }, direct = false, tempo = 300, wacht = 0, vlak = bodem - 76, warmte = .5, zicht = { s: 1, l: 0, g: 0 }, vorig = 0, kleur = [], plekken = Array(N).fill(-1);
+  // Volgorde waarin de vaste stof groeit: rij voor rij van onder naar boven, en in elke rij van het midden naar de zijkant.
+  const groei = PLEK.map((_, i) => i).sort((a, b) => Math.floor(a / VAK.kol) - Math.floor(b / VAK.kol) || Math.abs(PLEK[a][0] - 180) - Math.abs(PLEK[b][0] - 180));
+  const tel = f => d.filter(p => p.f === f).length, richting = v => { const h = Math.random() * 2 * Math.PI; return [v * Math.cos(h), v * Math.sin(h)]; };
+  const nl = () => tel('l') + tel('s') + tel('n'), hoogte = n => n ? bodem - 28 - 2.05 * n : bodem;
+  const raakt = (x, y, zelf) => d.some(q => q !== zelf && Math.hypot(q.x - x, q.y - y) < D);
+
+  function zet(doel, kleuren = {}) {
+    T = { s: 0, l: 0, g: 0, ...doel }; d = []; plekken = Array(N).fill(-1); wacht = 0;
+    vlak = hoogte(T.s + T.l);
+    groei.slice(0, T.s).forEach((k, i) => { plekken[k] = i; d.push({ f: 's', k, x: PLEK[k][0], y: PLEK[k][1], v: [0, 0], a: Math.random() * 9, b: Math.random() * 9, m: 1 }); });
+    for (const f of ['l', 'g']) for (let i = 0; i < T[f]; i++) {
+      let x, y, k = 0;
+      do { x = 8 + R + Math.random() * (B - 16 - 2 * R); y = f === 'l' ? vlak + R + Math.random() * (bodem - vlak - 2 * R) : 8 + R + Math.random() * ((T.s + T.l ? vlak : bodem) - 8 - 2 * R); } while (raakt(x, y) && ++k < 400);
+      d.push({ f, k: -1, x, y, v: richting(SNEL[f]), a: Math.random() * 9, b: Math.random() * 9, m: 0 });
+    }
+    zicht = { s: T.s / N, l: T.l / N, g: T.g / N };
+    const anders = kleuren.anders || (gemengd ? 9 : 0);
+    kleur = d.map((_, i) => anders && (i * 7) % N < anders); rond.forEach((c, i) => c.classList.toggle('twee', !!kleur[i]));
+    for (let k = 0; k < 60; k++) scheid();
+    teken(0);
+  }
+  // Laat steeds één deeltje overgaan zolang het aantal nog niet klopt.
+  function wissel() {
+    const S = tel('s') + tel('n'), L = tel('l'), G = tel('g'), los = p => { plekken[p.k] = -1; p.k = -1; };
+    if (S > T.s) {
+      const p = d.find(q => q.f === 'n') || d.filter(q => q.f === 's').sort((a, b) => groei.indexOf(b.k) - groei.indexOf(a.k))[0];
+      const f = direct && G < T.g ? 'g' : 'l'; los(p); p.f = f; p.v = f === 'g' ? [(Math.random() - .5) * .1, -.09] : [p.x < 180 ? -.03 : .03, -.01];
+      return true;
+    }
+    if (S < T.s && tel('n') < 3) {
+      const uitF = direct && G > T.g ? 'g' : L ? 'l' : null, k = groei.find(j => plekken[j] < 0);
+      if (uitF) { const p = d.filter(q => q.f === uitF).sort((a, b) => (a.moe || 0) - (b.moe || 0) || Math.hypot(a.x - PLEK[k][0], a.y - PLEK[k][1]) - Math.hypot(b.x - PLEK[k][0], b.y - PLEK[k][1]))[0]; p.van = uitF; p.f = 'n'; p.k = k; p.t = 0; plekken[k] = d.indexOf(p); return true; }
+    }
+    if (G < T.g && L && !direct) {
+      const p = d.filter(q => q.f === 'l').sort((a, b) => a.y - b.y)[0];
+      if (p.y < vlak + R + 14) { p.f = 'g'; p.v = [(Math.random() - .5) * .08, -.1]; return true; }
+      return false;
+    }
+    if (G > T.g && !direct) {                                      // een gasdeeltje dat de vloeistof of de bodem raakt, blijft daar
+      const p = d.filter(q => q.f === 'g').sort((a, b) => b.y - a.y)[0];
+      if (p.y > Math.min(vlak, bodem - 26) - R - 4) { p.f = 'l'; p.v = [p.v[0] * .2, .02]; return true; }
+    }
+    return false;
+  }
+  function scheid() {
+    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+      const p = d[i], q = d[j]; if (p.f === 's' && q.f === 's') continue;
+      const dx = p.x - q.x, dy = p.y - q.y; if (Math.abs(dx) > D || Math.abs(dy) > D) continue;
+      const a = Math.hypot(dx, dy) || .01; if (a >= D) continue;
+      const nx = dx / a, ny = dy / a, naar = (p.v[0] - q.v[0]) * nx + (p.v[1] - q.v[1]) * ny, wp = p.f === 's' ? 0 : p.f === 'n' ? .25 : 1, wq = q.f === 's' ? 0 : q.f === 'n' ? .25 : 1, w = (D - a) / (wp + wq);
+      p.x += nx * w * wp; p.y += ny * w * wp; q.x -= nx * w * wq; q.y -= ny * w * wq;
+      if (naar < 0) {
+        if (!wp) { q.v[0] += 2 * naar * nx; q.v[1] += 2 * naar * ny; } else if (!wq) { p.v[0] -= 2 * naar * nx; p.v[1] -= 2 * naar * ny; }
+        else { p.v[0] -= naar * nx; p.v[1] -= naar * ny; q.v[0] += naar * nx; q.v[1] += naar * ny; }
+      }
+    }
+    for (const p of d) if (p.f !== 's') {
+      const boven = p.f === 'l' ? Math.min(vlak + R, bodem - R) : 8 + R, onder = p.f === 'g' && nl() && T.g >= tel('g') && !(direct) ? vlak - R : bodem - R;
+      if (p.x < 8 + R) { p.x = 8 + R; p.v[0] = Math.abs(p.v[0]); } if (p.x > B - 8 - R) { p.x = B - 8 - R; p.v[0] = -Math.abs(p.v[0]); }
+      if (p.y > onder) { p.y = p.f === 'g' ? Math.max(onder, p.y - .35) : onder; p.v[1] = -Math.abs(p.v[1]); }
+      if (p.y < boven) { p.y = p.f === 'l' ? Math.min(boven, p.y + .3) : boven; p.v[1] = Math.abs(p.v[1]); }
+    }
+  }
+  function stap(dt) {
+    wacht -= dt; if (wacht <= 0 && wissel()) wacht = tempo;
+    vlak += (hoogte(nl()) - vlak) * Math.min(1, dt * .004);
+    // Lukt het een deeltje na 4 seconden niet, dan krijgt een ander deeltje de beurt.
+    for (const p of d) { if (p.moe) p.moe = Math.max(0, p.moe - dt); if (p.f === 'n' && p.t > 4000) { plekken[p.k] = -1; p.k = -1; p.f = p.van; p.moe = 3000; p.v = richting(SNEL[p.f]); } }
+    // Is een ander los deeltje dichter bij de plek, dan neemt dat het over.
+    for (const p of d) if (p.f === 'n') {
+      const ver = q => Math.hypot(q.x - PLEK[p.k][0], q.y - PLEK[p.k][1]), q = d.filter(x => x.f === p.van).sort((x, y) => ver(x) - ver(y))[0];
+      if (q && ver(q) < ver(p) - 4) { q.f = 'n'; q.k = p.k; q.van = p.van; q.t = 0; plekken[p.k] = d.indexOf(q); p.f = p.van; p.k = -1; }
+    }
+    for (const p of d) {
+      p.a += dt * .011; p.b += dt * .013;
+      if (p.f === 's') {
+        const A = .3 + 1 * warmte, x = PLEK[p.k][0] + A * Math.sin(p.a), y = PLEK[p.k][1] + A * Math.sin(p.b), k = Math.min(1, dt * .012);
+        p.m = Math.min(1, p.m + dt * .002); p.x += (x - p.x) * (p.m < 1 ? k : 1); p.y += (y - p.y) * (p.m < 1 ? k : 1); p.v = [0, 0];
+      } else if (p.f === 'n') {
+        // Ligt er vaste stof in de weg, dan gaat het deeltje er eerst bovenlangs.
+        const [zx, zy] = PLEK[p.k], ver = Math.hypot(zx - p.x, zy - p.y), weg = d.some(q => {
+          if (q.f !== 's') return false;
+          const [px, py] = PLEK[q.k], u = Math.min(1, Math.max(0, ((px - p.x) * (zx - p.x) + (py - p.y) * (zy - p.y)) / (ver * ver || 1)));
+          return Math.hypot(p.x + (zx - p.x) * u - px, p.y + (zy - p.y) * u - py) < D - 1;
+        });
+        const dx = !weg ? zx - p.x : p.y > zy - 27 ? 0 : zx - p.x, dy = weg ? zy - 34 - p.y : zy - p.y, a = weg ? Math.hypot(dx, dy) || .01 : ver || .01, v = Math.min(p.van === 'g' ? SNEL.g : .055, .015 + a * .004);
+        p.t += dt; p.v = [dx / a * v, dy / a * v];
+        if (ver < 2.5) { p.f = 's'; p.m = 0; p.v = [0, 0]; }
+      } else {
+        const h = (Math.random() - .5) * (p.f === 'l' ? .55 : .03) * Math.sqrt(dt / 16), [a, b] = p.v, s = Math.hypot(a, b) || .001, wil = SNEL[p.f] * (.75 + .5 * ((p.k + 1 + d.indexOf(p) * .37) % 1)) * (p.f === 'l' ? .8 + .4 * warmte : 1), f = 1 + (wil / s - 1) * Math.min(1, dt * .01);
+        p.v = [(a * Math.cos(h) - b * Math.sin(h)) * f, (a * Math.sin(h) + b * Math.cos(h)) * f];
+        if (p.f === 'g' && tel('g') > T.g) p.v[1] += .00006 * dt;     // bij afkoelen zakken de gasdeeltjes langzaam naar de bodem
+        if (p.f === 'l' && tel('s')) p.v[1] += .0002 * dt;           // naast een vaste stof zakt de vloeistof naar beneden
+      }
+      if (p.f !== 's') { p.x += p.v[0] * dt; p.y += p.v[1] * dt; }
+    }
+    for (let k = 0; k < 4; k++) scheid();
+  }
+  function teken(dt) {
+    d.forEach((p, i) => { rond[i].setAttribute('cx', p.x.toFixed(1)); rond[i].setAttribute('cy', p.y.toFixed(1)); });
+    const nu = { s: tel('s') / N, l: (tel('l') + d.filter(p => p.f === 'n' && p.van === 'l').length) / N, g: (tel('g') + d.filter(p => p.f === 'n' && p.van === 'g').length) / N }, k = Math.min(1, dt * .003);
+    for (const f of 'slg') zicht[f] += (nu[f] - zicht[f]) * k;
+    const hl = 92 * zicht.l, w = Math.sqrt(zicht.s), bb = 112 * w, bh = 84 * w;
+    vloei.setAttribute('y', 232 - hl); vloei.setAttribute('height', hl);
+    for (const [a, x] of [['x', 100 - bb / 2], ['y', 231 - bh], ['width', bb], ['height', bh]]) blok.setAttribute(a, x.toFixed(1));
+    blok.style.opacity = zicht.s > .015 ? 1 : 0; gasvak.style.opacity = .16 * zicht.g; onzicht.style.opacity = zicht.g > .5 ? 1 : 0;
+  }
+  let perBeeld = null;
+  // Bij 'minder beweging' staan de deeltjes stil zodra er niets meer overgaat.
+  const rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function lus(nu) {
+    if (!vloei.isConnected) return;
+    const dt = Math.min(nu - (vorig || nu), 40); vorig = nu;
+    if (perBeeld) perBeeld(dt);
+    if (dt && !(rustig && klaar())) { stap(dt / 2); stap(dt / 2); teken(dt); }
+    requestAnimationFrame(lus);
+  }
+  const klaar = () => tel('s') === T.s && tel('l') === T.l && tel('g') === T.g;
+  zet(T);
+  requestAnimationFrame(lus);
+  return {
+    zet, klaar, tel, deeltjes: () => d,
+    doel: (t, o = {}) => { T = { s: 0, l: 0, g: 0, ...t }; direct = !!o.direct; tempo = o.tempo || 300; },
+    warm: w => { warmte = w; },
+    bron: b => { $('.vlam', el).classList.toggle('aan', b === 'warm'); $('.kou', el).classList.toggle('aan', b === 'koud'); },
+    beeld: f => { perBeeld = f; }
+  };
+}
+
+const ALLES = { s: { s: 24 }, l: { l: 24 }, g: { g: 24 } };
+const knoppen = (namen, kies) => `<div class="keer">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${tekst(x)}</button>`).join('')}</div>`;
+const drukIn = (el, i) => el.querySelectorAll('.keer button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+
+const SIMS = {
+  // Onderdeel 1: bekijk een stof in de drie fasen, en opgelost in water.
+  fasen(el) {
+    const keus = [['vast (s)', ALLES.s, 'Vast **(s)**. De deeltjes zitten op een vaste plek in nette rijen. Ze trillen alleen een beetje. De stof houdt zijn eigen vorm.'],
+      ['vloeibaar (l)', ALLES.l, 'Vloeibaar **(l)**. De deeltjes zijn nog dicht bij elkaar, maar bewegen langs elkaar heen. Je kunt de stof gieten.'],
+      ['gas (g)', ALLES.g, 'Gasvormig **(g)**. De deeltjes zijn ver uit elkaar en bewegen snel. Ze vullen het hele glas. Veel gassen kun je niet zien.'],
+      ['opgelost (aq)', ALLES.l, 'Opgelost in water **(aq)**. De gele deeltjes zijn de opgeloste stof. Ze zitten verspreid tussen de deeltjes van het water. Daarom zie je de stof niet meer.', 5]];
+    el.innerHTML = `<h3>Bekijk het zelf</h3><p>Klik op een knop. Wat doen de deeltjes?</p>${knoppen(keus.map(k => k[0]), 0)}<div class="bak"></div><p class="bekzeg" aria-live="polite"></p>`;
+    const film = maakFilm($('.bak', el)), kies = i => { drukIn(el, i); film.zet(keus[i][1], { anders: keus[i][3] }); $('.bekzeg', el).innerHTML = tekst(keus[i][2]); };
+    el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+    return film;
+  },
+
+  // Onderdeel 2: kies een pijl en laat de fase-overgang gebeuren.
+  overgang(el) {
+    let nr = 0, stand = 0;
+    el.innerHTML = `<h3>Probeer het zelf</h3><p>Kies een fase-overgang. Klik daarna op de knop onder het glas.</p>${knoppen(OVERGANGEN.map(o => o[0]), 0)}<div class="schemabak"></div><div class="bak"></div><p class="bekzeg" aria-live="polite"></p><button class="knop doe"></button>`;
+    const film = maakFilm($('.bak', el)), knop = $('.doe', el), zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); };
+    const kies = i => {
+      nr = i; stand = 0; drukIn(el, i);
+      $('.schemabak', el).innerHTML = schemaOvergangen('namen', i);
+      const [, van] = OVERGANGEN[i];
+      film.zet(ALLES[van]); film.bron(''); film.warm(isWarm(i) ? .4 : .8);
+      zeg(`De stof is nu **${FASE[van]}**: stof (${van}).`);
+      knop.textContent = isWarm(i) ? 'Verwarm' : 'Koel af'; knop.disabled = false;
+    };
+    knop.onclick = () => {
+      if (stand === 2) return kies(nr);
+      const [naam, van, naar] = OVERGANGEN[nr];
+      stand = 1; knop.disabled = true; film.bron(isWarm(nr) ? 'warm' : 'koud'); film.warm(isWarm(nr) ? 1 : .4);
+      film.doel(ALLES[naar], { direct: van !== 'l' && naar !== 'l' });
+      zeg({ smelten: 'De deeltjes trillen harder en laten hun vaste plek los…', stollen: 'De deeltjes worden langzamer en gaan op een vaste plek zitten…', verdampen: 'Steeds meer deeltjes ontsnappen uit de vloeistof…', condenseren: 'De deeltjes worden langzamer en komen bij elkaar op de bodem…', vervluchtigen: 'De deeltjes laten los en worden direct een gas. Er ontstaat geen vloeistof…', rijpen: 'De deeltjes gaan direct op een vaste plek zitten. Er ontstaat geen vloeistof…' }[naam]);
+    };
+    film.beeld(() => {
+      if (stand !== 1 || !film.klaar()) return;
+      const [naam, van, naar, vb] = OVERGANGEN[nr];
+      stand = 2; film.bron(''); knop.disabled = false; knop.textContent = 'Begin opnieuw';
+      zeg(`Klaar: **stof (${van}) → stof (${naar})**. Dit heet **${naam}**. Voorbeeld: ${vb}`);
+    });
+    el.addEventListener('click', e => { const p = e.target.closest('[data-ov]'); if (p) kies(Number(p.dataset.ov)); });
+    el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+    return film;
+  },
+
+  // Onderdeel 3: een thermometer met twee schalen.
+  thermometer(el) {
+    const punten = [['laagste temperatuur', -273], ['droogijs', -78], ['smeltend ijs', 0], ['klaslokaal', 20], ['kokend water', 100]], Y = c => 268 - (c + 273) / 423 * 240;
+    let c = 20;
+    el.innerHTML = `<h3>Probeer het zelf</h3><p>Schuif de temperatuur omhoog en omlaag, of klik op een knop.</p>${knoppen(punten.map(p => p[0]), 3)}
+      <div class="thermo"><svg viewBox="0 0 260 320" role="img" aria-label="Thermometer met links graden Celsius en rechts kelvin">
+        ${[-273, -200, -100, 0, 100].map(t => `<path class="ruit" d="M88 ${Y(t)}h22M150 ${Y(t)}h22"/><text class="r" x="80" y="${Y(t) + 5}">${komma(t)}</text><text style="text-anchor:start" x="180" y="${Y(t) + 5}">${t + 273}</text>`).join('')}
+        <text class="r kopje" x="80" y="14">°C</text><text class="kopje" style="text-anchor:start" x="180" y="14">K</text>
+        <rect class="buis" x="116" y="14" width="28" height="270" rx="14"/><circle class="bol" cx="130" cy="288" r="24"/><rect class="kolom" x="122" width="16"/><path class="wijs" d="M0 0"/></svg>
+        <div><p class="reken" aria-live="polite"></p><label class="schuif">Temperatuur<input type="range" min="-273" max="150" step="1"></label></div></div>`;
+    const schuif = $('input', el), kolom = $('.kolom', el);
+    const toonT = () => {
+      kolom.setAttribute('y', Y(c)); kolom.setAttribute('height', 290 - Y(c)); $('.wijs', el).setAttribute('d', `M112 ${Y(c)}h36`);
+      schuif.value = c; schuif.setAttribute('aria-valuetext', `${c} graden Celsius, ${c + 273} kelvin`);
+      $('.reken', el).innerHTML = `<b class="groot">${komma(c)} °C = ${c + 273} K</b><br>van °C naar K: ${komma(c)} + 273 = <b>${c + 273}</b><br>van K naar °C: ${c + 273} − 273 = <b>${komma(c)}</b>`;
+      el.querySelectorAll('.keer button').forEach((b, i) => b.setAttribute('aria-pressed', punten[i][1] === c));
+    };
+    schuif.oninput = () => { c = Number(schuif.value); toonT(); };
+    el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { c = punten[i][1]; toonT(); }; });
+    toonT();
+  },
+
+  // Onderdeel 4: schuif de temperatuur langs de temperatuurlijn. De stof in het glas verandert mee.
+  lijn(el) {
+    const stoffen = [['kwik', 234, 630], ['broom', 266, 332], ['jodium', 387, 457], ['ammoniak', 195, 240]], MAX = 700, X = t => 14 + t / MAX * 512;
+    let nr = 0, t = 295, fase = '';
+    el.innerHTML = `<h3>Probeer het zelf</h3><p>Kies een stof en schuif de temperatuur. Wanneer smelt de stof? Wanneer kookt hij?</p>${knoppen(stoffen.map(s => s[0]), 0)}
+      <svg class="tlijn schaal" viewBox="0 0 540 118" role="img" aria-label="Temperatuurlijn"></svg><label class="schuif lang">Temperatuur<input type="range" min="0" max="${MAX}" step="5"></label>
+      <p class="bekzeg" aria-live="polite"></p><div class="bak"></div>`;
+    const film = maakFilm($('.bak', el)), schuif = $('input', el);
+    const toonT = nieuweStof => {
+      const [naam, smelt, kook] = stoffen[nr], f = t < smelt ? 's' : t === smelt ? 'sl' : t < kook ? 'l' : t === kook ? 'lg' : 'g';
+      // Drie stukken op schaal. De getallen van smeltpunt en kookpunt schuiven uit elkaar als ze dicht bij elkaar liggen.
+      const ruim = Math.max(0, 74 - (X(kook) - X(smelt))) / 2;
+      $('.schaal', el).innerHTML = [['s', 0, smelt], ['l', smelt, kook], ['g', kook, MAX]].map(([k, a, b]) => `<rect class="f${k}" x="${X(a)}" y="48" width="${X(b) - X(a)}" height="34"/>${X(b) - X(a) > 84 ? `<text class="f${k}" x="${(X(a) + X(b)) / 2}" y="71">${FASE[k]}</text>` : ''}`).join('') +
+        [[smelt, -ruim], [kook, ruim]].map(([p, o]) => `<path class="streep" d="M${X(p)} 42V88l${o} 6"/><text x="${X(p) + o}" y="112">${p} K</text>`).join('') +
+        `<path class="wijzer" d="M${X(t)} 46l-8 -14h16z"/><text x="${Math.min(Math.max(X(t), 32), 508)}" y="22">${t} K</text>`;
+      schuif.value = t; schuif.setAttribute('aria-valuetext', t + ' kelvin');
+      const doel = { s: ALLES.s, sl: { s: 12, l: 12 }, l: ALLES.l, lg: { l: 12, g: 12 }, g: ALLES.g }[f];
+      if (nieuweStof) film.zet(doel); else if (f !== fase) film.doel(doel, { tempo: 110 });
+      fase = f; film.warm(Math.min(1, t / smelt * .8));
+      const reden = { s: `${t} K ligt onder het smeltpunt. De stof is **vast**: ${naam} (s).`, sl: `${t} K is precies het smeltpunt. Vast en vloeibaar ${naam} zijn er tegelijk.`, l: `${t} K ligt tussen het smeltpunt en het kookpunt. De stof is **vloeibaar**: ${naam} (l).`, lg: `${t} K is precies het kookpunt. Vloeibaar en gasvormig ${naam} zijn er tegelijk.`, g: `${t} K ligt boven het kookpunt. De stof is een **gas**: ${naam} (g).` }[f];
+      $('.bekzeg', el).innerHTML = tekst(reden) + ` <span class="klein">(${t} K = ${komma(t - 273)} °C)</span>`;
+    };
+    schuif.oninput = () => { t = Number(schuif.value); toonT(); };
+    el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); toonT(true); }; });
+    toonT(true);
+    return film;
+  },
+
+  // Onderdeel 5: verwarm of koel een stof en zie het diagram ontstaan.
+  diagram(el) {
+    const proef = [
+      ['zuivere stof verwarmen', false, [[0, 20], [3, 55], [8, 55], [11, 85]], 'De lijn is een stuk **vlak**. Tijdens het smelten bleef de temperatuur 55 °C. Het is een **zuivere stof** met een smeltpunt van 55 °C.'],
+      ['mengsel verwarmen', true, [[0, 20], [3, 45], [8, 62], [11, 85]], 'De lijn is **nergens vlak**. Tijdens het smelten steeg de temperatuur van 45 °C naar 62 °C. Het is een **mengsel** met een smelttraject.'],
+      ['zuivere stof afkoelen', false, [[0, 85], [3, 55], [8, 55], [11, 20]], 'De lijn is een stuk **vlak**. Het stolpunt is 55 °C. Dat is dezelfde temperatuur als het smeltpunt.'],
+      ['mengsel afkoelen', true, [[0, 85], [3, 62], [8, 45], [11, 20]], 'De lijn is **nergens vlak**. Tijdens het stollen daalde de temperatuur van 62 °C naar 45 °C. Het is een **mengsel** met een stoltraject.']];
+    const DUUR = 18000; let nr = 0, t = 0, loopt = false, film, stuk = -1;
+    el.innerHTML = `<h3>Probeer het zelf</h3><p>Kies een proef en klik op Start. Kijk tegelijk naar de deeltjes en naar het diagram.</p>${knoppen(proef.map(p => p[0]), 0)}<div class="bak"></div><p class="kleuren uitlegkleur"></p><div class="grafiek"></div><p class="bekzeg" aria-live="polite"></p><button class="knop doe">Start</button>`;
+    const knop = $('.doe', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
+    const T = u => { const p = proef[nr][2], i = Math.max(1, p.findIndex(q => q[0] >= u)); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (u - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); };
+    const koel = () => nr > 1;
+    const teken = () => {
+      const p = proef[nr][2], X = u => 62 + u / 11 * 400, Y = c => 262 - c / 90 * 232, tot = [...p.filter(q => q[0] < t), [t, T(t)]];
+      $('.meet', el).setAttribute('d', 'M' + tot.map(q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('L'));
+      const s = $('.stip', el); s.setAttribute('cx', X(t)); s.setAttribute('cy', Y(T(t)));
+      const g = $('.nu', el); g.textContent = `${Math.round(T(t))} °C`; g.setAttribute('x', Math.min(Math.max(X(t), 92), 430)); g.setAttribute('y', Math.max(Y(T(t)) - 14, 44));
+    };
+    const kies = i => {
+      nr = i; t = 0; loopt = false; stuk = -1; drukIn(el, i);
+      film = maakFilm($('.bak', el), { gemengd: proef[i][1] });
+      film.zet(koel() ? ALLES.l : ALLES.s);
+      film.beeld(dt => { if (loopt) stapT(dt); });
+      $('.grafiek', el).innerHTML = diagram({ punten: proef[i][2], koel: koel(), zeg: proef[i][0] }).replace('</svg>', '<circle class="stip" r="6"/><text class="nu"></text></svg>');
+      $('.uitlegkleur', el).innerHTML = proef[i][1] ? '<span><i class="een"></i><i class="twee"></i> twee soorten deeltjes: een mengsel</span>' : '<span><i class="een"></i> één soort deeltjes: een zuivere stof</span>';
+      teken(); knop.textContent = 'Start'; knop.disabled = false;
+      zeg(koel() ? 'De stof is nu vloeibaar.' : 'De stof is nu vast.');
+    };
+    const stapT = dt => {
+      // Het diagram loopt niet voor op de deeltjes: pas als alles gesmolten of gestold is, gaat het verder.
+      const over = film.tel(koel() ? 's' : 'l');
+      t = Math.min(11, t + dt / DUUR * 11, over === 24 ? 11 : 3 + 5 * Math.min(23.9, over + 2) / 24);
+      const deel = Math.min(1, Math.max(0, (t - 3) / 5)), klaar = Math.round(deel * 24), nu = t < 3 ? 0 : t < 8 ? 1 : 2;
+      film.warm((T(t) - 20) / 65); film.doel(koel() ? { l: 24 - klaar, s: klaar } : { s: 24 - klaar, l: klaar }, { tempo: 120 });
+      if (nu !== stuk) {
+        stuk = nu; const zuiver = !proef[nr][1];
+        zeg([koel() ? 'De vloeistof koelt af. De temperatuur daalt.' : 'De vaste stof wordt warmer. De temperatuur stijgt.',
+          `De stof is nu aan het ${koel() ? 'stollen' : 'smelten'}. Vast en vloeibaar zijn er tegelijk. ${zuiver ? 'De temperatuur blijft **gelijk**.' : `De temperatuur ${koel() ? 'daalt' : 'stijgt'} **langzaam verder**.`}`,
+          koel() ? 'Alles is vast. De temperatuur daalt weer sneller.' : 'Alles is vloeibaar. De temperatuur stijgt weer sneller.'][nu]);
+      }
+      teken();
+      if (t >= 11) { loopt = false; film.bron(''); knop.disabled = false; knop.textContent = 'Begin opnieuw'; zeg(proef[nr][3]); }
+    };
+    knop.onclick = () => { if (t >= 11) return kies(nr); loopt = true; knop.disabled = true; film.bron(koel() ? 'koud' : 'warm'); };
+    el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+    return { get film() { return film; } };
+  }
+};
+
+/* ---------- Exitticket en inleveren ---------- */
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>
