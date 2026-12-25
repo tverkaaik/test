@@ -92,7 +92,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Rekenen met massaverhoudingen',
-    bestand: '',
+    bestand: 'massaverhoudingen.html',
     onderwerp: 'Van grondstof naar product',
     klas: '3 mavo',
     omschrijving: 'Bereken met een verhoudingstabel hoeveel stof er reageert of ontstaat en ontdek welke stof in overmaat is.'
