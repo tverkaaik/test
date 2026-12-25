@@ -100,7 +100,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Blokschema’s',
-    bestand: '',
+    bestand: 'blokschemas.html',
     onderwerp: 'Van grondstof naar product',
     klas: '3 mavo',
     omschrijving: 'Lees in een blokschema hoe een fabriek een product maakt en teken zelf een schema met de juiste stoffen bij de pijlen.'
