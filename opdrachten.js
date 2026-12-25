@@ -76,7 +76,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Scheiden',
-    bestand: '',
+    bestand: 'scheiden.html',
     onderwerp: 'Stoffen en scheiden',
     klas: '3 mavo',
     omschrijving: 'Kies bij elk mengsel een passende scheidingsmethode, zoals filtreren, extraheren of destilleren, en leg uit waarom die werkt.'
