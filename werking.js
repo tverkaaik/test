@@ -1,6 +1,6 @@
 /* De werking van de pagina's mavo, havo en vwo. Hier hoef je niets aan te veranderen.
    De klasknoppen verschijnen vanzelf bij twee of meer klassen,
-   het zoekveld bij zes of meer opdrachten. */
+   het zoekveld staat er altijd. */
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -44,7 +44,7 @@ function toon() {
   $('#lijst').innerHTML = kopjes.map(k => `<section><h2>${tekst(k)}</h2><ul>${
     over.filter(o => (o.onderwerp || 'Overig') === k).map(o => `<li>${kaart(o)}</li>`).join('')
   }</ul></section>`).join('');
-  meld(over.length ? '' : lijst.length ? 'Geen opdracht gevonden. Kies een andere klas of zoek op een ander woord.' : 'Hier staan nog geen opdrachten.');
+  meld(over.length ? '' : lijst.length ? `Geen opdracht gevonden. ${klassen.length > 1 ? 'Kies een andere klas of zoek' : 'Zoek'} op een ander woord.` : 'Hier staan nog geen opdrachten.');
 }
 
 if (klassen.length > 1) {
@@ -63,8 +63,8 @@ if (klassen.length > 1) {
   }
   balk.hidden = false;
 }
-$('.kies label').hidden = lijst.length < 6;
-$('.kies').hidden = klassen.length < 2 && lijst.length < 6;
+$('.kies label').hidden = false;
+$('.kies').hidden = false;
 $('#zoek').oninput = toon;
 toon();
 })();
