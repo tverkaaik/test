@@ -1138,8 +1138,13 @@ header{background:var(--geel);padding:26px 0 22px}
 header p{margin:.35em 0 0;font-weight:500}
 header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
 header .logo{grid-row:span 2;display:block}
-header .logo img{display:block;width:auto;height:92px}
-@media(max-width:560px){header .wrap{column-gap:14px}header .logo img{height:72px}}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
 nav{background:var(--inkt);position:sticky;top:0;z-index:5}
 #menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
 #menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
@@ -1257,7 +1262,7 @@ footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;col
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="havo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=3" alt="" width="368" height="572"></a><h1></h1><p></p></div></header>
+<header><div class="wrap"><a class="logo" href="havo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
 <div class="vlak">
 <nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
 <main><div class="wrap"></div></main>
