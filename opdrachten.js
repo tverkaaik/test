@@ -61,113 +61,113 @@ const OPDRACHTEN = [
   {
     titel: 'Fase-overgangen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Stoffen en scheiden',
+    klas: '3 mavo',
+    omschrijving: 'Benoem de overgangen tussen vast, vloeibaar en gas, reken om tussen graden Celsius en kelvin en lees smelt- en kookpunten af uit een diagram.'
   },
 
   {
     titel: 'Mengsels',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Stoffen en scheiden',
+    klas: '3 mavo',
+    omschrijving: 'Herken oplossingen, suspensies, emulsies en andere mengsels en leg uit of ze homogeen of heterogeen zijn.'
   },
 
   {
     titel: 'Scheiden',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Stoffen en scheiden',
+    klas: '3 mavo',
+    omschrijving: 'Kies bij elk mengsel een passende scheidingsmethode, zoals filtreren, extraheren of destilleren, en leg uit waarom die werkt.'
   },
 
   {
     titel: 'Reactiesnelheid',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Van grondstof naar product',
+    klas: '3 mavo',
+    omschrijving: 'Voorspel of een reactie sneller of langzamer gaat als je iets verandert, zoals de temperatuur, de concentratie of de verdelingsgraad.'
   },
 
   {
     titel: 'Rekenen met massaverhoudingen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Van grondstof naar product',
+    klas: '3 mavo',
+    omschrijving: 'Bereken met een verhoudingstabel hoeveel stof er reageert of ontstaat en ontdek welke stof in overmaat is.'
   },
 
   {
     titel: 'Blokschema’s',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Van grondstof naar product',
+    klas: '3 mavo',
+    omschrijving: 'Lees in een blokschema hoe een fabriek een product maakt en teken zelf een schema met de juiste stoffen bij de pijlen.'
   },
 
   {
     titel: 'Moleculen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Deeltjes en straling',
+    klas: '3 mavo',
+    omschrijving: 'Bekijk hoe moleculen zich gedragen in een vaste stof, een vloeistof en een gas en herken zuivere stoffen en mengsels in tekeningen.'
   },
 
   {
     titel: 'Atomen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Deeltjes en straling',
+    klas: '3 mavo',
+    omschrijving: 'Zoek atoomsoorten op in het periodiek systeem, bepaal het aantal protonen, neutronen en elektronen en vergelijk isotopen.'
   },
 
   {
     titel: 'Straling',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Deeltjes en straling',
+    klas: '3 mavo',
+    omschrijving: 'Vergelijk alfa-, bèta- en gammastraling, bekijk waar straling voor wordt gebruikt en bedenk hoe je jezelf ertegen beschermt.'
   },
 
   {
     titel: 'Chemische reacties',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Reacties en formules',
+    klas: '3 mavo',
+    omschrijving: 'Bepaal of er een chemische reactie plaatsvindt, stel reactieschema’s op en herken ontledings-, verbrandings- en vormingsreacties.'
   },
 
   {
     titel: 'Molecuulformules',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Reacties en formules',
+    klas: '3 mavo',
+    omschrijving: 'Tel atomen in formules zoals {H2O} en {CO2}, zet namen om in formules en geef moleculaire stoffen hun systematische naam.'
   },
 
   {
     titel: 'Reactievergelijkingen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Reacties en formules',
+    klas: '3 mavo',
+    omschrijving: 'Schrijf een reactie op in formules en maak de vergelijking stap voor stap kloppend.'
   },
 
   {
     titel: 'Fossiele brandstoffen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Brandstoffen en kunststoffen',
+    klas: '3 mavo',
+    omschrijving: 'Volg aardolie van bron tot product: scheiden in fracties, alkanen herkennen en grote moleculen kraken.'
   },
 
   {
     titel: 'Kunststoffen',
     bestand: '',
-    onderwerp: 'Onderwerpen',
-    klas: 'mavo',
-    omschrijving: ''
+    onderwerp: 'Brandstoffen en kunststoffen',
+    klas: '3 mavo',
+    omschrijving: 'Maak van monomeren een polymeer, vergelijk thermoplasten met thermoharders en bekijk wat er met plastic afval kan gebeuren.'
   },
 
 ];
