@@ -27,6 +27,13 @@ const lijst = OPDRACHTEN.filter(Boolean).filter(hoortHier);
 const klassen = [...new Set(lijst.flatMap(klassenVan).filter(k => heeft(k, niveau)))].sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }));
 let klas = '';
 
+// Een opdracht zonder bestand is nog niet klaar: die krijgt 'Binnenkort' en geen link.
+function kaart(o) {
+  const oms = o.omschrijving ? `<span class="oms">${tekst(o.omschrijving)}</span>` : '';
+  if (!o.bestand) return `<div class="opdracht later"><b>${tekst(o.titel)}</b><span class="klas">Binnenkort</span>${oms}</div>`;
+  return `<a class="opdracht" href="${veilig(encodeURI(o.bestand))}"><b>${tekst(o.titel)}</b><span class="klas">${veilig(klassenVan(o).join(' en '))}</span>${oms}</a>`;
+}
+
 function toon() {
   const woorden = zoekbaar($('#zoek').value).split(/\s+/).filter(Boolean);
   const over = lijst.filter(o => {
@@ -35,9 +42,7 @@ function toon() {
   });
   const kopjes = [...new Set(over.map(o => o.onderwerp || 'Overig'))];
   $('#lijst').innerHTML = kopjes.map(k => `<section><h2>${tekst(k)}</h2><ul>${
-    over.filter(o => (o.onderwerp || 'Overig') === k).map(o => `<li><a class="opdracht" href="${veilig(encodeURI(o.bestand))}">
-      <b>${tekst(o.titel)}</b><span class="klas">${veilig(klassenVan(o).join(' en '))}</span>
-      <span class="oms">${tekst(o.omschrijving)}</span></a></li>`).join('')
+    over.filter(o => (o.onderwerp || 'Overig') === k).map(o => `<li>${kaart(o)}</li>`).join('')
   }</ul></section>`).join('');
   meld(over.length ? '' : lijst.length ? 'Geen opdracht gevonden. Kies een andere klas of zoek op een ander woord.' : 'Hier staan nog geen opdrachten.');
 }

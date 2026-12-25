@@ -8,6 +8,7 @@
 
    titel         de naam die leerlingen zien
    bestand       de precieze bestandsnaam, ook met dezelfde hoofdletters
+                 Nog geen bestand? Laat '' staan. Dan staat er ‘Binnenkort’ en kun je er niet op klikken.
    onderwerp     het kopje waar de opdracht onder komt; een nieuw kopje typ je gewoon
    klas          '4 havo', of voor meer klassen: ['4 havo', '4 vwo']
                  Hiermee kiest de site de pagina: mavo, havo of vwo.
@@ -53,6 +54,120 @@ const OPDRACHTEN = [
     onderwerp: 'Zouten',
     klas: '4 havo',
     omschrijving: 'Bereken de molariteit van een zoutoplossing en van de ionen daarin, vanuit mol of gram. Met exitticket.'
+  },
+
+  /* ----- mavo ----- */
+
+  {
+    titel: 'Fase-overgangen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Mengsels',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Scheiden',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Reactiesnelheid',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Rekenen met massaverhoudingen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Blokschema’s',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Moleculen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Atomen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Straling',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Chemische reacties',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Molecuulformules',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Reactievergelijkingen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Fossiele brandstoffen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Kunststoffen',
+    bestand: '',
+    onderwerp: 'Onderwerpen',
+    klas: 'mavo',
+    omschrijving: ''
   },
 
 ];

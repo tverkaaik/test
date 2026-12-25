@@ -40,6 +40,8 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .opdracht:hover{border-color:var(--teal-donker);background:var(--teal-licht)}
 .opdracht b{font-size:1.15rem;font-weight:700;line-height:1.35;color:var(--teal-donker);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .opdracht .klas{font-size:.93rem;font-weight:600;line-height:1.65;color:var(--zacht);text-align:right}
+.opdracht.later{background:transparent;border-style:dashed;border-color:var(--zacht)}
+.opdracht.later b{color:var(--inkt);text-decoration:none}
 .opdracht .oms{grid-column:1/-1;max-width:68ch}
 .meld{background:var(--let-bg);color:var(--let);border-radius:8px;padding:14px 18px;margin:28px 0;max-width:72ch}
 @media(max-width:560px){.niveaus{grid-template-columns:1fr}.niveaus a{min-height:84px}.wrap{padding:0 14px}.opdracht{grid-template-columns:1fr;padding:16px}.opdracht .klas{text-align:left}}
