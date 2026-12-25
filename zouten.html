@@ -2095,6 +2095,20 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
   const BIJ = RAND + 6;                                                // zo dichtbij horen twee losse ionen bij elkaar
 
   // Twee lichamen worden er een. De ionen schuiven door naar de dichtstbijzijnde plaats in het rooster, waar plus en min om en om zitten.
+  // De ionen in een deeltje schuiven een stukje naar hun plaats. Ze rollen langs elkaar, niet door elkaar heen. Geeft terug hoe ver ze nog moeten.
+  const schik = (lok, doel, dt) => {
+    let rest = 0;
+    lok.forEach((p, k) => { const dx = doel[k][0] - p[0], dy = doel[k][1] - p[1], d = Math.hypot(dx, dy), s = d ? Math.min(1, Math.max(d * dt / 250, .004 * dt) / d, .03 * dt / d) : 0; rest = Math.max(rest, d); lok[k] = [p[0] + dx * s, p[1] + dy * s]; });
+    for (let k = 0; k < 6; k++) lok.forEach((p, a) => lok.forEach((q, b) => {
+      const dx = p[0] - q[0], dy = p[1] - q[1], d = Math.hypot(dx, dy) || .01, te = (2 * R - d) / 2 / d; if (b < a && te > 1e-4) { p[0] += dx * te; p[1] += dy * te; q[0] -= dx * te; q[1] -= dy * te; }
+    }));
+    return rest;
+  };
+  // Komen de ionen vanaf hun huidige plek zonder vastlopen op hun plaats?
+  const haalt = (nu, eind) => { const p = nu.map(q => [...q]); for (let k = 0; k < 250; k++) if (schik(p, eind, 16) < .5) return true; return false; };
+
+  // Elk vast deeltje krijgt dezelfde stapeling: twee rijen, waarvan de bovenste een half ion is verschoven. Je herkent die aan de afstanden (in het kwadraat) tussen de ionen.
+  const STAPEL = { 2: '1', 3: '112', 4: '111225' }, afstanden = rooster => rooster.flatMap((p, k) => rooster.slice(0, k).map(q => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2));
   const verbind = (i, j) => {
     let g = van[i], h = van[j]; if (h.leden.length > g.leden.length || (ligt(h) && !ligt(g))) [g, h] = [h, g];
     const leden = [...g.leden, ...h.leden], n = leden.length, a = g.leden.length, stel = [];
@@ -2107,18 +2121,22 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
         const d = Math.abs(nieuw[k][0] - nieuw[l][0]) + Math.abs(nieuw[k][1] - nieuw[l][1]);
         if (d === 0 || (d === 1 && soort(k) === soort(l))) goed = false; else if (d === 1) raakt = true;
       }
-      if (goed && raakt) stel.push(nieuw);
+      if (goed && raakt && STAPEL[n] === [...afstanden(nieuw)].sort().join('')) stel.push(nieuw);
     }
     // Ligt een van de twee al op de bodem, dan blijft die liggen en schuift alleen de ander.
     const zwaarte = leden.map((_, k) => ligt(g) && !ligt(h) && k >= a ? 1e-3 : 1), som = zwaarte.reduce((s, z) => s + z, 0), gem = p => [0, 1].map(as => p.reduce((s, q, k) => s + q[as] * zwaarte[k], 0) / som);
-    const nu = leden.map(k => plek[k]), mn = gem(nu); let beste = null;
+    const nu = leden.map(k => plek[k]), mn = gem(nu); const kan = [];
     stel.forEach(rooster => {
       const p = rooster.map(q => [q[0] * 2 * R, q[1] * 2 * R]), mp = gem(p); let s = 0, c = 0;
       p.forEach((q, k) => { const x = q[0] - mp[0], y = q[1] - mp[1], X = nu[k][0] - mn[0], Y = nu[k][1] - mn[1]; c += zwaarte[k] * (x * X + y * Y); s += zwaarte[k] * (x * Y - y * X); });
       const hoek = Math.atan2(s, c), eind = p.map(q => { const [x, y] = draai([q[0] - mp[0], q[1] - mp[1]], hoek); return [x + mn[0], y + mn[1]]; });
       const fout = eind.reduce((t, q, k) => t + (q[0] - nu[k][0]) ** 2 + (q[1] - nu[k][1]) ** 2, 0);
-      if (!beste || fout < beste.fout) beste = { fout, eind, rooster, hoek };
+      const til = ligt(g) ? Math.max(...eind.map((q, k) => nu[k][1] - q[1])) : 0;      // op de bodem wordt geen ion opgetild
+      kan.push({ fout, eind, rooster, hoek, mis: til > 9 || Math.max(...eind.map(q => q[1])) > GROND + 4 });                 // en ook niet door de bodem geduwd
     });
+    kan.sort((p, q) => p.mis - q.mis || p.fout - q.fout);
+    const beste = kan.find(p => !p.mis && haalt(nu, p.eind)) || (n < 4 && (kan.find(p => haalt(nu, p.eind)) || kan[0]));      // losse ionen vormen altijd een deeltje
+    if (!beste) return;                                                // past het zo niet, dan blijven het twee deeltjes
     const mg = g.massa, mh = h.massa, midden = [0, 1].map(as => nu.reduce((s, p) => s + p[as], 0) / n), m2 = [0, 1].map(as => beste.eind.reduce((s, p) => s + p[as], 0) / n);
     const v = [0, 1].map(as => (g.v[as] * mg + h.v[as] * mh) / (mg + mh)), kruis = q => q.massa * ((q.m[0] - midden[0]) * (q.v[1] - v[1]) - (q.m[1] - midden[1]) * (q.v[0] - v[0])) + (q.leden.length > 1 ? q.traag * q.w : 0), L = kruis(g) + kruis(h);
     const straal2 = beste.eind.reduce((s, p) => s + (p[0] - m2[0]) ** 2 + (p[1] - m2[1]) ** 2, 0);
@@ -2213,10 +2231,7 @@ function maakNeerslag(plek, vaart, kern, rand, vlak, vak) {
     lijf.forEach(g => {
       g.m[0] += g.v[0] * dt; g.m[1] += g.v[1] * dt; g.h = kort(g.h + (g.leden.length > 1 ? g.w * dt : 0));
       if (g.doel) {
-        let rest = 0; g.lok = g.lok.map((p, k) => { const dx = g.doel[k][0] - p[0], dy = g.doel[k][1] - p[1], d = Math.hypot(dx, dy), s = d ? Math.min(1, Math.max(d * dt / 250, .004 * dt) / d, .03 * dt / d) : 0; rest = Math.max(rest, d); return [p[0] + dx * s, p[1] + dy * s]; });
-        for (let k = 0; k < 6; k++) g.lok.forEach((p, a) => g.lok.forEach((q, b) => {      // de ionen rollen langs elkaar, niet door elkaar heen
-          const dx = p[0] - q[0], dy = p[1] - q[1], d = Math.hypot(dx, dy) || .01, te = (2 * R - d) / 2 / d; if (b < a && te > 1e-4) { p[0] += dx * te; p[1] += dy * te; q[0] -= dx * te; q[1] -= dy * te; }
-        }));
+        const rest = schik(g.lok, g.doel, dt);
         if (rest < .01) g.doel = null;
       }
       zetPlek(g);
