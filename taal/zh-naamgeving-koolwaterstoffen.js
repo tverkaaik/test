@@ -393,7 +393,7 @@ zinnen: {
 "**Stap 3** Nummer de C-atomen. Begin aan de kant waar je het eerst de karakteristieke groep tegenkomt. Zet het plaatsnummer voor het achtervoegsel: pentaan-2-ol.": "**第 3 步** 给 C 原子编号。从最先遇到特征基团的一端开始。把位号写在后缀前面：pentaan-2-ol（戊-2-醇）。",
 "Bij een **alkaanzuur** krijgt het C-atoom van de carboxylgroep altijd nummer 1. Een plaatsnummer is daarom niet nodig.": "在**烷酸**中，羧基的 C 原子总是 1 号。所以不需要位号。",
 "Met 1 of 2 C-atomen is er ook geen nummer nodig: methanol, ethanol, methaanamine en ethaanamine.": "有 1 个或 2 个 C 原子时也不需要号码：methanol（甲醇）、ethanol（乙醇）、methaanamine（甲胺）和 ethaanamine（乙胺）。",
-"Sommige stoffen hebben ook een triviale naam, zoals alcohol voor ethanol en azijnzuur voor ethaanzuur. Dat zijn geen systematische namen. Je vindt ze in Binas-tabel 66A.": "有些物质还有俗名，例如 ethanol 的俗名是 alcohol（酒精），ethaanzuur 的俗名是 azijnzuur（醋酸）。它们不是系统名称。可以在 Binas 表 66A 中找到。",
+"Sommige stoffen hebben ook een triviale naam, zoals alcohol voor ethanol en azijnzuur voor ethaanzuur. Dat zijn geen systematische namen. Je vindt ze in een tabellenboek.": "有些物质还有俗名，例如 ethanol 的俗名是 alcohol（酒精），ethaanzuur 的俗名是 azijnzuur（醋酸）。它们不是系统名称。可以在数据手册（tabellenboek）中找到。",
 "Het achtervoegsel -ol, -zuur of -amine staat achteraan en bepaalt dus de nummering. Die karakteristieke groep krijgt het laagste nummer dat kan.": "后缀 -ol、-zuur 或 -amine 在最后，所以决定编号。那个特征基团得到尽可能小的号码。",
 "Vertakkingen en halogenen staan voor de stamnaam. Zij volgen die nummering, ook als ze daardoor een hoger nummer krijgen.": "支链和卤素在主体名称前面。它们跟随那个编号，即使因此号码更大。",
 "but-3-eenzuur": "but-3-eenzuur（丁-3-烯酸）",

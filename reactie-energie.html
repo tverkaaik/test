@@ -301,7 +301,7 @@ const ONDERDELEN = [
     regel: ['**Rendement = nuttige energie : energie erin × 100%**', '**Nuttige energie + niet-nuttige energie = energie die je erin stopt.**', 'Hoge kwaliteit: elektriciteit. Lage kwaliteit: lauwe lucht of lauw water.'],
     sim: 'omzetting',
     voorbeeld: [
-      { naam: 'een houtkachel', vraag: 'Bij het verbranden van 1,0 kg hout komt 16 MJ vrij (Binas-tabel 28B). Een kachel geeft daarvan 12 MJ aan de kamer. Bereken het rendement.', regels: ['Nuttig is de warmte in de kamer: 12 MJ.', 'Rendement = 12 : 16 × 100% = **75%**.', 'De andere 4 MJ gaat met de rook door de schoorsteen naar buiten.'] }
+      { naam: 'een houtkachel', vraag: 'Bij het verbranden van 1,0 kg hout komt 16 MJ vrij. Een kachel geeft daarvan 12 MJ aan de kamer. Bereken het rendement.', regels: ['Nuttig is de warmte in de kamer: 12 MJ.', 'Rendement = 12 : 16 × 100% = **75%**.', 'De andere 4 MJ gaat met de rook door de schoorsteen naar buiten.'] }
     ],
     opgaven: [
       {
@@ -323,7 +323,7 @@ const ONDERDELEN = [
         uitwerking: 'B: de rest wordt warmte. Je hebt er weinig aan, maar de energie bestaat nog wel.'
       },
       {
-        id: '4.3', type: 'stappen', vraag: 'Een elektriciteitscentrale verbrandt Gronings aardgas. Volgens Binas-tabel 28B levert dat 32 MJ per kubieke meter. De centrale verbrandt 5,0 kubieke meter en maakt daar 88 MJ elektrische energie van.',
+        id: '4.3', type: 'stappen', vraag: 'Een elektriciteitscentrale verbrandt Gronings aardgas. Dat levert 32 MJ per kubieke meter. De centrale verbrandt 5,0 kubieke meter en maakt daar 88 MJ elektrische energie van.',
         stappen: [
           { type: 'getal', label: 'a. Hoeveel MJ komt er vrij bij het verbranden?', antwoord: 160, eenheid: 'MJ', fouten: [[6.4, 'Je hebt gedeeld. Elke kubieke meter levert 32 MJ.']], uitwerking: '5,0 × 32 = 160 MJ.' },
           { type: 'getal', label: 'b. Bereken het rendement.', antwoord: 55, eenheid: '%', marge: .6, fouten: [[45, 'Dit is het deel dat niet nuttig is.'], [182, 'Je hebt omgekeerd gedeeld.'], [.55, 'Vermenigvuldig nog met 100%.']], uitwerking: '88 : 160 × 100% = 55%.' },
@@ -332,7 +332,7 @@ const ONDERDELEN = [
         hint: 'Rendement is het nuttige deel gedeeld door wat je erin stopt.'
       },
       {
-        id: '4.4', type: 'stappen', vraag: 'Een auto rijdt op benzine. Eén liter levert 33 MJ (Binas-tabel 28B). Het rendement van de motor is 25%.',
+        id: '4.4', type: 'stappen', vraag: 'Een auto rijdt op benzine. Eén liter levert 33 MJ. Het rendement van de motor is 25%.',
         stappen: [
           { type: 'getal', label: 'a. Hoeveel MJ bewegingsenergie levert een tank met 40 L benzine?', antwoord: 330, marge: 3, eenheid: 'MJ', fouten: [[1320, 'Dit is alle energie uit de benzine. Neem daar 25% van.'], [990, 'Dit is het deel dat niet nuttig is.'], [5280, 'Je hebt gedeeld door 0,25. Neem 25% van de energie.']], uitwerking: '40 × 33 = 1320 MJ. 25% daarvan is 330 MJ.' },
           { type: 'getal', label: 'b. Een elektrische auto heeft een rendement van 88%. Hoeveel MJ elektrische energie is nodig voor dezelfde 330 MJ beweging?', antwoord: 375, marge: 3, eenheid: 'MJ', fouten: [[290.4, 'Je hebt 88% van 330 genomen. De auto heeft juist meer nodig dan 330 MJ.']], uitwerking: '330 : 0,88 = 375 MJ.' }

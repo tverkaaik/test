@@ -25,6 +25,9 @@
 
    Plaatjes bij een vraag, voorbeeld of uitleg:
      tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]            een tabel, de eerste rij is de kop
+     uitklap: { kop: 'Tabel met ...', rijen: [ ['kop', 'kop'], ['cel', 'cel'] ], onder: 'uitleg bij de tabel' }
+                  een uitklapmenu met gegevens uit een tabellenboek, onder de vraag van een opgave. Meer tabellen kan
+                  met tabellen: [ { kop: '...', rijen: [...] }, ... ] in plaats van rijen. 'onder' mag weg.
      eq: 'H2 (g) + I2 (g) <-> 2 HI (g)'                         een vergelijking; -> is een enkele pijl, <-> een dubbele
      grafiek: { te: 40, tot: 80, stap: 20, y: 1, ystap: .2, x: 'tijd (s)', lijnen: [['A', '#8A4FB0', 1, .4]] }
                                                                te = tijd tot evenwicht, lijn = naam, kleur, begin, eind
@@ -143,7 +146,7 @@ const ONDERDELEN = [
     regel: ['**→ enkele pijl:** de reactie verloopt maar één kant op.', '**⇄ dubbele pijl:** de reacties naar rechts en naar links verlopen tegelijk.'],
     sim: 'buis',
     voorbeeld: [
-      { naam: 'een slecht oplosbaar zout', vraag: 'In Binas staat bij lood(II)jodide, {PbI2}, een s. Je doet een schep van dit gele zout in water. Geef de vergelijking.', regels: ['Een s betekent: slecht oplosbaar. Er lossen maar weinig ionen op en er blijft vast zout over. Je schrijft dus een dubbele pijl.'], eq: 'PbI2 (s) <-> Pb^2+ (aq) + 2 I^- (aq)' }
+      { naam: 'een slecht oplosbaar zout', vraag: 'In een tabellenboek staat bij lood(II)jodide, {PbI2}, een s. Je doet een schep van dit gele zout in water. Geef de vergelijking.', regels: ['Een s betekent: slecht oplosbaar. Er lossen maar weinig ionen op en er blijft vast zout over. Je schrijft dus een dubbele pijl.'], eq: 'PbI2 (s) <-> Pb^2+ (aq) + 2 I^- (aq)' }
     ],
     opgaven: [
       {
@@ -163,7 +166,12 @@ const ONDERDELEN = [
         hint: 'In {H2} en {I2} zitten samen twee H- en twee I-atomen.'
       },
       {
-        id: '2.3', type: 'koppel', vraag: 'Je doet telkens een grote schep zout in een klein beetje water. Welke pijl hoort er in de vergelijking? Zoek de oplosbaarheid op in Binas-tabel 45A.',
+        id: '2.3', type: 'koppel', vraag: 'Je doet telkens een grote schep zout in een klein beetje water. Welke pijl hoort er in de vergelijking? Zoek de oplosbaarheid op in de tabel.',
+        uitklap: {
+          kop: 'Oplosbaarheidstabel',
+          rijen: [['', '{Cl^-}', '{CO3^2-}', '{NO3^-}', '{OH^-}', '{SO4^2-}'], ['{Ag^+}', 's', 's', 'g', '–', 'm'], ['{Ba^2+}', 'g', 's', 'g', 'g', 's'], ['{Ca^2+}', 'g', 's', 'g', 'm', 'm'], ['{K^+}', 'g', 'g', 'g', 'g', 'g'], ['{Na^+}', 'g', 'g', 'g', 'g', 'g']],
+          onder: 'g = goed oplosbaar, m = matig oplosbaar, s = slecht oplosbaar. Het streepje heb je hier niet nodig.'
+        },
         opties: ['enkele pijl →', 'dubbele pijl ⇄'],
         rijen: [['zilverchloride, {AgCl}', 'dubbele pijl ⇄', 'In de tabel staat een s.'], ['kaliumcarbonaat, {K2CO3}', 'enkele pijl →', 'In de tabel staat een g.'], ['calciumhydroxide, {Ca(OH)2}', 'dubbele pijl ⇄', 'In de tabel staat een m.'], ['natriumnitraat, {NaNO3}', 'enkele pijl →', 'Alle nitraten lossen goed op.'], ['bariumsulfaat, {BaSO4}', 'dubbele pijl ⇄', 'In de tabel staat een s.']],
         hint: 'Bij g hoort een enkele pijl, bij m en s een dubbele.',
@@ -605,6 +613,7 @@ main{padding:34px 0 60px}
 .vb{background:var(--teal-licht);border-color:var(--teal)}
 input[type=text].naam{width:min(17em,100%)}
 .tw{overflow-x:auto;margin:14px 0}
+.tabelknop{margin:10px 0 14px}.tabelknop summary{cursor:pointer;font-weight:600;color:var(--teal-donker);padding:8px 0}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
 .sch th{font-weight:700}
@@ -766,6 +775,8 @@ function grafiek(g) {
   for (const l of g.lijnen) s += `<path d="M${Array.from({ length: 101 }, (_, i) => `${X(g.tot * i / 100).toFixed(1)} ${Y(waarde(l, g.tot * i / 100)).toFixed(1)}`).join('L')}" fill="none" stroke="${l[1]}" stroke-width="3.500" stroke-linejoin="round"/><text class="links" x="470" y="${(Y(l[3]) + 6).toFixed(1)}" style="fill:${l[1]}">${l[0].replace(/([A-Z])2/g, '$1₂')}</text>`;
   return `<svg class="breedbeeld" viewBox="0 0 560 286" role="img" aria-label="Grafiek van de hoeveelheid in mol tegen de ${g.x}. ${g.lijnen.map(l => `${l[0]} begint bij ${komma(l[2])} mol`).join(', ')}.">${s}<text class="as links" x="6" y="16">hoeveelheid (mol)</text><text class="as rechts" x="462" y="278">${g.x}</text></svg>`;
 }
+// Een uitklapmenu met gegevens uit een tabellenboek (uitklap bij een opgave).
+const uitklap = u => u ? `<details class="tabelknop"><summary>${tekst(u.kop)}</summary>${u.tabellen ? `<div class="tweetab">${u.tabellen.map(t => `<div><h3>${tekst(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : tabel(u.rijen)}${u.onder ? `<p class="klein">${tekst(u.onder)}</p>` : ''}</details>` : '';
 const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.eq ? vergelijking(v.eq) : '') + (v.grafiek ? grafiek(v.grafiek) : '');
 
 /* ---------- B. Nakijken ---------- */
@@ -1073,7 +1084,7 @@ for (const g of ['input', 'change']) addEventListener(g, e => { const vak = e.ta
 function tekenOpgave(o, el) {
   const stappen = stappenVan(o), meer = stappen.length > 1;
   let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
-    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}${uitklap(o.uitklap)}`;
   let open = true;
   for (const s of stappen) {
     if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
@@ -1096,7 +1107,9 @@ function tekenOpgave(o, el) {
     html += '</div>';
   }
   if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  const tabelOpen = !!$('.tabelknop[open]', el);             // een geopend uitklapmenu blijft open
   el.innerHTML = html;
+  if (tabelOpen) $('.tabelknop', el).open = true;
 }
 
 /* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.

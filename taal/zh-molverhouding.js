@@ -88,7 +88,7 @@ zinnen: {
 "**Stap 3** Leid de molverhouding af uit de reactievergelijking.": "**第 3 步** 从化学方程式得出摩尔比。",
 "**Stap 4** Bereken met de molverhouding het aantal mol van de gevraagde stof.": "**第 4 步** 用摩尔比计算所求物质的 mol 数。",
 "**Stap 5** Reken dat aantal mol om naar gram: aantal mol × molaire massa.": "**第 5 步** 把这个 mol 数换算成克：mol 数 × 摩尔质量。",
-"Rond pas aan het einde af. De molaire massa zoek je normaal op in Binas. Bij deze opgaven is hij gegeven.": "到最后才四舍五入。摩尔质量一般在 Binas 中查找。这些题目中已经给出。",
+"Rond pas aan het einde af. De molaire massa zoek je normaal op in een tabellenboek. Bij deze opgaven is hij gegeven.": "到最后才四舍五入。摩尔质量一般在数据手册（tabellenboek）中查找。这些题目中已经给出。",
 "Hoeveel gram {Al2O3} ontstaat er uit 10,8 g {Al}?": "10,8 g {Al} 能生成多少克 {Al2O3}？",
 "molaire massa": "摩尔质量",
 "massa": "质量",

@@ -25,6 +25,9 @@
 
    Plaatjes bij een vraag, voorbeeld of uitleg:
      tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]            een tabel, de eerste rij is de kop
+     uitklap: { kop: 'Tabel met ...', rijen: [ ['kop', 'kop'], ['cel', 'cel'] ], onder: 'uitleg bij de tabel' }
+                  een uitklapmenu met gegevens uit een tabellenboek, onder de vraag van een opgave. Meer tabellen kan
+                  met tabellen: [ { kop: '...', rijen: [...] }, ... ] in plaats van rijen. 'onder' mag weg.
      eq: 'CaCO3 (s) -> CaO (s) + CO2 (g)'                       een vergelijking
      breuk: ['links', 'teller', 'noemer', '= uitkomst']        een berekening met een breuk
      diagram: { begin: ['naam', 40], top: 90, eind: ['naam', 10], kat: 65, y: 100, stap: 10, bij: ['Ea', 'ΔE'] }
@@ -58,7 +61,7 @@
 const INSTELLINGEN = {
   titel: 'Reactiewarmte',
   ondertitel: 'Havo 5 · Reacties en energie',
-  intro: 'Bij een reactie komt warmte vrij of er is warmte nodig. Je leert hier hoe je met vormingswarmten uit Binas uitrekent om hoeveel warmte het gaat, per mol en per gram, en wat je daarmee kunt doen. Je moet al weten wat exotherm en endotherm betekent, hoe je een reactievergelijking opstelt en hoe je rekent met mol en molaire massa.',
+  intro: 'Bij een reactie komt warmte vrij of er is warmte nodig. Je leert hier hoe je met vormingswarmten uit een tabellenboek uitrekent om hoeveel warmte het gaat, per mol en per gram, en wat je daarmee kunt doen. Je moet al weten wat exotherm en endotherm betekent, hoe je een reactievergelijking opstelt en hoe je rekent met mol en molaire massa.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
@@ -69,6 +72,12 @@ const INSTELLINGEN = {
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld door het laatste cijfer met 1 te verhogen.
   versie: 'reactiewarmte-h5-v1'
 };
+
+// De vormingswarmten, voor de uitleg en voor de uitklapmenu's.
+const VORMINGSWARMTEN = [
+  { kop: 'Anorganische stoffen', rijen: [['stof', '·{10^5} J/mol', 'stof', '·{10^5} J/mol'], ['{CO} (g)', '−1,105', '{MgO} (s)', '−6,02'], ['{CO2} (g)', '−3,935', '{CaO} (s)', '−6,35'], ['{H2O} (l)', '−2,86', '{CaCO3} (s)', '−12,08'], ['{H2O} (g)', '−2,42', '{Fe2O3} (s)', '−8,24'], ['{NH3} (g)', '−0,459', '{Al2O3} (s)', '−16,76'], ['{NO} (g)', '+0,913', '{SO2} (g)', '−2,97'], ['{NO2} (g)', '+0,332', '{SO3} (g)', '−3,96']] },
+  { kop: 'Organische stoffen', rijen: [['stof', '·{10^5} J/mol'], ['methaan, {CH4} (g)', '−0,75'], ['ethaan, {C2H6} (g)', '−0,84'], ['butaan, {C4H10} (g)', '−1,26'], ['etheen, {C2H4} (g)', '+0,52'], ['ethanol, {C2H5OH} (l)', '−2,78']] }
+];
 
 const ONDERDELEN = [
 
@@ -88,12 +97,9 @@ const ONDERDELEN = [
       'De vormingswarmte van {CO2} is −3,935·{10^5} J per mol. Het minteken betekent dat er warmte vrijkomt. Per mol {CO2} is dat 393,5 kJ.',
       'Het gaat steeds om 1 mol van het product. Daarom staan er soms breuken voor de pijl, zoals bij {NH3}: ½ {N2} + 1½ {H2} → {NH3}.',
       'Ga je de andere kant op, dan **ontleed** je de stof in niet-ontleedbare stoffen. De energie is even groot, maar het teken draait om. De **ontledingswarmte** van {CO2} is dus +3,935·{10^5} J per mol.',
-      'In Binas staan de vormingswarmten in tabel 57A (anorganische stoffen) en 57B (organische stoffen). Hieronder staan de waarden die je op deze pagina nodig hebt, in **·{10^5} J per mol**. De waarden komen uit de 7e editie van Binas. In een andere editie kan een waarde een klein beetje anders zijn.'
+      'De vormingswarmten van veel stoffen staan in een tabellenboek. Hieronder staan de waarden die je op deze pagina nodig hebt, in **·{10^5} J per mol**. In een ander tabellenboek kan een waarde een klein beetje anders zijn.'
     ],
-    tabellenNa: [
-      { kop: 'Anorganische stoffen', rijen: [['stof', '·{10^5} J/mol', 'stof', '·{10^5} J/mol'], ['{CO} (g)', '−1,105', '{MgO} (s)', '−6,02'], ['{CO2} (g)', '−3,935', '{CaO} (s)', '−6,35'], ['{H2O} (l)', '−2,86', '{CaCO3} (s)', '−12,08'], ['{H2O} (g)', '−2,42', '{Fe2O3} (s)', '−8,24'], ['{NH3} (g)', '−0,459', '{Al2O3} (s)', '−16,76'], ['{NO} (g)', '+0,913', '{SO2} (g)', '−2,97'], ['{NO2} (g)', '+0,332', '{SO3} (g)', '−3,96']] },
-      { kop: 'Organische stoffen', rijen: [['stof', '·{10^5} J/mol'], ['methaan, {CH4} (g)', '−0,75'], ['ethaan, {C2H6} (g)', '−0,84'], ['butaan, {C4H10} (g)', '−1,26'], ['etheen, {C2H4} (g)', '+0,52'], ['ethanol, {C2H5OH} (l)', '−2,78']] }
-    ],
+    tabellenNa: VORMINGSWARMTEN,
     regel: ['**Vormingswarmte:** voor het maken van 1 mol stof uit niet-ontleedbare stoffen.', '**Ontledingswarmte = −1 × vormingswarmte.**', 'De vormingswarmte van een **niet-ontleedbare stof is 0**. Daarom vind je die niet in de tabel.'],
     sim: 'vorming',
     voorbeeld: [
@@ -114,7 +120,8 @@ const ONDERDELEN = [
         uitwerking: 'A: 1 mol {MgO} ontstaat uit magnesium en zuurstof.'
       },
       {
-        id: '1.3', type: 'stappen', vraag: 'Gebruik de tabel bij de uitleg. Let op het teken.',
+        id: '1.3', type: 'stappen', vraag: 'Gebruik de tabel met vormingswarmten. Let op het teken.',
+        uitklap: { kop: 'Tabel met vormingswarmten', tabellen: VORMINGSWARMTEN },
         stappen: [
           { type: 'getal', label: 'a. De vormingswarmte van {SO2} (g):', antwoord: -2.97, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-3.96, 'Dit is de waarde van {SO3}.']], uitwerking: 'In de tabel staat −2,97·{10^5} J/mol.' },
           { type: 'getal', label: 'b. De ontledingswarmte van {Fe2O3} (s):', antwoord: 8.24, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-8.24, 'Dit is de vormingswarmte. Bij ontleden draait het teken om.']], uitwerking: '−1 × −8,24 = +8,24·{10^5} J/mol.' },
@@ -131,6 +138,7 @@ const ONDERDELEN = [
       },
       {
         id: '1.5', type: 'stappen', vraag: 'Reken met de vormingswarmten uit de tabel.',
+        uitklap: { kop: 'Tabel met vormingswarmten', tabellen: VORMINGSWARMTEN },
         stappen: [
           { type: 'getal', label: 'a. Hoeveel energie hoort er bij het vormen van 3,0 mol {CaO}?', antwoord: -19.05, marge: .06, macht: 5, eenheid: '· 10⁵ J', fouten: [[-6.35, 'Dit is de waarde voor 1 mol.']], uitwerking: '3,0 × −6,35 = −19,05, afgerond −19·{10^5} J.' },
           { type: 'getal', label: 'b. Hoeveel energie hoort er bij het ontleden van 0,50 mol {Al2O3}?', antwoord: 8.38, marge: .03, macht: 5, eenheid: '· 10⁵ J', fouten: [[16.76, 'Dit is de waarde voor 1 mol.'], [33.52, 'Je hebt gedeeld door 0,50. Je moet vermenigvuldigen.']], uitwerking: '0,50 × +16,76 = +8,38·{10^5} J.' }
@@ -297,7 +305,7 @@ const ONDERDELEN = [
     uitleg: [
       'Met de warmte van een verbranding kun je water verwarmen. Zo kun je ook meten hoeveel warmte een brandstof levert: je verbrandt een beetje onder een bekerglas en kijkt hoeveel de temperatuur van het water stijgt.',
       'Om 1 gram water 1 graad warmer te maken, is **4,18 J** nodig. Dat is de **soortelijke warmte** van water, met het symbool c. De warmte Q die het water opneemt, is de soortelijke warmte keer de massa keer de temperatuurstijging.',
-      'De warmte die vrijkomt bij het verbranden van 1 mol stof heet de **verbrandingswarmte**. Je kunt die berekenen met vormingswarmten, maar voor veel stoffen staat hij ook in Binas-tabel 56. Er ontstaat dan vloeibaar water.',
+      'De warmte die vrijkomt bij het verbranden van 1 mol stof heet de **verbrandingswarmte**. Je kunt die berekenen met vormingswarmten, maar voor veel stoffen staat hij ook in een tabellenboek. Er ontstaat dan vloeibaar water.',
       'Voor een brandstof in een tank is het handig om te weten hoeveel energie er in één liter zit. Dat heet de **energiedichtheid**, vaak in MJ per liter.'
     ],
     regel: ['**Q = c × m × ΔT**, met c = 4,18 J per gram per graad voor water.', 'Een temperatuurstijging is in °C en in K even groot.', 'In het echt gaat er altijd warmte verloren aan de omgeving. Je hebt dus meer brandstof nodig dan je uitrekent.'],
@@ -307,7 +315,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '4.1', type: 'stappen', vraag: 'Je wilt 750 g water verwarmen van 18 °C naar 98 °C.',
+        id: '4.1', type: 'stappen', vraag: 'Je wilt 750 g water verwarmen van 18 °C naar 98 °C. De soortelijke warmte van water is 4,18 J per gram per graad.',
         stappen: [
           { type: 'getal', label: 'a. Hoeveel graden stijgt de temperatuur?', antwoord: 80, eenheid: 'graden', fouten: [[98, 'Dit is de eindtemperatuur.']], uitwerking: '98 − 18 = 80 graden.' },
           { type: 'getal', label: 'b. Hoeveel kJ is hiervoor nodig?', antwoord: 250.8, marge: 1.5, eenheid: 'kJ', fouten: [[250800, 'Dit is het aantal joule. Reken om naar kJ.'], [307.2, 'Gebruik de temperatuurstijging en niet de eindtemperatuur.']], uitwerking: 'Q = 4,18 × 750 × 80 = 250.800 J = 251 kJ.' },
@@ -317,11 +325,11 @@ const ONDERDELEN = [
         hint: 'Q = 4,18 × massa × temperatuurstijging.'
       },
       {
-        id: '4.2', type: 'stappen', vraag: 'Luna verbrandt ethanol onder een bekerglas met 200 g water. De temperatuur stijgt van 19 °C naar 46 °C. De brander weegt vooraf 163,42 g en achteraf 162,37 g.',
+        id: '4.2', type: 'stappen', vraag: 'Luna verbrandt ethanol onder een bekerglas met 200 g water. De temperatuur stijgt van 19 °C naar 46 °C. De brander weegt vooraf 163,42 g en achteraf 162,37 g. De soortelijke warmte van water is 4,18 J per gram per graad.',
         stappen: [
           { type: 'getal', label: 'a. Hoeveel gram ethanol is er verbrand?', antwoord: 1.05, eenheid: 'g', fouten: [], uitwerking: '163,42 − 162,37 = 1,05 g.' },
           { type: 'getal', label: 'b. Hoeveel kJ heeft het water opgenomen?', antwoord: 22.572, marge: .25, eenheid: 'kJ', fouten: [[22572, 'Dit is het aantal joule. Reken om naar kJ.'], [38.456, 'Gebruik de temperatuurstijging en niet de eindtemperatuur.'], [.1185, 'Gebruik de massa van het water, niet die van de ethanol.']], uitwerking: 'Q = 4,18 × 200 × 27 = 22.572 J = 22,6 kJ.' },
-          { type: 'getal', label: 'c. In Binas staat dat 1 mol ethanol 1366 kJ levert. De molaire massa is 46,07 g per mol. Hoeveel kJ zou er bij 1,05 g vrij moeten komen?', antwoord: 31.13, marge: .35, signif: 3, eenheid: 'kJ', fouten: [[29.65, 'Dit is de waarde voor 1 gram.'], [1434, 'Reken eerst het aantal gram om naar mol.']], uitwerking: '1,05 : 46,07 = 0,02279 mol. 0,02279 × 1366 = 31,1 kJ.' },
+          { type: 'getal', label: 'c. In een tabellenboek staat dat 1 mol ethanol 1366 kJ levert. De molaire massa is 46,07 g per mol. Hoeveel kJ zou er bij 1,05 g vrij moeten komen?', antwoord: 31.13, marge: .35, signif: 3, eenheid: 'kJ', fouten: [[29.65, 'Dit is de waarde voor 1 gram.'], [1434, 'Reken eerst het aantal gram om naar mol.']], uitwerking: '1,05 : 46,07 = 0,02279 mol. 0,02279 × 1366 = 31,1 kJ.' },
           { type: 'getal', label: 'd. Hoeveel procent van de warmte is in het water terechtgekomen?', antwoord: 72.5, marge: 1.1, eenheid: '%', fouten: [[27.5, 'Dit is het deel dat verloren ging.'], [138, 'Je hebt omgekeerd gedeeld.']], uitwerking: '22,6 : 31,1 × 100% = 73%.' }
         ],
         hint: 'De massa van het water gebruik je voor Q, de massa van de ethanol voor het aantal mol.'
@@ -337,7 +345,7 @@ const ONDERDELEN = [
         stappen: [
           { type: 'getal', label: 'a. Hoeveel gram weegt 1,0 L ethanol?', antwoord: 800, eenheid: 'g', fouten: [[.8, 'Dit is het aantal kilogram.'], [1250, 'Je hebt gedeeld door de dichtheid. Je moet vermenigvuldigen.']], uitwerking: '1,0 L × 0,80 kg per liter = 0,80 kg = 800 g.' },
           { type: 'getal', label: 'b. Hoeveel mol is dat?', antwoord: 17.36, marge: .1, eenheid: 'mol', fouten: [[.0576, 'Je hebt omgekeerd gedeeld.']], uitwerking: '800 : 46,07 = 17,4 mol.' },
-          { type: 'getal', label: 'c. Bereken de energiedichtheid.', antwoord: 23.7, marge: .4, eenheid: 'MJ per liter', fouten: [[237, '{10^6} J is 1 MJ. Je hebt nu het aantal keer {10^5} J.']], uitwerking: '17,4 × 13,66·{10^5} = 237·{10^5} J = 23,7 MJ, afgerond 24 MJ per liter. In Binas-tabel 28B staat 22, omdat daar waterdamp ontstaat in plaats van vloeibaar water.' },
+          { type: 'getal', label: 'c. Bereken de energiedichtheid.', antwoord: 23.7, marge: .4, eenheid: 'MJ per liter', fouten: [[237, '{10^6} J is 1 MJ. Je hebt nu het aantal keer {10^5} J.']], uitwerking: '17,4 × 13,66·{10^5} = 237·{10^5} J = 23,7 MJ, afgerond 24 MJ per liter. In een tabellenboek staat 22, omdat daar waterdamp ontstaat in plaats van vloeibaar water.' },
           { type: 'keuze', label: 'd. Een liter benzine levert ongeveer 33 MJ. Wat betekent dat voor een auto die op ethanol rijdt?', opties: [['De auto komt met dezelfde tank verder.', 'Vergelijk de energie per liter.'], ['De auto moet vaker tanken.', 'Er zit minder energie in een liter ethanol.'], ['Er is geen verschil, want de tank is even groot.', 'Het volume is gelijk, de hoeveelheid energie niet.']], antwoord: 'B', uitwerking: 'B: ethanol heeft een lagere energiedichtheid. Bij hetzelfde rendement is de tank eerder leeg.' }
         ],
         hint: 'Van liter naar gram, dan naar mol en dan naar energie.'
@@ -473,6 +481,7 @@ main{padding:34px 0 60px}
 .vb{background:var(--teal-licht);border-color:var(--teal)}
 input[type=text].naam{width:min(17em,100%)}
 .tw{overflow-x:auto;margin:14px 0}
+.tabelknop{margin:10px 0 14px}.tabelknop summary{cursor:pointer;font-weight:600;color:var(--teal-donker);padding:8px 0}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
 .sch th{font-weight:700}
@@ -666,6 +675,8 @@ function energiediagram(g) {
   const lees = g.letters ? 'Letters: P bij het niveau links, Q bij de top, R bij de pijl van het linkerniveau omhoog naar de top, S bij de pijl van het linkerniveau naar het rechterniveau.' : g.stap ? `Links ${g.begin[1]} kJ, top ${g.top} kJ, rechts ${g.eind[1]} kJ${g.kat ? `, top met katalysator ${g.kat} kJ` : ''}.` : '';
   return `<svg class="breedbeeld" viewBox="0 0 560 286" role="img" aria-label="Energiediagram. ${lees}">${energielijnen(g)}</svg>`;
 }
+// Een uitklapmenu met gegevens uit een tabellenboek (uitklap bij een opgave).
+const uitklap = u => u ? `<details class="tabelknop"><summary>${tekst(u.kop)}</summary>${u.tabellen ? `<div class="tweetab">${u.tabellen.map(t => `<div><h3>${tekst(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : tabel(u.rijen)}${u.onder ? `<p class="klein">${tekst(u.onder)}</p>` : ''}</details>` : '';
 const beeld = v => (v.eq ? vergelijking(v.eq) : '') + (v.tabel ? tabel(v.tabel) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.diagram ? energiediagram(v.diagram) : '');
 
 /* ---------- B. Nakijken ---------- */
@@ -986,7 +997,7 @@ for (const g of ['input', 'change']) addEventListener(g, e => { const vak = e.ta
 function tekenOpgave(o, el) {
   const stappen = stappenVan(o), meer = stappen.length > 1;
   let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
-    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}${uitklap(o.uitklap)}`;
   let open = true;
   for (const s of stappen) {
     if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
@@ -1009,7 +1020,9 @@ function tekenOpgave(o, el) {
     html += '</div>';
   }
   if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  const tabelOpen = !!$('.tabelknop[open]', el);             // een geopend uitklapmenu blijft open
   el.innerHTML = html;
+  if (tabelOpen) $('.tabelknop', el).open = true;
 }
 
 /* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.
@@ -1362,7 +1375,7 @@ const SIMS = {
     el.innerHTML = `<h3>Meet de verbrandingswarmte</h3><p>Onder een bekerglas met 200 g water verbrandt precies 1,00 g ethanol. Meet de temperatuurstijging. Hoeveel warmte komt er echt in het water?</p>${knoppen(O.map(o => o[0]), 0)}<svg class="breedbeeld" viewBox="0 0 600 310" role="img" aria-label="Bekerglas met water boven een brander, met een balk die laat zien waar de warmte blijft"></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
     const zeg = zegIn(el); let nr = 0, p = 0, brand = false, toon = false, t = 0;
     const dT = () => Math.round(O[nr][1] * VRIJ / .836), Q = () => 4.18 * 200 * dT() / 1000;
-    const reken = () => { toon = true; zeg(`Q = 4,18 × 200 × ${dT()} = ${cijf(Math.round(Q() * 1000))} J = **${cijf(Q(), 1)} kJ**. Volgens Binas levert 1,00 g ethanol 29,7 kJ. Er is dus ${Math.round(Q() / VRIJ * 100)}% in het water terechtgekomen. ${nr < 2 ? 'Probeer een opstelling met minder verlies.' : 'Zelfs nu gaat er nog warmte verloren aan het glas en de lucht.'}`); acties(el, [['Meet opnieuw', begin]]); };
+    const reken = () => { toon = true; zeg(`Q = 4,18 × 200 × ${dT()} = ${cijf(Math.round(Q() * 1000))} J = **${cijf(Q(), 1)} kJ**. Volgens het tabellenboek levert 1,00 g ethanol 29,7 kJ. Er is dus ${Math.round(Q() / VRIJ * 100)}% in het water terechtgekomen. ${nr < 2 ? 'Probeer een opstelling met minder verlies.' : 'Zelfs nu gaat er nog warmte verloren aan het glas en de lucht.'}`); acties(el, [['Meet opnieuw', begin]]); };
     const begin = () => { p = 0; brand = toon = false; zeg('Steek de brander aan.'); acties(el, [['Steek aan', () => { brand = true; zeg('De ethanol verbrandt…'); acties(el, []); }]]); };
     lus(el, dt => {
       t += dt; if (brand) { p = Math.min(1, p + dt / 4500); if (p === 1) { brand = false; zeg(`De temperatuur steeg van 20 °C naar ${20 + dT()} °C, dus met ${dT()} graden. Hoeveel warmte heeft het water opgenomen?`); acties(el, [['Bereken', reken]]); } }
@@ -1389,7 +1402,7 @@ const SIMS = {
     });
   },
 
-  // Onderdeel 5: oefenmachine voor terugrekenen. De verbrandingswarmten komen uit Binas-tabel 56.
+  // Onderdeel 5: oefenmachine voor terugrekenen. De verbrandingswarmten komen uit een tabellenboek.
   terug(el) {
     const L = [['oxaalzuur', 'C2H2O4 (s) + ½ O2 (g) -> 2 CO2 (g) + H2O (l)', -2.46], ['fumaarzuur', 'C4H4O4 (s) + 3 O2 (g) -> 4 CO2 (g) + 2 H2O (l)', -13.39], ['sacharose', 'C12H22O11 (s) + 12 O2 (g) -> 12 CO2 (g) + 11 H2O (l)', -56.47], ['ribose', 'C5H10O5 (s) + 5 O2 (g) -> 5 CO2 (g) + 5 H2O (l)', -23.49]];
     trainer(el, 'Oefenmachine: terugrekenen', 'Reken op papier. Begin met de producten.', [], () => {

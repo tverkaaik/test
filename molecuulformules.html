@@ -543,7 +543,7 @@ const ONDERDELEN = [
         hint: 'Het voorvoegsel vertelt iets over de atoomsoort die erachter staat.'
       },
       {
-        id: '6.4', type: 'koppel', vraag: 'Past de formule bij de naam?',
+        id: '6.4', type: 'koppel', vraag: 'Past de formule bij de naam?', systeem: true,
         opties: ['ja', 'nee'],
         rijen: [
           ['seleendioxide en {SeO2}', 'ja', 'Se is seleen en ‘di’ betekent twee.'],
@@ -560,7 +560,7 @@ const ONDERDELEN = [
         antwoord: 'C', hint: 'Schrijf eerst de formule op.', uitwerking: 'C: de formule is {NI3}. Dat zijn 1 + 3 = 4 atomen.'
       },
       {
-        id: '6.6', type: 'stappen', vraag: 'Nu met een coëfficiënt. Schrijf op in formules.',
+        id: '6.6', type: 'stappen', vraag: 'Nu met een coëfficiënt. Schrijf op in formules.', systeem: true,
         stappen: [
           { type: 'formule', label: 'a. vijf moleculen koolstofdisulfide', antwoord: '5CS2', volgorde: true, uitwerking: 'Koolstofdisulfide is {CS2}. Vijf moleculen: {5 CS2}.' },
           { type: 'formule', label: 'b. twee moleculen boortrichloride', antwoord: '2BCl3', volgorde: true, fouten: [['B2Cl6', 'Dat is één molecuul. Zet het aantal moleculen voor de formule.']], uitwerking: 'Boortrichloride is {BCl3}. Twee moleculen: {2 BCl3}.' }

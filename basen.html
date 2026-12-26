@@ -295,7 +295,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '4.1', type: 'stappen', vraag: 'Voor een proef los je 1,50 g natriumhydroxide op in water. Je vult aan tot 500 mL.',
+        id: '4.1', type: 'stappen', vraag: 'Voor een proef los je 1,50 g natriumhydroxide ({NaOH}, 40,00 g/mol) op in water. Je vult aan tot 500 mL.',
         stappen: [
           { type: 'getal', label: 'a. Bereken hoeveel mol natriumhydroxide dat is.', antwoord: 0.0375, eenheid: 'mol', signif: 3, fouten: [[60, 'Je hebt vermenigvuldigd. Deel de massa door de molaire massa.'], [26.7, 'Je hebt andersom gedeeld.']], uitwerking: '1,50 g : 40,00 g/mol = 0,0375 mol.' },
           { type: 'getal', label: 'b. Bereken de {[OH^-]}.', antwoord: 0.0750, eenheid: 'mol/L', signif: 3, fouten: [[0.01875, 'Je hebt vermenigvuldigd met 0,500 L. Je moet delen.'], [0.000075, 'Reken het volume eerst om naar liter.']], uitwerking: '0,0375 mol : 0,500 L = 0,0750 mol/L. Elke {NaOH} levert één {OH^-}.' },
@@ -320,7 +320,7 @@ const ONDERDELEN = [
         hint: 'Schrijf eerst de oplosvergelijking op.'
       },
       {
-        id: '4.4', type: 'stappen', vraag: 'Een zeepmaker heeft 200 mL kaliloog nodig met een pH van 13,30. Kaliloog is een oplossing van kaliumhydroxide.',
+        id: '4.4', type: 'stappen', vraag: 'Een zeepmaker heeft 200 mL kaliloog nodig met een pH van 13,30. Kaliloog is een oplossing van kaliumhydroxide ({KOH}, 56,11 g/mol).',
         stappen: [
           { type: 'getal', label: 'a. Bereken de {[OH^-]}.', antwoord: 0.1995, eenheid: 'mol/L', signif: 2, fouten: [[0.70, 'Dit is de pOH.'], [5.01e-14, 'Dit is {[H^+]}. Bereken eerst de pOH.']], uitwerking: 'pOH = 0,70. {[OH^-]} = {10^(-0,70)} = 0,20 mol/L.' },
           { type: 'getal', label: 'b. Hoeveel gram kaliumhydroxide is er nodig?', antwoord: 2.24, eenheid: 'gram', signif: 2, fouten: [[11.2, 'Dit geldt voor 1 liter. Je hebt 200 mL.'], [0.04, 'Dit is het aantal mol. Reken nog om naar gram.'], [1.6, 'Je hebt met de molaire massa van {NaOH} gerekend.']], uitwerking: '0,200 L × 0,20 mol/L = 0,040 mol. 0,040 mol × 56,11 g/mol = 2,2 g.' }

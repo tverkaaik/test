@@ -25,6 +25,9 @@
 
    Plaatjes bij een vraag, voorbeeld of uitleg:
      tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]   een tabel, de eerste rij is de kop
+     uitklap: { kop: 'Tabel met ...', rijen: [ ['kop', 'kop'], ['cel', 'cel'] ], onder: 'uitleg bij de tabel' }
+                  een uitklapmenu met gegevens uit een tabellenboek, onder de vraag van een opgave. Meer tabellen kan
+                  met tabellen: [ { kop: '...', rijen: [...] }, ... ] in plaats van rijen. 'onder' mag weg.
      plaat: 'toren'                                   een tekening
                                                       kies uit: 'lagen', 'toren', 'torennamen', 'kooklijnen',
                                                       'alkaan1' tot en met 'alkaan10' en 'alkeen2' tot en met 'alkeen8'
@@ -60,6 +63,18 @@ const INSTELLINGEN = {
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'fossiel-m3-v2'.
   versie: 'fossiel-m3-v1'
 };
+
+// De fracties van aardolie, voor de uitleg en voor het uitklapmenu.
+const FRACTIES = [
+  ['fractie', 'C-atomen', 'kooktraject', 'gebruik'],
+  ['gassen', '1 tot 4', 'lager dan 20 °C', 'gasfles, lpg'],
+  ['benzine', '5 tot 8', '65 tot 120 °C', 'auto’s'],
+  ['nafta', '8 tot 10', '90 tot 180 °C', 'grondstof voor plastic'],
+  ['kerosine', '10 tot 14', '190 tot 250 °C', 'vliegtuigen'],
+  ['diesel', '14 tot 18', '250 tot 360 °C', 'vrachtwagens'],
+  ['stookolie', '18 tot 30', '300 tot 360 °C', 'grote schepen'],
+  ['bitumen', 'meer dan 30', 'verdampt niet', 'asfalt, dakbedekking']
+];
 
 const ONDERDELEN = [
 
@@ -226,16 +241,7 @@ const ONDERDELEN = [
       'De meeste fracties zijn **brandstof** voor voertuigen, verwarming of industrie. Een deel is **grondstof**. Van nafta maken fabrieken bijvoorbeeld plastic, verf en medicijnen.'
     ],
     tabellen: [
-      { kop: 'Van boven naar onder in de toren', rijen: [
-        ['fractie', 'C-atomen', 'kooktraject', 'gebruik'],
-        ['gassen', '1 tot 4', 'lager dan 20 °C', 'gasfles, lpg'],
-        ['benzine', '5 tot 8', '65 tot 120 °C', 'auto’s'],
-        ['nafta', '8 tot 10', '90 tot 180 °C', 'grondstof voor plastic'],
-        ['kerosine', '10 tot 14', '190 tot 250 °C', 'vliegtuigen'],
-        ['diesel', '14 tot 18', '250 tot 360 °C', 'vrachtwagens'],
-        ['stookolie', '18 tot 30', '300 tot 360 °C', 'grote schepen'],
-        ['bitumen', 'meer dan 30', 'verdampt niet', 'asfalt, dakbedekking']
-      ] }
+      { kop: 'Van boven naar onder in de toren', rijen: FRACTIES }
     ],
     regel: ['**Kleine moleculen: laag kookpunt, hoog in de toren.**', '**Grote moleculen: hoog kookpunt, laag in de toren.**'],
     sim: 'levering',
@@ -265,7 +271,8 @@ const ONDERDELEN = [
         uitwerking: '1 gassen, 2 benzine, 3 kerosine, 4 diesel en 5 bitumen.'
       },
       {
-        id: '3.3', type: 'stappen', vraag: 'Gebruik de tabel met fracties uit de uitleg.',
+        id: '3.3', type: 'stappen', vraag: 'Gebruik de tabel met fracties.',
+        uitklap: { kop: 'Tabel met fracties', rijen: FRACTIES },
         stappen: [
           { type: 'naam', label: 'a. Een fractie kookt tussen 250 en 360 °C. Welke fractie is dit?', antwoord: 'diesel', ook: [['dieselolie', ''], ['de diesel', '']], fouten: [['kerosine', 'Kerosine kookt tussen 190 en 250 °C. Kijk een regel lager.'], ['stookolie', 'Stookolie begint pas bij 300 °C te koken. Kijk een regel hoger.']], uitwerking: 'In de tabel hoort 250 tot 360 °C bij diesel.' },
           { type: 'naam', label: 'b. Een koolwaterstof heeft 6 C-atomen. In welke fractie zit deze stof?', antwoord: 'benzine', ook: [['autobenzine', '']], fouten: [['nafta', 'Nafta begint pas bij 8 C-atomen.'], ['gassen', 'Gassen hebben hooguit 4 C-atomen.'], ['gas', 'Gassen hebben hooguit 4 C-atomen.']], uitwerking: '6 ligt tussen 5 en 8. De stof zit dus in benzine.' }
@@ -527,6 +534,7 @@ main{padding:34px 0 60px}
 .vb{background:var(--teal-licht);border-color:var(--teal)}
 input[type=text].naam{width:min(17em,100%)}
 .tw{overflow-x:auto;margin:14px 0}
+.tabelknop{margin:10px 0 14px}.tabelknop summary{cursor:pointer;font-weight:600;color:var(--teal-donker);padding:8px 0}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
 .sch th{font-weight:700}
@@ -733,6 +741,8 @@ for (let n = 1; n <= 10; n++) { PLATEN['alkaan' + n] = molplaat(n, false); if (n
 const plaatje = naam => { const [vak, zeg, teken] = PLATEN[naam]; return `<svg class="plaat ${naam}" viewBox="${vak}" role="img" aria-label="${zeg}">${teken()}</svg>`; };
 
 // Het plaatje bij een vraag of voorbeeld.
+// Een uitklapmenu met gegevens uit een tabellenboek (uitklap bij een opgave).
+const uitklap = u => u ? `<details class="tabelknop"><summary>${tekst(u.kop)}</summary>${u.tabellen ? `<div class="tweetab">${u.tabellen.map(t => `<div><h3>${tekst(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : tabel(u.rijen)}${u.onder ? `<p class="klein">${tekst(u.onder)}</p>` : ''}</details>` : '';
 const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.plaat ? plaatje(v.plaat) : '') + (v.plaatNamen ? `<p class="namen">${v.plaatNamen.map((n, i) => `<span><i>${i + 1}</i> ${veilig(n)}</span>`).join('')}</p>` : '');
 
 /* ---------- B. Nakijken ---------- */
@@ -927,7 +937,7 @@ function leesInvoer(v, el) {
 function tekenOpgave(o, el) {
   const stappen = stappenVan(o), meer = stappen.length > 1;
   let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
-    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}${uitklap(o.uitklap)}`;
   let open = true;
   for (const s of stappen) {
     if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
@@ -950,7 +960,9 @@ function tekenOpgave(o, el) {
     html += '</div>';
   }
   if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  const tabelOpen = !!$('.tabelknop[open]', el);             // een geopend uitklapmenu blijft open
   el.innerHTML = html;
+  if (tabelOpen) $('.tabelknop', el).open = true;
 }
 
 /* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.
