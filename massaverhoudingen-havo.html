@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenen met massaverhoudingen</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<script src="taal.js?v=2"></script>
+<!--
+  Oefenpagina rekenen met massaverhoudingen (havo) voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {CO2}           wordt een formule met kleine cijfers (CO₂)
+     [[2 × 3|4]]     wordt een breuk: 2 × 3 boven de deelstreep, 4 eronder
+
+   Plaatjes bij een vraag of voorbeeld:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]   een tabel, de eerste rij is de kop
+     verhouding: [ ['', 'zink', 'chloor'], ['massaverhouding', '65,4', '70,9'], ['massa (g)', '20,0', 'x'] ]   een verhoudingstabel
+     tekening: [ ['CO', 'CO', 'O2'], ['CO2', 'CO2'] ]   deeltjes voor en na de pijl
+     diagram: { x: 'zuurstof (g)', y: 'product (g)', punten: [[0, 0], [8, 20], [16, 20]], xm: 16, ym: 24, dx: 2, dy: 4 }
+
+   Soorten vragen (type):
+     getal        antwoord: 21.7, eenheid: 'g', dec: 1      dec is het aantal decimalen waarop de leerling afrondt.
+                  Zonder dec geldt: goed als het antwoord er hoogstens 0,05 naast zit. Met marge: 0.2 maak je dat ruimer.
+     vul          kaartjes: ['65,4', '70,9', '20,0', 'x'], tabel: [ ['', 'zink', 'chloor'], ['massaverhouding', '_', '_'], ... ], goed: ['65,4', '70,9', ...]
+                  De leerling klikt op kaartjes om de vakjes (_) te vullen. goed: van links naar rechts en van boven naar beneden.
+                  Met som: true in plaats van tabel vult de leerling een breuk: goed: ['20,0', '70,9', '65,4'] is 20,0 × 70,9 gedeeld door 65,4.
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+     naam         antwoord: 'overmaat', ook: [ ['ander goed woord', 'opmerking'], ... ]
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]     bij getal en naam
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Rekenen met massaverhoudingen',
+  ondertitel: 'Havo 3 · Chemische reacties',
+  intro: 'Stoffen reageren altijd in een vaste verhouding. Ken je die verhouding, dan kun je uitrekenen hoeveel stof je nodig hebt en hoeveel er ontstaat. Je leert ook hoe je zo’n verhouding vindt met een proef of met een reactievergelijking. Elk onderdeel heeft uitleg, een animatie, voorbeelden en opgaven. Houd een rekenmachine en een kladblaadje bij de hand.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om de verdieping te verbergen.
+  onderdelen: [1, 2, 3, 4, 5],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'massaverhoudingen-h3-v2'.
+  versie: 'massaverhoudingen-h3-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Vaste verhouding',
+    titel: 'Stoffen reageren in een vaste massaverhouding',
+    leerdoel: 'Je kunt uitleggen wat een massaverhouding is en controleren of massa’s bij een massaverhouding passen.',
+    uitleg: [
+      'Magnesium en zwavel reageren tot magnesiumsulfide. Heb je 24,3 gram magnesium, dan is daar precies 32,1 gram zwavel voor nodig. Van beide stoffen blijft dan niets over. De **massaverhouding** magnesium : zwavel is **24,3 : 32,1**.',
+      'Neem je drie keer zoveel magnesium, dan heb je ook drie keer zoveel zwavel nodig. De massa’s veranderen, de verhouding niet. Elke reactie heeft een eigen, vaste massaverhouding.',
+      'De reactieproducten horen er ook bij. Bij een reactie gaat geen massa verloren: dat is de **wet van behoud van massa**. Er ontstaat dus 24,3 + 32,1 = 56,4 gram magnesiumsulfide. De hele massaverhouding is 24,3 : 32,1 : 56,4.'
+    ],
+    regel: ['**massa van alle beginstoffen samen = massa van alle reactieproducten samen**', 'Bij een verhouding vermenigvuldig of deel je **alle** getallen met **hetzelfde** getal. Optellen of aftrekken mag niet.', 'Een massaverhouding geldt in gram, maar ook in mg, kg of ton. Gebruik wel voor elke stof dezelfde eenheid.'],
+    sim: 'recept',
+    voorbeeld: [
+      {
+        naam: 'past het precies?', vraag: 'Je hebt 48,6 gram magnesium en 64,2 gram zwavel. Reageren beide stoffen helemaal op? Hoeveel gram magnesiumsulfide ontstaat er?',
+        verhouding: [['', 'magnesium', 'zwavel', 'magnesiumsulfide'], ['massaverhouding', '24,3', '32,1', '56,4'], ['massa (g)', '48,6', '64,2', '?']],
+        regels: ['48,6 ÷ 24,3 = 2 en 64,2 ÷ 32,1 = 2. Beide massa’s zijn 2 keer zo groot. Ze passen dus precies.', 'Er ontstaat 48,6 + 64,2 = **112,8 gram** magnesiumsulfide. Dat is ook 2 × 56,4.']
+      },
+      {
+        naam: 'meer dan één reactieproduct', vraag: 'Methaan verbrandt: {CH4} (g) + 2 {O2} (g) → {CO2} (g) + 2 {H2O} (g). De massaverhouding methaan : zuurstof : koolstofdioxide is 16,0 : 64,0 : 44,0. Welk getal hoort bij water?',
+        regels: ['Voor de pijl: 16,0 + 64,0 = 80,0.', 'Na de pijl moet het samen ook 80,0 zijn. Koolstofdioxide is daar 44,0 van.', 'Bij water hoort dus 80,0 − 44,0 = **36,0**.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Laat je de helft van de beginstoffen reageren, dan wordt de massaverhouding ook de helft.', 'onjuist', 'Alle massa’s worden de helft. De verhouding ertussen blijft gelijk.'],
+          ['Een massaverhouding van 24,3 : 32,1 geldt ook in milligram.', 'juist', 'Dat mag, als je voor elke stof dezelfde eenheid gebruikt.'],
+          ['Van elke beginstof heb je altijd evenveel gram nodig.', 'onjuist', 'Dat zou een massaverhouding van 1 : 1 zijn. Die komt bijna nooit voor.'],
+          ['Ook tussen een beginstof en een reactieproduct bestaat een vaste massaverhouding.', 'juist', 'De reactieproducten horen bij de verhouding.']
+        ],
+        hint: 'Denk aan een recept voor pannenkoeken. Wat verandert er als je voor meer mensen bakt?',
+        uitwerking: 'Onjuist: de verhouding blijft gelijk. Juist. Onjuist: elke reactie heeft een eigen verhouding. Juist.'
+      },
+      {
+        id: '1.2', type: 'koppel', vraag: 'Ongebluste kalk (calciumoxide) reageert heftig met water. De massaverhouding calciumoxide : water is 56,1 : 18,0. Passen deze massa’s precies bij die verhouding?',
+        opties: ['past', 'past niet'],
+        rijen: [
+          ['112,2 g calciumoxide en 36,0 g water', 'past', 'Beide getallen zijn 2 keer zo groot.'],
+          ['66,1 g calciumoxide en 28,0 g water', 'past niet', 'Bij beide is 10 opgeteld. Bij een verhouding moet je vermenigvuldigen.'],
+          ['5,61 kg calciumoxide en 1,80 kg water', 'past', 'Beide getallen zijn door 10 gedeeld. Kilogram mag ook.'],
+          ['18,0 g calciumoxide en 56,1 g water', 'past niet', 'De stoffen zijn verwisseld.']
+        ],
+        hint: 'Deel elke massa door het getal uit de verhouding. Komt er twee keer hetzelfde uit?',
+        uitwerking: '112,2 : 36,0 is alles keer 2 en 5,61 : 1,80 is alles gedeeld door 10. Bij 66,1 : 28,0 is er opgeteld en bij 18,0 : 56,1 zijn de stoffen verwisseld.'
+      },
+      {
+        id: '1.3', type: 'getal', vraag: 'Zink en chloor reageren in de massaverhouding 65,4 : 70,9. Er ontstaat alleen zinkchloride. Welk getal hoort bij zinkchloride in de massaverhouding?', eenheid: '', antwoord: 136.3,
+        fouten: [[5.5, 'Je hebt afgetrokken. In zinkchloride zitten al het zink en al het chloor.'], [70.9, 'Het zink zit ook in het zinkchloride.'], [65.4, 'Het chloor zit ook in het zinkchloride.']],
+        hint: 'Er is maar één reactieproduct. Gebruik de wet van behoud van massa.',
+        uitwerking: '65,4 + 70,9 = 136,3. De hele verhouding is 65,4 : 70,9 : 136,3.'
+      },
+      {
+        id: '1.4', type: 'keuze', vraag: 'Een fabriek maakt droog kalkpoeder door water bij ongebluste kalk te doen. Het water reageert met de kalk. Waarom doseert de fabriek het water heel nauwkeurig?',
+        opties: [
+          ['Bij te veel water verandert de massaverhouding van de reactie.', 'De massaverhouding van een reactie ligt vast.'],
+          ['Bij te veel water verdwijnt er massa.', 'Bij een reactie verdwijnt nooit massa.'],
+          ['Bij te weinig water reageert er niets.', 'Er reageert dan minder kalk, maar niet niets.'],
+          ['Bij te veel water blijft er water over en wordt het poeder nat. Bij te weinig water blijft er ongebluste kalk over.', 'In de juiste verhouding blijft er van geen van beide stoffen iets over.']
+        ],
+        antwoord: 'D',
+        hint: 'Wat blijft er over als de verhouding niet klopt?',
+        uitwerking: 'D: alleen in de juiste massaverhouding reageren beide stoffen helemaal op.'
+      },
+      {
+        id: '1.5', type: 'keuze', vraag: 'Voor 24,3 gram magnesium is 32,1 gram zwavel nodig. Bilal heeft 34,3 gram magnesium en zegt: ‘Dat is 10 gram meer, dus ik heb 42,1 gram zwavel nodig.’ Wat klopt er?',
+        opties: [
+          ['Bilal heeft gelijk.', 'Reken na: 34,3 ÷ 24,3 en 42,1 ÷ 32,1 zijn niet gelijk.'],
+          ['Bilal heeft meer zwavel nodig dan 42,1 gram.', '34,3 ÷ 24,3 is ongeveer 1,41. En 1,41 × 32,1 is ongeveer 45 gram.'],
+          ['Bilal heeft minder zwavel nodig dan 42,1 gram.', 'Bij elke gram magnesium hoort méér dan 1 gram zwavel.'],
+          ['Bilal heeft nog steeds 32,1 gram zwavel nodig.', 'Met meer magnesium is er ook meer zwavel nodig.']
+        ],
+        antwoord: 'B',
+        hint: 'Hoeveel zwavel hoort er bij 1 gram magnesium: meer of minder dan 1 gram?',
+        uitwerking: 'B: je moet vermenigvuldigen. 34,3 ÷ 24,3 × 32,1 ≈ 45,3 gram zwavel.'
+      },
+      {
+        id: '1.6', type: 'stappen', vraag: 'Silicium voor computerchips maak je uit zand (siliciumdioxide) en koolstof: {SiO2} (s) + 2 {C} (s) → {Si} (l) + 2 {CO} (g). De massaverhouding siliciumdioxide : koolstof : silicium is 60,1 : 24,0 : 28,1.',
+        stappen: [
+          { type: 'getal', label: 'a. Welk getal hoort bij koolstofmono-oxide?', eenheid: '', antwoord: 56, fouten: [[112.2, 'Je hebt alles opgeteld. Silicium staat na de pijl.'], [84.1, 'Dit is het totaal voor de pijl. Het silicium moet er nog af.'], [32, 'Je bent de koolstof vergeten.']], uitwerking: '60,1 + 24,0 = 84,1 en 84,1 − 28,1 = 56,0' },
+          { type: 'getal', label: 'b. Een oven krijgt 601 kg siliciumdioxide en precies genoeg koolstof. Hoeveel kg silicium ontstaat er?', eenheid: 'kg', antwoord: 281, fouten: [[240, 'Dit is de koolstof die nodig is.'], [560, 'Dit is het koolstofmono-oxide.'], [28.1, 'Kijk hoeveel keer zo groot 601 is als 60,1.']], uitwerking: '601 is 10 keer 60,1. Er ontstaat dus 10 × 28,1 = 281 kg silicium.' }
+        ],
+        hint: 'Tel eerst de getallen vóór de pijl op.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Kruislings rekenen',
+    titel: 'Rekenen met een massaverhouding',
+    leerdoel: 'Je kunt met een gegeven massaverhouding berekenen hoeveel stof er nodig is of ontstaat.',
+    uitleg: [
+      'Meestal zie je niet meteen hoeveel keer zo groot de massa’s zijn. Dan reken je met een verhoudingstabel.',
+      '**Stap 1.** Zoek uit van welke stof je de massa **weet** en van welke stof je de massa **zoekt**. Alleen die twee stoffen komen in de tabel.',
+      '**Stap 2.** Zet op de eerste rij de massaverhouding. Zet op de tweede rij de massa die je weet en een **x** voor de massa die je zoekt.',
+      '**Stap 3.** Vermenigvuldig **kruislings**: neem de twee getallen die schuin tegenover elkaar staan. Deel daarna door het getal dat schuin tegenover x staat.',
+      '**Stap 4.** Rond pas aan het eind af. Kijk of je antwoord logisch is: hoort bij de gezochte stof het grootste getal in de verhouding, dan moet x ook de grootste massa zijn.'
+    ],
+    regel: ['**x = [[getallen schuin tegenover elkaar vermenigvuldigen|getal schuin tegenover x]]**', 'De massa’s in de tabel moeten dezelfde eenheid hebben. Reken dus eerst om.'],
+    sim: 'kruis',
+    voorbeeld: [
+      {
+        naam: 'van beginstof naar beginstof', vraag: 'Magnesium en zwavel reageren in de massaverhouding 24,3 : 32,1. Hoeveel gram zwavel reageert er met 10,0 gram magnesium? En hoeveel gram magnesiumsulfide ontstaat er? Rond af op één decimaal.',
+        verhouding: [['', 'magnesium', 'zwavel'], ['massaverhouding', '24,3', '32,1'], ['massa (g)', '10,0', 'x']],
+        regels: ['x = [[10,0 × 32,1|24,3]] = 13,20… Er reageert **13,2 gram** zwavel.', 'Behoud van massa: er ontstaat 10,0 + 13,2 = **23,2 gram** magnesiumsulfide.']
+      },
+      {
+        naam: 'terugrekenen vanaf het product', vraag: 'In een kalkoven ontstaan calciumoxide en koolstofdioxide uit calciumcarbonaat. De massaverhouding calciumcarbonaat : calciumoxide : koolstofdioxide is 100,1 : 56,1 : 44,0. Hoeveel kg calciumcarbonaat is nodig voor 2,50 kg calciumoxide? Rond af op twee decimalen.',
+        verhouding: [['', 'calciumcarbonaat', 'calciumoxide'], ['massaverhouding', '100,1', '56,1'], ['massa (kg)', 'x', '2,50']],
+        regels: ['Koolstofdioxide komt niet in de vraag voor. Die laat je weg.', 'x = [[2,50 × 100,1|56,1]] = 4,460… Er is **4,46 kg** calciumcarbonaat nodig.', 'Controle: 100,1 is groter dan 56,1. De x moet dus groter zijn dan 2,50. Dat klopt.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'stappen', vraag: 'Zink en chloor reageren in de massaverhouding 65,4 : 70,9. Je laat 20,0 gram zink reageren. Hoeveel gram chloor heb je nodig?',
+        stappen: [
+          { type: 'vul', label: 'a. Vul de verhoudingstabel in. Klik op een vakje en daarna op een kaartje.', kaartjes: ['20,0', '65,4', '70,9', '136,3', 'x'], tabel: [['', 'zink', 'chloor'], ['massaverhouding', '_', '_'], ['massa (g)', '_', '_']], goed: ['65,4', '70,9', '20,0', 'x'], uitwerking: 'Zink: 65,4 en 20,0. Chloor: 70,9 en x.' },
+          { type: 'vul', label: 'b. Vul de breuk in.', kaartjes: ['20,0', '65,4', '70,9', '136,3'], som: true, goed: ['20,0', '70,9', '65,4'], uitwerking: '20,0 en 70,9 staan schuin tegenover elkaar. Schuin tegenover x staat 65,4.' },
+          { type: 'getal', label: 'c. Hoeveel gram chloor is dat? Rond af op één decimaal.', eenheid: 'g', antwoord: 21.7, dec: 1, fouten: [[18.4, 'Je hebt 65,4 en 70,9 verwisseld.'], [41.7, 'Dit is de massa van het zinkchloride.'], [231.8, 'Je hebt de breuk omgedraaid.']], uitwerking: '[[20,0 × 70,9|65,4]] = 21,68… Dat is 21,7 gram chloor.' }
+        ],
+        hint: 'Het kaartje 136,3 hoort bij zinkchloride. Komt die stof in de vraag voor?'
+      },
+      {
+        id: '2.2', type: 'getal', vraag: 'In een ruimteschip haalt lithiumhydroxide het uitgeademde koolstofdioxide uit de lucht. De massaverhouding lithiumhydroxide : koolstofdioxide is 47,9 : 44,0. Eén astronaut ademt per dag ongeveer 1,00 kg koolstofdioxide uit. Hoeveel kg lithiumhydroxide is daar per dag voor nodig? Rond af op twee decimalen.', eenheid: 'kg', antwoord: 1.09, dec: 2,
+        fouten: [[0.92, 'Je hebt de stoffen verwisseld. Zet 1,00 onder koolstofdioxide.'], [4.9, 'Je hebt met het verschil gerekend. Reken kruislings.'], [2.09, 'Je hebt het koolstofdioxide er nog bij opgeteld.']],
+        hint: 'Zet 1,00 onder koolstofdioxide en x onder lithiumhydroxide.',
+        uitwerking: 'x = [[1,00 × 47,9|44,0]] = 1,088… Dat is 1,09 kg lithiumhydroxide.'
+      },
+      {
+        id: '2.3', type: 'stappen', vraag: 'Op een gasfornuis verbrandt 85,0 gram methaan. De massaverhouding methaan : zuurstof : koolstofdioxide : water is 16,0 : 64,0 : 44,0 : 36,0. Rond af op hele grammen.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram zuurstof is er nodig?', eenheid: 'g', antwoord: 340, dec: 0, fouten: [[21, 'Je hebt 16,0 en 64,0 verwisseld.'], [133, 'Je hebt met het verschil gerekend.'], [425, 'Dit is het methaan en de zuurstof samen.']], uitwerking: '[[85,0 × 64,0|16,0]] = 340 gram zuurstof' },
+          { type: 'getal', label: 'b. Hoeveel gram water ontstaat er?', eenheid: 'g', antwoord: 191, dec: 0, fouten: [[234, 'Dit is de massa van het koolstofdioxide.'], [38, 'Je hebt 16,0 en 36,0 verwisseld.'], [48, 'Je hebt 85,0 onder zuurstof gezet.']], uitwerking: '[[85,0 × 36,0|16,0]] = 191,25. Dat is 191 gram water.' },
+          { type: 'getal', label: 'c. Hoeveel gram koolstofdioxide ontstaat er?', eenheid: 'g', antwoord: 234, dec: 0, fouten: [[425, 'Dit zijn beide reactieproducten samen. Het water moet er nog af.'], [149, 'Je bent het methaan vergeten.'], [31, 'Je hebt 16,0 en 44,0 verwisseld.']], uitwerking: 'Behoud van massa: 85 + 340 − 191 = 234 gram. Of: [[85,0 × 44,0|16,0]] = 233,75.' }
+        ],
+        hint: 'Neem steeds alleen de twee stoffen uit de vraag. Bij c mag je ook behoud van massa gebruiken.'
+      },
+      {
+        id: '2.4', type: 'keuze', vraag: 'Magnesium en zuurstof reageren in de massaverhouding 48,6 : 32,0. Hoeveel gram magnesium reageert er met 12,0 gram zuurstof? Welke berekening is goed?',
+        opties: [
+          ['[[12,0 × 32,0|48,6]] = 7,9 g', '12,0 en 32,0 staan allebei bij zuurstof. Ze staan onder elkaar en niet schuin tegenover elkaar.'],
+          ['12,0 + (48,6 − 32,0) = 28,6 g', 'Bij een verhouding mag je niet optellen of aftrekken.'],
+          ['[[12,0 × 48,6|32,0]] = 18,2 g', '12,0 en 48,6 staan schuin tegenover elkaar. Schuin tegenover x staat 32,0.'],
+          ['[[32,0 × 48,6|12,0]] = 129,6 g', '32,0 en 48,6 staan naast elkaar en niet schuin tegenover elkaar.']
+        ],
+        antwoord: 'C',
+        hint: 'Maak eerst de tabel. De 12,0 komt onder zuurstof.',
+        uitwerking: 'C: [[12,0 × 48,6|32,0]] = 18,2 gram magnesium.'
+      },
+      {
+        id: '2.5', type: 'getal', vraag: 'Een kunstheup bevat 120 gram titanium. Titanium maak je uit titaanchloride. De massaverhouding titaanchloride : titanium is 189,7 : 47,9. Hoeveel **kg** titaanchloride is er nodig? Rond af op drie decimalen.', eenheid: 'kg', antwoord: 0.475, dec: 3,
+        fouten: [[475, 'Dit is het aantal gram. De vraag is in kg.'], [30.3, 'Je hebt de stoffen verwisseld. En de vraag is in kg.'], [0.03, 'Je hebt de stoffen verwisseld. Zet 120 onder titanium.'], [4.75, 'Kijk nog eens naar het omrekenen: 1 kg is 1000 gram.'], [47.5, 'Kijk nog eens naar het omrekenen: 1 kg is 1000 gram.']],
+        hint: 'Reken eerst in gram. Deel daarna door 1000.',
+        uitwerking: '[[120 × 189,7|47,9]] = 475,2 gram. Dat is 0,475 kg.'
+      },
+      {
+        id: '2.6', type: 'stappen', vraag: 'Een pittige. Bij een botsing vult een airbag zich met stikstofgas. Dat ontstaat uit natriumazide: 2 {NaN3} (s) → 2 {Na} (l) + 3 {N2} (g). De massaverhouding natriumazide : natrium : stikstof is 130,0 : 46,0 : 84,0. De airbag heeft 60,0 liter stikstof nodig. Eén liter stikstof heeft een massa van 1,25 gram.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram stikstof is er nodig?', eenheid: 'g', antwoord: 75, fouten: [[48, 'Je hebt gedeeld. Elke liter weegt 1,25 gram.']], uitwerking: '60,0 × 1,25 = 75,0 gram stikstof' },
+          { type: 'getal', label: 'b. Hoeveel gram natriumazide moet er in de airbag zitten? Rond af op hele grammen.', eenheid: 'g', antwoord: 116, dec: 0, fouten: [[48, 'Je hebt de stoffen verwisseld. Zet 75,0 onder stikstof.'], [212, 'Je hebt met natrium gerekend in plaats van met stikstof.'], [41, 'Dit is de massa van het natrium.'], [93, 'Je hebt gerekend met 60,0. Dat zijn liters en geen grammen.']], uitwerking: '[[75,0 × 130,0|84,0]] = 116,07. Dat is 116 gram natriumazide.' }
+        ],
+        hint: 'De massaverhouding gaat over massa’s. Reken de liters dus eerst om naar gram.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Afleiden uit een proef',
+    titel: 'Een massaverhouding afleiden uit metingen',
+    leerdoel: 'Je kunt met meetgegevens en de wet van behoud van massa een massaverhouding afleiden.',
+    uitleg: [
+      'Een massaverhouding kun je zelf meten. Je weegt de stoffen vóór en na de reactie. Vaak lukt het niet om elke stof te wegen, bijvoorbeeld omdat een stof een **gas** is. De massa van die stof bereken je met de wet van behoud van massa.',
+      'Uit een proef komen meestal lastige getallen, zoals 6,00 : 1,62. Zo’n verhouding is al goed. Toch schrijf je haar vaak om, zodat het laatste getal **1,00** is. Dan kun je proeven makkelijk vergelijken. Je deelt daarvoor beide getallen door het laatste getal.',
+      'Zorg wel dat de reactie helemaal is afgelopen. Daarom verhit en weeg je een stof een paar keer, tot de massa niet meer verandert.'
+    ],
+    regel: ['**massa die je niet kunt wegen = verschil tussen voor en na de reactie**', 'Verhouding omschrijven naar … : 1,00? Deel beide getallen door het **laatste** getal.'],
+    sim: 'meten',
+    voorbeeld: [
+      {
+        naam: 'tin en zuurstof', vraag: 'Je verhit 6,00 gram tin. Al het tin reageert met zuurstof uit de lucht. Er ontstaat 7,62 gram tinoxide. Geef de massaverhouding tin : zuurstof, in de vorm … : 1,00.',
+        regels: ['De zuurstof kun je niet wegen, maar wel berekenen: 7,62 − 6,00 = 1,62 gram.', 'tin : zuurstof = 6,00 : 1,62', 'Deel beide getallen door 1,62: 6,00 ÷ 1,62 = 3,70. De massaverhouding is **3,70 : 1,00**.']
+      },
+      {
+        naam: 'verder rekenen met je meting', vraag: 'Hoeveel gram tinoxide ontstaat er uit 20,0 gram tin? Rond af op één decimaal.',
+        verhouding: [['', 'tin', 'tinoxide'], ['massaverhouding', '6,00', '7,62'], ['massa (g)', '20,0', 'x']],
+        regels: ['De gemeten massa’s mag je zo als massaverhouding gebruiken.', 'x = [[20,0 × 7,62|6,00]] = **25,4 gram** tinoxide']
+      }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'stappen', vraag: 'Je verbrandt 2,00 gram aluminiumpoeder. Er ontstaat 3,78 gram aluminiumoxide. Verder ontstaat er niets.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram zuurstof heeft er gereageerd?', eenheid: 'g', antwoord: 1.78, marge: .005, fouten: [[5.78, 'Je hebt opgeteld. In het aluminiumoxide zit het aluminium al.'], [3.78, 'Dit is het aluminium en de zuurstof samen.']], uitwerking: '3,78 − 2,00 = 1,78 gram zuurstof' },
+          { type: 'getal', label: 'b. Geef de massaverhouding aluminium : zuurstof. Rond af op twee decimalen.', eenheid: ' : 1,00', antwoord: 1.12, dec: 2, fouten: [[0.89, 'Je hebt de stoffen verwisseld. Aluminium staat vooraan.'], [0.53, 'Je hebt gedeeld door de massa van aluminiumoxide.'], [2, 'Het laatste getal moet 1,00 worden. Deel ook 2,00 door 1,78.']], uitwerking: '2,00 ÷ 1,78 = 1,123… De verhouding is 1,12 : 1,00.' }
+        ],
+        hint: 'Aluminium en zuurstof zijn de beginstoffen. Aluminiumoxide is het enige reactieproduct.'
+      },
+      {
+        id: '3.2', type: 'keuze', vraag: 'Lithium reageert met stikstof uit de lucht tot vast lithiumnitride. Je wilt de massaverhouding lithium : stikstof bepalen. Al het lithium reageert. Wat moet je meten?',
+        opties: [
+          ['alleen de massa van het lithiumnitride', 'Je weet dan niet hoeveel daarvan lithium is.'],
+          ['de massa van het lithium en de massa van het lithiumnitride', 'Het verschil is de massa van de stikstof.'],
+          ['de massa van het lithium en de temperatuur', 'Aan de temperatuur zie je niet hoeveel stikstof er heeft gereageerd.'],
+          ['de massa van alle lucht in de kamer', 'Er reageert maar een klein deel van de lucht.']
+        ],
+        antwoord: 'B',
+        hint: 'Met welke twee metingen kun je de massa van de stikstof berekenen?',
+        uitwerking: 'B: massa stikstof = massa lithiumnitride − massa lithium.'
+      },
+      {
+        id: '3.3', type: 'stappen', vraag: 'Groen kopercarbonaat ontleedt bij verhitten in zwart koperoxide en het gas koolstofdioxide. Dit zijn de metingen:',
+        tabel: [['wat weeg je?', 'massa'], ['leeg kroesje', '32,15 g'], ['kroesje met kopercarbonaat', '37,15 g'], ['kroesje na de eerste keer verhitten', '35,82 g'], ['kroesje na de tweede keer verhitten', '35,37 g'], ['kroesje na de derde keer verhitten', '35,37 g']],
+        stappen: [
+          { type: 'keuze', label: 'a. Waarom is er een derde keer verhit?', opties: [['Om te controleren of de reactie helemaal is afgelopen.', 'De massa verandert niet meer. De reactie is dus klaar.'], ['Omdat er na de tweede keer nog kopercarbonaat over was.', 'Dan zou de massa bij de derde keer nog kleiner zijn geworden.'], ['Om het kroesje schoon te branden.', 'Het gaat om de stof in het kroesje.']], antwoord: 'A', uitwerking: 'A: blijft de massa gelijk, dan is de reactie afgelopen.' },
+          { type: 'getal', label: 'b. Hoeveel gram koperoxide is er ontstaan?', eenheid: 'g', antwoord: 3.22, marge: .005, fouten: [[35.37, 'Hier zit het kroesje nog bij.'], [1.78, 'Dit is het koolstofdioxide dat is ontsnapt.'], [5, 'Dit is het kopercarbonaat van het begin.'], [3.67, 'Na de eerste keer verhitten was de reactie nog niet klaar.']], uitwerking: '35,37 − 32,15 = 3,22 gram koperoxide' },
+          { type: 'getal', label: 'c. Hoeveel gram koolstofdioxide is er ontsnapt?', eenheid: 'g', antwoord: 1.78, marge: .005, fouten: [[1.33, 'Dit is alleen de eerste keer verhitten.'], [0.45, 'Dit is alleen de tweede keer verhitten.'], [3.22, 'Dit is het koperoxide.']], uitwerking: '37,15 − 35,37 = 1,78 gram koolstofdioxide' },
+          { type: 'getal', label: 'd. Geef de massaverhouding koperoxide : koolstofdioxide. Rond af op twee decimalen.', eenheid: ' : 1,00', antwoord: 1.81, dec: 2, fouten: [[0.55, 'Je hebt de stoffen verwisseld.'], [2.81, 'Je hebt met kopercarbonaat gerekend.'], [0.36, 'Koperoxide staat vooraan. Deel door de massa van koolstofdioxide.']], uitwerking: '3,22 ÷ 1,78 = 1,808… De verhouding is 1,81 : 1,00.' }
+        ],
+        hint: 'Het kroesje zelf verandert niet. Trek de massa ervan af.'
+      },
+      {
+        id: '3.4', type: 'koppel', vraag: 'Welke verhoudingen zijn gelijk?',
+        opties: ['0,13 : 1,00', '1,52 : 1,00', '2,04 : 1,00', '8,00 : 1,00'],
+        rijen: [
+          ['zink : zwavel = 65,4 : 32,1', '2,04 : 1,00', 'Deel 65,4 door 32,1.'],
+          ['waterstof : zuurstof = 4,0 : 32,0', '0,13 : 1,00', 'Er is minder waterstof dan zuurstof. Deel 4,0 door 32,0.'],
+          ['magnesium : zuurstof = 48,6 : 32,0', '1,52 : 1,00', 'Deel 48,6 door 32,0.'],
+          ['zuurstof : waterstof = 32,0 : 4,0', '8,00 : 1,00', 'Kijk goed welke stof vooraan staat.']
+        ],
+        hint: 'Deel het eerste getal door het laatste getal.',
+        uitwerking: '65,4 ÷ 32,1 = 2,04. 4,0 ÷ 32,0 = 0,125, afgerond 0,13. 48,6 ÷ 32,0 = 1,52. 32,0 ÷ 4,0 = 8,00.'
+      },
+      {
+        id: '3.5', type: 'stappen', vraag: 'Vier groepjes laten zink reageren met jood. Er ontstaat zinkjodide. Bij één groepje was nog niet al het zink op toen ze het zinkjodide wogen.',
+        tabel: [['groepje', 'zink', 'zinkjodide'], ['1', '1,00 g', '4,88 g'], ['2', '2,00 g', '9,76 g'], ['3', '3,00 g', '12,10 g'], ['4', '4,00 g', '19,52 g']],
+        stappen: [
+          { type: 'keuze', label: 'a. Welk groepje was dat?', opties: [['groepje 1', '4,88 ÷ 1,00 = 4,88. Vergelijk dat met de andere groepjes.'], ['groepje 2', '9,76 ÷ 2,00 = 4,88. Vergelijk dat met de andere groepjes.'], ['groepje 3', '12,10 ÷ 3,00 = 4,03. Bij de andere drie komt er 4,88 uit.'], ['groepje 4', '19,52 ÷ 4,00 = 4,88. Vergelijk dat met de andere groepjes.']], antwoord: 'C', uitwerking: 'C: bij de andere groepjes is er steeds 4,88 keer zoveel zinkjodide als zink.' },
+          { type: 'getal', label: 'b. Gebruik de goede metingen. Geef de massaverhouding jood : zink. Rond af op twee decimalen.', eenheid: ' : 1,00', antwoord: 3.88, dec: 2, fouten: [[4.88, 'Dit is zinkjodide : zink. Haal het zink er eerst af.'], [0.26, 'Je hebt de stoffen verwisseld. Jood staat vooraan.'], [0.2, 'Dit is zink : zinkjodide.']], uitwerking: 'Bij 1,00 gram zink hoort 4,88 − 1,00 = 3,88 gram jood. De verhouding is 3,88 : 1,00.' },
+          { type: 'getal', label: 'c. Hoeveel gram zinkjodide had groepje 3 moeten krijgen? Rond af op twee decimalen.', eenheid: 'g', antwoord: 14.64, dec: 2, fouten: [[11.64, 'Dit is alleen het jood.'], [12.1, 'Dit is wat ze hebben gemeten.']], uitwerking: '3,00 × 4,88 = 14,64 gram' }
+        ],
+        hint: 'Deel bij elk groepje het zinkjodide door het zink.'
+      },
+      {
+        id: '3.6', type: 'stappen', vraag: 'Een pittige. Chroom maak je uit chroomoxide en aluminium: {Cr2O3} (s) + 2 {Al} (s) → 2 {Cr} (l) + {Al2O3} (s). Bij een proef reageert 15,2 kg chroomoxide precies met 5,40 kg aluminium. Er ontstaat 10,4 kg chroom.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel kg aluminiumoxide is er ontstaan?', eenheid: 'kg', antwoord: 10.2, fouten: [[20.6, 'Dit zijn beide beginstoffen samen. Het chroom moet er nog af.'], [31, 'Je hebt alles opgeteld. Chroom staat na de pijl.'], [4.8, 'Je bent het aluminium vergeten.']], uitwerking: '15,2 + 5,40 − 10,4 = 10,2 kg aluminiumoxide' },
+          { type: 'keuze', label: 'b. Welke massaverhouding heb je nodig als je wilt weten hoeveel aluminium er nodig is voor een bepaalde hoeveelheid chroom?', opties: [['15,2 : 5,40', 'Dit is chroomoxide : aluminium.'], ['2 : 2', 'Dit zijn de coëfficiënten. Die geven aantallen deeltjes en geen massa’s.'], ['5,40 : 10,2', 'Dit is aluminium : aluminiumoxide.'], ['5,40 : 10,4', 'Dit is aluminium : chroom.']], antwoord: 'D', uitwerking: 'D: aluminium : chroom = 5,40 : 10,4.' },
+          { type: 'getal', label: 'c. Hoeveel kg aluminium is er nodig voor 25,0 kg chroom? Rond af op één decimaal.', eenheid: 'kg', antwoord: 13, dec: 1, fouten: [[48.1, 'Je hebt de stoffen verwisseld. Zet 25,0 onder chroom.'], [36.5, 'Dit is het chroomoxide dat nodig is.'], [24.5, 'Dit is het aluminiumoxide dat ontstaat.']], uitwerking: '[[25,0 × 5,40|10,4]] = 12,98… Dat is 13,0 kg aluminium.' }
+        ],
+        hint: 'De massa’s voor de pijl zijn samen gelijk aan de massa’s na de pijl.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Overmaat',
+    titel: 'Als de verhouding niet klopt: overmaat',
+    leerdoel: 'Je kunt berekenen welke stof overblijft, hoeveel dat is en hoeveel reactieproduct er ontstaat.',
+    uitleg: [
+      'Breng je stoffen niet in de juiste massaverhouding bij elkaar, dan raakt één beginstof op. De reactie stopt. Van de andere beginstof blijft iets over. Die stof was in **overmaat**.',
+      'De stof met de grootste massa is niet altijd in overmaat. Je moet kijken naar wat er **nodig** is.',
+      '**Stap 1.** Kies één beginstof. Bereken hoeveel je van de andere beginstof nodig hebt.',
+      '**Stap 2.** Vergelijk dat met wat je hebt. Is er meer dan nodig? Dan is die andere stof in overmaat. Is er te weinig? Dan raakt die andere stof op.',
+      '**Stap 3.** Reken verder met de stof die **opraakt**. Die bepaalt hoeveel er ontstaat.'
+    ],
+    regel: ['**De stof die opraakt, bepaalt hoeveel reactieproduct er ontstaat.**', 'overmaat = massa die je hebt − massa die reageert', 'Controle: alles wat er na de reactie is, ook de overmaat, is samen even zwaar als alles ervoor.'],
+    sim: 'raket',
+    voorbeeld: [
+      {
+        naam: 'de tweede stof is in overmaat', vraag: 'Je verhit 10,0 gram magnesium met 15,0 gram zwavel. De massaverhouding is 24,3 : 32,1. Welke stof blijft over en hoeveel? Hoeveel magnesiumsulfide ontstaat er?',
+        regels: ['Voor 10,0 gram magnesium is [[10,0 × 32,1|24,3]] = 13,2 gram zwavel nodig.', 'Je hebt 15,0 gram. **Zwavel is in overmaat.** Er blijft 15,0 − 13,2 = **1,8 gram** over.', 'Er ontstaat 10,0 + 13,2 = **23,2 gram** magnesiumsulfide. Controle: 23,2 + 1,8 = 25,0 en 10,0 + 15,0 = 25,0.']
+      },
+      {
+        naam: 'de eerste stof is in overmaat', vraag: 'Je doet 50,0 gram water bij 200 gram calciumoxide. De massaverhouding calciumoxide : water is 56,1 : 18,0. Hoeveel gram calciumoxide blijft er over? Rond af op hele grammen.',
+        regels: ['Voor 200 gram calciumoxide is [[200 × 18,0|56,1]] = 64 gram water nodig. Er is maar 50,0 gram. **Het water raakt op.**', 'Reken verder met water: er reageert [[50,0 × 56,1|18,0]] = 156 gram calciumoxide.', 'Er blijft 200 − 156 = **44 gram** calciumoxide over.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'koppel', vraag: 'Waterstof en zuurstof reageren in de massaverhouding 4,0 : 32,0. Welke stof is in overmaat?',
+        opties: ['waterstof', 'zuurstof', 'geen van beide'],
+        rijen: [
+          ['1,0 g waterstof en 10,0 g zuurstof', 'zuurstof', 'Voor 1,0 gram waterstof is 8,0 gram zuurstof nodig.'],
+          ['5,0 g waterstof en 32,0 g zuurstof', 'waterstof', 'Met 32,0 gram zuurstof reageert maar 4,0 gram waterstof.'],
+          ['2,0 g waterstof en 16,0 g zuurstof', 'geen van beide', 'Beide getallen zijn precies de helft van 4,0 en 32,0.'],
+          ['10,0 g waterstof en 70,0 g zuurstof', 'waterstof', 'Voor 10,0 gram waterstof is 80,0 gram zuurstof nodig.']
+        ],
+        hint: 'Er is steeds 8 keer zoveel zuurstof nodig als waterstof.',
+        uitwerking: 'Nodig is 8,0, 40,0, 16,0 en 80,0 gram zuurstof. Er is 10,0, 32,0, 16,0 en 70,0 gram. Dus: zuurstof, waterstof, geen van beide en waterstof.'
+      },
+      {
+        id: '4.2', type: 'stappen', vraag: 'Calcium en chloor reageren in de massaverhouding 40,1 : 70,9. In een gesloten vat zit 8,00 gram calcium en 15,0 gram chloor. Rond af op één decimaal.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram chloor is er nodig voor al het calcium?', eenheid: 'g', antwoord: 14.1, dec: 1, fouten: [[4.5, 'Je hebt 40,1 en 70,9 verwisseld.'], [15, 'Dit is wat er in het vat zit. Bereken wat er nodig is.'], [22.1, 'Dit is het calcium en het chloor samen.']], uitwerking: '[[8,00 × 70,9|40,1]] = 14,14… Dat is 14,1 gram chloor.' },
+          { type: 'keuze', label: 'b. Welke stof is in overmaat?', opties: [['calcium', 'Er is genoeg chloor voor al het calcium.'], ['chloor', 'Er is 15,0 gram en er is maar 14,1 gram nodig.'], ['geen van beide', 'Vergelijk het chloor dat je hebt met het chloor dat nodig is.']], antwoord: 'B', uitwerking: 'B: er is meer chloor dan nodig.' },
+          { type: 'getal', label: 'c. Hoeveel gram blijft er van die stof over?', eenheid: 'g', antwoord: .9, dec: 1, fouten: [[14.1, 'Dit is wat er reageert.'], [7, 'Je hebt de twee massa’s van elkaar afgetrokken. Kijk alleen naar chloor.']], uitwerking: '15,0 − 14,1 = 0,9 gram chloor' },
+          { type: 'getal', label: 'd. Hoeveel gram calciumchloride ontstaat er?', eenheid: 'g', antwoord: 22.1, dec: 1, fouten: [[23, 'Je hebt al het chloor meegeteld. Er blijft 0,9 gram over.'], [23.5, 'Je hebt gerekend met de stof die in overmaat is.']], uitwerking: '8,00 + 14,1 = 22,1 gram calciumchloride' }
+        ],
+        hint: 'Volg de stappen uit de uitleg. Begin met het calcium.'
+      },
+      {
+        id: '4.3', type: 'stappen', vraag: 'Een groepje verbrandt steeds 12 gram magnesium, maar gebruikt elke keer meer zuurstof. In het diagram zie je hoeveel magnesiumoxide er ontstaat.',
+        diagram: { x: 'zuurstof (g)', y: 'magnesiumoxide (g)', punten: [[0, 0], [7.9, 19.9], [16, 19.9]], xm: 16, ym: 24, dx: 2, dy: 4 },
+        stappen: [
+          { type: 'keuze', label: 'a. Waarom loopt de grafiek op het laatst horizontaal?', opties: [['De zuurstof is op.', 'Er komt juist steeds meer zuurstof bij.'], ['De reactie gaat te langzaam.', 'Het diagram zegt niets over de snelheid.'], ['Het magnesium is op.', 'Meer zuurstof helpt dan niet meer.']], antwoord: 'C', uitwerking: 'C: zonder magnesium ontstaat er geen magnesiumoxide meer.' },
+          { type: 'getal', label: 'b. Hoeveel gram zuurstof is er precies nodig voor 12 gram magnesium? Lees af.', eenheid: 'g', antwoord: 8, marge: .35, fouten: [[20, 'Dit is de massa van het magnesiumoxide. Lees de horizontale as af.'], [16, 'Daar is er al veel te veel zuurstof. Zoek de knik.'], [12, 'Dit is het magnesium. Zoek de knik in de grafiek.']], uitwerking: 'Bij de knik raakt alles precies op. Dat is bij 8 gram zuurstof.' },
+          { type: 'getal', label: 'c. Hoeveel gram zuurstof blijft er over als het groepje 14 gram gebruikt?', eenheid: 'g', antwoord: 6, marge: .35, fouten: [[8, 'Dit is de zuurstof die reageert.'], [2, 'Dit is het verschil met 12 gram magnesium. Vergelijk met de zuurstof die nodig is.']], uitwerking: '14 − 8 = 6 gram zuurstof' }
+        ],
+        hint: 'Zoek de knik in de grafiek. Wat gebeurt daar?'
+      },
+      {
+        id: '4.4', type: 'keuze', vraag: 'In rookgas zit het giftige koolstofmono-oxide. Een installatie laat het reageren met zuurstof, zodat er koolstofdioxide ontstaat. Welke stof moet in overmaat zijn?',
+        opties: [
+          ['Zuurstof. Dan reageert al het koolstofmono-oxide.', 'De stof die je kwijt wilt, moet opraken.'],
+          ['Koolstofmono-oxide. Dan reageert alle zuurstof.', 'Dan blijft er juist giftig koolstofmono-oxide over.'],
+          ['Koolstofdioxide. Dan ontstaat er meer product.', 'Koolstofdioxide is geen beginstof.'],
+          ['Geen van beide. Een overmaat verandert de massaverhouding.', 'De massaverhouding ligt vast, ook bij een overmaat.']
+        ],
+        antwoord: 'A',
+        hint: 'Welke stof mag er na de reactie niet meer zijn?',
+        uitwerking: 'A: bij een overmaat zuurstof raakt het koolstofmono-oxide op.'
+      },
+      {
+        id: '4.5', type: 'stappen', vraag: 'Een oven krijgt 100 kg siliciumdioxide en 50,0 kg koolstof. De massaverhouding siliciumdioxide : koolstof : silicium : koolstofmono-oxide is 60,1 : 24,0 : 28,1 : 56,0. Rond af op één decimaal.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel kg koolstof is er nodig voor al het siliciumdioxide?', eenheid: 'kg', antwoord: 39.9, dec: 1, fouten: [[250.4, 'Je hebt 60,1 en 24,0 verwisseld.'], [46.8, 'Dit is het silicium.'], [93.2, 'Dit is het koolstofmono-oxide.']], uitwerking: '[[100 × 24,0|60,1]] = 39,93… Dat is 39,9 kg koolstof.' },
+          { type: 'getal', label: 'b. Hoeveel kg koolstof blijft er over?', eenheid: 'kg', antwoord: 10.1, dec: 1, fouten: [[39.9, 'Dit is wat er reageert.'], [50, 'Vergelijk de koolstof die er is met de koolstof die nodig is.']], uitwerking: '50,0 − 39,9 = 10,1 kg koolstof' },
+          { type: 'getal', label: 'c. Hoeveel kg silicium ontstaat er?', eenheid: 'kg', antwoord: 46.8, dec: 1, fouten: [[58.5, 'Je hebt met koolstof gerekend, maar die is in overmaat.'], [139.9, 'Er ontstaan twee stoffen. Gebruik de massaverhouding.'], [213.9, 'Je hebt 60,1 en 28,1 verwisseld.']], uitwerking: '[[100 × 28,1|60,1]] = 46,75… Dat is 46,8 kg silicium.' }
+        ],
+        hint: 'Welke stof raakt op? Gebruik die stof bij c.'
+      },
+      {
+        id: '4.6', type: 'stappen', vraag: 'Een pittige. Stikstof en waterstof reageren tot ammoniak. De massaverhouding stikstof : waterstof : ammoniak is 28,0 : 6,0 : 34,0. In een gesloten vat zit 100 gram stikstof en 20,0 gram waterstof. Neem aan dat de reactie doorgaat tot een van de stoffen op is.',
+        stappen: [
+          { type: 'naam', label: 'a. Welke stof raakt op?', antwoord: 'waterstof', fouten: [['stikstof', 'Voor 100 gram stikstof is 21,4 gram waterstof nodig. Is dat er?'], ['ammoniak', 'Ammoniak is het reactieproduct.']], uitwerking: 'Nodig is [[100 × 6,0|28,0]] = 21,4 gram waterstof. Er is maar 20,0 gram.' },
+          { type: 'getal', label: 'b. Hoeveel gram ammoniak ontstaat er? Rond af op hele grammen.', eenheid: 'g', antwoord: 113, dec: 0, fouten: [[121, 'Je hebt met stikstof gerekend. Dat is in overmaat.'], [120, 'Er blijft ook nog stikstof over.'], [93, 'Dit is de stikstof die reageert.']], uitwerking: '[[20,0 × 34,0|6,0]] = 113,3. Dat is 113 gram ammoniak.' },
+          { type: 'getal', label: 'c. Hoeveel gram stikstof blijft er over? Rond af op hele grammen.', eenheid: 'g', antwoord: 7, dec: 0, fouten: [[93, 'Dit is de stikstof die reageert.'], [80, 'Je hebt de twee massa’s van elkaar afgetrokken.']], uitwerking: 'Alles samen blijft 120 gram. Dus 120 − 113 = 7 gram stikstof.' }
+        ],
+        hint: 'Bereken eerst hoeveel waterstof er nodig is voor 100 gram stikstof.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Uit de vergelijking',
+    titel: 'Verdieping: de massaverhouding uit de reactievergelijking',
+    leerdoel: 'Je kunt een massaverhouding afleiden uit een kloppende reactievergelijking en de atoommassa’s.',
+    uitleg: [
+      'Je hoeft niet altijd een proef te doen. Met een kloppende reactievergelijking en de **atoommassa’s** kun je de massaverhouding ook berekenen. De massa van een atoom geef je in de atomaire massa-eenheid, met het symbool **u**.',
+      '**Stap 1.** Bereken voor elke stof de massa van één molecuul. Tel de massa’s van alle atomen op. Bijvoorbeeld {SO2}: 32,1 + 2 × 16,0 = 64,1 u.',
+      '**Stap 2.** Vermenigvuldig met de coëfficiënt uit de kloppende vergelijking.',
+      '**Stap 3.** Schrijf de getallen op als verhouding. Controleer of er voor en na de pijl evenveel staat.',
+      'Deze verhouding geldt voor een paar moleculen, maar ook voor miljarden moleculen. Daarom mag je u vervangen door gram of kilogram.'
+    ],
+    tabellen: [
+      { kop: 'Atoommassa’s, afgerond op één decimaal', rijen: [
+        ['atoomsoort', 'massa (u)', 'atoomsoort', 'massa (u)'], ['H', '1,0', 'Mg', '24,3'], ['C', '12,0', 'Al', '27,0'], ['N', '14,0', 'S', '32,1'], ['O', '16,0', 'Zn', '65,4']
+      ] }
+    ],
+    regel: ['**massa van een stof in de verhouding = coëfficiënt × massa van één molecuul**', 'De coëfficiënten zelf zijn **geen** massaverhouding. Ze tellen deeltjes, en die zijn niet allemaal even zwaar.'],
+    sim: 'molbalans',
+    voorbeeld: [
+      {
+        naam: 'magnesium verbranden', vraag: 'Bepaal de massaverhouding bij deze reactie: 2 {Mg} (s) + {O2} (g) → 2 {MgO} (s)',
+        tabel: [['stof', 'massa van één deeltje (u)', 'coëfficiënt', 'samen (u)'], ['{Mg}', '24,3', '2', '48,6'], ['{O2}', '2 × 16,0 = 32,0', '1', '32,0'], ['{MgO}', '24,3 + 16,0 = 40,3', '2', '80,6']],
+        regels: ['{Mg} : {O2} : {MgO} = **48,6 : 32,0 : 80,6**', 'Controle: 48,6 + 32,0 = 80,6. Dat klopt.', 'Deze verhouding kwam je al eerder tegen. In een proef meet je hetzelfde: 1,52 : 1,00.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '5.1', type: 'stappen', vraag: 'Bereken de massa van één molecuul. Gebruik de atoommassa’s: H 1,0 u, C 12,0 u, O 16,0 u en S 32,1 u.',
+        stappen: [
+          { type: 'getal', label: 'a. zwaveltrioxide, {SO3}', eenheid: 'u', antwoord: 80.1, fouten: [[48.1, 'Je hebt maar 1 O-atoom geteld.'], [144.3, 'De index 3 hoort alleen bij O.'], [48, 'Je bent het S-atoom vergeten.']], uitwerking: '32,1 + 3 × 16,0 = 80,1 u' },
+          { type: 'getal', label: 'b. alcohol, {C2H6O}', eenheid: 'u', antwoord: 46, fouten: [[29, 'Kijk naar de index van C en van H.'], [34, 'Er zijn 2 C-atomen.'], [30, 'Je bent het O-atoom vergeten.']], uitwerking: '2 × 12,0 + 6 × 1,0 + 16,0 = 46,0 u' }
+        ],
+        hint: 'De index geeft aan hoeveel atomen er van een soort zijn.'
+      },
+      {
+        id: '5.2', type: 'keuze', vraag: 'In een vergelijking staat 3 {O2}. De massa van één O-atoom is 16,0 u. Welk getal komt er in de massaverhouding?',
+        opties: [
+          ['3', 'Dit is het aantal moleculen en niet de massa.'],
+          ['32,0', 'Dit is de massa van 1 molecuul {O2}.'],
+          ['48,0', 'Dit is de massa van 3 losse O-atomen.'],
+          ['96,0', '3 moleculen van elk 2 × 16,0 = 32,0 u.']
+        ],
+        antwoord: 'D',
+        hint: 'Hoeveel O-atomen zitten er in 3 {O2}?',
+        uitwerking: 'D: 3 × 2 × 16,0 = 96,0.'
+      },
+      {
+        id: '5.3', type: 'stappen', vraag: 'De katalysator van een auto laat koolstofmono-oxide reageren met zuurstof: 2 {CO} (g) + {O2} (g) → 2 {CO2} (g). De atoommassa’s zijn C 12,0 u en O 16,0 u.', tekening: [['CO', 'O2', 'CO'], ['CO2', 'CO2']],
+        stappen: [
+          { type: 'getal', label: 'a. Welk getal hoort bij 2 {CO} in de massaverhouding?', eenheid: 'u', antwoord: 56, fouten: [[28, 'Dit is de massa van 1 molecuul {CO}.'], [40, 'Beide atomen komen 2 keer voor.'], [44, 'Beide atomen komen 2 keer voor.']], uitwerking: '2 × (12,0 + 16,0) = 56,0 u' },
+          { type: 'getal', label: 'b. Welk getal hoort bij 2 {CO2}?', eenheid: 'u', antwoord: 88, fouten: [[44, 'Dit is de massa van 1 molecuul {CO2}.'], [56, 'In {CO2} zitten 2 O-atomen.']], uitwerking: '2 × (12,0 + 2 × 16,0) = 88,0 u. Controle: 56,0 + 32,0 = 88,0.' },
+          { type: 'getal', label: 'c. Hoeveel gram koolstofdioxide ontstaat er uit 35,0 gram koolstofmono-oxide?', eenheid: 'g', antwoord: 55, dec: 1, fouten: [[22.3, 'Je hebt de stoffen verwisseld.'], [35, 'Er komt nog zuurstof bij.'], [20, 'Dit is de zuurstof die nodig is.']], uitwerking: '[[35,0 × 88,0|56,0]] = 55,0 gram koolstofdioxide' }
+        ],
+        hint: 'Tel in de tekening alle atomen van een stof en tel hun massa’s op.'
+      },
+      {
+        id: '5.4', type: 'keuze', vraag: 'Aluminium verbrandt: 4 {Al} (s) + 3 {O2} (g) → 2 {Al2O3} (s). De atoommassa’s zijn Al 27,0 u en O 16,0 u. Wat is de massaverhouding {Al} : {O2} : {Al2O3}?',
+        opties: [
+          ['4 : 3 : 2', 'Dit zijn de coëfficiënten. Vermenigvuldig ze met de massa’s. Links is 4 + 3 ook niet gelijk aan 2.'],
+          ['108,0 : 96,0 : 204,0', '4 × 27,0 en 3 × 32,0 en 2 × 102,0. Links is samen ook 204,0.'],
+          ['27,0 : 32,0 : 102,0', 'Dit zijn de massa’s van één deeltje. De coëfficiënten ontbreken nog.'],
+          ['108,0 : 48,0 : 204,0', 'In {O2} zitten 2 O-atomen. Controleer of links en rechts gelijk zijn.']
+        ],
+        antwoord: 'B',
+        hint: 'Controleer elk antwoord met de wet van behoud van massa.',
+        uitwerking: 'B: 108,0 + 96,0 = 204,0. Alleen bij dit antwoord klopt de wet van behoud van massa.'
+      },
+      {
+        id: '5.5', type: 'stappen', vraag: 'Een fabriek haalt zwavel uit het giftige gas waterstofsulfide: 2 {H2S} (g) + {SO2} (g) → 3 {S} (l) + 2 {H2O} (g). De atoommassa’s zijn H 1,0 u, O 16,0 u en S 32,1 u.',
+        stappen: [
+          { type: 'vul', label: 'a. Welke getallen horen in de massaverhouding? Klik op een vakje en daarna op een kaartje.', kaartjes: ['18,0', '32,1', '34,1', '36,0', '64,1', '68,2', '96,3', '128,2'], tabel: [['', '2 {H2S}', '{SO2}', '3 {S}', '2 {H2O}'], ['massa (u)', '_', '_', '_', '_']], goed: ['68,2', '64,1', '96,3', '36,0'], uitwerking: '2 × 34,1 = 68,2. {SO2} is 64,1. 3 × 32,1 = 96,3. 2 × 18,0 = 36,0. Controle: 132,3 aan beide kanten.' },
+          { type: 'getal', label: 'b. Hoeveel ton zwavel ontstaat er uit 1,00 ton waterstofsulfide? Rond af op twee decimalen.', eenheid: 'ton', antwoord: 1.41, dec: 2, fouten: [[0.71, 'Je hebt de stoffen verwisseld.'], [0.94, 'Vergeet de coëfficiënten niet. Gebruik 96,3 en 68,2.'], [1.5, 'Je hebt met zwaveldioxide gerekend.'], [2.82, 'Bij waterstofsulfide hoort 68,2.']], uitwerking: '[[1,00 × 96,3|68,2]] = 1,412. Dat is 1,41 ton zwavel. Een deel van de zwavel komt uit het {SO2}.' }
+        ],
+        hint: 'Bereken eerst de massa van één deeltje. Doe die daarna keer de coëfficiënt.'
+      },
+      {
+        id: '5.6', type: 'stappen', vraag: 'Een pittige. In een aansteker zit butaan, {C4H10}. Het verbrandt tot koolstofdioxide en water. Deze vergelijking is nog niet af: 2 {C4H10} (g) + … {O2} (g) → 8 {CO2} (g) + 10 {H2O} (g). De atoommassa’s zijn H 1,0 u, C 12,0 u en O 16,0 u.',
+        stappen: [
+          { type: 'getal', label: 'a. Welke coëfficiënt hoort er bij {O2}?', eenheid: '', antwoord: 13, fouten: [[26, 'Dit is het aantal O-atomen. In elk molecuul {O2} zitten er 2.'], [18, 'In {CO2} zitten 2 O-atomen en in {H2O} zit er 1.'], [9, 'In 8 {CO2} zitten 16 O-atomen.']], uitwerking: 'Rechts staan 8 × 2 + 10 × 1 = 26 O-atomen. Dat is 13 {O2}.' },
+          { type: 'keuze', label: 'b. Wat is de massaverhouding butaan : koolstofdioxide?', opties: [['58,0 : 44,0', 'Dit is voor één molecuul van elk. De coëfficiënten ontbreken.'], ['116,0 : 352,0', '2 × 58,0 en 8 × 44,0.'], ['2 : 8', 'Dit zijn de coëfficiënten. Die tellen moleculen.'], ['116,0 : 44,0', 'Voor {CO2} staat een 8.']], antwoord: 'B', uitwerking: 'B: 2 × (4 × 12,0 + 10 × 1,0) = 116,0 en 8 × 44,0 = 352,0.' },
+          { type: 'getal', label: 'c. In een volle aansteker zit 5,00 gram butaan. Hoeveel gram koolstofdioxide ontstaat er in totaal? Rond af op één decimaal.', eenheid: 'g', antwoord: 15.2, dec: 1, fouten: [[1.6, 'Je hebt de stoffen verwisseld.'], [3.8, 'Je hebt de coëfficiënten niet gebruikt.'], [20, 'Je hebt met de coëfficiënten gerekend in plaats van met de massa’s.']], uitwerking: '[[5,00 × 352,0|116,0]] = 15,17… Dat is 15,2 gram koolstofdioxide.' }
+        ],
+        hint: 'Tel eerst hoeveel O-atomen er na de pijl staan.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'koppel', vraag: 'Calcium en zwavel reageren in de massaverhouding 40,1 : 32,1. Juist of onjuist?', opties: ['juist', 'onjuist'], rijen: [['Er ontstaat 72,2 gram calciumsulfide als 40,1 gram calcium precies reageert met 32,1 gram zwavel.'], ['Voor 50,1 gram calcium is 42,1 gram zwavel nodig.'], ['80,2 kg calcium en 64,2 kg zwavel reageren precies met elkaar op.']] },
+  { id: 'E2', bij: 2, type: 'getal', eenheid: 'g', vraag: 'Calcium en zwavel reageren in de massaverhouding 40,1 : 32,1. Hoeveel gram zwavel reageert er met 12,0 gram calcium? Rond af op twee decimalen.' },
+  { id: 'E3', bij: 2, type: 'getal', eenheid: 'kg', vraag: 'Bij het maken van zwavelzuur reageert zwaveldioxide met zuurstof tot zwaveltrioxide. De massaverhouding zwaveldioxide : zuurstof : zwaveltrioxide is 128,1 : 32,0 : 160,1. Hoeveel kg zwaveldioxide is er nodig voor 75,0 kg zwaveltrioxide? Rond af op één decimaal.' },
+  { id: 'E4', bij: 3, type: 'getal', eenheid: ' : 1,00', vraag: 'Je laat 4,00 gram natrium helemaal reageren met fluor. Er ontstaat 7,30 gram natriumfluoride. Geef de massaverhouding natrium : fluor. Rond af op twee decimalen.' },
+  { id: 'E5', bij: 3, type: 'keuze', vraag: 'Je verhit zilveroxide in een open kroesje. Er ontstaan zilver en zuurstofgas. Hoe vind je de massa van de zuurstof?', opties: [['Je weegt het kroesje voor en na het verhitten en berekent het verschil.'], ['Je weegt alleen het zilver dat overblijft.'], ['Je telt de massa van het zilveroxide en het zilver op.'], ['Dat kan niet, want een gas heeft geen massa.']] },
+  { id: 'E6', bij: 4, type: 'koppel', vraag: 'Magnesium en stikstof reageren in de massaverhouding 72,9 : 28,0. Welke stof is in overmaat?', opties: ['magnesium', 'stikstof', 'geen van beide'], rijen: [['72,9 g magnesium en 30,0 g stikstof'], ['20,0 g magnesium en 5,0 g stikstof'], ['7,29 g magnesium en 2,80 g stikstof']] },
+  { id: 'E7', bij: 4, type: 'getal', eenheid: 'g', vraag: 'Magnesium en stikstof reageren in de massaverhouding 72,9 : 28,0. Je verhit 20,0 gram magnesium in een vat met 10,0 gram stikstof. Hoeveel gram stikstof blijft er over? Rond af op één decimaal.' },
+  { id: 'E8', bij: 5, type: 'getal', eenheid: 'g', vraag: 'Koolstofdisulfide verbrandt: {CS2} (g) + 3 {O2} (g) → {CO2} (g) + 2 {SO2} (g). De atoommassa’s zijn C 12,0 u, O 16,0 u en S 32,1 u. Hoeveel gram zwaveldioxide ontstaat er uit 10,0 gram koolstofdisulfide? Rond af op één decimaal.' }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.jo{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:4px 14px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
+.jo>span{flex:1 1 16em;padding:6px 0}
+.jo>div{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 -8px}
+.jo label{display:flex;min-width:64px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
+.jo label:hover{background:var(--geel-licht)}
+.jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+:root{--a:#D98A5B;--b:#FFD25E;--p:#68C1C5}
+svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg text.r{text-anchor:end}svg text.l{text-anchor:start}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}
+.kleuren i{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--inkt);flex:none;background:var(--k)}.kleuren i.rond{border-radius:50%;width:14px;height:14px}
+.beeldvak{display:block;width:100%;max-width:560px;height:auto;margin:14px 0;background:#F7F9FC;border:2px solid var(--inkt);border-radius:10px}
+.blokplaat{display:block;width:100%;max-width:380px;height:auto;margin:14px 0 8px;background:#F7F9FC;border:2px solid var(--inkt);border-radius:10px}
+.blokje{stroke:var(--inkt);stroke-width:1.5}
+.glas{fill:none;stroke:var(--inkt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.bekzeg{min-height:3.3em}.keer+.bekzeg{margin-top:14px}.keuzekop{font-weight:600;margin:14px 0 6px}
+.schuif{display:block;font-weight:600;max-width:420px}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
+.diag{display:block;width:100%;max-width:560px;margin:14px 0}.diag .ruit{stroke:#C6D3E4;stroke-width:1}.diag .as{fill:none;stroke:var(--inkt);stroke-width:2.5}.diag .meet{fill:none;stroke:var(--teal-donker);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.diag .stip{fill:var(--inkt);stroke:#fff;stroke-width:2}.diag .hulp{stroke:var(--inkt);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.naast{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin:14px 0}.naast>svg{width:230px;flex:none}.naast>div{flex:1 1 260px;min-width:0}
+.vht{background:#fff}.vht th,.vht td{border:1.5px solid var(--inkt);padding:7px 14px;text-align:center;min-width:3.6em}.vht th{background:var(--geel-licht);text-align:left;font-weight:700}
+/* de verhoudingstabel met pijlen: vaste breedtes, zodat de pijlen precies van kolom naar kolom gaan */
+.hulptabel{max-width:560px;margin:14px 0}.hulptabel table{width:100%;table-layout:fixed}.hulptabel .vht th{width:40%;overflow-wrap:break-word;hyphens:auto}.hulptabel .vht td{width:20%;min-width:0;padding:7px 4px;height:44px}
+.pijlen{display:block;width:60%;margin-left:40%;height:auto;overflow:visible}.pijlen g{opacity:0;transition:opacity .4s}.pijlen g.aan{opacity:1}.pijlen path{fill:none;stroke:var(--fout);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.pijlen text{fill:var(--fout);font-weight:700;font-size:16px}
+.vht td.nieuw{animation:nieuw 1.3s}.vht td.weet{background:var(--geel)}@keyframes nieuw{0%{background:var(--teal)}100%{background:#fff}}
+.stapzin{min-height:3.3em}
+.tweetab>div{min-width:0;max-width:100%}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label span{flex:1 1 13em}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+@media(prefers-reduced-motion:reduce){.vht td.nieuw{animation:none}.pijlen g{transition:none}}
+@media(max-width:560px){.diag text{font-size:17px}.beeldvak text{font-size:19px}.sch td,.sch th{white-space:normal;padding-right:12px}.koppel label span{flex:1 1 auto}.koppel select{flex:0 1 9.7em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.vht th,.vht td{padding:6px 9px}.naast>svg{width:200px;margin:0 auto}.hulptabel .vht th{font-size:.88rem;padding:6px}.pijlen text{font-size:19px}.meting .sch{font-size:.88rem}.meting .sch td,.meting .sch th{padding-right:9px}.meting .sch td{white-space:nowrap}}
+/* breuken, verhoudingstabel, kaartjes en deeltjes */
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 .2em}.br>span{padding:1px 6px}.br>span:first-child{border-bottom:2px solid currentColor}
+.vht tr:first-child td{background:var(--geel-licht);font-weight:700}
+.vk{min-width:78px;min-height:46px;border:2px dashed var(--zacht);border-radius:8px;background:#fff;font-weight:700;cursor:pointer;vertical-align:middle;padding:4px 8px}.vk.nu{border:3px solid var(--teal-donker);background:var(--teal-licht)}
+.somrij{font-size:1.15rem;font-weight:700}.somrij .br>span{padding:6px}.kaartjes{margin:12px 0}.kaartjes .knop{min-width:64px;justify-content:center}
+.opts .br{font-size:.95em}
+.reactie{--m:.74;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;max-width:620px;margin:14px 0}
+.vakje{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;align-content:center;justify-content:center;min-height:96px;padding:12px 8px;background:#F7F9FC;border:2px solid var(--inkt);border-radius:10px}
+.pijl{align-self:center;font-size:1.8rem;font-weight:700;line-height:1}
+.mol{display:block;height:auto;flex:none;overflow:visible}.mol text{font-size:16px;font-weight:700}
+.stuur{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}.stuur .schuif{flex:1 1 130px}
+.stuur .knop{min-width:58px;justify-content:center}
+/* kruislings rekenen */
+.krs{position:relative;max-width:520px;margin:16px 0;display:grid;grid-template-columns:34% 33% 33%;border:1.5px solid var(--inkt);background:#fff}
+.krs>*{min-height:58px;display:flex;align-items:center;justify-content:center;border:.75px solid var(--inkt);padding:6px;font-weight:700;text-align:center;min-width:0;overflow-wrap:anywhere}
+.krs>.k{background:var(--geel-licht)}.krs>svg{position:absolute;left:34%;top:50px;width:66%;height:116px;min-height:0;padding:0;border:0;pointer-events:none;display:block}
+.krs>.k.h{min-height:50px;height:50px}.krs>.g{height:58px;background:none;border-radius:0;font-size:1.1rem;position:relative}.krs>button.g{cursor:pointer}.krs>button.g:hover{background:#0013430d}
+.krs .g span{position:relative;z-index:1;border-radius:9px;padding:3px 10px;background:#fff}.krs .g.keer span{background:var(--geel);box-shadow:0 0 0 2px var(--inkt)}.krs .g.deel span{background:var(--teal);box-shadow:0 0 0 2px var(--inkt)}
+.uitk{font-size:1.15rem;font-weight:700;min-height:3.2em}
+.invr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}.invr>p{flex:1 1 100%;margin:0;font-weight:600}.invr input[type=text]{width:7em}.invr .ok{color:var(--goed);font-weight:700}
+.wm{border:2px solid transparent;background:none;border-radius:12px;padding:6px;display:inline-flex;cursor:pointer}.wm:hover{border-color:#00134366}.wm.op{border-color:var(--goed);background:var(--goed-bg)}
+@media(max-width:560px){.reactie{--m:.52;gap:6px}.vakje{gap:7px;padding:8px 4px}.wm{padding:3px}.pijl{font-size:1.4rem}.vht{font-size:.84rem}.vht th,.vht td{padding:6px 5px;overflow-wrap:anywhere;hyphens:auto}.vht th{min-width:5.4em}.sch{font-size:.88rem}.sch td,.sch th{padding-right:9px}.vht td{min-width:0}.vk{min-width:44px;padding:2px}.krs{font-size:.93rem}.diag text{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="havo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en plaatjes, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en plaatjes ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formule = s => '<span class="f">' + veilig(s).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>') + '</span>';
+const tekst = s => veilig(s).replace(/(\d|…) \{/g, '$1&nbsp;{').replace(/ : /g, '&nbsp;: ').replace(/(\d) (?=(?:g|gram|kg|ton|u)(?![a-z]))/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="br"><span>$1</span><span>$2</span></span>');
+const kaal = s => String(s).replace(/[{}*]/g, '');
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+// Verhoudingstabel. Elke rij is een stof, het eerste vak van de rij is de naam.
+const verhoudingstabel = rijen => `<div class="tw"><table class="vht">${rijen.map(r => `<tr>${r.map((c, i) => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+const legenda = lijst => `<p class="kleuren">${lijst.map(([k, t, rond]) => `<span><i class="${rond ? 'rond' : ''}" style="--k:${k}"></i> ${veilig(t)}</span>`).join('')}</p>`;
+const blokje = (x, y, k, m = 20) => `<rect class="blokje" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${m}" height="${m}" rx="3" fill="${k}"/>`;
+
+const ATOOM = { H: ['#FFFFFF', 15, '', 'waterstof'], C: ['#454B59', 21, '#fff', 'koolstof'], O: ['#D9476B', 21, '#fff', 'zuurstof'], N: ['#2F6FDE', 21, '#fff', 'stikstof'], S: ['#F5CF45', 24, '', 'zwavel'], Cl: ['#3E9E63', 25, '#fff', 'chloor'], Br: ['#A4532A', 26, '#fff', 'broom'] };
+// Moleculen die je kunt tekenen: per atoom het symbool en de plek.
+const keten = (n, extra) => { const l = [], b = (n - 1) * 17; for (let i = 0; i < n; i++) l.push(['H', i * 34 - b, -32], ['H', i * 34 - b, 32]); if (extra) l.push(['H', -b - 32, 0], ['H', b + 32, 0]); for (let i = 0; i < n; i++) l.push(['C', i * 34 - b, 0]); return l; };
+const MOL = {
+  O: [['O', 0, 0]], N: [['N', 0, 0]], Br2: [['Br', -21, 0], ['Br', 21, 0]], HBr: [['H', -27, 0], ['Br', 9, 0]],
+  NH3: [['H', -29, 8], ['H', 29, 8], ['H', 0, 31], ['N', 0, -4]], CH4: keten(1, true), C2H2: [['H', -49, 0], ['H', 49, 0], ['C', -17, 0], ['C', 17, 0]],
+  NO2: [['O', -32, 13], ['O', 32, 13], ['N', 0, -7]], N2O4: [['O', -36, -29], ['O', -36, 29], ['O', 36, -29], ['O', 36, 29], ['N', -17, 0], ['N', 17, 0]],
+  N2H4: [['H', -36, -26], ['H', -36, 26], ['H', 36, -26], ['H', 36, 26], ['N', -17, 0], ['N', 17, 0]],
+  CH4O: [['H', -17, -32], ['H', -17, 32], ['H', -49, 0], ['H', 43, -19], ['C', -17, 0], ['O', 17, 0]],
+  C2H6O: [['H', -34, -32], ['H', -34, 32], ['H', 0, -32], ['H', 0, 32], ['H', -66, 0], ['H', 60, -19], ['C', -34, 0], ['C', 0, 0], ['O', 34, 0]],
+  C: [['C', 0, 0]], S: [['S', 0, 0]],
+  H2: [['H', -13, 0], ['H', 13, 0]], O2: [['O', -17, 0], ['O', 17, 0]], N2: [['N', -17, 0], ['N', 17, 0]], Cl2: [['Cl', -20, 0], ['Cl', 20, 0]],
+  O3: [['O', -31, 13], ['O', 31, 13], ['O', 0, -8]],
+  HCl: [['H', -26, 0], ['Cl', 9, 0]], CO: [['C', -17, 0], ['O', 17, 0]], NO: [['N', -17, 0], ['O', 17, 0]],
+  H2O: [['H', -25, 14], ['H', 25, 14], ['O', 0, -5]], H2O2: [['H', -36, -24], ['H', 36, 24], ['O', -17, 0], ['O', 17, 0]], H2S: [['H', -27, 15], ['H', 27, 15], ['S', 0, -5]],
+  CO2: [['O', -35, 0], ['O', 35, 0], ['C', 0, 0]], N2O: [['N', -35, 0], ['O', 35, 0], ['N', 0, 0]], CS2: [['S', -38, 0], ['S', 38, 0], ['C', 0, 0]],
+  SO2: [['O', -33, 13], ['O', 33, 13], ['S', 0, -8]], SO3: [['O', 0, -38], ['O', -33, 19], ['O', 33, 19], ['S', 0, 0]],
+  H2CO3: [['H', -58, 36], ['H', 58, 36], ['O', 0, -36], ['O', -31, 19], ['O', 31, 19], ['C', 0, 0]],
+  C2H4: keten(2), C2H6: keten(2, true), C3H8: keten(3, true)
+};
+const atoomBol = (s, x, y) => { const [kleur, r, letter] = ATOOM[s]; return `<g class="at" data-s="${s}"><circle cx="${x}" cy="${y}" r="${r}" fill="${kleur}" stroke="var(--inkt)" stroke-width="2"/><text x="${x}" y="${y + 6}"${letter ? ` style="fill:${letter}"` : ''}>${s}</text></g>`; };
+// Een formule uit elkaar halen: 'CO2 (g)' wordt { C: 1, O: 2 }.
+const atomenIn = f => { const t = {}; for (const [, s, n] of f.replace(/\s*\(\w+\)$/, '').matchAll(/([A-Z][a-z]?)(\d*)/g)) t[s] = (t[s] || 0) + Number(n || 1); return t; };
+const inWoorden = f => (/^[A-Z][a-z]?$/.test(f) ? 'los atoom: ' : 'molecuul met ') + Object.entries(atomenIn(f)).map(([s, n]) => `${n} keer ${s}`).join(' en ');
+function molecuul(f, klas = '') {
+  const l = MOL[f], x = l.flatMap(([s, a]) => [a - ATOOM[s][1], a + ATOOM[s][1]]), y = l.flatMap(([s, , b]) => [b - ATOOM[s][1], b + ATOOM[s][1]]);
+  const x0 = Math.min(...x) - 2, y0 = Math.min(...y) - 2, b = Math.max(...x) + 2 - x0, h = Math.max(...y) + 2 - y0;
+  return `<svg class="mol ${klas}" style="width:calc(var(--m)*${b}px)" viewBox="${x0} ${y0} ${b} ${h}" role="img" aria-label="${inWoorden(f)}">${l.map(a => atoomBol(...a)).join('')}</svg>`;
+}
+const vakje = l => `<div class="vakje">${l.map(f => molecuul(f)).join('')}</div>`;
+const tekening = ([voor, na]) => `<div class="reactie${na ? '' : ' een'}">${vakje(voor)}${na ? `<span class="pijl" aria-label="wordt">→</span>${vakje(na)}` : ''}</div>`;
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.verhouding ? verhoudingstabel(v.verhouding) : '') + (v.tekening ? tekening(v.tekening) : '') + (v.diagram ? lijndiagram(v.diagram) : '');
+
+// Een lijndiagram bij een vraag.
+function lijndiagram(d) {
+  const X = x => 58 + x / d.xm * 380, Y = y => 232 - y / d.ym * 200, reeks = (m, s) => Array.from({ length: Math.floor(m / s) + 1 }, (_, i) => i * s);
+  return `<svg class="diag" viewBox="0 0 470 284" role="img" aria-label="Diagram met ${veilig(d.x)} op de horizontale as en ${veilig(d.y)} op de verticale as">${reeks(d.xm, d.dx).map(q => `<path class="ruit" d="M${X(q)} 32V232"/><text x="${X(q)}" y="252">${q}</text>`).join('')}${reeks(d.ym, d.dy).map(q => `<path class="ruit" d="M58 ${Y(q)}H438"/><text class="r" x="50" y="${Y(q) + 5}">${q}</text>`).join('')}<path class="as" d="M58 26V232H442"/><text class="l" x="6" y="17">${veilig(d.y)}</text><text class="r" x="440" y="277">${veilig(d.x)}</text><path class="meet" d="M${d.punten.map(([x, y]) => X(x).toFixed(1) + ' ' + Y(y).toFixed(1)).join('L')}"/></svg>`;
+}
+
+/* Vakjes vullen met kaartjes (type: 'vul'). Het antwoord is per vakje de letter van het kaartje. */
+const vulCode = v => v.goed.map(g => LETTERS[v.kaartjes.indexOf(g)]).join('');
+// Bij een breuk mogen de twee getallen boven de streep ook andersom staan.
+const vulOrde = (v, w) => v.som ? [...String(w).slice(0, 2)].sort().join('') + String(w).slice(2) : String(w);
+const vulPlek = v => v.som ? ['links boven de deelstreep', 'rechts boven de deelstreep', 'onder de deelstreep'] : v.tabel.slice(1).flatMap(r => r.slice(1).map((c, i) => [c, `${r[0]} bij ${v.tabel[0][i + 1]}`])).filter(x => x[0] === '_').map(x => x[1]);
+const vulWaarde = (v, w) => [...String(w)].map(l => v.kaartjes[LETTERS.indexOf(l)] || '…');
+const vulTekst = (v, w) => { const k = vulWaarde(v, w); return v.som ? `x = [[${k[0]} × ${k[1]}|${k[2]}]]` : vulPlek(v).map((p, i) => `${p}: ${k[i]}`).join('; '); };
+function kijkVulNa(v, waarde) {
+  const w = vulOrde(v, waarde), g = vulOrde(v, v.antwoord); if (w === g) return { goed: true, uitleg: '' };
+  if (v.som) return { goed: false, uitleg: w[2] !== g[2] ? 'Onder de deelstreep komt het getal dat in de tabel schuin tegenover x staat.' : 'Boven de deelstreep komen de twee getallen die in de tabel schuin tegenover elkaar staan.' };
+  const mis = [...g].findIndex((l, i) => w[i] !== l), n = [...g].filter((l, i) => w[i] === l).length;
+  return { goed: false, uitleg: `Je hebt ${n} van de ${g.length} vakjes goed. Kijk nog eens naar **${vulPlek(v)[mis]}**.` };
+}
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "60", "2,5", "24 gram" en "50 kg". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  const s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/(kilogram|milligram|kilo|gram|ton|kg|mg|g|u)$/, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? { waarde: Number(s) } : null;
+}
+const ongeveer = (a, b, marge = 0.05) => Math.abs(a - b) <= marge;
+
+// Woorden: hoofdletters, spaties en streepjes maken niet uit.
+const netjes = s => String(s).toLowerCase().replace(/[-‐‑‒–—−\s,.;']/g, '').replace(/^(het|de)(?=\w{4})/, '');
+function kijkNaamNa(v, waarde) {
+  const zelfde = ([x]) => netjes(x) === netjes(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: '' };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+// Een koppelvraag met hoogstens 5 opties krijgt vanzelf keuzerondjes. Met meer opties wordt het een keuzelijst.
+const metRondjes = v => v.type === 'koppel' && !v.slepen && !v.kleuren && !v.glaswerk && v.opties.length <= 5;
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${kaal(r[0]).replace(/\.$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'koppel') return kijkKoppelNa(v, waarde);
+  if (v.type === 'naam') return kijkNaamNa(v, waarde);
+  if (v.type === 'vul') return kijkVulNa(v, waarde);
+  const g = leesGetal(waarde);
+  if (!g) return { goed: false, uitleg: '' };
+  if (v.dec !== undefined) {
+    // Afronden: meer decimalen dan gevraagd is goed, met een opmerking. Te grof afgerond is niet goed.
+    const d = (String(waarde).match(/[.,](\d+)/) || ['', ''])[1].length, a = Math.abs(g.waarde - v.antwoord), hoe = `op ${['hele getallen', 'één decimaal', 'twee decimalen', 'drie decimalen'][v.dec]}`;
+    if (a <= .51 * 10 ** -v.dec) return { goed: true, uitleg: d > v.dec ? `Je rekent goed. Rond je antwoord nog wel af ${hoe}.` : '' };
+    if (d < v.dec && a <= .5 * 10 ** -d + 1e-9 && g.waarde) return { goed: false, uitleg: `Je zit goed, maar je rondt te veel af. Rond af ${hoe}.` };
+  } else if (ongeveer(g.waarde, v.antwoord, v.marge)) return { goed: true, uitleg: '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w, Math.min(0.05, Math.abs(w) / 50)));
+  return { goed: false, uitleg: f ? f[1] : Math.abs(g.waarde - v.antwoord) <= v.antwoord * .02 ? 'Je zit er heel dichtbij. Reken of lees nog eens precies.' : '' };
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonWaarde = (v, w) => v.type === 'vul' ? tekst(vulTekst(v, w)) : v.type === 'getal' ? veilig(komma(leesGetal(w) ? leesGetal(w).waarde : w) + ' ' + v.eenheid)
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${veilig(keuzeVan(v, w, i))}`).join('; ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s.type === 'vul' ? { ...s, antwoord: vulCode(s) } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij het typen in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  if (metRondjes(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}"><span>${tekst(o)}</span></label>`).join('')}</div></div>`).join('');
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'vul') return vulveld(v);
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (metRondjes(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: ['juist,onjuist', 'ja,nee'].includes(v.opties.join()) ? `Klik eerst bij elke rij ${v.opties.join(' of ')} aan.` : 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'vul') { const w = $('.stil', el).value; return w.includes('.') ? { melding: 'Vul eerst alle vakjes.' } : { waarde: w }; }
+  const w = $('input', el).value.trim();
+  if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 12 of 2,5.' };
+}
+
+/* ---------- Vakjes vullen met kaartjes ---------- */
+function vulveld(v) {
+  let n = -1; const vak = () => `<button class="vk" data-vk="${++n}" aria-label="vakje ${veilig(kaal(vulPlek(v)[n]))}"></button>`;
+  const in1 = v.som ? `<p class="somrij">x = <span class="br"><span>${vak()} × ${vak()}</span><span>${vak()}</span></span></p>`
+    : `<div class="tw"><table class="vht">${v.tabel.map(r => `<tr>${r.map((c, i) => i ? `<td>${c === '_' ? vak() : tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+  return `<div class="vulv" data-nu="0">${in1}<div class="keer kaartjes">${v.kaartjes.map((k, i) => `<button class="knop licht klein" data-krt="${LETTERS[i]}">${veilig(k)}</button>`).join('')}</div><input type="hidden" class="stil" value="${'.'.repeat(v.goed.length)}"></div>`;
+}
+function werkBij(vak) {
+  const w = $('.stil', vak).value, naam = l => { const k = $(`[data-krt="${l}"]`, vak); return k ? k.textContent : ''; };
+  vak.querySelectorAll('.vk').forEach((b, i) => { b.textContent = w[i] === '.' ? '' : naam(w[i]); b.classList.toggle('nu', vak.dataset.nu === String(i)); });
+}
+const herstel = el => el.querySelectorAll('.vulv').forEach(werkBij);
+document.addEventListener('click', e => {
+  const vak = e.target.closest('.vulv'), b = vak && e.target.closest('button'); if (!b) return;
+  const stil = $('.stil', vak), w = [...stil.value], nu = Number(vak.dataset.nu);
+  if (b.dataset.vk) vak.dataset.nu = b.dataset.vk;
+  else if (nu >= 0) {
+    w[nu] = b.dataset.krt; stil.value = w.join('');
+    const later = w.findIndex((x, i) => x === '.' && i > nu); vak.dataset.nu = later >= 0 ? later : w.indexOf('.') >= 0 ? w.indexOf('.') : nu;
+  }
+  werkBij(vak);
+});
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (/^(keuze|koppel|vul)$/.test(s.type) ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html; herstel(el);
+}
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; }); herstel(nu);
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste) { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; }); herstel(nu);
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${d.sim ? '<div class="blok" id="spelen"></div>' : ''}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  if (d.sim) SIMS[d.sim]($('#spelen'));
+}
+
+/* ---------- G. Animaties ---------- */
+
+const knoppen = (namen, kies) => `<div class="keer">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${tekst(x)}</button>`).join('')}</div>`;
+const drukIn = (rij, i) => rij.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const zet = (el, a) => { for (const [k, w] of Object.entries(a)) el.setAttribute(k, typeof w === 'number' ? w.toFixed(1) : w); };
+const rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;   // 'minder beweging': alleen bewegen als er iets gebeurt
+// Roept per beeldje f(dt) aan zolang el op de pagina staat.
+function lus(el, f) {
+  let vorig = 0;
+  const ga = nu => { if (!el.isConnected) return; const dt = Math.min(nu - (vorig || nu), 40); vorig = nu; if (dt) f(dt); requestAnimationFrame(ga); };
+  requestAnimationFrame(ga);
+}
+
+// Een getal met hoogstens d cijfers achter de komma.
+const rond = (x, d = 1) => komma(Math.round(x * 10 ** d + 1e-7) / 10 ** d);
+const isRond = (x, d = 1) => Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-6;
+// Kleur tussen twee kleuren in, k van 0 tot 1. Kleuren als [rood, groen, blauw].
+const meng = (a, b, k) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(',')})`;
+const VLAM = '<path d="M0 -44c17 19 24 29 24 39a24 21 0 0 1 -48 0c0 -10 7 -20 24 -39z" fill="#E8622C"/><path d="M0 -22c8 9 12 14 12 20a12 10 0 0 1 -24 0c0 -6 4 -11 12 -20z" fill="#FFD25E"/>';
+
+const SIMS = {
+  // Onderdeel 1: zoek met proeven hoeveel zwavel er precies bij het zink hoort.
+  recept(el) {
+    const ZN = 65.4, S = 32.1, KG = .4, DUUR = 2600, rondes = [10, 20, 25];
+    let r = 0, z = 7, stand = 'begin', t = 0, korrel = [], proeven = [], gevonden = [];
+    el.innerHTML = `<h3>Zoek de juiste massa</h3><p>Zink en zwavel reageren tot wit zinksulfide. Jij kiest hoeveel zwavel je bij het zink doet. Zoek de massa waarbij er **niets** overblijft.</p>`.replace(/\*\*(.+?)\*\*/, '<b>$1</b>') + `<p class="keuzekop opd"></p>
+      <div class="stuur"><button class="knop licht klein" data-d="-1">− 0,1</button><label class="schuif"><span class="s1"></span><input type="range" min="1" max="16" step="0.1"></label><button class="knop licht klein" data-d="1">+ 0,1</button></div>
+      <svg class="beeldvak" viewBox="0 0 520 216" role="img" aria-label="Schaal met korrels zink en zwavel"><g class="vuur"></g><path d="M50 40q6 118 60 122H410q54 -4 60 -122z" fill="#fff" stroke="var(--inkt)" stroke-width="4" stroke-linejoin="round"/><g class="kor"></g></svg><div class="leg1"></div>
+      <div class="rij"><button class="knop start">Verhit</button><button class="knop licht volg" hidden>Volgende hoeveelheid zink</button></div><p class="bekzeg" aria-live="polite" style="margin-top:12px"></p><div class="meting"></div><div class="slot"></div>`;
+    const schuif = $('input', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, zink = () => rondes[r];
+    $('.leg1', el).innerHTML = legenda([['#8C97AE', 'zink', true], ['#FFD25E', 'zwavel', true], ['#FFFFFF', 'zinksulfide', true]]);
+    // Vaste plekken in de schaal. Geen twee korrels raken elkaar.
+    const plek = []; { let q = 97; const kans = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let p = 0; p < 90000 && plek.length < 104; p++) { const y = 54 + kans() * 96, rand = 8 + 46 * Math.max(0, (y - 40) / 122) ** 2.2 + 8, x = 50 + rand + kans() * (420 - 2 * rand); if (plek.every(a => Math.hypot(a[0] - x, a[1] - y) > 14.5)) plek.push([x, y]); } }
+    const reken = () => { const nodig = zink() * S / ZN, zr = Math.min(z, nodig), znr = zr * ZN / S; return { over: Math.abs(z - nodig) < .05 ? 0 : z > nodig ? z - nodig : zink() - znr, stof: z > nodig ? 'zwavel' : 'zink', prod: zr + znr, znr, zr }; };
+    const vul = () => {
+      const a = Math.round(zink() / KG), b = Math.round(z / KG), u = reken(), ar = u.over && u.stof === 'zink' ? Math.min(a - 1, Math.round(u.znr / KG)) : a, br = u.over && u.stof === 'zwavel' ? Math.min(b - 1, Math.round(u.zr / KG)) : b;
+      const l = [...Array.from({ length: a }, (_, i) => ['Z', i < ar]), ...Array.from({ length: b }, (_, i) => ['S', i < br])];
+      let q = 31; for (let i = l.length - 1; i > 0; i--) { q = (q * 16807) % 2147483647; const j = q % (i + 1); [l[i], l[j]] = [l[j], l[i]]; }
+      korrel = l.map(([k, doet], i) => ({ k, doet, x: plek[i % plek.length][0], y: plek[i % plek.length][1], w: .15 + .75 * ((i * 37) % 100) / 100 }));
+    };
+    const teken = () => {
+      const f = stand === 'begin' ? 0 : Math.min(1, t / DUUR);
+      $('.kor', el).innerHTML = korrel.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6.4" fill="${c.doet && f >= c.w ? '#fff' : c.k === 'Z' ? '#8C97AE' : '#FFD25E'}" stroke="var(--inkt)" stroke-width="1.3"/>`).join('');
+      $('.vuur', el).innerHTML = stand === 'loopt' ? [150, 260, 370].map((x, i) => `<g transform="translate(${x} 200) scale(1 ${(1 + .1 * Math.sin(t / 70 + i)).toFixed(2)})">${VLAM}</g>`).join('') : '';
+    };
+    const begin = () => { stand = 'begin'; t = 0; schuif.value = z; schuif.setAttribute('aria-valuetext', rond(z) + ' gram'); $('.s1', el).innerHTML = `zwavel: <b>${z.toFixed(1).replace('.', ',')} g</b>`; $('.opd', el).textContent = `Proef ${r + 1} van 3: er ligt ${rond(zink())} gram zink in de schaal.`; vul(); teken(); };
+    const lijst = () => { $('.meting', el).innerHTML = proeven.length ? tabel([['zink', 'zwavel', 'zinksulfide', 'blijft over'], ...proeven.slice(-4)]) : ''; };
+    const zetZ = w => { if (stand === 'loopt' || gevonden.length > r) return begin(); z = Math.round(Math.max(1, Math.min(16, w)) * 10) / 10; begin(); zeg('Klik op Verhit.'); };
+    schuif.oninput = () => zetZ(Number(schuif.value));
+    el.querySelectorAll('[data-d]').forEach(b => { b.onclick = () => zetZ(z + b.dataset.d / 10); });
+    const vast = v => { schuif.disabled = v; el.querySelectorAll('[data-d]').forEach(b => { b.disabled = v; }); };
+    $('.start', el).onclick = () => { if (stand === 'loopt') return; begin(); stand = 'loopt'; t = 0; $('.start', el).disabled = true; vast(true); zeg('Het zink reageert met de zwavel…'); };
+    $('.volg', el).onclick = e => { r++; proeven = []; z = Math.min(16, [7, 7, 7][r]); e.target.hidden = true; $('.start', el).hidden = false; $('.start', el).disabled = false; vast(false); lijst(); begin(); zeg(r === 1 ? 'Er is nu **twee keer** zoveel zink. Voorspel eerst: hoeveel zwavel hoort daarbij?' : 'Nu ligt er 25,0 gram zink. Kun je de juiste massa in één keer berekenen?'); };
+    const af = () => {
+      stand = 'klaar'; const u = reken(), g = x => x.toFixed(1).replace('.', ',') + ' g';
+      proeven.push([g(zink()), g(z), g(u.over ? u.prod : zink() + z), u.over ? `${g(Math.max(.1, u.over))} ${u.stof}` : '**niets**']); lijst();
+      if (u.over) { $('.start', el).disabled = false; vast(false); return zeg(u.stof === 'zwavel' ? `Al het zink is op. Er blijft **${g(Math.max(.1, u.over))} zwavel** over. Je hebt te veel zwavel gebruikt.` : `Al de zwavel is op. Er blijft **${g(Math.max(.1, u.over))} zink** over. Je hebt te weinig zwavel gebruikt.`); }
+      gevonden.push([zink(), z]); $('.start', el).hidden = true;
+      zeg(`**✓ Precies goed.** Alles heeft gereageerd: ${g(zink())} zink met ${g(z)} zwavel.`);
+      if (r < 2) { $('.volg', el).hidden = false; return; }
+      $('.slot', el).innerHTML = meld('goed', `<p><b>Kijk wat er steeds uitkomt.</b></p>${tabel([['zink', 'zwavel', 'zink ÷ zwavel'], ...gevonden.map(([a, b]) => [g(a), g(b), (a / b).toFixed(1).replace('.', ',')])])}<p>${tekst('De massa’s veranderen, maar de verhouding blijft gelijk. Heel precies gemeten is de massaverhouding zink : zwavel = **65,4 : 32,1**.')}</p>`);
+    };
+    lus($('.beeldvak', el), dt => { if (stand !== 'loopt') return; t += dt; teken(); if (t > DUUR + 250) { af(); teken(); } });
+    begin(); zeg('Kies een massa zwavel en klik op Verhit.');
+  },
+
+  // Onderdeel 2: klik zelf de getallen aan die je kruislings vermenigvuldigt.
+  kruis(el) {
+    const reacties = [
+      [['calciumoxide', 56.1], ['water', 18]], [['magnesium', 48.6], ['zuurstof', 32]], [['zilveroxide', 463.6], ['zilver', 431.6]], [['zink', 65.4], ['zinkchloride', 136.3]], [['methaan', 16], ['water', 36]], [['stikstof', 28], ['ammoniak', 34]]];
+    const massa = [5, 8, 12, 15, 25, 40, 60, 75], k1 = x => x.toFixed(1).replace('.', ',');
+    let nr = -1, weet = 0, m = 10, kies = [], stap = 0, goedAf = 0;
+    el.innerHTML = `<h3>Reken kruislings</h3><p class="opd1"></p><div class="krs"></div><p class="uitk"></p><div class="mld" aria-live="polite"></div><div class="rij" style="margin-top:12px"><button class="knop licht nog">Andere som</button></div>`;
+    // Vakjes: 0 en 1 zijn de verhouding, 2 en 3 de massa's. x staat bij de stof die je niet weet.
+    const R = () => reacties[nr], xi = () => 3 - weet, deel = () => weet, paar = () => [1 - weet, 2 + weet], getal = i => i < 2 ? R()[i][1] : m, zeg = (s, t) => { $('.mld', el).innerHTML = t ? meld(s, `<p>${tekst(t)}</p>`) : ''; };
+    const teken = () => {
+      const P = [[25, 25], [75, 25], [25, 75], [75, 75]], lijn = (a, b, kl, st) => `<line x1="${P[a][0]}%" y1="${P[a][1]}%" x2="${P[b][0]}%" y2="${P[b][1]}%" stroke="${kl}" stroke-width="4"${st ? ' stroke-dasharray="7 7"' : ''}/>`;
+      const vak = i => i === xi() ? `<div class="g"><span>${stap === 2 ? k1(getal(paar()[0]) * m / getal(deel())) : 'x'}</span></div>` : `<button class="g${kies.includes(i) || (stap > 0 && paar().includes(i)) ? ' keer' : ''}${stap === 2 && i === deel() ? ' deel' : ''}" data-i="${i}"><span>${k1(getal(i))}</span></button>`;
+      $('.krs', el).innerHTML = `<div class="k h"></div><div class="k h">${R()[0][0]}</div><div class="k h">${R()[1][0]}</div><div class="k">massa&shy;verhouding</div>${vak(0)}${vak(1)}<div class="k">massa (g)</div>${vak(2)}${vak(3)}<svg aria-hidden="true">${stap > 0 ? lijn(...paar(), '#E0A800') : ''}${stap === 2 ? lijn(deel(), xi(), 'var(--teal)', true) : ''}</svg>`;
+      $('.krs', el).querySelectorAll('button').forEach(b => { b.onclick = () => klik(Number(b.dataset.i)); });
+      const a = k1(getal(paar()[0])), b = k1(m), w = getal(paar()[0]) * m / getal(deel());
+      $('.uitk', el).innerHTML = tekst(stap === 0 ? 'x = [[… × …|…]]' : stap === 1 ? `x = [[${b} × ${a}|…]]` : `x = [[${b} × ${a}|${k1(getal(deel()))}]] ${isRond(w) ? '=' : '≈'} ${k1(w)} gram ${R()[1 - weet][0]}`);
+    };
+    const klik = i => {
+      if (stap === 2) return;
+      if (stap === 1) {
+        if (i !== deel()) return zeg('fout', 'Nog niet goed. Deel door het getal dat **schuin tegenover x** staat.');
+        stap = 2; goedAf++; teken(); const [g, w] = [R()[1 - weet][1], R()[weet][1]];
+        return zeg('goed', `**✓ Goed.** Controle: in de verhouding is ${k1(g)} ${g > w ? 'groter' : 'kleiner'} dan ${k1(w)}. De massa ${R()[1 - weet][0]} moet dus ook ${g > w ? 'groter' : 'kleiner'} zijn dan ${k1(m)} gram. Dat klopt.${goedAf < 3 ? ' Doe er nog een paar.' : ''}`);
+      }
+      kies = kies.includes(i) ? kies.filter(x => x !== i) : [...kies, i];
+      if (kies.length === 2) {
+        if (paar().every(p => kies.includes(p))) { stap = 1; zeg('goed', '**✓ Goed.** Die twee staan schuin tegenover elkaar. Klik nu op het getal waardoor je **deelt**.'); }
+        else { zeg('fout', kies.some(x => x < 2) && kies.some(x => x > 1) ? 'Nog niet goed. Deze twee staan **onder elkaar**.' : 'Nog niet goed. Deze twee staan **naast elkaar**.'); }
+        kies = [];
+      }
+      teken();
+    };
+    const nieuweSom = () => {
+      let n; do n = Math.floor(Math.random() * reacties.length); while (n === nr); nr = n; weet = Math.random() < .5 ? 0 : 1; m = massa[Math.floor(Math.random() * massa.length)]; kies = []; stap = 0;
+      $('.opd1', el).innerHTML = tekst(`Hoeveel gram **${R()[1 - weet][0]}** hoort er bij **${k1(m)} gram ${R()[weet][0]}**? Klik eerst op de twee getallen die je met elkaar **vermenigvuldigt**.`); zeg(); teken();
+    };
+    $('.nog', el).onclick = nieuweSom; nieuweSom();
+  },
+
+  // Onderdeel 3: weeg een kroesje voor en na het verhitten en leid de massaverhouding af.
+  meten(el) {
+    const proeven = [
+      { n: 'magnesium verbranden', leeg: 21.4, vol: 22.6, na: [23.12, 23.39, 23.39], stof: 'magnesium', prod: 'magnesiumoxide', kl: ['#B9C2D3', '#FFFFFF'], tip: 'Het deksel ligt een beetje open, zodat er zuurstof bij kan.',
+        v: [['massa van het magnesium', 1.2, 'g', 'kroesje met magnesium − leeg kroesje'], ['massa van de zuurstof die heeft gereageerd', .79, 'g', 'massa na het verhitten − massa vóór het verhitten'], ['massaverhouding magnesium : zuurstof', 1.52, ': 1,00', 'massa magnesium ÷ massa zuurstof']],
+        slot: 'De massa werd **groter**, want er kwam zuurstof uit de lucht bij. De massaverhouding magnesium : zuurstof is 1,20 : 0,79 = **1,52 : 1,00**.' },
+      { n: 'zilveroxide ontleden', leeg: 18.25, vol: 22.89, na: [22.70, 22.57, 22.57], stof: 'zilveroxide', prod: 'zilver', kl: ['#3A3F4D', '#DDE2EA'], tip: 'Het zilveroxide ontleedt in zilver en zuurstof.',
+        v: [['massa van het zilver dat ontstaat', 4.32, 'g', 'massa na het verhitten − leeg kroesje'], ['massa van de zuurstof die is ontsnapt', .32, 'g', 'massa vóór het verhitten − massa na het verhitten'], ['massaverhouding zilver : zuurstof', 13.5, ': 1,00', 'massa zilver ÷ massa zuurstof']],
+        slot: 'De massa werd **kleiner**, want er ontsnapte zuurstof. De massaverhouding zilver : zuurstof is 4,32 : 0,32 = **13,5 : 1,00**.' }];
+    let nr = 0, fase = 0, heet = 0, x = 130, doel = 130, t = 0, toonNu = 0, bezig = false;
+    const g2 = v => v.toFixed(2).replace('.', ',') + ' g', P = () => proeven[nr];
+    el.innerHTML = `<h3>Doe de proef</h3><p>Kies een proef. Weeg en verhit het kroesje. Leid daarna met je metingen de massaverhouding af.</p><div class="p1">${knoppen(proeven.map(p => p.n), 0)}</div>
+      <svg class="beeldvak" viewBox="0 0 520 262" role="img" aria-label="Kroesje op een weegschaal en een brander"><path d="M60 180H200" stroke="var(--inkt)" stroke-width="8" stroke-linecap="round"/><path d="M76 188H184L204 244q2 8 -8 8H64q-10 0 -8 -8z" fill="#D9DCE6" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/><rect x="80" y="200" width="100" height="36" rx="6" fill="#DDF1E3" stroke="var(--inkt)" stroke-width="2.500"/><text class="stand" x="130" y="225" style="font-size:20px;font-weight:800"></text>
+        <path d="M320 180H460M334 180L320 252M446 180L460 252" fill="none" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round"/><rect x="380" y="224" width="20" height="28" fill="#8892AB" stroke="var(--inkt)" stroke-width="2.500"/><g class="vuur" transform="translate(390 219) scale(.85)">${VLAM}</g><g class="kroes"></g></svg>
+      <div class="rij doe"></div><p class="bekzeg" aria-live="polite" style="margin-top:12px"></p><div class="meting"></div><div class="vr"></div>`;
+    const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
+    const teken = () => {
+      const f = Math.min(1, (heet + (bezig && doel === 390 ? Math.min(1, t / 2000) : 0)) / 2), kl = meng([...(nr ? [58, 63, 77] : [185, 194, 211])], [...(nr ? [221, 226, 234] : [255, 255, 255])], f);
+      $('.kroes', el).innerHTML = `<g transform="translate(${x.toFixed(1)} 0)">${fase > 1 ? `<path d="M-31 150Q0 ${132 - (nr ? 0 : 4 * f)} 31 150L26 168H-26z" fill="${kl}" stroke="var(--inkt)" stroke-width="1.500"/>` : ''}<path d="M-38 118L-27 175H27L38 118" fill="#ffffffa0" stroke="var(--inkt)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${fase > 1 ? '<path d="M-42 113L36 101" stroke="var(--inkt)" stroke-width="6" stroke-linecap="round"/>' : ''}</g>`;
+      $('.vuur', el).style.opacity = bezig && x > 385 ? 1 : 0; $('.stand', el).textContent = Math.abs(x - 130) < 2 ? g2(toonNu) : '0,00 g';
+    };
+    const metingen = () => { const p = P(), l = []; if (fase > 0) l.push(['leeg kroesje', g2(p.leeg)]); if (fase > 1) l.push([`kroesje met ${p.stof}`, g2(p.vol)]); for (let i = 0; i < heet; i++) l.push([`na ${i + 1} keer verhitten`, g2(p.na[i])]); $('.meting', el).innerHTML = l.length ? tabel([['wat weeg je?', 'massa'], ...l]) : ''; };
+    const knop = () => {
+      const p = P(), n = [['Weeg het lege kroesje'], [`Doe ${p.stof} in het kroesje`], heet === 0 ? ['Verhit en weeg opnieuw'] : heet < 3 ? ['Verhit nog een keer', 'De reactie is klaar'] : ['De reactie is klaar'], []][fase];
+      $('.doe', el).innerHTML = n.map((q, i) => `<button class="knop${i ? ' licht' : ''}">${q}</button>`).join('');
+      $('.doe', el).querySelectorAll('button').forEach(b => { b.onclick = () => doe(b.textContent); });
+    };
+    const doe = q => {
+      const p = P(); if (bezig) return;
+      if (fase === 0) { fase = 1; toonNu = p.leeg; zeg('Schrijf deze massa op. Je hebt hem straks nodig.'); }
+      else if (fase === 1) { fase = 2; toonNu = p.vol; zeg(`${p.tip} Verhit nu het kroesje.`); }
+      else if (/klaar/.test(q)) {
+        if (heet < 3) return zeg(heet < 2 ? 'Dat weet je nog niet zeker. De massa is net nog veranderd. Verhit nog een keer.' : 'De massa is de laatste keer nog veranderd. Verhit nog een keer om het zeker te weten.');
+        fase = 3; zeg('De massa verandert niet meer. De reactie is dus helemaal afgelopen. Reken nu met je metingen.'); vragen();
+      } else { bezig = true; doel = 390; t = 0; $('.doe', el).querySelectorAll('button').forEach(b => { b.disabled = true; }); return zeg('Het kroesje wordt heet…'); }
+      metingen(); knop(); teken();
+    };
+    const vragen = (k = 0) => {
+      const p = P(), v = p.v[k];
+      if (!v) { $('.vr', el).insertAdjacentHTML('beforeend', meld('goed', `<p>${tekst(p.slot)}</p>${nr ? '' : '<p>Doe nu ook de andere proef.</p>'}`)); return; }
+      const rij = document.createElement('div'); rij.innerHTML = `<div class="invr"><p>${v[0]}</p><input type="text" inputmode="text" autocomplete="off" maxlength="12" aria-label="${v[0]}"><span>${v[2]}</span><button class="knop klein">Controleer</button></div><div class="mld" aria-live="polite"></div>`; $('.vr', el).append(rij);
+      const inp = $('input', rij), kijk = () => {
+        const g = leesGetal(inp.value); if (!g) { $('.mld', rij).innerHTML = meld('let', '<p>Vul een getal in, bijvoorbeeld 1,25.</p>'); return; }
+        if (Math.abs(g.waarde - v[1]) < .0055) { inp.disabled = true; inp.value = komma(v[1].toFixed(k === 2 && nr ? 1 : 2)); $('button', rij).outerHTML = '<span class="ok">✓</span>'; $('.mld', rij).innerHTML = ''; vragen(k + 1); const n = $('.vr input:not(:disabled)', el); if (n) n.focus({ preventScroll: true }); }
+        else $('.mld', rij).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> Bereken: ${v[3]}.${k === 2 ? ' Rond af op twee decimalen.' : ''}</p>`);
+      };
+      $('button', rij).onclick = kijk; inp.onkeydown = e => { if (e.key === 'Enter') kijk(); };
+    };
+    const kies = i => { nr = i; fase = 0; heet = 0; x = doel = 130; t = 0; toonNu = 0; bezig = false; drukIn($('.p1', el), i); $('.vr', el).innerHTML = ''; zeg('Begin met het lege kroesje.'); metingen(); knop(); teken(); };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    lus($('.beeldvak', el), dt => {
+      if (!bezig) return;
+      if (Math.abs(x - doel) > 1) x += Math.sign(doel - x) * Math.min(Math.abs(doel - x), dt * .35);
+      else if (doel === 390) { t += dt; if (t > 2000) { heet++; t = 0; doel = 130; } }
+      else { bezig = false; const p = P(), v = heet > 1 ? p.na[heet - 2] : p.vol, w = p.na[heet - 1]; toonNu = w; metingen(); knop(); zeg(v === w ? 'De massa is **niet** veranderd. Wat betekent dat?' : `De massa is ${Math.abs(w - v).toFixed(2).replace('.', ',')} gram ${w > v ? 'groter' : 'kleiner'} geworden. Is de reactie al klaar?`); }
+      teken();
+    });
+    kies(0);
+  },
+
+  // Onderdeel 4: verdeel 90 kg over waterstof en zuurstof en laat de raket zo hoog mogelijk komen.
+  raket(el) {
+    const DUUR = 3600; let h = 30, stand = 'begin', t = 0, gok = -1, best = 0;
+    el.innerHTML = `<h3>Vul de raket</h3><p>Een raketmotor laat waterstof met zuurstof reageren. De massaverhouding waterstof : zuurstof is <b>4,0 : 32,0</b>. Er past samen <b>90 kg</b> in de tanks. Hoe meer water er ontstaat, hoe hoger de raket komt. Verdeel de 90 kg zo goed mogelijk.</p>
+      <label class="schuif"><span class="s1"></span><input type="range" min="2" max="60" step="1" aria-label="massa waterstof"></label>
+      <svg class="beeldvak" viewBox="0 0 520 330" role="img" aria-label="Raket met twee tanks"><rect width="520" height="330" fill="#E9F2FB"/><g class="maat"></g><path d="M0 306H520V330H0z" fill="#B9CFA5" stroke="var(--inkt)" stroke-width="2"/><g class="rkt"></g><g class="tnk"></g></svg><div class="leg1"></div>
+      <p class="keuzekop">Welke stof blijft er straks over?</p><div class="raad"></div><p class="bekzeg" aria-live="polite" style="margin-top:12px"></p><button class="knop licht klein weer">Vul de raket opnieuw</button>`;
+    const schuif = $('input', el), raad = $('.raad', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, o = () => 90 - h, hr = () => Math.min(h, o() / 8), water = () => hr() * 9, Y = w => 262 - w / 90 * 196;
+    $('.leg1', el).innerHTML = legenda([['#CFE0FF', 'waterstof'], ['#E8505B', 'zuurstof'], ['#FFFFFF', 'waterdamp', true]]);
+    const teken = () => {
+      const f = stand === 'begin' ? 0 : Math.min(1, t / DUUR), z = f * f * (3 - 2 * f), y = 262 - (262 - Y(water())) * z, rh = h - hr() * f, ro = o() - 8 * hr() * f, S = 1.75;
+      $('.maat', el).innerHTML = [0, 30, 60, 90].map(w => `<path d="M150 ${Y(w) + 40}H520" stroke="#A9BDD6" stroke-width="1.5" stroke-dasharray="4 6"/><text class="r" x="512" y="${Y(w) + 34}">${w} kg water</text>`).join('') + (best ? `<path d="M150 ${Y(best) + 40}H300" stroke="var(--teal-donker)" stroke-width="3"/><text class="l" x="154" y="${Y(best) + 34}">beste: ${rond(best)} kg</text>` : '');
+      const damp = stand === 'loopt' ? Array.from({ length: 9 }, (_, i) => { const q = ((t / 420 + i / 9) % 1); return `<circle cx="${330 + ((i * 37) % 11 - 5) * (1 + 2.4 * q)}" cy="${(y + 50 + 60 * q).toFixed(1)}" r="${(4 + 6 * q).toFixed(1)}" fill="#fff" stroke="var(--inkt)" stroke-width="1" opacity="${(1 - q).toFixed(2)}"/>`; }).join('') : '';
+      $('.rkt', el).innerHTML = `${damp}<g transform="translate(330 ${y.toFixed(1)})">${stand === 'loopt' ? `<path d="M-9 40Q0 ${72 + 6 * Math.sin(t / 40)} 9 40z" fill="#E8622C"/>` : ''}<path d="M-16 14L-30 40H-16zM16 14L30 40H16z" fill="#0A6468" stroke="var(--inkt)" stroke-width="2.500" stroke-linejoin="round"/><path d="M0 -44Q18 -24 18 4V40H-18V4Q-18 -24 0 -44z" fill="#fff" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/><circle cy="-6" r="7" fill="var(--teal)" stroke="var(--inkt)" stroke-width="2.500"/></g>`;
+      const tank = (x, m, k, naam) => `<rect x="${x}" y="${(290 - m * S).toFixed(1)}" width="46" height="${(m * S).toFixed(1)}" fill="${k}"/><path d="M${x} 126V290H${x + 46}V126" fill="none" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/><text x="${x + 23}" y="116" style="font-size:14px">${rond(m, m % 1 ? 1 : 0)} kg</text><text x="${x + 23}" y="98" style="font-size:14px">${naam}</text>`;
+      $('.tnk', el).innerHTML = tank(18, rh, '#CFE0FF', '{H}').replace('{H}', 'H₂') + tank(84, ro, '#E8505B', 'O₂');
+    };
+    const begin = () => {
+      stand = 'begin'; t = 0; gok = -1; schuif.disabled = false; schuif.value = h; schuif.setAttribute('aria-valuetext', `${h} kilogram waterstof en ${o()} kilogram zuurstof`); $('.s1', el).innerHTML = `waterstof: <b>${h} kg</b>, zuurstof: <b>${o()} kg</b>`; $('.weer', el).hidden = true;
+      raad.innerHTML = knoppen(['waterstof', 'zuurstof', 'geen van beide'], -1); raad.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { gok = i; stand = 'loopt'; t = 0; schuif.disabled = true; drukIn(raad, i); raad.querySelectorAll('button').forEach(q => { q.disabled = true; }); zeg('Lancering! Kijk welke tank als eerste leeg is…'); }; });
+      zeg('Verschuif de verdeling. Voorspel daarna wat er overblijft. Dan start de motor.'); teken();
+    };
+    schuif.oninput = () => { h = Number(schuif.value); begin(); }; $('.weer', el).onclick = begin;
+    lus($('.beeldvak', el), dt => {
+      if (stand !== 'loopt') return; t += dt;
+      if (t > DUUR + 200) {
+        stand = 'klaar'; const goed = h > 10 ? 0 : h < 10 ? 1 : 2, w = water(), nw = w > best + .01; best = Math.max(best, w); $('.weer', el).hidden = false;
+        zeg(`**${gok === goed ? '✓ Goed voorspeld.' : 'Dat had je anders voorspeld.'}** ` + (goed === 2 ? 'Voor 10 kg waterstof is 80 kg zuurstof nodig. Dat is er precies. Beide tanks zijn leeg en er is **90 kg water** ontstaan. Hoger kan niet!'
+          : goed === 0 ? `Voor ${h} kg waterstof is ${8 * h} kg zuurstof nodig. Er is maar ${o()} kg, dus **zuurstof raakt op**. Er reageert ${rond(o() / 8)} kg waterstof. Er blijft **${rond(h - o() / 8)} kg waterstof** over en er ontstaat ${rond(w)} kg water.`
+          : `Voor ${h} kg waterstof is ${8 * h} kg zuurstof nodig. Er is ${o()} kg, dus **waterstof raakt op**. Er blijft **${o() - 8 * h} kg zuurstof** over en er ontstaat ${rond(w)} kg water.`) + (goed === 2 ? '' : nw ? ' Dit is je hoogste vlucht tot nu toe. Kan het nog hoger?' : ' Je vorige vlucht was hoger.'));
+      }
+      teken();
+    });
+    begin();
+  },
+
+  // Onderdeel 5: leg de getekende moleculen op een balans en lees de massaverhouding af.
+  molbalans(el) {
+    const U = { H: 1, C: 12, N: 14, O: 16 }, d1 = x => x.toFixed(1).replace('.', ',');
+    const reacties = [
+      { n: 'methaan verbranden', voor: [['CH4', 1], ['O2', 2]], na: [['CO2', 1], ['H2O', 2]] },
+      { n: 'waterstofperoxide ontleden', voor: [['H2O2', 2]], na: [['H2O', 2], ['O2', 1]] },
+      { n: 'stikstofmono-oxide met waterstof', voor: [['NO', 2], ['H2', 2]], na: [['N2', 1], ['H2O', 2]] }];
+    let nr = 0, op = [], hoek = 0, doel = 0, eenheid = 0;
+    el.innerHTML = `<h3>Weeg de moleculen</h3><p>Klik op de moleculen om ze te wegen. Moleculen van voor de pijl komen links op de balans, die van na de pijl rechts.</p><div class="p1">${knoppen(reacties.map(r => r.n), 0)}</div><p class="uitk vgl" style="min-height:0;margin-top:14px"></p><div class="reactie"></div>
+      <svg class="beeldvak" viewBox="0 0 520 170" role="img" aria-label="Balans"><path d="M260 48L240 156H280z" fill="#D9DCE6" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/><g class="arm"></g></svg><p class="bekzeg" aria-live="polite"></p><div class="meting"></div><div class="slot"></div>`;
+    const massa = f => Object.entries(atomenIn(f)).reduce((a, [s, n]) => a + U[s] * n, 0), R = () => reacties[nr], alle = () => [...R().voor, ...R().na], los = () => alle().flatMap(([f, n], i) => Array.from({ length: n }, () => i)), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
+    const uitleg = f => Object.entries(atomenIn(f)).map(([s, n]) => `${n > 1 ? n + ' × ' : ''}${d1(U[s])}`).join(' + ');
+    const som = k => los().reduce((a, i, q) => a + (op.includes(q) && (i < R().voor.length ? 0 : 1) === k ? massa(alle()[i][0]) : 0), 0);
+    const arm = () => {
+      const rad = hoek * Math.PI / 180, L = 170, p = s => [260 + s * L * Math.cos(rad), 48 + s * L * Math.sin(rad)], schaal = ([x, y], m) => `<path d="M${x} ${y}L${x - 46} ${y + 48}M${x} ${y}L${x + 46} ${y + 48}" stroke="var(--inkt)" stroke-width="2" fill="none"/><path d="M${x - 58} ${y + 48}H${x + 58}Q${x + 44} ${y + 74} ${x} ${y + 74}T${x - 58} ${y + 48}z" fill="#CDEBED" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/><text x="${x}" y="${y + 67}" style="font-size:16px;font-weight:800">${d1(m)} u</text>`, a = p(-1), b = p(1);
+      $('.arm', el).innerHTML = `<path d="M${a.join(' ')}L${b.join(' ')}" stroke="var(--inkt)" stroke-width="7" stroke-linecap="round"/><circle cx="260" cy="48" r="8" fill="var(--geel)" stroke="var(--inkt)" stroke-width="3"/>${schaal(a, som(0))}${schaal(b, som(1))}`;
+    };
+    const teken = () => {
+      let q = -1; const r = R(), nv = r.voor.length, kant = (l, a) => `<div class="vakje">${l.map(([f, n]) => Array.from({ length: n }, () => { q++; return `<button class="wm${op.includes(q) ? ' op' : ''}" data-q="${q}" aria-pressed="${op.includes(q)}" aria-label="weeg ${f}">${molecuul(f)}</button>`; }).join('')).join('')}</div>`;
+      $('.vgl', el).innerHTML = tekst([r.voor, r.na].map(k => k.map(([f, n]) => `${n > 1 ? n + ' ' : ''}{${f}} (g)`).join(' + ')).join(' → '));
+      $('.reactie', el).innerHTML = kant(r.voor) + '<span class="pijl" aria-hidden="true">→</span>' + kant(r.na);
+      const tel = i => los().filter((x, k) => x === i && op.includes(k)).length, vol = op.length === los().length;
+      $('.meting', el).innerHTML = tabel([['stof', 'één molecuul (u)', 'aantal', 'samen (u)'], ...alle().map(([f, n], i) => tel(i) ? [`{${f}}`, `${uitleg(f)} = ${d1(massa(f))}`, `${tel(i)}${tel(i) < n ? ` van ${n}` : ''}`, `**${d1(tel(i) * massa(f))}**`] : [`{${f}}`, '', `0 van ${n}`, ''])]);
+      doel = Math.max(-9, Math.min(9, (som(1) - som(0)) / 6)); if (rustig) hoek = doel; arm();
+      $('.reactie', el).querySelectorAll('button').forEach(b => { b.onclick = () => { const k = Number(b.dataset.q); const erbij = !op.includes(k); op = erbij ? [...op, k] : op.filter(v => v !== k); eenheid = 0; teken(); const f = alle()[los()[k]][0]; $(`[data-q="${k}"]`, el).focus({ preventScroll: true }); if (op.length < los().length) zeg(erbij ? `Een molecuul {${f}} weegt ${uitleg(f)} = **${d1(massa(f))} u**.` : `Je haalde een molecuul {${f}} van de balans.`); else zeg('**✓ De balans is in evenwicht.** Voor en na de pijl is de massa gelijk.'); }; });
+      const slot = $('.slot', el); if (!vol) { slot.innerHTML = ''; return; }
+      const e = ['u', 'gram', 'kg'][eenheid], keer = [1, 1, 10][eenheid], getal = alle().map(([f, n]) => d1(n * massa(f) * keer));
+      slot.innerHTML = meld('goed', `<p>${tekst(`${alle().map(x => `{${x[0]}}`).join(' : ')} = **${getal.join(' : ')}** ${eenheid === 2 ? '(alles keer 10)' : ''}`)}</p><p>${['Dit is de massa van de moleculen in de tekening, in u. Hoe zit het met grotere hoeveelheden?', 'In gram gaat het om heel veel moleculen, maar de verhouding is precies dezelfde.', 'Ook in kilogram, en ook met alles keer 10, blijft de verhouding gelijk.'][eenheid]}</p>`) + `<div style="margin-top:12px">${knoppen(['in u', 'in gram', 'in kg, alles keer 10'], eenheid)}</div>`;
+      slot.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { eenheid = i; teken(); $('.slot', el).querySelectorAll('button')[i].focus({ preventScroll: true }); }; });
+    };
+    const kies = i => { nr = i; op = []; eenheid = 0; hoek = 0; drukIn($('.p1', el), i); zeg('De atoommassa’s zijn H 1,0 u, C 12,0 u, N 14,0 u en O 16,0 u.'); teken(); };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    lus($('.beeldvak', el), dt => { if (Math.abs(hoek - doel) < .03) return; hoek += (doel - hoek) * Math.min(1, dt * .008); arm(); });
+    kies(0);
+  }
+};
+
+/* ---------- Exitticket en inleveren ---------- */
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>
