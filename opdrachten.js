@@ -147,11 +147,19 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Zuurgraad en pH',
+    bestand: 'ph-schaal-havo3.html',
+    onderwerp: 'Zuren en basen',
+    klas: '3 havo',
+    omschrijving: 'Bepaal of een oplossing zuur, neutraal of basisch is, kies een schoonmaakmiddel, onderzoek wat verdunnen doet en meet de pH met pH-papier. Met exitticket.'
+  },
+
+  {
     titel: 'De pH-schaal',
     bestand: 'ph-schaal.html',
     onderwerp: 'Zuren en basen',
     klas: '4 havo',
-    omschrijving: 'Bepaal of een oplossing zuur, neutraal of basisch is, meet de pH met indicatoren en reken om tussen [H⁺] en pH. Met exitticket.'
+    omschrijving: 'Meet de pH met indicatoren en reken om tussen [H⁺] en pH. Met exitticket.'
   },
 
   {
