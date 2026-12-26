@@ -59,6 +59,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Naamgeving koolwaterstoffen 1',
+    bestand: 'naamgeving-koolwaterstoffen-havo3.html',
+    onderwerp: 'Koolstofchemie',
+    klas: '3 havo',
+    omschrijving: 'Zoek de langste keten en geef alkanen, alkenen, alkylgroepen, halogeenalkanen en alcoholen een systematische naam. Met exitticket.'
+  },
+
+  {
     titel: 'De mol',
     bestand: 'mol.html',
     onderwerp: 'Rekenen aan reacties',
@@ -83,11 +91,11 @@ const OPDRACHTEN = [
   },
 
   {
-    titel: 'Naamgeving koolwaterstoffen',
+    titel: 'Naamgeving koolwaterstoffen 2',
     bestand: 'naamgeving-koolwaterstoffen.html',
     onderwerp: 'Koolstofchemie',
     klas: '4 havo',
-    omschrijving: 'Schrijf structuurformules en geef stoffen een systematische naam: alkanen, alkenen, halogeenalkanen, alcoholen, carbonzuren, aminen en esters. Met exitticket.'
+    omschrijving: 'Schrijf structuurformules op drie manieren en geef carbonzuren, aminen en esters een naam. Met exitticket.'
   },
 
   {
