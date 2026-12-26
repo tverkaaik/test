@@ -49,6 +49,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Reactie-energie',
+    bestand: 'reactie-energie.html',
+    onderwerp: 'Reacties en energie',
+    klas: '5 havo',
+    omschrijving: 'Herken exotherme en endotherme reacties, lees energiediagrammen en bereken de reactiewarmte met vormingswarmten, per mol en per gram. Met verdieping en exitticket.'
+  },
+
+  {
     titel: 'Kraken',
     bestand: 'kraken.html',
     onderwerp: 'Koolstofchemie',
