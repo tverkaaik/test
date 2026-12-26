@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunststoffen</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<!--
+  Oefenpagina kunststoffen voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {C2H4}          wordt een formule met kleine cijfers (C₂H₄)
+
+   Plaatjes bij een vraag, voorbeeld of uitleg:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]   een tabel, de eerste rij is de kop
+     plaat: 'soorten'                                 een tekening
+                                                      kies uit: 'etheenketting', 'pvcketting', 'soorten'
+
+   Soorten vragen (type):
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+                  De leerling kiest bij elke rij uit een lijstje. De feedback mag weg.
+     naam         antwoord: 'polymeer', ook: [ ['ander goed woord', 'opmerking'], ... ]
+     getal        antwoord: 12, eenheid: 'gram'
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Kunststoffen',
+  ondertitel: 'Mavo 3 · Brandstoffen en kunststoffen',
+  intro: 'Je telefoonhoesje, je schoenzolen en de dop van je fles zijn van kunststof. Je leert hoe een fabriek kunststoffen maakt, welke soorten er zijn en wat er na gebruik mee gebeurt.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 6 weg om bioplastics te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kunststoffen-m3-v2'.
+  versie: 'kunststoffen-m3-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Monomeer en polymeer',
+    titel: 'Monomeer en polymeer',
+    leerdoel: 'Je kunt uitleggen hoe uit kleine monomeren een lang polymeer ontstaat.',
+    uitleg: [
+      'Een kunststof bestaat uit heel lange moleculen. Zo’n lang molecuul heet een **polymeer**. Poly betekent veel.',
+      'Een polymeer maak je uit kleine moleculen. Zo’n klein molecuul heet een **monomeer**. Mono betekent één. Je kunt het vergelijken met een trein: elke wagon is een monomeer en de hele trein is het polymeer.',
+      'Een voorbeeld van een monomeer is **etheen**, {C2H4}. Fabrieken krijgen etheen door grote moleculen uit aardolie te kraken.',
+      'De reactie waarbij monomeren aan elkaar vast gaan zitten, heet een **polymerisatiereactie**.'
+    ],
+    regel: ['**Veel monomeren → één polymeer.**', 'De reactie heet een **polymerisatiereactie**.'],
+    sim: 'rijgen',
+    voorbeeld: [
+      { naam: 'atomen tellen', vraag: 'Een stukje polymeer is gemaakt van 6 moleculen etheen. Hoeveel C-atomen zitten erin?', regels: ['Eén molecuul etheen, {C2H4}, heeft 2 C-atomen.', '6 × 2 = **12 C-atomen**. Er gaat geen atoom verloren.'] },
+      { naam: 'wat is wat?', vraag: 'Een fabriek maakt van propeen de kunststof polypropeen. Wat is het monomeer en wat is het polymeer?', regels: ['Je begint met de kleine moleculen propeen. Dat is het **monomeer**.', 'De lange moleculen polypropeen ontstaan. Dat is het **polymeer**.'] }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'koppel', vraag: 'Welk woord hoort bij elke zin?',
+        opties: ['monomeer', 'polymeer', 'polymerisatiereactie'],
+        rijen: [
+          ['Een klein molecuul dat je aan andere kunt vastmaken.', 'monomeer', 'Denk aan één wagon van een trein.'],
+          ['Een heel lang molecuul.', 'polymeer', 'Denk aan de hele trein.'],
+          ['De reactie waarbij de lange moleculen ontstaan.', 'polymerisatiereactie', 'Hier wordt een reactie bedoeld, geen molecuul.'],
+          ['Een molecuul etheen.', 'monomeer', 'Etheen is een klein molecuul.']
+        ],
+        hint: 'Mono betekent één. Poly betekent veel.',
+        uitwerking: 'Een monomeer is klein, zoals etheen. Een polymeer is heel lang. De reactie heet een polymerisatiereactie.'
+      },
+      {
+        id: '1.2', type: 'getal', vraag: 'Je ziet een stukje polymeer dat is gemaakt van etheen. Hoeveel moleculen etheen zijn hiervoor gebruikt?', plaat: 'etheenketting',
+        eenheid: 'moleculen', antwoord: 7, fouten: [[14, 'Je hebt de C-atomen geteld. Elk molecuul etheen heeft er twee.'], [28, 'Je hebt de H-atomen geteld. Elk molecuul etheen heeft er vier.'], [1, 'Het is nu één lang molecuul. De vraag is hoeveel kleine moleculen ervoor nodig waren.']],
+        hint: 'Tel de zwarte C-atomen. Eén molecuul etheen heeft 2 C-atomen.',
+        uitwerking: 'Er zijn 14 C-atomen. 14 : 2 = 7 moleculen etheen.'
+      },
+      {
+        id: '1.3', type: 'stappen', vraag: 'Een polymeer is gemaakt van 400 moleculen etheen, {C2H4}.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel C-atomen zitten er in dit polymeer?', eenheid: 'C-atomen', antwoord: 800, fouten: [[400, 'Elk molecuul etheen heeft 2 C-atomen.'], [200, 'Je hebt gedeeld door 2. Je moet vermenigvuldigen.'], [1600, 'Dit is het aantal H-atomen.']], uitwerking: '400 × 2 = 800 C-atomen.' },
+          { type: 'getal', label: 'b. Hoeveel H-atomen zitten er in dit polymeer?', eenheid: 'H-atomen', antwoord: 1600, fouten: [[800, 'Dit is het aantal C-atomen. Kijk naar de 4 in {C2H4}.'], [400, 'Elk molecuul etheen heeft 4 H-atomen.'], [100, 'Je hebt gedeeld door 4. Je moet vermenigvuldigen.']], uitwerking: '400 × 4 = 1600 H-atomen.' }
+        ],
+        hint: 'Kijk in de formule {C2H4} hoeveel atomen er in één molecuul zitten.'
+      },
+      {
+        id: '1.4', type: 'keuze', vraag: 'Wat gebeurt er bij een polymerisatiereactie?',
+        opties: [['Een lang molecuul breekt in kleine stukken.', 'Dat gebeurt bij kraken. Dit is juist andersom.'], ['Kleine moleculen smelten samen tot een vloeistof.', 'Smelten is een fase-overgang. Hier ontstaat een nieuwe stof.'], ['Veel kleine moleculen worden één lang molecuul.', 'De monomeren zitten daarna aan elkaar vast.'], ['Kleine moleculen verbranden en er ontstaat plastic.', 'Bij verbranden ontstaan stoffen zoals koolstofdioxide en water.']], antwoord: 'C',
+        hint: 'Wat zag je gebeuren in de animatie?',
+        uitwerking: 'C: veel monomeren gaan aan elkaar vastzitten. Zo ontstaat een polymeer.'
+      },
+      {
+        id: '1.5', type: 'koppel', vraag: 'Van aardolie tot emmer. Zet de stappen in de goede volgorde.',
+        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4'],
+        rijen: [
+          ['De moleculen etheen worden aan elkaar gekoppeld.', 'stap 3', 'Daar heb je eerst etheen voor nodig.'],
+          ['Aardolie wordt gescheiden in fracties.', 'stap 1', 'Aardolie is de grondstof. Daar begint alles mee.'],
+          ['Van de kunststof wordt een emmer gemaakt.', 'stap 4', 'De emmer is het eindproduct.'],
+          ['Grote moleculen worden gekraakt. Er ontstaat etheen.', 'stap 2', 'Kraken doe je met een fractie uit aardolie.']
+        ],
+        hint: 'Kraken levert het monomeer. Pas daarna kun je het polymeer maken.',
+        uitwerking: '1 scheiden van aardolie, 2 kraken, 3 polymerisatiereactie, 4 de emmer maken.'
+      },
+      {
+        id: '1.6', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Een polymeer is veel langer dan een monomeer.', 'juist', 'Een polymeer bestaat uit heel veel monomeren.'],
+          ['Bij het maken van een polymeer verdwijnen er C-atomen.', 'onjuist', 'Tel de C-atomen in de animatie voor en na de reactie.'],
+          ['Etheen is een kunststof.', 'onjuist', 'Etheen is een gas. Het is de grondstof voor een kunststof.'],
+          ['In een echt polymeer zitten vaak duizenden monomeren.', 'juist', 'In de animatie zie je maar een klein stukje.']
+        ],
+        hint: 'Bekijk de animatie nog eens en let op de teller.',
+        uitwerking: 'Juist. Onjuist: alle atomen blijven over. Onjuist: etheen is een monomeer. Juist.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Namen van kunststoffen',
+    titel: 'Namen van kunststoffen',
+    leerdoel: 'Je kunt uit de naam van een polymeer afleiden van welk monomeer het is gemaakt, en andersom.',
+    uitleg: [
+      'De naam van een polymeer is makkelijk te maken. Je zet **poly** voor de naam van het monomeer. Uit etheen maak je dus **polyetheen**.',
+      'Andersom werkt het ook. Haal je poly weg, dan houd je de naam van het monomeer over.',
+      'Op verpakkingen staat vaak een afkorting. In de tabel zie je vier bekende kunststoffen.'
+    ],
+    tabellen: [{ kop: 'Vier kunststoffen', rijen: [['monomeer', 'polymeer', 'kort', 'voorbeeld'], ['etheen', 'polyetheen', 'PE', 'jerrycan'], ['propeen', 'polypropeen', 'PP', 'kuipje'], ['vinylchloride', 'polyvinylchloride', 'PVC', 'buis'], ['styreen', 'polystyreen', 'PS', 'bestek']] }],
+    regel: ['**poly + naam van het monomeer = naam van het polymeer**'],
+    sim: 'namen',
+    voorbeeld: [
+      { naam: 'van monomeer naar polymeer', vraag: 'Van het monomeer buteen kun je een polymeer maken. Hoe heet dat polymeer?', regels: ['Zet poly voor de naam: poly + buteen.', 'Het polymeer heet **polybuteen**.'] },
+      { naam: 'van polymeer naar monomeer', vraag: 'Tuinstoelen zijn vaak van polypropeen. Van welk monomeer is dat gemaakt?', regels: ['Haal poly weg.', 'Het monomeer is **propeen**.'] }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'naam', vraag: 'Van styreen maakt een fabriek een polymeer. Hoe heet dat polymeer?',
+        antwoord: 'polystyreen', ook: [['polystyrene', 'Goed. In het Nederlands schrijf je polystyreen.']], fouten: [['styreen', 'Dit is het monomeer. Wat zet je ervoor?'], ['monostyreen', 'Mono betekent één. Een polymeer bestaat uit veel monomeren.'], ['PS', 'Dat is de afkorting. Schrijf de hele naam op.']],
+        hint: 'Zet poly voor de naam van het monomeer.',
+        uitwerking: 'poly + styreen = polystyreen.'
+      },
+      {
+        id: '2.2', type: 'koppel', vraag: 'Van welk monomeer is elke kunststof gemaakt?',
+        opties: ['buteen', 'etheen', 'isopreen', 'vinylacetaat'],
+        rijen: [['polyisopreen (in autobanden)', 'isopreen'], ['polyetheen (in afvalzakken)', 'etheen'], ['polyvinylacetaat (in houtlijm)', 'vinylacetaat'], ['polybuteen (in waterleidingen)', 'buteen']],
+        hint: 'Haal poly weg uit de naam.',
+        uitwerking: 'Haal steeds poly weg: isopreen, etheen, vinylacetaat en buteen.'
+      },
+      {
+        id: '2.3', type: 'stappen', vraag: 'Je ziet een stukje van een polymeer. De groene bollen zijn chlooratomen.', plaat: 'pvcketting',
+        stappen: [
+          { type: 'getal', label: 'a. Uit hoeveel monomeren bestaat dit stukje?', eenheid: 'monomeren', antwoord: 5, fouten: [[10, 'Je hebt de C-atomen geteld. Elk monomeer heeft er twee.'], [15, 'Je hebt de H-atomen geteld. Zoek het stukje dat steeds terugkomt.']], uitwerking: 'Elk monomeer heeft één chlooratoom. Er zijn 5 chlooratomen, dus 5 monomeren.' },
+          { type: 'keuze', label: 'b. Welke formule heeft het monomeer?', opties: [['{C2H4}', 'Dit is etheen. Daar zit geen chloor in.'], ['{C2H3Cl}', 'Twee C-atomen, drie H-atomen en één Cl-atoom.'], ['{C3H6}', 'Dit is propeen. Daar zit geen chloor in.'], ['{CH3Cl}', 'Tel de C-atomen van één monomeer nog eens.']], antwoord: 'B', uitwerking: 'B: elk monomeer heeft 2 C, 3 H en 1 Cl.' },
+          { type: 'naam', label: 'c. Het monomeer heet vinylchloride. Hoe heet het polymeer?', antwoord: 'polyvinylchloride', ook: [['PVC', 'Dat is de afkorting. De hele naam is polyvinylchloride.']], fouten: [['vinylchloride', 'Dit is het monomeer.'], ['polychloride', 'Gebruik de hele naam van het monomeer.']], uitwerking: 'poly + vinylchloride = polyvinylchloride.' }
+        ],
+        hint: 'Zoek het stukje dat zich steeds herhaalt. Dat is één monomeer.'
+      },
+      {
+        id: '2.4', type: 'koppel', vraag: 'Op vier voorwerpen staat een afkorting. Welke kunststof is het?',
+        opties: ['polyetheen', 'polypropeen', 'polystyreen', 'polyvinylchloride'],
+        rijen: [['dop van een fles: PP', 'polypropeen', 'De tweede P is de eerste letter van het monomeer.'], ['cd-doosje: PS', 'polystyreen', 'De S is de eerste letter van het monomeer.'], ['shampoofles: PE', 'polyetheen', 'De E is de eerste letter van het monomeer.'], ['kozijn: PVC', 'polyvinylchloride', 'De V en de C komen uit de naam van het monomeer.']],
+        hint: 'De eerste P is van poly.',
+        uitwerking: 'PP is polypropeen, PS is polystyreen, PE is polyetheen en PVC is polyvinylchloride.'
+      },
+      {
+        id: '2.5', type: 'keuze', vraag: 'Een etiket noemt vier stoffen. Welke stof is een polymeer?',
+        opties: [['propeen', 'Dit is een monomeer.'], ['polyisobuteen', 'Je herkent het aan poly.'], ['vinylchloride', 'Dit is een monomeer.'], ['etheen', 'Dit is een monomeer.']], antwoord: 'B',
+        hint: 'Kijk naar het begin van de naam.',
+        uitwerking: 'B: de naam begint met poly.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Thermoplast en thermoharder',
+    titel: 'Thermoplast en thermoharder',
+    leerdoel: 'Je kunt uitleggen wat er met een thermoplast en een thermoharder gebeurt als je ze verwarmt.',
+    uitleg: [
+      'Er zijn twee soorten kunststoffen. Je merkt het verschil als je ze verwarmt.',
+      'Een **thermoplast** wordt zacht bij verwarmen en smelt daarna. De lange moleculen liggen los naast elkaar. Als het warm is, schuiven ze langs elkaar. Na afkoelen is de kunststof weer hard. Een ander woord voor thermoplast is **plastic**.',
+      'Een **thermoharder** blijft hard bij verwarmen. De lange moleculen zitten aan elkaar vast met **dwarsverbindingen**. Samen vormen ze een netwerk, een beetje zoals een klimnet. De moleculen kunnen dus niet langs elkaar schuiven.',
+      'Verhit je een thermoharder heel sterk, dan smelt hij nog steeds niet. Hij **ontleedt**: er ontstaan andere stoffen en de kunststof wordt zwart.'
+    ],
+    tabellen: [{ kop: 'Het verschil', rijen: [['', 'thermoplast', 'thermoharder'], ['moleculen', 'los naast elkaar', 'vast aan elkaar'], ['bij verwarmen', 'wordt zacht en smelt', 'blijft hard'], ['bij sterk verhitten', 'is vloeibaar', 'ontleedt'], ['opnieuw vormen', 'kan', 'kan niet'], ['voorbeeld', 'plastic beker', 'stopcontact']] }],
+    regel: ['**Thermoplast: wordt zacht bij verwarmen.**', '**Thermoharder: blijft hard, door de dwarsverbindingen.**'],
+    sim: 'verwarmen',
+    voorbeeld: [
+      { naam: 'het handvat van een pan', vraag: 'Waarom maak je het handvat van een koekenpan van een thermoharder?', regels: ['Een pan wordt heet. Een thermoplast wordt dan zacht en het handvat buigt door.', 'Een **thermoharder** blijft hard. Je kunt de pan dus veilig optillen.'] },
+      { naam: 'een kromme lat', vraag: 'Een plastic liniaal ligt in de zomer in een hete auto. Hij is krom geworden. Is het een thermoplast of een thermoharder?', regels: ['De liniaal is zacht geworden door de warmte.', 'Het is dus een **thermoplast**.'] }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'koppel', vraag: 'In de tekening zie je de lange moleculen van twee kunststoffen. Welke soort is het?', plaat: 'soorten',
+        opties: ['thermoharder', 'thermoplast'],
+        rijen: [['tekening 1', 'thermoharder', 'Zijn de lange moleculen met elkaar verbonden?'], ['tekening 2', 'thermoplast', 'Zijn de lange moleculen met elkaar verbonden?']],
+        hint: 'Zoek de dwarsverbindingen.',
+        uitwerking: 'In tekening 1 zitten dwarsverbindingen: een thermoharder. In tekening 2 liggen de moleculen los: een thermoplast.'
+      },
+      {
+        id: '3.2', type: 'koppel', vraag: 'Thermoplast of thermoharder?',
+        opties: ['thermoharder', 'thermoplast'],
+        rijen: [
+          ['Hij smelt als je hem verwarmt.', 'thermoplast'],
+          ['De moleculen vormen één groot netwerk.', 'thermoharder', 'Een netwerk ontstaat door dwarsverbindingen.'],
+          ['Je kunt hem steeds opnieuw een andere vorm geven.', 'thermoplast', 'Daarvoor moet hij zacht kunnen worden.'],
+          ['Bij sterk verhitten wordt hij zwart, zonder te smelten.', 'thermoharder', 'Hij ontleedt.'],
+          ['Een ander woord hiervoor is plastic.', 'thermoplast']
+        ],
+        hint: 'Kan de kunststof zacht worden of niet?',
+        uitwerking: 'Smelten, opnieuw vormen en plastic horen bij een thermoplast. Een netwerk en zwart worden zonder smelten horen bij een thermoharder.'
+      },
+      {
+        id: '3.3', type: 'stappen', vraag: 'Je houdt een hete naald tegen twee knopen. De naald zakt in knoop P. In knoop Q komt geen deukje.',
+        stappen: [
+          { type: 'keuze', label: 'a. Welke knoop is van een thermoplast?', opties: [['knoop P', 'Knoop P wordt zacht door de hitte.'], ['knoop Q', 'Knoop Q blijft hard.'], ['allebei', 'De knopen reageren verschillend op de hete naald.']], antwoord: 'A', uitwerking: 'A: knoop P wordt zacht, dus het is een thermoplast.' },
+          { type: 'keuze', label: 'b. Waarom blijft knoop Q hard?', opties: [['De moleculen zijn korter.', 'Ook een thermoharder heeft heel lange moleculen.'], ['De moleculen zitten met dwarsverbindingen aan elkaar vast.', 'Ze kunnen niet langs elkaar schuiven.'], ['De moleculen worden niet warm.', 'Ze worden wel warm, maar ze blijven op hun plek.']], antwoord: 'B', uitwerking: 'B: door de dwarsverbindingen kunnen de moleculen niet langs elkaar schuiven.' }
+        ],
+        hint: 'De naald zakt alleen weg in een kunststof die zacht wordt.'
+      },
+      {
+        id: '3.4', type: 'koppel', vraag: 'Een ontwerper kiest een kunststof. Welke soort past bij elk product?',
+        opties: ['thermoharder', 'thermoplast'],
+        rijen: [
+          ['een onderdeel naast een hete motor', 'thermoharder', 'Dit onderdeel mag niet zacht worden.'],
+          ['een draad die je in een 3D-printer smelt', 'thermoplast', 'De printer moet de draad kunnen smelten.'],
+          ['een asbak', 'thermoharder', 'Een gloeiende peuk mag er geen gat in smelten.'],
+          ['een krat die na jaren wordt omgesmolten', 'thermoplast', 'Omsmelten kan maar bij één soort.']
+        ],
+        hint: 'Vraag je steeds af: moet het product zacht kunnen worden, of juist niet?',
+        uitwerking: 'Bij hitte kies je een thermoharder: het onderdeel bij de motor en de asbak. Voor smelten kies je een thermoplast: de draad en de krat.'
+      },
+      {
+        id: '3.5', type: 'naam', vraag: 'Hoe heten de verbindingen tussen de lange moleculen in een thermoharder?',
+        antwoord: 'dwarsverbindingen', ook: [['dwarsverbinding', '']], fouten: [['netwerk', 'Het netwerk is het geheel. Hoe heten de verbindingen zelf?'], ['polymeren', 'Dat zijn de lange moleculen zelf.'], ['monomeren', 'Dat zijn de kleine moleculen waar je mee begint.']],
+        hint: 'Het woord begint met dwars.',
+        uitwerking: 'Dit zijn dwarsverbindingen.'
+      },
+      {
+        id: '3.6', type: 'keuze', vraag: 'Je smelt een plastic beker en laat hem afkoelen. Daarna is het een harde plak. Wat is er met de moleculen gebeurd?',
+        opties: [['Ze zijn in kleine monomeren gebroken.', 'Bij smelten blijven de lange moleculen heel.'], ['Ze zijn een andere stof geworden.', 'Smelten is een fase-overgang. Er ontstaat geen nieuwe stof.'], ['Er zijn dwarsverbindingen ontstaan.', 'Een thermoplast krijgt geen dwarsverbindingen als hij afkoelt.'], ['Ze zijn langs elkaar geschoven en liggen nu anders.', 'De moleculen zelf zijn hetzelfde gebleven.']], antwoord: 'D',
+        hint: 'Verwarm in de animatie de beker en zet de temperatuur daarna weer laag.',
+        uitwerking: 'D: de moleculen zijn verschoven. Je kunt de plak dus opnieuw smelten.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Eigenschappen en vormen',
+    titel: 'Eigenschappen en vormen',
+    leerdoel: 'Je kunt eigenschappen van kunststoffen noemen en uitleggen hoe een fabriek er voorwerpen van maakt.',
+    uitleg: [
+      'Kunststoffen worden veel gebruikt door hun **stofeigenschappen**. Ze wegen weinig en zijn toch sterk. Ze roesten niet, je hoeft ze niet te schilderen en ze kosten weinig. Je kunt ze ook elke kleur en bijna elke vorm geven.',
+      'Voorwerpen van thermoplast maak je vaak met **spuitgieten**. De fabriek smelt korrels plastic en perst de gesmolten massa in een **mal**. Na het afkoelen gaat de mal open en is het voorwerp klaar.',
+      'Een thermoharder kun je niet smelten, dus ook niet zo spuitgieten. De **polymerisatiereactie gebeurt dan in de mal zelf**. Daarna verandert de vorm niet meer.',
+      'Soms mengt de fabriek een hulpstof door de kunststof. Een **weekmaker** maakt de kunststof soepel. Een **vlamvertrager** zorgt dat de kunststof minder snel in brand vliegt. Sommige van deze stoffen zijn slecht voor je gezondheid.'
+    ],
+    regel: ['**Spuitgieten: smelten → in de mal persen → afkoelen → mal openen.**', 'Dit werkt alleen met een **thermoplast**.'],
+    sim: 'spuitgieten',
+    voorbeeld: [
+      { naam: 'een tuinstoel', vraag: 'Waarom kiezen veel mensen een kunststof tuinstoel en geen ijzeren stoel?', regels: ['Een kunststof stoel is **licht**. Je tilt hem makkelijk op.', 'Kunststof **roest niet**. De stoel kan dus in de regen staan.'] },
+      { naam: 'weekmaker berekenen', vraag: 'Een regenlaars van 600 gram bevat 25% weekmaker. Hoeveel gram weekmaker is dat?', regels: ['1% van 600 gram is 600 : 100 = 6 gram.', '25% is 25 × 6 = **150 gram**.'] }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'koppel', vraag: 'Welke eigenschap is hier het belangrijkst?',
+        opties: ['is licht', 'kan elke kleur krijgen', 'roest niet', 'is goedkoop'],
+        rijen: [
+          ['Een drone moet lang kunnen vliegen.', 'is licht', 'Hoe minder massa, hoe minder energie er nodig is.'],
+          ['Een boei ligt jarenlang in zout water.', 'roest niet', 'IJzer gaat in zout water snel kapot.'],
+          ['Een fabriek maakt een speelset in acht vrolijke tinten.', 'kan elke kleur krijgen'],
+          ['Een winkel geeft duizenden kaartjes gratis weg.', 'is goedkoop', 'De winkel wil weinig betalen per kaartje.']
+        ],
+        hint: 'Bedenk wat er misgaat als de kunststof deze eigenschap niet had.',
+        uitwerking: 'Drone: licht. Boei: roest niet. Speelset: elke kleur. Gratis kaartjes: goedkoop.'
+      },
+      {
+        id: '4.2', type: 'koppel', vraag: 'Een fabriek maakt haarkammen met spuitgieten. Zet de stappen in de goede volgorde.',
+        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4', 'stap 5'],
+        rijen: [
+          ['De mal gaat open.', 'stap 5', 'Dat kan pas als de kam hard is.'],
+          ['De korrels smelten.', 'stap 2', 'Eerst moeten er korrels in de machine zitten.'],
+          ['De kam koelt af in de mal.', 'stap 4', 'De mal is dan al gevuld.'],
+          ['Er gaan korrels plastic in de machine.', 'stap 1'],
+          ['Het gesmolten plastic wordt in de mal geperst.', 'stap 3', 'Alleen gesmolten plastic past in elk hoekje van de mal.']
+        ],
+        hint: 'Speel de animatie nog een keer af met een thermoplast.',
+        uitwerking: 'Korrels erin, smelten, in de mal persen, afkoelen, mal openen.'
+      },
+      {
+        id: '4.3', type: 'keuze', vraag: 'Waarom kun je een voorwerp van een thermoharder niet omsmelten tot een nieuw voorwerp?',
+        opties: [['Een thermoharder smelt niet.', 'Bij sterk verhitten ontleedt hij.'], ['Een thermoharder is te duur.', 'De prijs is niet de reden.'], ['Een thermoharder is te licht.', 'De massa maakt hier niet uit.'], ['Een thermoharder smelt te snel.', 'Een thermoharder blijft juist hard.']], antwoord: 'A',
+        hint: 'Wat doet een thermoharder als je hem verwarmt?',
+        uitwerking: 'A: door de dwarsverbindingen smelt een thermoharder niet.'
+      },
+      {
+        id: '4.4', type: 'stappen', vraag: 'PVC is van zichzelf hard. Voor een tuinslang mengt de fabriek er een hulpstof door. De slang heeft een massa van 2000 gram en bevat 30% van die hulpstof.',
+        stappen: [
+          { type: 'keuze', label: 'a. Welke hulpstof is dit?', opties: [['een vlamvertrager', 'Die zorgt dat iets minder snel brandt.'], ['een monomeer', 'Dat is een bouwsteen, geen hulpstof.'], ['een weekmaker', 'Daardoor wordt de slang soepel.']], antwoord: 'C', uitwerking: 'C: een weekmaker maakt PVC soepel.' },
+          { type: 'getal', label: 'b. Hoeveel gram hulpstof zit er in de slang?', eenheid: 'gram', antwoord: 600, fouten: [[60, 'Kijk nog eens naar de nullen. 1% van 2000 gram is 20 gram.'], [1400, 'Dit is de massa zonder de hulpstof.'], [30, 'Dit is het percentage. Reken 30% van 2000 gram uit.'], [6000, 'Dat is meer dan de slang zelf. Deel eerst door 100.']], uitwerking: '2000 : 100 = 20 gram is 1%. 30 × 20 = 600 gram.' },
+          { type: 'getal', label: 'c. Hoeveel gram van de slang is geen hulpstof?', eenheid: 'gram', antwoord: 1400, fouten: [[600, 'Dit is de massa van de hulpstof.'], [2600, 'Je moet aftrekken, niet optellen.']], uitwerking: '2000 − 600 = 1400 gram.' }
+        ],
+        hint: 'Bereken eerst hoeveel gram 1% is.'
+      },
+      {
+        id: '4.5', type: 'koppel', vraag: 'Weekmaker of vlamvertrager?',
+        opties: ['vlamvertrager', 'weekmaker'],
+        rijen: [
+          ['in de kast van een televisie, die warm kan worden', 'vlamvertrager', 'Een elektrisch apparaat mag niet snel vlam vatten.'],
+          ['in een buigzame douchemat', 'weekmaker', 'De mat moet soepel zijn.'],
+          ['in de vulling van een bank', 'vlamvertrager', 'Een vonk mag de bank niet in brand zetten.'],
+          ['in een opblaaskrokodil voor het zwembad', 'weekmaker', 'Je moet hem kunnen opvouwen.']
+        ],
+        hint: 'Moet het product buigen, of moet het veilig zijn bij vuur?',
+        uitwerking: 'Televisie en bank: vlamvertrager. Douchemat en opblaaskrokodil: weekmaker.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Plastic afval',
+    titel: 'Plastic afval',
+    leerdoel: 'Je kunt uitleggen wat er met plastic afval kan gebeuren en hoe je soorten plastic van elkaar scheidt.',
+    uitleg: [
+      'Met plastic afval kan van alles gebeuren. Bij **hergebruik** maak je een product schoon en gebruik je het nog een keer. Het product blijft heel.',
+      'Bij **recyclen** wordt het product wél kapotgemaakt. Van het materiaal maakt een fabriek een nieuw product. Er zijn dan minder nieuwe grondstoffen nodig.',
+      'De rest gaat naar een **verbrandingsoven**. Dat levert energie op, maar het materiaal ben je kwijt.',
+      'Daarom lever je afval gescheiden in: **gft** (groente, fruit en tuinafval), **pmd** (plastic verpakkingen, blik en drinkpakken), papier, glas en **kca** (klein chemisch afval, zoals batterijen). Wat overblijft, is restafval.',
+      'Wie plastic recyclet, moet de soorten eerst van elkaar scheiden. Dat kan door een verschil in **dichtheid**. De ene soort drijft, de andere zinkt.'
+    ],
+    regel: ['**Hergebruik: hetzelfde product nog een keer gebruiken.**', '**Recyclen: van het materiaal een nieuw product maken.**'],
+    sim: 'afval',
+    voorbeeld: [
+      { naam: 'hergebruik of recyclen?', vraag: 'Een fabriek smelt oude flessendoppen en maakt er bloempotten van. Is dat hergebruik of recyclen?', regels: ['De doppen worden gesmolten. Ze blijven dus niet heel.', 'Van het materiaal komt een nieuw product. Dit is **recyclen**.'] },
+      { naam: 'drijven of zinken', vraag: 'Een snipper plastic heeft een dichtheid van 0,95 g/mL. Water heeft een dichtheid van 1,00 g/mL. Drijft de snipper?', regels: ['0,95 is kleiner dan 1,00.', 'De dichtheid is kleiner dan die van water, dus de snipper **drijft**.'] }
+    ],
+    opgaven: [
+      {
+        id: '5.1', type: 'koppel', vraag: 'Hergebruik, recyclen of verbranden?',
+        opties: ['hergebruik', 'recyclen', 'verbranden'],
+        rijen: [
+          ['Je vult een leeg ijsbakje met restjes soep.', 'hergebruik', 'Het bakje blijft heel.'],
+          ['Van oude visnetten maakt een bedrijf zwemkleding.', 'recyclen', 'Het materiaal krijgt een nieuwe vorm.'],
+          ['Een vuile chipszak in het restafval zorgt voor warm water in huizen.', 'verbranden', 'De energie komt uit de oven.'],
+          ['Je brengt je te kleine skeelers naar de kringloopwinkel.', 'hergebruik', 'Iemand anders gebruikt dezelfde skeelers.'],
+          ['Versnipperde kratten worden een parkbankje.', 'recyclen', 'De kratten blijven niet heel.']
+        ],
+        hint: 'Blijft het product heel? Dan is het hergebruik.',
+        uitwerking: 'Hergebruik: ijsbakje en skeelers. Recyclen: visnetten en kratten. Verbranden: chipszak.'
+      },
+      {
+        id: '5.2', type: 'koppel', vraag: 'Bij welk afval hoort het?',
+        opties: ['gft', 'kca', 'papier', 'pmd'],
+        rijen: [
+          ['een leeg pak sinaasappelsap', 'pmd', 'De d in pmd staat voor drinkpakken.'],
+          ['uitgebloeide tulpen', 'gft', 'Bloemen zijn tuinafval.'],
+          ['een half potje nagellak', 'kca', 'Nagellak bevat schadelijke stoffen.'],
+          ['een reclamefolder', 'papier'],
+          ['een leeg soepblik', 'pmd', 'De m in pmd staat voor metalen verpakkingen.']
+        ],
+        hint: 'Lees nog eens waar de letters gft, pmd en kca voor staan.',
+        uitwerking: 'Sappak en soepblik: pmd. Tulpen: gft. Nagellak: kca. Folder: papier.'
+      },
+      {
+        id: '5.3', type: 'stappen', vraag: 'Een fabriek heeft snippers van drie soorten plastic door elkaar. Bekijk de tabel.',
+        tabel: [['stof', 'dichtheid (g/mL)'], ['plastic P', '0,91'], ['plastic Q', '1,06'], ['plastic R', '1,35'], ['water', '1,00'], ['zout water', '1,18']],
+        stappen: [
+          { type: 'keuze', label: 'a. De snippers gaan in gewoon water. Welk plastic drijft?', opties: [['alleen P', 'Alleen P heeft een kleinere dichtheid dan water.'], ['P en Q', '1,06 is groter dan 1,00. Q zinkt dus.'], ['alleen R', 'R heeft juist de grootste dichtheid.']], antwoord: 'A', uitwerking: 'A: alleen 0,91 is kleiner dan 1,00.' },
+          { type: 'keuze', label: 'b. De gezonken snippers gaan in zout water. Wat gebeurt er?', opties: [['Q en R drijven allebei.', '1,35 is groter dan 1,18.'], ['R drijft en Q zinkt.', 'De stof met de kleinste dichtheid drijft.'], ['Q drijft en R zinkt.', '1,06 is kleiner dan 1,18 en 1,35 is groter.']], antwoord: 'C', uitwerking: 'C: Q heeft een kleinere dichtheid dan het zoute water en R een grotere.' },
+          { type: 'naam', label: 'c. Door een verschil in welke stofeigenschap kun je deze soorten scheiden?', antwoord: 'dichtheid', fouten: [['massa', 'Een grote en een kleine snipper hebben een andere massa, maar drijven of zinken allebei.'], ['oplosbaarheid', 'Plastic lost niet op in water.'], ['kleur', 'De kleur bepaalt niet of iets drijft.']], uitwerking: 'Je scheidt ze door een verschil in dichtheid.' }
+        ],
+        hint: 'Een snipper drijft als zijn dichtheid kleiner is dan die van de vloeistof.'
+      },
+      {
+        id: '5.4', type: 'keuze', vraag: 'Waarom zijn oude thermoplasten makkelijker te recyclen dan oude thermoharders?',
+        opties: [['Thermoplasten verbranden niet.', 'Ook thermoplasten kunnen verbranden.'], ['Thermoplasten kun je smelten en een nieuwe vorm geven.', 'Een thermoharder smelt niet.'], ['Thermoharders zijn altijd vies.', 'Dat heeft niets met de soort kunststof te maken.'], ['Thermoharders bestaan niet uit polymeren.', 'Alle kunststoffen zijn polymeren.']], antwoord: 'B',
+        hint: 'Denk aan wat er met elke soort gebeurt als je hem verwarmt.',
+        uitwerking: 'B: een thermoplast smelt, dus je kunt er iets nieuws van maken.'
+      },
+      {
+        id: '5.5', type: 'stappen', vraag: 'Een sportclub gebruikt elke week 150 wegwerpbekers. Een beker heeft een massa van 4 gram. De club speelt 30 weken per jaar.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel bekers gebruikt de club per jaar?', eenheid: 'bekers', antwoord: 4500, fouten: [[600, 'Dit is de massa van de bekers van één week.'], [450, 'Kijk nog eens naar de nullen.']], uitwerking: '150 × 30 = 4500 bekers.' },
+          { type: 'getal', label: 'b. Hoeveel kilogram plastic afval is dat per jaar?', eenheid: 'kg', antwoord: 18, fouten: [[18000, 'Dit is het aantal gram. Deel door 1000.'], [180, 'Kijk nog eens naar de nullen. 1 kg is 1000 gram.'], [1.125, 'Je hebt gedeeld door 4. Doe het aantal bekers keer 4 gram.']], uitwerking: '4500 × 4 = 18 000 gram. 18 000 : 1000 = 18 kg.' },
+          { type: 'keuze', label: 'c. De club koopt stevige bekers die in de vaatwasser kunnen. Hoe heet dat?', opties: [['recyclen', 'Dan zouden de bekers worden omgesmolten.'], ['hergebruik', 'Dezelfde beker wordt steeds weer gebruikt.'], ['verbranden', 'Er gaat niets naar de oven.']], antwoord: 'B', uitwerking: 'B: dezelfde bekers worden steeds opnieuw gebruikt.' }
+        ],
+        hint: 'Reken eerst het aantal bekers uit. Doe dat daarna keer de massa van één beker.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 6 ------------------------------ */
+  {
+    nr: 6,
+    kort: 'Milieu en bioplastics',
+    titel: 'Milieu en bioplastics',
+    leerdoel: 'Je kunt uitleggen waarom plastic slecht is voor de natuur en wat bioplastics zijn.',
+    uitleg: [
+      'Gewoon plastic is **niet biologisch afbreekbaar**. Bacteriën en schimmels kunnen het niet opeten. Het blijft daardoor heel lang in de natuur.',
+      'Door zon, wind en golven breekt plastic wel in steeds kleinere stukjes. Dat zijn **microplastics**. Dieren eten ze op. In zee drijft op sommige plekken zo veel plastic bij elkaar dat we het **plasticsoep** noemen.',
+      'Een **bioplastic** is gemaakt van planten, zoals mais, suikerriet of aardappelen. Planten groeien steeds weer aan. Het zijn **hernieuwbare grondstoffen**. Aardolie raakt op en is dus niet hernieuwbaar.',
+      'Veel bioplastics zijn ook **biologisch afbreekbaar**. Een voorbeeld is **PLA**. Bacteriën en schimmels breken PLA af in een warme composthoop. In zee gaat dat heel langzaam. Ook bioplastic hoort dus niet op straat.'
+    ],
+    tabellen: [{ kop: 'Gewoon plastic en PLA', rijen: [['', 'gewoon plastic', 'PLA (bioplastic)'], ['grondstof', 'aardolie', 'planten'], ['hernieuwbaar', 'nee', 'ja'], ['biologisch afbreekbaar', 'nee', 'ja, in warme compost']] }],
+    uitlegNa: ['Let op: niet elke bioplastic mag bij het gft. Een gft-zak met het **kiemplantlogo** mag er wel bij. Kijk voor andere verpakkingen op de website van je gemeente.'],
+    regel: ['**Biologisch afbreekbaar: bacteriën en schimmels kunnen het afbreken.**', '**Bioplastic: gemaakt van hernieuwbare grondstoffen.**'],
+    sim: 'vergaan',
+    voorbeeld: [
+      { naam: 'een theezakje', vraag: 'Een theezakje is gemaakt van maiszetmeel. Op de doos staat: composteerbaar. Waarom is dit een bioplastic?', regels: ['Mais is een plant en groeit steeds weer aan. De grondstof is dus **hernieuwbaar**.', 'Composteerbaar betekent dat het in een composthoop wordt afgebroken. Het is **biologisch afbreekbaar**.'] },
+      { naam: 'microplastics', vraag: 'Een plastic tas waait in een rivier. Na vele jaren zie je de tas niet meer. Is het plastic weg?', regels: ['Nee. De tas is in heel kleine stukjes gebroken.', 'Deze **microplastics** zweven nog in het water. Vissen kunnen ze opeten.'] }
+    ],
+    opgaven: [
+      {
+        id: '6.1', type: 'koppel', vraag: 'Welk woord hoort bij elke zin?',
+        opties: ['biologisch afbreekbaar', 'hernieuwbaar', 'microplastics', 'plasticsoep'],
+        rijen: [
+          ['Heel kleine stukjes plastic.', 'microplastics', 'Micro betekent heel klein.'],
+          ['Bacteriën kunnen de stof opeten.', 'biologisch afbreekbaar', 'Het gaat hier om afbreken door levende wezens.'],
+          ['De grondstof groeit steeds weer aan.', 'hernieuwbaar', 'Er komt steeds nieuwe grondstof bij.'],
+          ['Een plek in zee waar veel plastic afval drijft.', 'plasticsoep']
+        ],
+        hint: 'De woorden staan vetgedrukt in de uitleg.',
+        uitwerking: 'Kleine stukjes: microplastics. Opeten door bacteriën: biologisch afbreekbaar. Aangroeien: hernieuwbaar. Plastic in zee: plasticsoep.'
+      },
+      {
+        id: '6.2', type: 'koppel', vraag: 'Is de grondstof hernieuwbaar?',
+        opties: ['hernieuwbaar', 'niet hernieuwbaar'],
+        rijen: [['aardappelzetmeel', 'hernieuwbaar', 'Aardappelen kun je elk jaar opnieuw telen.'], ['aardolie', 'niet hernieuwbaar', 'Aardolie ontstond in miljoenen jaren.'], ['suikerbieten', 'hernieuwbaar', 'Suikerbieten zijn planten.'], ['aardgas', 'niet hernieuwbaar', 'Aardgas is een fossiele brandstof.']],
+        hint: 'Kan een boer het verbouwen?',
+        uitwerking: 'Aardappelzetmeel en suikerbieten zijn hernieuwbaar. Aardolie en aardgas niet.'
+      },
+      {
+        id: '6.3', type: 'stappen', vraag: 'In de tabel staat ongeveer hoelang afval in de natuur blijft. Het zijn schattingen.',
+        tabel: [['afval', 'blijft ongeveer'], ['keukenpapier', '1 maand'], ['drinkpak van karton', '3 maanden'], ['plastic tas', '20 jaar'], ['beker van piepschuim', '50 jaar'], ['vislijn van nylon', '600 jaar']],
+        stappen: [
+          { type: 'keuze', label: 'a. Wat valt je op?', opties: [['Kunststoffen blijven het langst liggen.', 'De tas, de beker en de vislijn zijn van kunststof.'], ['Papier en karton blijven het langst liggen.', 'Kijk naar de getallen: papier en karton zijn juist snel weg.'], ['Al het afval verdwijnt even snel.', 'De tijden zijn heel verschillend.']], antwoord: 'A', uitwerking: 'A: de drie kunststoffen blijven tientallen tot honderden jaren liggen.' },
+          { type: 'getal', label: 'b. Hoeveel keer zo lang blijft de vislijn liggen als de plastic tas?', eenheid: 'keer', antwoord: 30, fouten: [[580, 'Je hebt afgetrokken. Bij ‘hoeveel keer’ moet je delen.'], [12, 'Je hebt gedeeld door de tijd van de beker.'], [3, 'Kijk nog eens naar de nullen.'], [300, 'Kijk nog eens naar de nullen.']], uitwerking: '600 : 20 = 30 keer zo lang.' },
+          { type: 'keuze', label: 'c. Waarom verdwijnt keukenpapier zo snel?', opties: [['Papier is dunner dan een plastic tas.', 'Een plastic tas is ook heel dun.'], ['Papier lost op in water.', 'Papier wordt nat en valt uit elkaar, maar het lost niet op.'], ['Papier is biologisch afbreekbaar.', 'Papier komt van bomen. Bacteriën en schimmels kunnen het afbreken.']], antwoord: 'C', uitwerking: 'C: bacteriën en schimmels breken papier af.' }
+        ],
+        hint: 'Zoek eerst welke producten van kunststof zijn gemaakt.'
+      },
+      {
+        id: '6.4', type: 'keuze', vraag: 'Een snackbar gebruikt nu bakjes van PLA. Een klant zegt: ‘Dan mag ik mijn bakje wel in het park laten liggen.’ Wat antwoord je?',
+        opties: [['Klopt, PLA is na een paar dagen weg.', 'Ook in warme compost duurt het weken.'], ['Klopt niet, PLA is gemaakt van aardolie.', 'PLA is gemaakt van planten.'], ['Klopt niet, PLA breekt nooit af.', 'In een warme composthoop breekt PLA wel af.'], ['Klopt niet, buiten breekt PLA maar heel langzaam af.', 'Buiten is het niet warm genoeg.']], antwoord: 'D',
+        hint: 'Vergelijk in de animatie de composthoop met de zee.',
+        uitwerking: 'D: PLA breekt alleen vlot af in een warme composthoop. In het park blijft het lang liggen.'
+      },
+      {
+        id: '6.5', type: 'koppel', vraag: 'Een schildpad eet een stuk plastic folie. Zet het verhaal in de goede volgorde.',
+        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4'],
+        rijen: [
+          ['De schildpad ziet de folie aan voor een kwal.', 'stap 3', 'De folie moet dan al in zee drijven.'],
+          ['Iemand laat de folie liggen op een picknickplek.', 'stap 1'],
+          ['De maag zit vol, maar de schildpad krijgt geen voedsel binnen.', 'stap 4', 'Dit is het gevolg van het eten van de folie.'],
+          ['De wind blaast de folie in een rivier, die naar zee stroomt.', 'stap 2', 'De folie moet eerst zijn weggegooid.']
+        ],
+        hint: 'Begin bij de mens die het afval achterlaat.',
+        uitwerking: '1 folie blijft liggen, 2 via de rivier naar zee, 3 de schildpad ziet een kwal, 4 een volle maag zonder voedsel.'
+      },
+      {
+        id: '6.6', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Microplastics ontstaan als plastic in stukjes breekt.', 'juist', 'Denk aan zon, wind en golven.'],
+          ['Voor bioplastics heb je aardolie als grondstof nodig.', 'onjuist', 'De grondstof komt van planten.'],
+          ['Elke bioplastic mag altijd bij het gft.', 'onjuist', 'Let op het kiemplantlogo en de regels van je gemeente.'],
+          ['Als je minder plastic gebruikt, komt er ook minder in zee.', 'juist', 'Wat je niet gebruikt, wordt ook geen afval.']
+        ],
+        hint: 'Lees de laatste zinnen van de uitleg nog eens.',
+        uitwerking: 'Juist. Onjuist: ze zijn gemaakt van planten. Onjuist: dat verschilt per product en gemeente. Juist.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'koppel', vraag: 'Een fabriek maakt van propeen de kunststof polypropeen. Welk woord hoort erbij?', opties: ['monomeer', 'polymeer', 'polymerisatiereactie'], rijen: [['polypropeen'], ['propeen'], ['het maken van polypropeen uit propeen']] },
+  { id: 'E2', bij: 1, type: 'getal', vraag: 'Een stukje polymeer is gemaakt van 25 moleculen etheen, {C2H4}. Hoeveel C-atomen zitten erin?', eenheid: 'C-atomen' },
+  { id: 'E3', bij: 2, type: 'naam', vraag: 'De coating van een antiaanbakpan is gemaakt van het monomeer tetrafluoretheen. Hoe heet het polymeer?' },
+  { id: 'E4', bij: 3, type: 'keuze', vraag: 'Een kunststof schaaltje komt in een hete oven. Het wordt niet zacht. Waardoor komt dat?', opties: [['De moleculen zijn heel klein.'], ['De moleculen liggen los naast elkaar.'], ['De moleculen zitten met dwarsverbindingen aan elkaar vast.'], ['De moleculen bewegen nooit.']] },
+  { id: 'E5', bij: 4, type: 'keuze', vraag: 'Welke kunststof kun je gebruiken bij spuitgieten?', opties: [['een thermoplast, want die smelt bij verwarmen'], ['een thermoplast, want die blijft hard bij verwarmen'], ['een thermoharder, want die smelt bij verwarmen'], ['een thermoharder, want die blijft hard bij verwarmen']] },
+  { id: 'E6', bij: 5, type: 'koppel', vraag: 'Hergebruik, recyclen of verbranden?', opties: ['hergebruik', 'recyclen', 'verbranden'], rijen: [['Je bewaart spijkers in een leeg margarinekuipje.'], ['Van oude flessen maakt een fabriek een fleecedeken.'], ['Restafval levert in een oven energie op.']] },
+  { id: 'E7', bij: 5, type: 'keuze', vraag: 'Je doet snippers in water (dichtheid 1,00 g/mL). Snipper X heeft een dichtheid van 0,92 g/mL. Snipper Y heeft een dichtheid van 1,40 g/mL. Wat gebeurt er?', opties: [['X en Y drijven.'], ['X drijft en Y zinkt.'], ['X zinkt en Y drijft.'], ['X en Y zinken.']] },
+  { id: 'E8', bij: 6, type: 'koppel', vraag: 'Gewoon plastic of PLA?', opties: ['gewoon plastic', 'PLA'], rijen: [['Gemaakt van planten.'], ['Gemaakt van aardolie.'], ['Bacteriën breken het af in een warme composthoop.']] }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+svg text{font-size:16px;font-weight:700;fill:var(--inkt);text-anchor:middle}svg text.rechts{text-anchor:end}svg text.links{text-anchor:start}
+svg text.at{font-size:15px;font-weight:700}svg text.at.wit{fill:#fff}svg text.at.kl{font-size:12px}
+.wijs{fill:none;stroke:var(--inkt);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.num{fill:var(--inkt)}svg text.numt{fill:#fff;font-size:17px;font-weight:800}
+.glas{fill:none;stroke:var(--inkt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.metaal{fill:#C9CFDD;stroke:var(--inkt);stroke-width:2.5;stroke-linejoin:round}.warm{fill:#F2B8A0}
+.vuur path{animation:flakker .5s ease-in-out infinite alternate}@keyframes flakker{to{transform:scale(.93,1.06)}}
+.plaat{display:block;width:100%;max-width:560px;margin:14px 0}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:7px}.kleuren i{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--inkt)}
+.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}.tikbaar{cursor:pointer}.tikbaar:hover .ring{stroke:#C2410C;stroke-width:3}.ring{fill:transparent;stroke:none}
+.bandA{fill:#FFE9B0}.bandB{fill:#CDEBED}.herhaal{fill:none;stroke:#C2410C;stroke-width:3.5;stroke-dasharray:8 5}
+figure{margin:0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.93rem;color:var(--zacht);text-align:center;margin-top:4px;line-height:1.35}
+.film{display:grid;grid-template-columns:200fr 360fr;gap:14px;max-width:600px;margin:14px 0}.breedbeeld{display:block;width:100%;max-width:620px;height:auto;margin:14px 0}
+.breedbeeld text.tk{font-size:19px}.graad{font-variant-numeric:tabular-nums}
+.knop.licht[aria-pressed=true]:hover{background:var(--geel)}
+.bekzeg{min-height:3.3em}.acties{margin-top:4px}.tel{margin:.4em 0;font-variant-numeric:tabular-nums}.tel b{font-size:1.15rem}
+.schuif{display:block;font-weight:600;max-width:600px;margin:10px 0}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
+.tweede{margin-top:30px;padding-top:24px;border-top:1px solid var(--lijn)}
+.regelrij{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0}.regelrij>span{flex:0 0 5.5em;font-weight:600}
+.stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0;max-width:680px}.stations.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stations figure{padding:8px 6px 10px;border:2.5px solid var(--lijn);border-radius:12px;background:#fff;opacity:.45;transition:opacity .3s,background .3s}.stations figure.was,.stations.n3 figure{opacity:1}.stations figure.nu{opacity:1;background:var(--geel-licht);border-color:var(--inkt)}
+.stations figcaption{color:var(--inkt);font-weight:600}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label span{flex:1 1 13em}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+@media(prefers-reduced-motion:reduce){.vuur path{animation:none}}
+.tweetab>div{max-width:100%}
+@media(max-width:560px){.film{gap:8px}.sch td,.sch th{white-space:normal;padding-right:12px}.tweetab .sch{font-size:.86rem}.tweetab .sch td,.tweetab .sch th{padding-right:9px}.breedbeeld text.tk{font-size:29px}.plaat .num{r:17px}.plaat .numt{font-size:23px}.koppel label span{flex:1 1 auto}.koppel select{flex:0 1 11.5em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.stations{grid-template-columns:1fr 1fr;gap:8px}.stations.n3{gap:6px}.stations.n3 figure{padding:4px 2px 6px}.stations.n3 figcaption{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="mavo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en plaatjes, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en plaatjes ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formule = s => '<span class="f">' + veilig(s).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>') + '</span>';
+const tekst = s => veilig(s).replace(/(\d) (?=K\b|°C)/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b[CH]-ato(om|men)/g, '<span class="f">$&</span>');
+const kaal = s => String(s).replace(/[{}*]/g, '');
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+// Kleuren van de atomen en stoffen in de tekeningen en animaties.
+const K = { C: '#2B2B33', H: '#fff', CH3: '#F2A33A', Cl: '#3E9E63', ring: '#B9A5D6', water: '#68C1C5', blauw: '#2F6FDE', geel: '#F2C230', groen: '#3E9E63', rood: '#D9476B' };
+const nummer = (n, x, y) => `<circle class="num" cx="${x}" cy="${y}" r="13"/><text class="numt" x="${x}" y="${y + 6}">${n}</text>`;
+const bol = (x, y, r, kleur, rand = 1.3) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${kleur}" stroke="var(--inkt)" stroke-width="${rand}"/>`;
+const vlam = (x, y, s = 1) => `<g class="vuur" transform="translate(${x} ${y}) scale(${s})"><path d="M0 -44c14 14 20 22 20 32a20 17 0 0 1 -40 0c0 -10 6 -18 20 -32z" fill="#E8622C"/><path d="M0 -26c7 8 10 12 10 17a10 8 0 0 1 -20 0c0 -5 3 -9 10 -17z" fill="#FFD24A"/></g>`;
+// Eén monomeer, met het midden op (x, y). Het is 60 breed. zij: wat er aan het tweede C-atoom zit: 'H', 'CH3', 'Cl' of 'ring'.
+const atoom = (x, y, r, kleur, letter = '', stijl = '') => bol(x, y, r, kleur, 1.5) + (letter ? `<text class="at ${stijl}" x="${x}" y="${y + (stijl.includes('kl') ? 4 : 5)}">${letter}</text>` : '');
+const zijgroep = (zij, x, y) => zij === 'CH3' ? atoom(x, y + 32, 17, K.CH3, 'CH₃', 'kl') : zij === 'Cl' ? atoom(x, y + 32, 17, K.Cl, 'Cl', 'wit') : zij === 'ring'
+  ? `<path d="M${x} ${y + 14}l16 9v18l-16 9l-16 -9v-18z" fill="${K.ring}" stroke="var(--inkt)" stroke-width="1.5"/><circle cx="${x}" cy="${y + 32}" r="8" fill="none" stroke="var(--inkt)" stroke-width="1.5"/>` : atoom(x, y + 23, 9, K.H, 'H', 'kl');
+const monomeer = (x, y, zij = 'H') => atoom(x - 15, y - 23, 9, K.H, 'H', 'kl') + atoom(x + 15, y - 23, 9, K.H, 'H', 'kl') + atoom(x - 15, y + 23, 9, K.H, 'H', 'kl') + zijgroep(zij, x + 15, y) + atoom(x - 15, y, 15, K.C, 'C', 'wit') + atoom(x + 15, y, 15, K.C, 'C', 'wit');
+// Een stukje polymeer van n monomeren. De streepjes laten zien dat het molecuul verder loopt.
+const ketting = (n, x, y, zij) => `<path class="wijs" stroke-dasharray="1 8" d="M${x - 24} ${y}H${x - 2}M${x + n * 60 + 3} ${y}h22"/>${Array.from({ length: n }, (_, i) => monomeer(x + 30 + i * 60, y, zij)).join('')}`;
+// Lange moleculen als kralensnoer. verbind: met dwarsverbindingen.
+const golf = (i, x) => Math.sin(x * .028 + i * 1.7) * 9 + Math.sin(x * .061 + i) * 4;
+const DWARS = [[0, 3], [0, 12], [1, 7], [1, 16], [2, 2], [2, 11], [3, 6], [3, 15], [4, 3], [4, 12]];
+const strengen = verbind => {
+  const X = k => 14 + k * 13, Y = (i, k) => 74 + i * 42 + golf(i, X(k)), rij = [0, 1, 2, 3];
+  return (verbind ? DWARS.filter(([i]) => i < 3).map(([i, k]) => `<path d="M${X(k)} ${Y(i, k)}L${X(k)} ${Y(i + 1, k)}" stroke="#C2410C" stroke-width="7" stroke-linecap="round"/>`).join('') : '')
+    + rij.map(i => Array.from({ length: 20 }, (_, k) => bol(X(k), Y(i, k), 6.5, i % 2 ? '#F2C230' : '#68C1C5', 1)).join('')).join('');
+};
+
+const PLATEN = {
+  etheenketting: ['0 0 480 90', 'Een stukje polymeer met 14 C-atomen op een rij. Aan elk C-atoom zitten 2 H-atomen.', () => ketting(7, 30, 45, 'H')],
+  pvcketting: ['0 0 400 110', 'Een stukje polymeer met 10 C-atomen op een rij. Aan elk tweede C-atoom zit een chlooratoom.', () => ketting(5, 50, 45, 'Cl')],
+  soorten: ['0 0 600 240', 'Twee tekeningen van lange moleculen. In tekening 1 zijn de moleculen met elkaar verbonden, in tekening 2 niet.', () => [true, false].map((v, i) => `<g transform="translate(${i * 310} 0)"><rect class="doos" x="3" y="44" width="284" height="190" rx="10"/>${strengen(v)}${nummer(i + 1, 145, 20)}</g>`).join('')]
+};
+const plaatje = naam => { const [vak, zeg, teken] = PLATEN[naam]; return `<svg class="plaat ${naam}" viewBox="${vak}" role="img" aria-label="${zeg}">${teken()}</svg>`; };
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.plaat ? plaatje(v.plaat) : '') + (v.plaatNamen ? `<p class="namen">${v.plaatNamen.map((n, i) => `<span><i>${i + 1}</i> ${veilig(n)}</span>`).join('')}</p>` : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "285", "12,5" en "150 gram". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  const s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/(moleculen|monomeren|etheen|c-?atomen|h-?atomen|atomen|bekers|gram|kilogram|kilo|kg|keer|g)$/, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? { waarde: Number(s) } : null;
+}
+const ongeveer = (a, b) => Math.abs(a - b) < 0.05;
+
+// Woorden: hoofdletters, spaties en streepjes maken niet uit.
+const netjes = s => String(s).toLowerCase().replace(/[-‐‑‒–—−\s,.;']/g, '').replace(/^(het|de)(?=\w{4})/, '');
+function kijkNaamNa(v, waarde) {
+  const zelfde = ([x]) => netjes(x) === netjes(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: '' };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${kaal(r[0]).replace(/\.$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'koppel') return kijkKoppelNa(v, waarde);
+  if (v.type === 'naam') return kijkNaamNa(v, waarde);
+  const g = leesGetal(waarde);
+  if (!g) return { goed: false, uitleg: '' };
+  if (ongeveer(g.waarde, v.antwoord)) return { goed: true, uitleg: '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w));
+  return { goed: false, uitleg: f ? f[1] : g.waarde !== v.antwoord && Math.abs(g.waarde - v.antwoord) <= Math.abs(v.antwoord) * .05 ? 'Je zit er heel dichtbij. Reken of lees nog eens precies.' : '' };
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonWaarde = (v, w) => v.type === 'getal' ? veilig(komma(leesGetal(w) ? leesGetal(w).waarde : w) + ' ' + v.eenheid)
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${veilig(keuzeVan(v, w, i))}`).join('; ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' && s.rijen.every(r => r[1]) ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij het typen in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  const w = $('input', el).value.trim();
+  if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 25.' };
+}
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste) { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${beeld({ plaat: d.plaat, plaatNamen: d.plaatNamen })}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${d.sim ? '<div class="blok" id="spelen"></div>' : ''}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  if (d.sim) SIMS[d.sim]($('#spelen'));
+}
+
+/* ---------- G. Animaties ---------- */
+
+const knoppen = (namen, kies) => `<div class="keer keuze">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${tekst(x)}</button>`).join('')}</div>`;
+const drukIn = (el, i) => el.querySelectorAll('.keuze button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const legenda = (el, lijst) => { $('.kleuren', el).innerHTML = lijst.map(([k, n]) => `<span><i style="background:${k}"></i> ${veilig(n)}</span>`).join(''); };
+const rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const klem = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// Roept fn steeds aan met de verstreken tijd in ms, zolang el op de pagina staat.
+function lus(el, fn) {
+  let vorig = 0;
+  requestAnimationFrame(function beurt(nu) {
+    if (!el.isConnected) return;
+    const dt = Math.min(nu - (vorig || nu), 40); vorig = nu;
+    if (dt) fn(dt);
+    requestAnimationFrame(beurt);
+  });
+}
+
+// Een groep deeltjes die bewegen zonder elkaar te raken.
+//   vast: ligt stil      doel: gaat naar een plek      geest: beweegt vrij en botst niet      drift: extra snelheid
+// muur(p) houdt een deeltje binnen het glas.
+const TUSSEN = 3;                                                // kleinste ruimte tussen twee deeltjes
+function maakDeeltjes(groep, muur) {
+  let d = [];
+  const vrij = (x, y, r, zelf) => !d.some(q => q !== zelf && !q.geest && Math.hypot(q.x - x, q.y - y) < q.r + r + TUSSEN);
+  const w = {
+    get d() { return d; }, vrij,
+    tel: f => d.filter(f).length,
+    leeg() { d.forEach(p => p.el.remove()); d = []; },
+    nieuw(soort, kleur, r, x, y, extra = {}) {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), h = Math.random() * 6.28;
+      c.setAttribute('class', 'dl'); c.setAttribute('r', r); c.style.fill = kleur; groep.append(c);
+      const p = { soort, r, x, y, v: [Math.cos(h) * .03, Math.sin(h) * .03], snel: .035, el: c, zicht: 1, t: 0, ...extra };
+      d.push(p); return p;
+    },
+    strooi(n, soort, kleur, r, [x0, y0, x1, y1], extra) {
+      for (let i = 0; i < n; i++) for (let k = 0; k < 5000; k++) {
+        const x = x0 + r + Math.random() * (x1 - x0 - 2 * r), y = y0 + r + Math.random() * (y1 - y0 - 2 * r);
+        const proef = { x, y, r, v: [0, 0], soort, ...extra }; muur(proef);
+        if (Math.hypot(proef.x - x, proef.y - y) < .1 && vrij(x, y, r)) { w.nieuw(soort, kleur, r, x, y, extra); break; }
+      }
+    },
+    weg(p) { p.el.remove(); d = d.filter(q => q !== p); },
+    stap(dt) {
+      for (const p of d) {
+        p.t += dt; p.duur = p.doel ? (p.duur || 0) + dt : 0;
+        if (p.duur > 4500) p.geest = true;                         // onderweg vastgelopen: dan mag het deeltje erlangs
+        if (p.vast) continue;
+        if (p.doel) {
+          const dx = p.doel[0] - p.x, dy = p.doel[1] - p.y, a = Math.hypot(dx, dy), s = Math.min(p.vaart || .09, a / dt);
+          if (a < 1.2) { [p.x, p.y] = p.doel; const klaar = p.klaar; p.doel = p.klaar = null; if (klaar) klaar(p); continue; }
+          p.x += dx / a * s * dt; p.y += dy / a * s * dt; continue;
+        }
+        const h = (Math.random() - .5) * .5, [a, b] = p.v, n = Math.hypot(a, b) || 1, s = p.geest ? n : p.snel * (rustig ? .3 : 1);
+        if (!p.geest) p.v = [(a * Math.cos(h) - b * Math.sin(h)) / n * s, (a * Math.sin(h) + b * Math.cos(h)) / n * s];
+        p.x += (p.v[0] + (p.drift ? p.drift[0] : 0)) * dt; p.y += (p.v[1] + (p.drift ? p.drift[1] : 0)) * dt;
+      }
+      for (let k = 0; k < 6; k++) {
+        for (let i = 0; i < d.length; i++) for (let j = i + 1; j < d.length; j++) {
+          const p = d[i], q = d[j]; if (p.geest || q.geest || (p.vast && q.vast)) continue;
+          const D = p.r + q.r + TUSSEN, dx = p.x - q.x, dy = p.y - q.y; if (Math.abs(dx) >= D || Math.abs(dy) >= D) continue;
+          const a = Math.hypot(dx, dy) || .01; if (a >= D) continue;
+          const wp = p.vast ? 0 : 1 / (p.r * p.r * (p.doel ? 4 : 1)), wq = q.vast ? 0 : 1 / (q.r * q.r * (q.doel ? 4 : 1)), u = (D - a) / (wp + wq) / a;
+          p.x += dx * u * wp; p.y += dy * u * wp; q.x -= dx * u * wq; q.y -= dy * u * wq;
+        }
+        for (const p of d) if (!p.vast && !p.geest) muur(p);
+      }
+    },
+    teken() { for (const p of d) { p.el.setAttribute('cx', p.x.toFixed(1)); p.el.setAttribute('cy', p.y.toFixed(1)); p.el.style.opacity = p.zicht; } }
+  };
+  return w;
+}
+// Houdt een deeltje binnen een rechthoek en laat het terugkaatsen.
+function binnen(p, x0, y0, x1, y1) {
+  if (p.x < x0 + p.r) { p.x = x0 + p.r; p.v[0] = Math.abs(p.v[0]); } if (p.x > x1 - p.r) { p.x = x1 - p.r; p.v[0] = -Math.abs(p.v[0]); }
+  if (p.y > y1 - p.r) { p.y = y1 - p.r; p.v[1] = -Math.abs(p.v[1]); } if (p.y < y0 + p.r) { p.y = y0 + p.r; p.v[1] = Math.abs(p.v[1]); }
+}
+// Zet de knoppen onder de animatie. Elke knop: [tekst, wat er gebeurt]. Een lege lijst betekent: even wachten.
+function acties(el, lijst) {
+  const vak = $('.acties', el);
+  if (!lijst.length) { vak.querySelectorAll('button').forEach(b => { b.disabled = true; }); return; }
+  vak.innerHTML = lijst.map(([t], i) => `<button class="knop${i ? ' licht' : ''}">${t}</button>`).join('');
+  vak.querySelectorAll('button').forEach((b, i) => { b.onclick = lijst[i][1]; });
+}
+
+const SIMS = {
+  // Onderdeel 1: maak van losse moleculen etheen een lang molecuul.
+  rijgen(el) {
+    const N = 9, X = 60, Y = 268;
+    el.innerHTML = `<h3>Maak zelf een polymeer</h3><p>Klik op een molecuul etheen om het vast te maken. Of gebruik de knoppen.</p>
+      <svg class="breedbeeld" viewBox="0 0 600 330" role="img" aria-label="Losse moleculen etheen die een voor een aan een lang molecuul worden gekoppeld"><rect class="doos" x="3" y="3" width="594" height="324" rx="10"/><g class="band"></g><g class="vk"></g></svg>
+      <p class="kleuren"></p><p class="tel" aria-live="polite"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const groep = $('.vk', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
+    legenda(el, [[K.C, 'C-atoom'], [K.H, 'H-atoom']]);
+    const w = maakDeeltjes(groep, p => binnen(p, 6, 6, 594, 205));
+    let onderweg = 0, vast = 0, vanzelf = false, wacht = 0;
+    const tel = () => {
+      $('.tel', el).innerHTML = `Aan elkaar: <b>${vast}</b> × etheen &emsp; C-atomen in het lange molecuul: <b>${vast * 2}</b>`;
+      $('.band', el).innerHTML = Array.from({ length: vast }, (_, i) => `<rect class="band${i % 2 ? 'B' : 'A'}" x="${X - 30 + i * 60}" y="${Y - 40}" width="60" height="80"/>`).join('');
+    };
+    const koppel = p => {
+      if (!p || p.doel || p.vast) return;
+      p.geest = true; p.vaart = .35; p.doel = [X + 60 * onderweg++, Y];
+      p.klaar = () => {
+        p.vast = true; p.g.classList.remove('tikbaar'); vast++; tel();
+        zeg(vast === 1 ? 'Het eerste **monomeer** ligt klaar. Maak er nog een aan vast.' : vast < N ? 'Weer een stukje langer! Dit is een **polymerisatiereactie**.' : 'Klaar! Van 9 monomeren is **één polymeer** gemaakt. Er is geen atoom verdwenen. In een echte kunststof zijn het er vaak **duizenden**.');
+        if (vast === N) acties(el, [['Begin opnieuw', begin]]);
+      };
+    };
+    const los = () => w.d.find(p => !p.doel && !p.vast);
+    const begin = () => {
+      onderweg = vast = 0; vanzelf = false;
+      // Lukt het strooien niet in één keer, dan begint de pagina opnieuw. Zo zijn er altijd precies N moleculen.
+      do { w.leeg(); w.strooi(N, 'etheen', 'none', 37, [6, 6, 594, 205], { snel: .03 }); } while (w.d.length < N);
+      groep.innerHTML = '';
+      w.d.forEach((p, i) => {
+        p.h = Math.random() * 360; p.g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); p.g.setAttribute('class', 'tikbaar'); p.g.dataset.i = i;
+        p.g.innerHTML = `<circle class="ring" r="37"/>${monomeer(0, 0)}`; groep.append(p.g);
+      });
+      tel(); zeg('De losse moleculen etheen zijn de **monomeren**.');
+      acties(el, [['Koppel een monomeer', () => koppel(los())], ['Koppel alles', () => { vanzelf = true; wacht = 0; }]]);
+    };
+    groep.onclick = e => { const g = e.target.closest('[data-i]'); if (g) koppel(w.d[g.dataset.i]); };
+    lus(el, dt => {
+      if (vanzelf && (wacht -= dt) < 0) { wacht = 450; koppel(los()); }
+      w.stap(dt / 2); w.stap(dt / 2);
+      for (const p of w.d) {
+        const recht = ((p.h + 180) % 360 + 360) % 360 - 180;
+        p.h = p.vast ? 0 : p.doel ? recht * Math.max(0, 1 - dt * .008) : p.h + dt * .008 * (rustig ? .2 : 1);
+        p.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.h.toFixed(1)})`);
+      }
+    });
+    begin();
+  },
+
+  // Onderdeel 2: eerst zelf polymeren bouwen, daarna de naam raden.
+  namen(el) {
+    const M = [['etheen', 'H', 'PE'], ['propeen', 'CH3', 'PP'], ['vinylchloride', 'Cl', 'PVC'], ['styreen', 'ring', 'PS']];
+    const uitleg = { H: 'Aan de C-atomen zitten alleen H-atomen.', CH3: 'De oranje bol is een groepje van 1 C-atoom en 3 H-atomen.', Cl: 'De groene bol is een chlooratoom.', ring: 'De paarse zeshoek is een ring van 6 C-atomen met H-atomen.' };
+    el.innerHTML = `<div><h3>Bouw een polymeer</h3><p>Kies een monomeer en schuif om er meer aan vast te maken.</p>${knoppen(M.map(m => m[0]), 0)}
+      <svg class="breedbeeld" viewBox="30 0 540 130" role="img" aria-label="Een polymeer dat langer wordt"></svg>
+      <label class="schuif"><span></span><input type="range" min="1" max="8" step="1" value="1"></label><p class="bekzeg" aria-live="polite"></p></div>
+      <div class="tweede raad"><h3>Welke naam hoort erbij?</h3><p>Bekijk het stukje polymeer. Kies de goede naam.</p><svg class="breedbeeld" viewBox="30 0 540 130" role="img" aria-label="Een stukje van een polymeer"></svg><div class="keer kies"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div></div>`;
+    const [boven, onder] = el.children, schuif = $('input', boven);
+    let nr = 0;
+    const teken = () => {
+      const n = Number(schuif.value), [naam, zij, kort] = M[nr], x = 300 - n * 30;
+      $('svg', boven).innerHTML = (n === 1 ? monomeer(300, 50, zij) : ketting(n, x, 50, zij)) + `<rect class="herhaal" x="${x + 1}" y="10" width="58" height="96" rx="8"/>`;
+      $('.schuif span', boven).textContent = `aantal monomeren: ${n}`;
+      $('.bekzeg', boven).innerHTML = tekst(n === 1 ? `Dit is het monomeer **${naam}**. ${uitleg[zij]}` : `poly + ${naam} = **poly${naam}** (${kort}). Het stukje in het kader komt steeds terug.`);
+    };
+    schuif.oninput = teken;
+    boven.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(boven, i); teken(); }; });
+    let doel = -1, goed = 0, beurt = 0, open = true;
+    const nieuweVraag = () => {
+      let i; do { i = Math.floor(Math.random() * M.length); } while (i === doel);
+      doel = i; open = true; beurt++;
+      const n = 4 + Math.floor(Math.random() * 4); $('svg', onder).innerHTML = ketting(n, 300 - n * 30, 50, M[i][1]);
+      $('.kies', onder).innerHTML = M.map(m => 'poly' + m[0]).map((x, k) => `<button class="knop licht klein" data-k="${k}">${x}</button>`).join('');
+      $('.bekzeg', onder).textContent = goed ? `Goed in één keer: ${goed} van de ${beurt - 1}.` : 'Tip: bouw het polymeer hierboven na en vergelijk.';
+      acties(onder, [['Volgende', nieuweVraag]]); $('.acties button', onder).disabled = true;
+    };
+    $('.kies', onder).onclick = e => {
+      const b = e.target.closest('button'); if (!b || $('.acties button', onder).disabled === false) return;
+      const k = Number(b.dataset.k), ja = k === doel; b.setAttribute('aria-pressed', true);
+      if (ja && open) goed++;
+      $('.bekzeg', onder).innerHTML = tekst(ja ? `**Goed!** Dit is poly${M[doel][0]}. ${uitleg[M[doel][1]]} Goed in één keer: ${goed} van de ${beurt}.` : `**Nog niet goed.** Bij poly${M[k][0]} hoort iets anders. ${uitleg[M[k][1]]}`);
+      if (ja) $('.acties button', onder).disabled = false; else { open = false; b.disabled = true; }
+    };
+    teken(); nieuweVraag();
+  },
+
+  // Onderdeel 3: verwarm een thermoplast en een thermoharder.
+  verwarmen(el) {
+    el.innerHTML = `<h3>Verwarm een kunststof</h3><p>Kies een voorwerp en schuif de temperatuur omhoog. Koel het daarna weer af. Wat zie je?</p>${knoppen(['beker (thermoplast)', 'stopcontact (thermoharder)'], 0)}
+      <div class="film"><figure><svg class="ding" viewBox="0 0 200 300" role="img" aria-label="Het voorwerp boven een vlam"></svg><figcaption>Wat je ziet</figcaption></figure><figure><svg class="groot" viewBox="0 0 360 300" role="img" aria-label="De lange moleculen in de kunststof"><defs><clipPath id="kvk"><rect x="4" y="4" width="352" height="292" rx="9"/></clipPath></defs><rect class="doos" x="3" y="3" width="354" height="294" rx="10"/><g clip-path="url(#kvk)" class="vk"></g></svg><figcaption>De lange moleculen, sterk vergroot</figcaption></figure></div>
+      <label class="schuif"><span class="graad"></span><input type="range" min="20" max="300" step="5" value="20"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const schuif = $('input', el);
+    let soort = 0, T = 20, smelt = 0, kool = 0, t = 0, schuiven = 0, vorig = '';
+    const zeg = s => { if (s !== vorig) { vorig = s; $('.bekzeg', el).innerHTML = tekst(s); } };
+    const terug = () => { T = 20; schuif.value = 20; smelt = kool = schuiven = 0; vorig = ''; };
+    acties(el, [['Neem een nieuw voorwerp', terug]]);
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { soort = i; drukIn(el, i); terug(); }; });
+    schuif.oninput = () => { T = Number(schuif.value); };
+    const beker = m => {
+      const y = 112 + 124 * m, a = 44 + 26 * m, b = 34 + 42 * m, bol_ = 14 * m;
+      return `<path d="M${100 - a} ${y}Q100 ${y - bol_} ${100 + a} ${y}Q${100 + (a + b) / 2 + 8 * m} ${(y + 250) / 2} ${100 + b} 250H${100 - b}Q${100 - (a + b) / 2 - 8 * m} ${(y + 250) / 2} ${100 - a} ${y}z" fill="${K.rood}" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/>${m < .5 ? `<ellipse cx="100" cy="${y}" rx="${a}" ry="${10 * (1 - m)}" fill="#F0A3B5" stroke="var(--inkt)" stroke-width="3"/>` : ''}`;
+    };
+    const contact = k => {
+      const g = c => Math.round(c - (c - 40) * k), kl = `rgb(${g(245)},${g(240)},${g(225)})`;
+      return `<rect x="46" y="142" width="108" height="108" rx="12" fill="${kl}" stroke="var(--inkt)" stroke-width="3"/><circle cx="100" cy="196" r="36" fill="none" stroke="var(--inkt)" stroke-width="2.5"/><circle cx="84" cy="196" r="6" fill="var(--inkt)"/><circle cx="116" cy="196" r="6" fill="var(--inkt)"/>${k > .05 && T > 240 ? [70, 100, 130].map((x, i) => `<path d="M${x} ${132 - (t * .02 + i * 13) % 30}q-9 -13 0 -26t0 -26" fill="none" stroke="#6B6F7A" stroke-width="5" stroke-linecap="round" opacity="${(.7 * k).toFixed(2)}"/>`).join('') : ''}`;
+    };
+    lus(el, dt => {
+      t += dt;
+      const warm = (T - 20) / 280;
+      if (soort === 0) { if (T > 150) smelt = Math.min(1, smelt + dt * (T - 130) / 150 * .0005); if (T >= 90) schuiven += dt * .012 * klem((T - 80) / 90, 0, 2) * (rustig ? .3 : 1); }
+      else if (T > 240) kool = Math.min(1, kool + dt * .0004);
+      const A = 1 + warm * 5, tril = (i, k) => rustig ? 0 : Math.sin(t * (.004 + warm * .006) + k * .55 + i * 2.1) * A * (soort ? .55 : 1);
+      const L = 25 * 15, plek = (i, k) => { const x = soort ? -8 + k * 15 : ((-8 + k * 15 + (i % 2 ? 1 : -1) * schuiven * (1 + i * .13)) % L + L) % L - 8; return [x, 42 + i * 43 + golf(i, x) * .9 + tril(i, k)]; };
+      let s = '';
+      if (soort) for (const [i, k] of [...DWARS, [0, 21], [2, 20], [4, 21]]) { if ((i * 7 + k * 3) % 10 / 10 < kool) continue; const [a, b] = plek(i, k), [c, d] = plek(i + 1, k); s += `<path d="M${a.toFixed(1)} ${b.toFixed(1)}L${c.toFixed(1)} ${d.toFixed(1)}" stroke="#C2410C" stroke-width="7" stroke-linecap="round"/>`; }
+      for (let i = 0; i < 6; i++) for (let k = 0; k < 25; k++) {
+        const zwart = kool > ((i * 5 + k * 11) % 17) / 17; if (zwart && (i * 3 + k * 7) % 5 === 0) continue;
+        const [x, y] = plek(i, k); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.5" fill="${zwart ? '#3A3A42' : i % 2 ? '#F2C230' : '#68C1C5'}" stroke="var(--inkt)" stroke-width="1"/>`;
+      }
+      $('.vk', el).innerHTML = s;
+      $('.ding', el).innerHTML = `${soort ? contact(kool) : beker(smelt)}<path d="M20 254H180M32 254V296M168 254V296" fill="none" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round"/>${T > 25 ? vlam(100, 297, .35 + warm * .55) : ''}<text x="100" y="40" style="font-size:27px">${T} °C</text>`;
+      $('.graad', el).textContent = `temperatuur: ${T} °C`; schuif.setAttribute('aria-valuetext', `${T} graden Celsius`);
+      if (soort === 0) zeg(T > 150 ? 'De beker **smelt**. De lange moleculen schuiven makkelijk langs elkaar.' : T >= 90 ? 'De kunststof wordt **zacht**. De lange moleculen beginnen langs elkaar te schuiven.' : smelt > .1 ? 'De kunststof is weer **hard**, maar in een andere vorm. Verwarm hem en hij smelt opnieuw.' : 'De beker is hard. De lange moleculen liggen los, maar blijven op hun plek.');
+      else zeg(kool > .15 ? (T > 240 ? 'Het stopcontact smelt niet, maar **ontleedt**. Het wordt zwart en de lange moleculen gaan kapot.' : 'Het stopcontact is kapot en blijft zwart. Afkoelen helpt niet: er zijn **andere stoffen** ontstaan.') : T >= 90 ? 'De moleculen trillen harder, maar de **dwarsverbindingen** houden ze op hun plek. Het stopcontact blijft **hard**.' : 'Het stopcontact is hard. De oranje strepen zijn **dwarsverbindingen**.');
+    });
+  },
+
+  // Onderdeel 4: spuitgieten in stappen. Met een thermoharder loopt de machine vast en moet het anders.
+  spuitgieten(el) {
+    const KLEUR = [['rood', '#D9476B'], ['blauw', '#2F6FDE'], ['groen', '#3E9E63']];
+    el.innerHTML = `<h3>Maak een speelblokje</h3><p>Kies een kleur en een soort kunststof. Voer daarna de stappen uit.</p>
+      <div class="regelrij" role="group" aria-label="kleur"><span>kleur</span><div class="keer kl">${KLEUR.map(([n]) => `<button class="knop licht klein">${n}</button>`).join('')}</div></div>
+      <div class="regelrij" role="group" aria-label="soort"><span>soort</span><div class="keer so"><button class="knop licht klein">thermoplast</button><button class="knop licht klein">thermoharder</button></div></div>
+      <svg class="breedbeeld" viewBox="0 0 600 292" role="img" aria-label="Een spuitgietmachine met een mal"></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    // Per stap: tekst op de knop, duur in ms, tekst tijdens de stap, tekst erna.
+    const vul = ['Vul de machine met korrels', 1800, 'De korrels vallen in de machine…', 'De machine zit vol korrels. Die zijn nog hard.'], open = ['Open de mal', 1500, 'De mal gaat open…'];
+    const PLAN = {
+      plast: [vul, ['Verwarm de korrels', 2600, 'De korrels worden zacht en smelten…', 'De korrels zijn **gesmolten**. Nu past het plastic in elke vorm.'], ['Pers het plastic in de mal', 2600, 'De zuiger perst het gesmolten plastic in de mal…', 'De mal is helemaal gevuld.'], ['Koel de mal af', 2200, 'Het plastic koelt af…', 'Het plastic is weer **hard**.'], [...open, 'Klaar! Zo maakt een fabriek duizenden dezelfde blokjes. Dit heet **spuitgieten**.']],
+      hard: [vul, ['Verwarm de korrels', 2600, 'De korrels worden heet, maar blijven hard…', 'De machine zit vast. Een thermoharder **smelt niet**, dus je kunt hem niet in de mal persen.']],
+      mal: [['Giet de grondstoffen in de mal', 2800, 'Twee vloeibare grondstoffen lopen in de mal…', 'In de mal zitten nu nog **kleine moleculen**.'], ['Laat de stoffen reageren', 2800, 'De polymerisatiereactie gebeurt **in de mal**…', 'Er is een netwerk ontstaan. Het blokje is hard en smelt nooit meer.'], [...open, 'Klaar! Een thermoharder krijgt zijn vorm **tijdens de reactie**.']]
+    };
+    let kleur = 0, soort = 'plast', stap = 0, x = 0, loopt = false, t = 0;
+    const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
+    const druk = () => { el.querySelectorAll('.kl button').forEach((b, i) => b.setAttribute('aria-pressed', i === kleur)); el.querySelectorAll('.so button').forEach((b, i) => b.setAttribute('aria-pressed', (soort === 'plast') === !i)); };
+    const volgende = () => {
+      const p = PLAN[soort];
+      if (stap < p.length) acties(el, [[p[stap][0], () => { loopt = true; x = 0; acties(el, []); zeg(p[stap][2]); }]]);
+      else acties(el, soort === 'hard' ? [['Maak het op een andere manier', () => { soort = 'mal'; stap = 0; x = 0; zeg('Je begint nu met **vloeibare grondstoffen** in plaats van korrels.'); volgende(); }]] : [['Maak nog een blokje', () => begin(soort === 'mal' ? 'hard' : soort)]]);
+    };
+    const begin = s => { soort = s; stap = 0; x = 0; loopt = false; druk(); zeg('De mal is dicht. De holte heeft de vorm van het blokje.'); volgende(); };
+    el.querySelectorAll('.kl button').forEach((b, i) => { b.onclick = () => { kleur = i; druk(); }; });
+    el.querySelectorAll('.so button').forEach((b, i) => { b.onclick = () => begin(i ? 'hard' : 'plast'); });
+    const KORREL = Array.from({ length: 48 }, (_, i) => [62 + (i % 16) * 18.6 + (i * 7 % 5), 112 + Math.floor(i / 16) * 17 + (i * 3 % 4)]);
+    const BLOK = 'M425 85H490V93H503V117H490V143H503V167H490V175H425z';
+    lus(el, dt => {
+      t += dt;
+      if (loopt) { x = Math.min(1, x + dt / PLAN[soort][stap][1]); if (x === 1) { loopt = false; zeg(PLAN[soort][stap][3]); stap++; x = 0; volgende(); } }
+      // f(n): hoe ver stap n is, van 0 tot 1
+      const f = n => stap > n ? 1 : stap === n ? x : 0, c = KLEUR[kleur][1], mal = soort === 'mal', plast = soort === 'plast';
+      const erin = mal ? 0 : f(0), heet = mal ? 0 : f(1), pers = plast ? f(2) : 0, koel = plast ? f(3) : mal ? f(1) : 0, uit = plast ? f(4) : mal ? f(2) : 0, vulling = mal ? f(0) : pers;
+      const zuiger = 50 + 170 * pers, gesmolten = plast ? heet : 0;
+      const korrels = KORREL.map(([kx, ky], i) => {
+        const q = klem(erin * 2.2 - i / 48 * 1.2, 0, 1); if (q <= 0) return '';
+        const vy = q < .4 ? 20 + 100 * q / .4 : 120, px = q < .4 ? 92 + (i % 5) * 7 : 92 + (i % 5) * 7 + (kx - 92 - (i % 5) * 7) * (q - .4) / .6, py = q < .4 ? vy : 120 + (ky - 120) * (q - .4) / .6;
+        const tr = !plast && heet > .2 && !rustig ? Math.sin(t * .05 + i) * 1.2 : 0;
+        return `<circle cx="${(px + tr).toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${c}" stroke="var(--inkt)" stroke-width="1.3" opacity="${(1 - gesmolten).toFixed(2)}"/>`;
+      }).join('');
+      const machine = `<g opacity="${mal ? .18 : 1}"><path class="metaal" d="M78 24H142L124 66V96H96V66z"/><rect x="44" y="96" width="316" height="68" fill="#fff"/>
+        ${gesmolten ? `<rect x="${zuiger}" y="98" width="${360 - zuiger}" height="64" fill="${c}" opacity="${gesmolten.toFixed(2)}"/>` : ''}<path d="M360 98L392 125V135L360 162z" fill="${gesmolten ? c : '#fff'}" fill-opacity="${gesmolten || 1}"/>${pers < .02 ? korrels : ''}
+        <rect class="metaal" x="${zuiger - 12}" y="98" width="14" height="64"/><path d="M8 130H${zuiger - 12}" stroke="var(--inkt)" stroke-width="9"/>
+        <path d="M44 96H96M124 96H360L392 125M392 135L360 164H44V96" fill="none" stroke="var(--inkt)" stroke-width="4" stroke-linejoin="round"/>${heet && !pers || (loopt && heet && pers < 1) ? [120, 200, 280].map(v => vlam(v, 212, .85)).join('') : ''}</g>`;
+      const schuifUit = 62 * klem(uit * 2, 0, 1), val = klem(uit * 2 - 1, 0, 1), vol = `<rect x="392" y="${mal ? 85 + 90 * (1 - vulling) : 60}" width="${mal ? 120 : 111 * vulling}" height="130" fill="${mal ? '#F2DFA8' : c}"/>`;
+      const net = mal && koel ? `<g stroke="#fff" stroke-width="2" opacity="${(koel * .8).toFixed(2)}">${[440, 455, 470].map(a => `<path d="M${a} 90V170"/>`).join('')}${[100, 115, 130, 145, 160].map(a => `<path d="M428 ${a}H488"/>`).join('')}</g>` : '';
+      const product = `<g transform="translate(0 ${(112 * val * val).toFixed(1)})"><g clip-path="url(#holte)">${vol}${mal && koel ? `<rect x="392" y="60" width="130" height="130" fill="${c}" opacity="${koel.toFixed(2)}"/>` : ''}${net}</g>${uit ? `<path d="${BLOK}" fill="none" stroke="var(--inkt)" stroke-width="2.5" stroke-linejoin="round"/>` : ''}</g>`;
+      // Tijdens het openen gaan beide helften uit elkaar, zodat het blokje eruit kan vallen.
+      const links = `<path class="metaal${mal ? '' : koel > 0 || !vulling ? '' : ' warm'}" d="M392 55H490V${uit ? 205 : 85}H${uit ? 392 : 425}${uit ? '' : 'V175H490V205H392'}z"/>`;
+      const helftL = uit ? `<path class="metaal" d="M392 55H425V205H392z"/>` : links, helftR = `<path class="metaal${!mal && vulling && !koel ? ' warm' : ''}" transform="translate(${schuifUit.toFixed(1)} 0)" d="M490 55H535V205H490V167H503V143H490V117H503V93H490z"/>`;
+      const straal = mal && stap === 0 && loopt ? `<path d="M443 34V${170 - 85 * vulling}" stroke="${K.geel}" stroke-width="6"/><path d="M472 34V${170 - 85 * vulling}" stroke="${K.water}" stroke-width="6"/>` : '';
+      const kan = mal && !stap ? `<path d="M400 4H440L446 36H424z" fill="${K.geel}" stroke="var(--inkt)" stroke-width="2.5" stroke-linejoin="round"/><path d="M515 4H475L469 36H491z" fill="${K.water}" stroke="var(--inkt)" stroke-width="2.5" stroke-linejoin="round"/>` : '';
+      $('.breedbeeld', el).innerHTML = `<defs><clipPath id="holte"><path d="${BLOK}"/><rect x="390" y="125" width="${uit || mal ? 0 : 36}" height="10"/></clipPath></defs>${machine}${uit ? '' : `<path d="${BLOK}" fill="#fff"/>`}${helftL}${helftR}${product}${straal}${kan}
+        ${mal ? '' : '<text class="tk" x="202" y="246">machine</text>'}${uit ? '' : '<text class="tk" x="463" y="246">mal</text>'}`;
+    });
+    begin('plast');
+  },
+
+  // Onderdeel 5: eerst vier routes voor een lege fles, daarna drie soorten plastic scheiden in water.
+  afval(el) {
+    el.innerHTML = '<div></div><div class="tweede"></div>';
+    const lijn = 'stroke="var(--inkt)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+    const fles = (vol = '', tr = '') => `<g transform="${tr}"><path d="M52 22h16v14q14 8 14 22v44q0 6 -6 6H44q-6 0 -6 -6V58q0 -14 14 -22z" fill="#DDF1F8" ${lijn}/>${vol ? `<path d="M40 62h40v40q0 4 -4 4H44q-4 0 -4 -4z" fill="${vol}"/>` : ''}<rect x="50" y="14" width="20" height="9" rx="2" fill="${K.blauw}" ${lijn}/></g>`;
+    const zee = '<path d="M4 74q14 -12 28 0t28 0t28 0t28 0V116H4z" fill="#A9DDE0"/><path d="M4 74q14 -12 28 0t28 0t28 0t28 0" fill="none" stroke="#0A6468" stroke-width="3"/>';
+    const snip = (n, y0, h, kl) => Array.from({ length: n }, (_, i) => `<rect x="${16 + (i * 37) % 84}" y="${y0 + (i * 23) % h}" width="9" height="6" transform="rotate(${i * 47} ${20 + (i * 37) % 84} ${y0 + 3 + (i * 23) % h})" fill="${kl}" stroke="var(--inkt)" stroke-width="1"/>`).join('');
+    const TEK = {
+      leeg: fles(), spoel: fles('', 'translate(0 8) scale(.93)') + [22, 30, 92, 100].map((x, i) => `<path d="M${x} ${40 + i * 9 % 30}q-6 9 0 13q6 -4 0 -13z" fill="${K.water}" ${lijn}/>`).join(''), vol: fles('#F2A33A'),
+      winkel: `<path d="M6 108H114" ${lijn}/>${[-34, 0, 34].map(x => fles('#F2A33A', `translate(${x + 27} 48) scale(.55)`)).join('')}`,
+      bak: `<path d="M28 38H92L86 108H34z" fill="${K.geel}" ${lijn}/><rect x="22" y="26" width="76" height="13" rx="4" fill="#FFE094" ${lijn}/><text x="60" y="80" style="font-size:18px">pmd</text>`,
+      snippers: `<rect x="8" y="26" width="104" height="82" rx="8" fill="#F7F9FC" ${lijn}/>${snip(22, 38, 58, '#BFE3F2')}`,
+      smelt: `<path d="M22 40H98V70q0 8 -8 8H30q-8 0 -8 -8z" fill="#C9CFDD" ${lijn}/><rect x="25" y="46" width="70" height="14" fill="#BFE3F2"/>${vlam(60, 114, .75)}`,
+      trui: `<path d="M44 26L22 40L10 76L28 82L34 64V106H86V64L92 82L110 76L98 40L76 26Q60 38 44 26z" fill="${K.rood}" ${lijn}/>`,
+      rest: `<path d="M34 46Q20 60 24 88Q26 108 60 108T96 88Q100 60 86 46Q60 40 34 46z" fill="#6B6F7A" ${lijn}/><path d="M60 44L46 24M60 44L74 24" ${lijn} fill="none"/>`,
+      oven: `<rect x="14" y="20" width="92" height="88" rx="6" fill="#C9CFDD" ${lijn}/><rect x="28" y="40" width="64" height="56" rx="4" fill="#3A2A22"/>${vlam(46, 94, .75)}${vlam(74, 94, .75)}`,
+      energie: `<path d="M60 16a30 30 0 0 1 16 55v11H44V71A30 30 0 0 1 60 16z" fill="${K.geel}" ${lijn}/><path d="M46 90H74M50 99H70" ${lijn}/>`,
+      as: `<path d="M10 106Q34 64 58 66T110 106z" fill="#8D97AB" ${lijn}/><path d="M40 92h2M58 82h2M74 94h2M56 98h2" ${lijn}/>`,
+      straat: `<path d="M4 98H116" ${lijn}/><path d="M12 98v-12M20 98V80M28 98v-14" stroke="${K.groen}" stroke-width="4"/>${fles('', 'translate(124 32) rotate(90) scale(.62)')}`,
+      zee: zee + fles('', 'translate(20 22) rotate(-24 60 60) scale(.6)'), stukjes: zee + snip(9, 74, 28, '#fff'),
+      vis: `${zee.replace(/74/g, '34')}<path d="M22 74Q48 46 80 74L104 58V92L80 76Q48 104 22 74z" fill="${K.geel}" ${lijn}/><circle cx="38" cy="70" r="3.5" fill="var(--inkt)"/>${[[52, 74], [60, 80], [64, 70]].map(([x, y]) => `<rect x="${x}" y="${y}" width="6" height="4" fill="#fff" stroke="var(--inkt)"/>`).join('')}`
+    };
+    const ROUTE = [
+      ['hergebruik', [['leeg', 'lege fles'], ['spoel', 'schoonmaken'], ['vol', 'opnieuw vullen'], ['winkel', 'naar de winkel']], 'De fles is leeg en komt terug. **Dezelfde fles** gaat steeds opnieuw rond.', true],
+      ['recyclen', [['bak', 'inzamelen'], ['snippers', 'versnipperen'], ['smelt', 'smelten'], ['trui', 'nieuw product']], 'De fles is weg, maar het **materiaal** wordt opnieuw gebruikt. Hier wordt het een fleecetrui.', false],
+      ['verbranden', [['rest', 'restafval'], ['oven', 'verbranden'], ['energie', 'energie'], ['as', 'as blijft over']], 'Je krijgt **energie**, maar het materiaal is voorgoed weg.', false],
+      ['zwerfafval', [['straat', 'op straat'], ['zee', 'naar zee'], ['stukjes', 'kleine stukjes'], ['vis', 'in een dier']], 'De fles breekt in steeds kleinere stukjes: **microplastics**. Dit is de slechtste route.', false]
+    ];
+    const a = el.children[0];
+    a.innerHTML = `<h3>Wat gebeurt er met een lege fles?</h3><p>Kies een route en volg de fles.</p>${knoppen(ROUTE.map(r => r[0]), 0)}<div class="stations"></div><p class="bekzeg" aria-live="polite"></p>`;
+    let r = 0, plek = 0, t = 0, ronde = 1;
+    const licht = () => a.querySelectorAll('.stations figure').forEach((f, i) => { f.className = i === plek ? 'nu' : i < plek || ronde > 1 ? 'was' : ''; });
+    const kies = i => {
+      r = i; plek = t = 0; ronde = 1; drukIn(a, i);
+      $('.stations', a).innerHTML = ROUTE[i][1].map(([d, n], k) => `<figure><svg viewBox="0 0 120 120" aria-hidden="true">${TEK[d]}</svg><figcaption>${k + 1}. ${n}</figcaption></figure>`).join('');
+      $('.bekzeg', a).textContent = 'Volg de stappen…'; licht();
+    };
+    a.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => kies(i); });
+    lus(a, dt => {
+      const rond = ROUTE[r][3]; if ((plek === 3 && !rond) || ronde > 3) return;
+      if ((t += dt) < 1500) return;
+      t = 0; plek++;
+      if (plek > 3) { plek = 0; ronde++; }
+      licht();
+      if (rond && ronde > 1 && !plek) $('.bekzeg', a).innerHTML = tekst(`${ROUTE[r][2]} De fles is nu al ${ronde - 1} keer gebruikt.`);
+      else if (plek === 3 && !rond) $('.bekzeg', a).innerHTML = tekst(ROUTE[r][2]);
+    });
+    kies(0);
+
+    // Drie soorten snippers, met hun dichtheid in g/mL.
+    const b = el.children[1], SOORT = [['PP', K.geel, .9], ['PS', K.rood, 1.05], ['PET', K.blauw, 1.38]];
+    b.innerHTML = `<h3>Scheid drie soorten plastic</h3><p>De snippers van drie soorten plastic zitten door elkaar. Voorspel steeds welke soort gaat drijven.</p>${tabel([['stof', 'dichtheid (g/mL)'], ['water', '1,00'], ['zout water', '1,15'], ...SOORT.map(([n, , d]) => [n, komma(d.toFixed(2))])])}
+      <svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Een bak met water en drie bakjes voor de gescheiden snippers"></svg><p class="kleuren"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    legenda(b, SOORT.map(([n, k]) => [k, n]));
+    const zeg = s => { $('.bekzeg', b).innerHTML = tekst(s); };
+    let snippers = [], water = 1, zout = 0, bezig = 0, na = null;
+    // Vaste plekken: 8 per rij. laag 'op' = aan het oppervlak, 'neer' = op de bodem, 'bak' = in het bakje rechts.
+    const naar = (waar, lijst, bakNr = 0) => lijst.forEach((s, i) => {
+      const kol = i % 8, rij = Math.floor(i / 8);
+      s.doel = waar === 'bak' ? [430 + (i % 4) * 28, 78 + bakNr * 92 - Math.floor(i / 4) * 17] : [60 + kol * 34 + (rij % 2) * 12, waar === 'op' ? 97 : 262 - rij * 21]; s.wacht = i * 45;
+    });
+    const lijstVan = n => snippers.filter(s => s.k === n), over = () => snippers.filter(s => !s.klaar);
+    const meng = l => { const v = l.map(s => [Math.random(), s]).sort((p, q) => p[0] - q[0]).map(p => p[1]); return v; };
+    const doe = (ms, f) => { acties(b, []); bezig = ms; na = f; };
+    const drijf = () => { const d = zout ? 1.15 : 1; naar('op', meng(over().filter(s => SOORT[s.k][2] < d))); naar('neer', meng(over().filter(s => SOORT[s.k][2] > d))); };
+    const start = () => {
+      zout = 0; snippers = Array.from({ length: 24 }, (_, i) => ({ k: i % 3, x: 60 + (i % 8) * 34, y: -20 - Math.floor(i / 8) * 24, h: i * 53 % 180 }));
+      snippers.forEach(s => { s.doel = [s.x, s.y]; s.wacht = 0; });
+      zeg('In de bak zit gewoon water. Welke soort gaat drijven?');
+      acties(b, [['Strooi de snippers in het water', () => { drijf(); zeg('De snippers vallen in het water…'); doe(3400, () => { zeg('**PP drijft**, want 0,90 is kleiner dan 1,00. PS en PET zinken.'); acties(b, [['Schep PP eraf', schep1]]); }); }]]);
+    };
+    const schep = (k, f) => { const l = lijstVan(k); l.forEach(s => { s.klaar = true; }); naar('bak', l, k); doe(2600, f); };
+    const schep1 = () => { zeg('Je schept de drijvende snippers uit het water…'); schep(0, () => { zeg('PP is apart. PS en PET liggen nog door elkaar op de bodem. Wat gebeurt er als je veel zout oplost in het water?'); acties(b, [['Los zout op', () => { zout = 1; drijf(); zeg('Het zout lost op. De dichtheid van het water wordt groter…'); doe(3400, () => { zeg('**PS drijft nu ook**, want 1,05 is kleiner dan 1,15. PET blijft liggen.'); acties(b, [['Schep PS eraf', schep2]]); }); }]]); }); };
+    const schep2 = () => { zeg('Je schept PS uit het zoute water…'); schep(1, () => { zeg('Nu ligt er alleen nog PET op de bodem.'); acties(b, [['Haal PET eruit', () => schep(2, () => { zeg('Gelukt! De drie soorten zijn gescheiden door het verschil in **dichtheid**. Nu kun je ze recyclen.'); acties(b, [['Nog een keer', start]]); })]]); }); };
+    lus(b, dt => {
+      if (bezig > 0 && (bezig -= dt) <= 0 && na) { const f = na; na = null; f(); }
+      water += (zout - (water - 1)) * Math.min(1, dt * .002);
+      for (const s of snippers) {
+        if ((s.wacht -= dt) > 0) continue;
+        const dx = s.doel[0] - s.x, dy = s.doel[1] - s.y, d = Math.hypot(dx, dy), v = Math.min(d, dt * (s.klaar ? .45 : .14));
+        if (d > .5) { s.x += dx / d * v; s.y += dy / d * v; s.h += dt * .06; }
+      }
+      const kl = s => `<path d="M-10 -5L6 -8L11 3L-3 8z" transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.h.toFixed(0)})" fill="${SOORT[s.k][1]}" stroke="var(--inkt)" stroke-width="1.5" stroke-linejoin="round"/>`;
+      $('.breedbeeld', b).innerHTML = `<rect x="32" y="90" width="308" height="188" fill="${water > 1.5 ? '#9CCFC4' : '#BCE3E5'}"/><path class="glas" d="M24 54L32 62V270q0 10 10 10H330q10 0 10 -10V62L348 54"/><text class="tk" x="186" y="184">${water > 1.5 ? 'zout water' : 'water'}</text>
+        ${SOORT.map(([n], i) => `<path class="metaal" d="M408 ${52 + i * 92}V${92 + i * 92}H536V${52 + i * 92}" style="fill:#F7F9FC"/><text class="tk links" x="546" y="${82 + i * 92}">${n}</text>`).join('')}${snippers.map(kl).join('')}`;
+    });
+    start();
+  },
+
+  // Onderdeel 6: hoe snel breken een slablad, een bakje van PLA en een gewoon plastic bakje af?
+  vergaan(el) {
+    const PLEK = [['warme composthoop', 'weken', 12], ['zee', 'jaren', 40]], NAAM = ['slablad', 'bakje van PLA', 'bakje van gewoon plastic'], KL = ['#7DBB5A', '#F2C230', '#6D9BE8'];
+    el.innerHTML = `<h3>Wat is er na een tijd over?</h3><p>Kies een plek. Voorspel eerst wat er het langst blijft liggen. Laat daarna de tijd lopen of gebruik de schuif.</p>${knoppen(PLEK.map(p => p[0]), 0)}
+      <div class="stations n3">${NAAM.map(n => `<figure><svg viewBox="0 0 180 170" role="img" aria-label="${n}"></svg><figcaption>${n}</figcaption></figure>`).join('')}</div>
+      <label class="schuif"><span></span><input type="range" min="0" max="1" step="0.005" value="0"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const schuif = $('input', el), vakken = el.querySelectorAll('.stations svg');
+    let p = 0, x = 0, loopt = false, t = 0, vorig = '';
+    // Elk voorwerp bestaat uit blokjes. Elk blokje heeft een eigen moment waarop het verdwijnt of loslaat.
+    const CEL = NAAM.map((_, v) => {
+      const uit = [];
+      for (let r = 0; r < 10; r++) for (let k = 0; k < 14; k++) {
+        const cx = 25 + k * 10, cy = 40 + r * 9, u = (cx - 85) / 66, w = (cy - 80) / 44;
+        const erin = v ? Math.abs(cx - 85) < 62 - r * 2.4 : u * u + w * w < 1;
+        if (erin) uit.push([cx, cy, ((r * 7 + k * 13 + (r * k) % 5) % 29) / 29, (k * 17 + r * 5) % 23 / 23 - .5, (k * 5 + r * 11) % 19 / 19 - .5]);
+      }
+      return uit;
+    });
+    // weg: welk deel is afgebroken; los: welk deel is in losse stukjes gebroken
+    const stand = v => p === 0 ? { weg: v === 0 ? klem(x * 3, 0, 1) : v === 1 ? klem((x - .12) * 1.4, 0, 1) : 0, los: 0 } : { weg: v === 0 ? klem(x * 30, 0, 1) : v === 1 ? klem((x - .5) * .24, 0, 1) : 0, los: v === 0 ? 0 : klem((x - (v === 1 ? .12 : .2)) * .95, 0, 1) };
+    const teken = () => {
+      vakken.forEach((svg, v) => {
+        const { weg, los } = stand(v), rand = v === 0 ? '#3F7A2A' : v === 1 ? '#9A6B00' : '#2B4F94';
+        const cellen = CEL[v].map(([cx, cy, g, dx, dy]) => {
+          if (weg >= 1 || g < weg) return '';
+          const l = g < los ? klem((los - g) * 3, 0, 1) : 0, s = 10 - 5 * l, dob = p && !rustig ? Math.sin(t * .0015 + cx * .05) * 2 : 0;
+          return `<rect x="${klem(cx + dx * 60 * l, 4, 168).toFixed(1)}" y="${klem(cy + (dy * 70 + 6) * l + dob, 26, 158).toFixed(1)}" width="${s.toFixed(1)}" height="${(s - .5).toFixed(1)}" fill="${KL[v]}" stroke="${l ? 'var(--inkt)' : rand}" stroke-width="${l ? .8 : .5}"/>`;
+        }).join('');
+        const n = p === 0 && v < 2 && weg < 1 && x > 0 ? 9 : 0;
+        const bac = Array.from({ length: n }, (_, i) => { const h = i * 2.4 + t * .0006 * (i % 2 ? 1 : -1), rr = 34 + (i * 13) % 26; return `<rect x="-6" y="-2.5" width="12" height="5" rx="2.5" transform="translate(${(90 + Math.cos(h) * rr * 1.25).toFixed(1)} ${(84 + Math.sin(h) * rr * .8).toFixed(1)}) rotate(${(h * 80).toFixed(0)})" fill="#8E44AD" stroke="#fff" stroke-width="1"/>`; }).join('');
+        svg.innerHTML = `<rect width="180" height="170" rx="8" fill="${p ? '#CBEAEC' : '#EADBC4'}"/>${p ? '<path d="M0 22q22 -12 45 0t45 0t45 0t45 0" fill="none" stroke="#0A6468" stroke-width="2.5"/>' : Array.from({ length: 16 }, (_, i) => `<circle cx="${(i * 47) % 176 + 3}" cy="${(i * 31) % 164 + 4}" r="${2 + i % 3}" fill="#B08D5E"/>`).join('')}${cellen}${bac}`;
+      });
+      const [, eenheid, max] = PLEK[p], n = Math.round(x * max); $('.schuif span', el).textContent = `tijd: ${n} ${n === 1 ? eenheid.slice(0, -1).replace('wek', 'week').replace('jar', 'jaar') : p ? 'jaar' : eenheid}`;
+      const s = p === 0 ? (x === 0 ? 'Het is hier ongeveer 60 °C en er leven veel bacteriën en schimmels.' : x < .36 ? 'De paarse **bacteriën** eten van het slablad. Ook het PLA begint langzaam te verdwijnen.' : x < .84 ? 'Het slablad is weg. Het **PLA** wordt verder afgebroken. Het gewone plastic verandert niet.' : 'Ook het PLA is weg. Het is **biologisch afbreekbaar**. Het gewone plastic is nog helemaal heel.')
+        : (x === 0 ? 'In zee is het koud. Er zijn minder bacteriën die PLA kunnen afbreken.' : x < .3 ? 'Het slablad is snel weg. De twee bakjes drijven nog rond.' : x < .75 ? 'Beide bakjes breken in stukjes. Er ontstaan **microplastics**.' : 'Na tientallen jaren zijn er nog veel stukjes over, ook van het PLA. **Bioplastic hoort dus niet in de natuur.**');
+      if (s !== vorig) { vorig = s; $('.bekzeg', el).innerHTML = tekst(s); }
+    };
+    const knop = () => acties(el, [[x >= 1 ? 'Begin opnieuw' : loopt ? 'Pauze' : 'Laat de tijd lopen', () => { if (x >= 1) { x = 0; loopt = false; } else loopt = !loopt; schuif.value = x; knop(); }]]);
+    schuif.oninput = () => { x = Number(schuif.value); loopt = false; knop(); };
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { p = i; x = 0; loopt = false; schuif.value = 0; drukIn(el, i); knop(); }; });
+    lus(el, dt => { t += dt; if (loopt) { x = Math.min(1, x + dt / 14000); schuif.value = x; if (x >= 1) { loopt = false; knop(); } } teken(); });
+    knop();
+  }
+};
+
+/* ---------- Exitticket en inleveren ---------- */
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>

@@ -164,7 +164,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Kunststoffen',
-    bestand: '',
+    bestand: 'kunststoffen.html',
     onderwerp: 'Brandstoffen en kunststoffen',
     klas: '3 mavo',
     omschrijving: 'Maak van monomeren een polymeer, vergelijk thermoplasten met thermoharders en bekijk wat er met plastic afval kan gebeuren.'
