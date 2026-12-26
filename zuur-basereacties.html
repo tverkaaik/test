@@ -1022,7 +1022,7 @@ function trainer(el, kop, uitleg, namen, maak) {
     if (alles) { if (!hulp) goed++; stand(); acties(el, [['Nieuwe som', nieuweSom]]); }
   };
   const toonUit = () => { hulp = true; vakken().forEach((v, i) => { $('.mld', v).innerHTML = meld('info', `<p>${tekst(som.stappen[i].uitwerking)}</p>`); }); acties(el, [['Nieuwe som', nieuweSom]]); };
-  $('.som', el).onkeydown = e => { if (e.key === 'Enter') { const b = $('.acties button', el); if (b.textContent === 'Controleer') kijk(); } };
+  $('.som', el).onkeydown = e => { if (e.key === 'Enter') { const b = $('.acties button', el); if (b.textContent === (window.VERTAAL ? VERTAAL('Controleer') : 'Controleer')) kijk(); } };
   el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); nieuweSom(); }; });
   nieuweSom();
 }

@@ -10,26 +10,30 @@
    Pas je op een pagina een Nederlandse zin aan? Dan klopt de zin in de vertaling niet meer en
    ziet de leerling die ene zin in het Nederlands, totdat je ook de vertaalbestanden aanpast.
 
-   VERTAALD is de lijst met pagina's die een vertaling hebben. Op andere pagina's ziet de leerling
-   een korte melding in de eigen taal, en verder de Nederlandse tekst.
+   VERTAALD is de lijst met pagina's die een vertaling hebben, met de talen erachter. In een andere
+   taal ziet de leerling een korte melding in de eigen taal, en verder de Nederlandse tekst.
    ===================================================================== */
 (() => {
 'use strict';
-const VERTAALD = ['atomen'];
+const VERTAALD = {
+  'atomen': 'en de fr es ar zh',
+  'molverhouding': 'zh',
+};
 const TALEN = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', ar: 'العربية', zh: '中文' };
-const VERSIE = '1';
+const VERSIE = '2';
 const START = ['index', 'mavo', 'havo', 'vwo'];
 
 const script = document.currentScript, map = script.src.replace(/taal\.js.*$/, 'taal/');
 const pagina = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
 const start = START.includes(pagina);
-const vertaald = start || VERTAALD.includes(pagina);
 
 let taal = new URLSearchParams(location.search).get('taal');
 try { if (TALEN[taal]) localStorage.setItem('taal', taal); else taal = localStorage.getItem('taal'); } catch (e) { /* de browser bewaart niets */ }
 if (!TALEN[taal]) taal = 'nl';
-const NOGNIET = { en: 'This page is only available in Dutch for now.', de: 'Diese Seite gibt es vorerst nur auf Niederländisch.', fr: 'Cette page n’existe pour l’instant qu’en néerlandais.', es: 'Por ahora, esta página solo está disponible en neerlandés.', ar: 'هذه الصفحة متاحة حاليًا باللغة الهولندية فقط.', zh: '此页面目前只有荷兰语版本。' };
-if (!vertaald && taal === 'nl') return;
+const talenHier = start ? Object.keys(TALEN) : ['nl', ...(VERTAALD[pagina] || '').split(' ')];
+const vertaald = talenHier.includes(taal);
+const NOGNIET = { en: 'This page is not available in English yet. You see the Dutch text.', de: 'Diese Seite gibt es noch nicht auf Deutsch. Du siehst den niederländischen Text.', fr: 'Cette page n’existe pas encore en français. Tu vois le texte néerlandais.', es: 'Esta página todavía no está disponible en español. Ves el texto en neerlandés.', ar: 'هذه الصفحة غير متاحة بالعربية بعد. ترى النص الهولندي.', zh: '此页面还没有中文版本。你看到的是荷兰语原文。' };
+if (taal === 'nl' && !start && !VERTAALD[pagina]) return;
 
 const html = document.documentElement;
 const stijl = document.createElement('style');
@@ -52,7 +56,7 @@ function balk() {
   const div = document.createElement('div');
   div.className = 'taalbalk geenprint'; div.lang = 'en';
   div.innerHTML = `<label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.500c-6 6-6 13 0 19M12 2.500c6 6 6 13 0 19"/></svg><select aria-label="Taal / Language">${
-    Object.entries(TALEN).map(([k, n]) => `<option value="${k}" lang="${k}"${k === taal ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+    Object.entries(TALEN).filter(([k]) => talenHier.includes(k) || k === taal).map(([k, n]) => `<option value="${k}" lang="${k}"${k === taal ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
   div.querySelector('select').onchange = e => {
     // De voortgang staat al in de browser, dus de pagina kan gewoon opnieuw laden.
     const u = new URL(location.href); u.searchParams.delete('taal');
@@ -92,8 +96,9 @@ for (const b of [taal, ...(start ? [] : [taal + '-' + pagina])]) document.write(
 
 /* ---------- Een zin opzoeken ---------- */
 
-// Een los symbool, zoals Na of Li-7, is in elke taal gelijk.
-const heeftTekst = s => !/^\**[A-Z][a-z]?(-\d+)?\**$/.test(s) && /[a-zà-ÿ]{2,}/i.test(s.replace(/\{[^}]*\}/g, ''));
+// Een los symbool, zoals Na of Li-7, en een som met alleen eenheden zijn in elke taal gelijk.
+const EENHEID = /(?<!\p{L})(?:mol|mmol|kmol|mL|kg|mg|kJ|MJ|cm|dm|nm|pH|pOH|log)(?!\p{L})/gu;
+const heeftTekst = s => !/^\**[A-Z][a-z]?(-\d+)?\**$/.test(s) && /[a-zà-ÿ]{2,}/i.test(s.replace(/\{[^}]*\}/g, '').replace(EENHEID, ''));
 const groot = s => s.replace(/^(\**)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
 const mis = window.VERTAALMIS = new Set();
 const bekend = new Map();
@@ -186,13 +191,16 @@ function doeRij(rij, ouder) {
   }
   const t = zoek(s);
   if (t === null) {
-    if (rij.length > 1) rij.forEach(n => n.nodeType === 3 ? doeRij([n], ouder) : isVet(n) && loop(n));
+    // Staat er iets voor of achter dat er niet bij hoort, zoals de letter van een antwoordoptie? Vertaal dan de rest als één zin.
+    const rest = [rij.slice(1), rij.slice(0, -1)].find(r => r.length > 1 && zoek(vlak(r.map(bron).join(''))) !== null);
+    if (rest) { doeRij(rest, ouder); doeRij(rij.filter(n => !rest.includes(n)), ouder); }
+    else if (rij.length > 1) rij.forEach(n => n.nodeType === 3 ? doeRij([n], ouder) : isVet(n) && loop(n));
     else if (rij[0].nodeType === 1 && isVet(rij[0]) && rij[0].childNodes.length > 1) loop(rij[0]);
     else if (isVet(rij[0]) && zoek(vlak(rij[0].textContent)) !== null) loop(rij[0]);
     else mis.add(s);
     return;
   }
-  const voor = /^\s/.test(ruw) ? ' ' : '', na = /\s$/.test(ruw) ? ' ' : '';
+  const voor = ruw.match(/^\s*/)[0], na = ruw.match(/\s*$/)[0];
   if (ouder.closest('svg')) { rij[0].nodeValue = voor + t + na; onthoud(rij[0]); const el = ouder.closest('text') || ouder; el.setAttribute('data-nl', s); return; }
   if (ouder.localName === 'option' || ouder.localName === 'title') { rij[0].nodeValue = t.replace(/[{}]|\*\*/g, ''); onthoud(rij[0]); return; }
   const h = opmaak(t);

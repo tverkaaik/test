@@ -1236,7 +1236,7 @@ function trainer(el, kop, uitleg, namen, maak) {
     if (alles) { if (!hulp) goed++; stand(); acties(el, [['Nieuwe som', nieuweSom]]); }
   };
   const toonUit = () => { hulp = true; vakken().forEach((v, i) => { $('.mld', v).innerHTML = meld('info', `<p>${tekst(som.stappen[i].uitwerking)}</p>`); }); acties(el, [['Nieuwe som', nieuweSom]]); };
-  $('.som', el).onkeydown = e => { if (e.key === 'Enter') { const b = $('.acties button', el); if (b.textContent === 'Controleer') kijk(); } };
+  $('.som', el).onkeydown = e => { if (e.key === 'Enter') { const b = $('.acties button', el); if (b.textContent === (window.VERTAAL ? VERTAAL('Controleer') : 'Controleer')) kijk(); } };
   el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); nieuweSom(); }; });
   nieuweSom();
 }
@@ -1377,7 +1377,7 @@ const SIMS = {
       else zeg(`${som} De pH moet ${pH < O[nr][0] ? 'hoger: gebruik meer gram of minder water' : 'lager: gebruik minder gram of meer water'}.`);
     };
     const opdr = () => { $('.opdr', el).innerHTML = `Opdracht ${nr + 1}: ${tekst(O[nr][1])}`; stel(); acties(el, [['Meet de pH', meten]]); };
-    mS.oninput = vS.oninput = () => { stel(); if ($('.acties button', el).textContent !== 'Meet de pH') opdr(); };
+    mS.oninput = vS.oninput = () => { stel(); if ($('.acties button', el).textContent !== (window.VERTAAL ? VERTAAL('Meet de pH') : 'Meet de pH')) opdr(); };
     lus(el, dt => {
       const d = doel(); peil += (d - peil) * (1 - Math.pow(.994, dt)); w.m.forEach(m => { m.grens = [X0, peil + 4, X1, ON]; }); w.stap(dt / 2); w.stap(dt / 2);
       $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="334" rx="10"/><path d="M${X0 - 4} ${peil.toFixed(1)}H${X1 + 4}V${ON - 8}a14 14 0 0 1 -14 14H${X0 + 10}a14 14 0 0 1 -14 -14z" fill="#CDEBED"/>${w.beeld()}
