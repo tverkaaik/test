@@ -73,19 +73,43 @@ const OPDRACHTEN = [
   },
 
   {
-    titel: 'Zuren en pH',
-    bestand: 'zuren.html',
+    titel: 'De pH-schaal',
+    bestand: 'ph-schaal.html',
     onderwerp: 'Zuren en basen',
     klas: '4 havo',
-    omschrijving: 'Meet de pH met indicatoren, bekijk wat zuren in water doen, stel vergelijkingen op en reken met molariteit, [H⁺] en pH. Met exitticket.'
+    omschrijving: 'Bepaal of een oplossing zuur, neutraal of basisch is, meet de pH met indicatoren en reken om tussen [H⁺] en pH. Met exitticket.'
   },
 
   {
-    titel: 'Basen en titratie',
+    titel: 'Zuren',
+    bestand: 'zuren.html',
+    onderwerp: 'Zuren en basen',
+    klas: '4 havo',
+    omschrijving: 'Bekijk wat zuren in water doen, stel vergelijkingen op met zuurresten en reken van molariteit of gram zuur naar pH. Met exitticket.'
+  },
+
+  {
+    titel: 'Basen',
     bestand: 'basen.html',
     onderwerp: 'Zuren en basen',
     klas: '4 havo',
-    omschrijving: 'Ontdek wat basen in water doen, reken met [OH⁻], pOH en pH, herken zuur-basereacties en voer zelf een titratie uit. Met verdieping en exitticket.'
+    omschrijving: 'Ontdek wat basen in water doen, stel vergelijkingen op en reken met [OH⁻], pOH en pH. Met exitticket.'
+  },
+
+  {
+    titel: 'Zuur-basereacties',
+    bestand: 'zuur-basereacties.html',
+    onderwerp: 'Zuren en basen',
+    klas: '4 havo',
+    omschrijving: 'Herken zuur-basereacties en wijs aan welk deeltje het zuur is en welk de base. Met verdieping over sterke en zwakke zuren en basen en exitticket.'
+  },
+
+  {
+    titel: 'Zuur-basetitraties',
+    bestand: 'zuur-basetitraties.html',
+    onderwerp: 'Zuren en basen',
+    klas: '4 havo',
+    omschrijving: 'Voer zelf een titratie uit met buret en indicator en bereken de molariteit of het gehalte. Met exitticket.'
   },
 
   /* ----- mavo ----- */

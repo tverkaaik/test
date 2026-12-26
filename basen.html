@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Basen en titratie</title>
+<title>Basen</title>
 <link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icoon-180.png?v=2">
 <!--
-  Oefenpagina basen en titratie voor leerlingen. Dit bestand mag online.
+  Oefenpagina basen voor leerlingen. Dit bestand mag online.
     DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
     DEEL 2   de motor                   nakijken, bewaren, resultaatcode
   De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
@@ -48,18 +48,18 @@
    ===================================================================== */
 
 const INSTELLINGEN = {
-  titel: 'Basen en titratie',
+  titel: 'Basen',
   ondertitel: 'Havo 4 · Zuren en basen',
-  intro: 'Gootsteenontstopper, zeep en ammonia hebben iets gemeen: ze bevatten een base. Je ontdekt hier wat basen met water doen, je rekent aan de pH en je voert zelf een titratie uit. Je moet al weten wat een zuur is en hoe je met molariteit rekent. Houd een rekenmachine bij de hand.',
+  intro: 'Gootsteenontstopper, zeep en ammonia hebben iets gemeen: ze bevatten een base. Je ontdekt hier wat basen met water doen en je rekent aan de pH van basische oplossingen. Je moet al weten wat een zuur is en hoe je met molariteit rekent. Houd vanaf onderdeel 3 een rekenmachine bij de hand.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 8 weg om de verdieping te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 4 weg om dat onderdeel te verbergen.
+  onderdelen: [1, 2, 3, 4],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'basen-h4-v2'.
-  versie: 'basen-h4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'basen-h4-v3'.
+  versie: 'basen-h4-v2'
 };
 
 const ONDERDELEN = [
@@ -226,7 +226,7 @@ const ONDERDELEN = [
       {
         id: '3.1', type: 'koppel', vraag: 'Welke formule gebruik je?',
         opties: ['pH = −log {[H^+]}', 'pOH = −log {[OH^-]}', 'pH = 14,00 − pOH', '{[OH^-]} = {10^(-pOH)}'],
-        rijen: [['Je weet de pOH en zoekt {[OH^-]}.', '{[OH^-]} = {10^(-pOH)}', 'Dit is het omgekeerde van de log.'], ['Je weet {[OH^-]} en zoekt de pOH.', 'pOH = −log {[OH^-]}'], ['Je weet {[H^+]} en zoekt de pH.', 'pH = −log {[H^+]}', 'Deze ken je van de zuren.'], ['Je weet de pOH en zoekt de pH.', 'pH = 14,00 − pOH', 'Samen zijn ze 14,00.']],
+        rijen: [['Je weet de pOH en zoekt {[OH^-]}.', '{[OH^-]} = {10^(-pOH)}', 'Dit is het omgekeerde van de log.'], ['Je weet {[OH^-]} en zoekt de pOH.', 'pOH = −log {[OH^-]}'], ['Je weet {[H^+]} en zoekt de pH.', 'pH = −log {[H^+]}', 'Deze ken je van de pH-schaal.'], ['Je weet de pOH en zoekt de pH.', 'pH = 14,00 − pOH', 'Samen zijn ze 14,00.']],
         hint: 'De p voor OH of H betekent: neem −log van de concentratie.',
         uitwerking: 'pOH = −log {[OH^-]} en terug {[OH^-]} = {10^(-pOH)}. pH = −log {[H^+]}. pH = 14,00 − pOH.'
       },
@@ -339,301 +339,16 @@ const ONDERDELEN = [
         uitwerking: 'D: pOH = 2,00, dus pH = 14,00 − 2,00 = 12,00. Controleer altijd of je antwoord hoger is dan 7.'
       }
     ]
-  },
-
-  /* ------------------------------ 5 ------------------------------ */
-  {
-    nr: 5,
-    kort: 'Zuur-basereacties',
-    titel: 'Zuur-basereacties herkennen',
-    leerdoel: 'Je kunt een zuur-basereactie herkennen en aangeven welk deeltje het zuur is en welk deeltje de base.',
-    uitleg: [
-      'Breng je een zuur en een base bij elkaar, dan geeft het zuur een {H^+}-ion aan de base. Dat heet een **zuur-basereactie**. Het zuur is de **donor** (gever) en de base de **acceptor** (ontvanger).',
-      'De eenvoudigste zuur-basereactie is {H^+} (aq) + {OH^-} (aq) → {H2O} (l). De zure en de basische oplossing maken elkaar neutraal. Dit heet **neutraliseren**.',
-      'Zo herken je een zuur-basereactie:',
-      '**1.** Splits zouten in gedachten in ionen. Bij {MgO} kijk je dus naar {Mg^2+} en {O^2-}.',
-      '**2.** Vergelijk de deeltjes voor en na de pijl. Heeft een deeltje een {H^+} minder, dan is het het zuur. Heeft een deeltje er een {H^+} bij, dan is het de base.',
-      '**3.** Vind je allebei? Dan is het een zuur-basereactie.',
-      'Let op bij carbonaat: {CO3^2-} neemt twee {H^+}-ionen op en wordt {H2CO3}. Dat valt meteen uit elkaar in {CO2} en {H2O}. Zie je bij een carbonaat {CO2} + {H2O} ontstaan, dan is er dus {H^+} opgenomen.'
-    ],
-    regel: ['**Zuur = donor, staat {H^+} af. Base = acceptor, neemt {H^+} op.**', 'Geen overdracht van {H^+}? Dan is het geen zuur-basereactie. Denk aan een verbranding, een neerslagreactie of een metaal dat met zuur reageert.'],
-    sim: 'donor',
-    voorbeeld: [
-      { naam: 'wel een zuur-basereactie', vraag: 'Mierenzuur reageert met soda. Is dit een zuur-basereactie?', eq: 'HCOOH (aq) + CO3^2- (aq) -> HCOO^- (aq) + HCO3^- (aq)', regels: ['{HCOOH} → {HCOO^-}: een {H^+} minder. {HCOOH} is het **zuur**.', '{CO3^2-} → {HCO3^-}: een {H^+} erbij. {CO3^2-} is de **base**.', 'Er is {H^+} overgedragen. **Ja, dit is een zuur-basereactie.**'] },
-      { naam: 'geen zuur-basereactie', vraag: 'IJzer reageert met zoutzuur. Is dit een zuur-basereactie?', eq: 'Fe (s) + 2 H^+ (aq) -> Fe^2+ (aq) + H2 (g)', regels: ['{Fe} → {Fe^2+}: er komt geen {H^+} bij. IJzer is dus geen base.', '**Nee.** De {H^+}-ionen worden {H2}. Er is geen deeltje dat {H^+} opneemt.'] }
-    ],
-    opgaven: [
-      {
-        id: '5.1', type: 'koppel', vraag: 'Is het **eerste** deeltje in deze reactie het zuur of de base?',
-        opties: ['zuur', 'base'],
-        rijen: [['{HNO3} + {NH3} → {NO3^-} + {NH4^+}', 'zuur', '{HNO3} wordt {NO3^-}. Is er een {H^+} bij of af?'], ['{S^2-} + {H2O} → {HS^-} + {OH^-}', 'base', '{S^2-} wordt {HS^-}. Er komt een H bij.'], ['{NH4^+} + {OH^-} → {NH3} + {H2O}', 'zuur', '{NH4^+} wordt {NH3}. Er gaat een H af.'], ['{HPO4^2-} + {H^+} → {H2PO4^-}', 'base', '{HPO4^2-} krijgt er een {H^+} bij.']],
-        hint: 'Zoek na de pijl het deeltje dat er het meest op lijkt. Tel de H-atomen.',
-        uitwerking: '{HNO3} en {NH4^+} staan een {H^+} af: zuur. {S^2-} en {HPO4^2-} nemen een {H^+} op: base.'
-      },
-      {
-        id: '5.2', type: 'koppel', vraag: 'Is dit een zuur-basereactie?',
-        opties: ['ja', 'nee'],
-        rijen: [['{HS^-} + {OH^-} → {S^2-} + {H2O}', 'ja', '{HS^-} staat {H^+} af aan {OH^-}.'], ['2 {H2} + {O2} → 2 {H2O}', 'nee', 'Dit is een verbranding. Er is geen deeltje dat {H^+} afstaat.'], ['{Ag^+} + {Cl^-} → {AgCl}', 'nee', 'Dit is een neerslagreactie. Er is geen H in het spel.'], ['{MgO} + 2 {H^+} → {Mg^2+} + {H2O}', 'ja', 'Splits {MgO} in {Mg^2+} en {O^2-}. Wat wordt er uit {O^2-}?'], ['2 {Al} + 6 {H^+} → 2 {Al^3+} + 3 {H2}', 'nee', 'Dit is een metaal met zuur. Geen enkel deeltje neemt {H^+} op.']],
-        hint: 'Zoek een deeltje met een {H^+} minder én een deeltje met een {H^+} erbij.',
-        uitwerking: '{HS^-} met {OH^-}: ja. Verbranding van waterstof: nee. Neerslag van zilverchloride: nee. {MgO} met zuur: ja, {O^2-} neemt twee {H^+} op. Aluminium met zuur: nee.'
-      },
-      {
-        id: '5.3', type: 'stappen', vraag: 'Een kauwtablet tegen brandend maagzuur bevat magnesiumhydroxide, {Mg(OH)2}. Maagzuur bevat {H^+}-ionen.',
-        stappen: [
-          { type: 'formule', label: 'a. Welk ion uit de tablet reageert als base?', antwoord: 'OH^-', fouten: [['Mg^2+', 'Een positief ion neemt geen {H^+} op.'], ['Mg(OH)2', 'Splits dit zout in ionen. Welk ion neemt {H^+} op?'], ['O^2-', 'In een hydroxide zit een ander ion.']], uitwerking: 'Het {OH^-}-ion neemt {H^+} op en wordt {H2O}.' },
-          { type: 'vergelijking', label: 'b. Geef de vergelijking van de reactie van vast magnesiumhydroxide met {H^+}.', antwoord: 'Mg(OH)2 (s) + 2 H^+ (aq) -> Mg^2+ (aq) + 2 H2O (l)', vakken: [2, 2], fouten: [['OH^-', 'Het magnesiumhydroxide is nog vast. Schrijf de hele formule van het zout.']], uitwerking: 'Elk {OH^-}-ion neemt één {H^+} op. Er ontstaan 2 {H2O} en een los {Mg^2+}-ion.' },
-          { type: 'getal', label: 'c. Een tablet bevat 0,0050 mol magnesiumhydroxide. Hoeveel mol {H^+} kan hij wegnemen?', antwoord: 0.010, eenheid: 'mol', signif: 2, fouten: [[0.005, 'Eén {Mg(OH)2} neemt meer dan één {H^+} op.'], [0.0025, 'Je moet vermenigvuldigen met 2.']], uitwerking: 'De molverhouding is 1 : 2. Dus 2 × 0,0050 = 0,010 mol {H^+}.' }
-        ],
-        hint: 'Er zitten twee {OH^-}-ionen in {Mg(OH)2}.'
-      },
-      {
-        id: '5.4', type: 'keuze', vraag: 'Je ontkalkt een waterkoker met schoonmaakazijn. De reactie is: {CaCO3} + 2 {CH3COOH} → {Ca^2+} + 2 {CH3COO^-} + {CO2} + {H2O}. Welk deeltje reageert als base?',
-        opties: [['{Ca^2+}', 'Dit ion verandert niet in de reactie.'], ['{CO3^2-}', 'Dit ion neemt twee {H^+} op en wordt {CO2} en {H2O}.'], ['{CH3COOH}', 'Dit deeltje wordt {CH3COO^-} en staat dus {H^+} af.'], ['{CO2}', 'Dit staat na de pijl. De base staat ervoor.']], antwoord: 'B',
-        hint: 'Splits {CaCO3} in ionen.',
-        uitwerking: 'B: het carbonaat-ion uit kalk neemt {H^+} op van azijnzuur.'
-      },
-      {
-        id: '5.5', type: 'koppel', vraag: 'Het waterstofcarbonaat-ion kan als zuur én als base reageren. Wat is het in deze reacties?',
-        opties: ['zuur', 'base'],
-        rijen: [['{HCO3^-} + {H^+} → {CO2} + {H2O}', 'base', '{HCO3^-} krijgt er een {H^+} bij. Het {H2CO3} valt daarna uit elkaar.'], ['{HCO3^-} + {OH^-} → {CO3^2-} + {H2O}', 'zuur', '{HCO3^-} wordt {CO3^2-}. Er gaat dus een {H^+} af.'], ['{HCO3^-} + {H2O} ⇄ {H2CO3} + {OH^-}', 'base', 'Water staat hier een {H^+} af.']],
-        hint: 'Kijk wat {HCO3^-} wordt: {CO3^2-} of {H2CO3}?',
-        uitwerking: 'Met {H^+} en met water is het een base. Met {OH^-} is het een zuur.'
-      },
-      {
-        id: '5.6', type: 'stappen', vraag: 'Een laborant giet natronloog en een oplossing van salpeterzuur bij elkaar. In de zure oplossing zitten {H^+}- en {NO3^-}-ionen.',
-        stappen: [
-          { type: 'vergelijking', label: 'a. Geef de vergelijking van de zuur-basereactie. Laat ionen weg die niet meedoen.', antwoord: 'H^+ (aq) + OH^- (aq) -> H2O (l)', vakken: [2, 1], fouten: [['Na^+', 'Dit ion doet niet mee. Laat het weg.'], ['NO3^-', 'Dit ion doet niet mee. Laat het weg.'], ['NaOH', 'Natronloog bestaat uit losse ionen. Schrijf alleen het ion dat reageert.'], ['HNO3', 'In de oplossing zitten losse ionen. Schrijf alleen het ion dat reageert.']], uitwerking: 'Alleen {H^+} en {OH^-} reageren. Er ontstaat water.' },
-          { type: 'keuze', label: 'b. Na afloop is de pH precies 7. Wat weet je dan?', opties: [['Er zitten geen ionen meer in de oplossing.', '{Na^+} en {NO3^-} zijn er nog.'], ['Er was evenveel mol {H^+} als {OH^-}.', 'Alles heeft met elkaar gereageerd.'], ['Er was evenveel mL van beide oplossingen.', 'Dat hoeft niet. De molariteiten kunnen verschillen.']], antwoord: 'B', uitwerking: 'B: {H^+} en {OH^-} reageren 1 : 1. Bij pH 7 is er van geen van beide iets over.' }
-        ],
-        hint: 'Welke twee ionen vormen samen water?'
-      }
-    ]
-  },
-
-  /* ------------------------------ 6 ------------------------------ */
-  {
-    nr: 6,
-    kort: 'Titreren',
-    titel: 'Een titratie uitvoeren',
-    leerdoel: 'Je kunt uitleggen hoe een zuur-basetitratie werkt en waarom je een indicator gebruikt.',
-    uitleg: [
-      'Met een **zuur-basetitratie** bepaal je de onbekende molariteit van een zure of basische oplossing. Je laat de oplossing reageren met een andere oplossing waarvan je de molariteit wél precies weet.',
-      'Stel dat je de molariteit van natronloog wilt weten. Je meet een precies volume af en doet er een paar druppels indicator bij. Dan voeg je zoutzuur toe tot alle {OH^-}-ionen hebben gereageerd. Dat moment heet het **eindpunt**. Je ziet het doordat de indicator van kleur verandert.',
-      'Rond het eindpunt verandert de pH heel snel. Eén druppel kan genoeg zijn. Daarom voeg je het laatste stuk druppel voor druppel toe.',
-      'Het volume lees je af op de **buret**, op twee decimalen. Je noteert de beginstand en de eindstand en trekt ze van elkaar af.'
-    ],
-    tabellen: [
-      { kop: 'Het glaswerk', rijen: [['glaswerk', 'waarvoor?'], ['pipet', 'één vast volume heel precies afmeten'], ['erlenmeyer', 'hierin vindt de reactie plaats'], ['buret', 'langzaam toevoegen en precies aflezen']] },
-      { kop: 'Indicatoren', rijen: [['indicator', 'lage pH', 'omslag bij pH', 'hoge pH'], ['methylrood', 'rood', '4,8 – 6,0', 'geel'], ['broomthymolblauw', 'geel', '6,0 – 7,6', 'blauw'], ['fenolftaleïne', 'kleurloos', '8,2 – 10,0', 'paarsrood']] }
-    ],
-    regel: ['**toegevoegd volume = eindstand − beginstand**', 'Kies een indicator die van kleur verandert bij de pH van het eindpunt.'],
-    sim: ['neutraal', 'titratie'],
-    voorbeeld: [
-      { naam: 'buret aflezen', vraag: 'Voor de titratie staat de buret op 1,35 mL. Bij het eindpunt staat hij op 18,90 mL. Hoeveel heb je toegevoegd?', regels: ['18,90 − 1,35 = **17,55 mL**', 'Een buret loopt van boven naar beneden. De eindstand is dus een hoger getal dan de beginstand.'] },
-      { naam: 'kleuren voorspellen', vraag: 'In de erlenmeyer zit natronloog met broomthymolblauw. In de buret zit zoutzuur. Welke kleuren zie je?', regels: ['Natronloog heeft een hoge pH. De indicator is eerst **blauw**.', 'Bij pH 7 zit je midden in het omslaggebied. Dan zie je een mengkleur: **groen**.', 'Doe je er te veel zoutzuur bij, dan wordt de oplossing **geel**.'] }
-    ],
-    opgaven: [
-      {
-        id: '6.1', type: 'koppel', vraag: 'Welk glaswerk gebruik je?',
-        opties: ['pipet', 'buret', 'erlenmeyer', 'maatbeker'],
-        rijen: [['Je wilt precies 25,00 mL natronloog afmeten.', 'pipet', 'Met een maatbeker is dit niet precies genoeg.'], ['Je zwenkt de oplossing met de indicator erin.', 'erlenmeyer', 'Door de smalle hals spat er niets uit.'], ['Je voegt zoutzuur druppel voor druppel toe en leest het volume af.', 'buret', 'Dit glaswerk heeft een kraantje.']],
-        hint: 'Eén soort glaswerk is niet nauwkeurig genoeg voor een titratie.',
-        uitwerking: 'Afmeten met een pipet, zwenken in een erlenmeyer, toevoegen uit een buret.'
-      },
-      {
-        id: '6.2', type: 'koppel', vraag: 'Zet de stappen van een titratie in de goede volgorde.',
-        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4', 'stap 5'],
-        rijen: [['Lees de eindstand van de buret af.', 'stap 5', 'Dit doe je als de kleur is omgeslagen.'], ['Doe een paar druppels indicator in de erlenmeyer.', 'stap 2', 'Dit doe je voordat je gaat toevoegen.'], ['Pipetteer 10,00 mL van de onbekende oplossing in een erlenmeyer.', 'stap 1', 'Hiermee begin je.'], ['Voeg al zwenkend toe tot de kleur blijvend verandert.', 'stap 4', 'Hiervoor moet je de beginstand al hebben genoteerd.'], ['Noteer de beginstand van de buret.', 'stap 3', 'Dit doe je vlak voordat je de kraan opendraait.']],
-        hint: 'Je begint met afmeten en eindigt met aflezen.',
-        uitwerking: '1 pipetteren, 2 indicator, 3 beginstand, 4 toevoegen, 5 eindstand.'
-      },
-      {
-        id: '6.3', type: 'getal', vraag: 'De beginstand van de buret is 0,85 mL en de eindstand is 23,40 mL. Hoeveel mL heb je toegevoegd?', antwoord: 22.55, eenheid: 'mL', marge: 0.004,
-        fouten: [[24.25, 'Trek de beginstand af van de eindstand.'], [23.40, 'Dit is de eindstand. Trek de beginstand er nog af.'], [22.65, 'Reken het aftrekken nog eens na.']],
-        hint: 'Eindstand min beginstand.',
-        uitwerking: '23,40 − 0,85 = 22,55 mL.'
-      },
-      {
-        id: '6.4', type: 'koppel', vraag: 'Nu andersom: in de erlenmeyer zit zoutzuur met broomthymolblauw. In de buret zit natronloog. Welke kleur zie je?',
-        opties: ['geel', 'groen', 'blauw'],
-        rijen: [['Voordat je begint.', 'geel', 'De oplossing is zuur, dus de pH is laag.'], ['Precies bij pH 7.', 'groen', 'Dit is de mengkleur in het omslaggebied.'], ['Als je te veel natronloog hebt toegevoegd.', 'blauw', 'De oplossing is nu basisch.']],
-        hint: 'Kijk in de tabel met indicatoren. In de erlenmeyer stijgt de pH.',
-        uitwerking: 'Zuur: geel. Neutraal: groen. Basisch: blauw.'
-      },
-      {
-        id: '6.5', type: 'keuze', vraag: 'Bij de titratie van een zwak zuur met natronloog ligt het eindpunt bij een pH van ongeveer 9. Welke indicator is het meest geschikt?',
-        opties: [['methylrood', 'Deze is al helemaal omgeslagen bij pH 6,0. Je stopt dan te vroeg.'], ['broomthymolblauw', 'Deze is al blauw bij pH 7,6. Je stopt dan iets te vroeg.'], ['fenolftaleïne', 'Het omslaggebied loopt van 8,2 tot 10,0.'], ['Het maakt niet uit.', 'De indicator moet omslaan bij de pH van het eindpunt.']], antwoord: 'C',
-        hint: 'In welk omslaggebied valt pH 9?',
-        uitwerking: 'C: pH 9 ligt in het omslaggebied van fenolftaleïne.'
-      },
-      {
-        id: '6.6', type: 'keuze', vraag: 'Noor pipetteert natronloog in een erlenmeyer. Er zat nog een laagje gedestilleerd water in. Welke invloed heeft dat op de titratie?',
-        opties: [['Er is meer zoutzuur nodig.', 'Water bevat geen extra {OH^-} om weg te nemen.'], ['Er is minder zoutzuur nodig.', 'Er verdwijnt geen {OH^-} door het water.'], ['Er is evenveel zoutzuur nodig.', 'Het aantal mol {OH^-} verandert niet.']], antwoord: 'C',
-        hint: 'Verandert het aantal mol {OH^-} in de erlenmeyer?',
-        uitwerking: 'C: de oplossing is meer verdund, maar het aantal mol {OH^-} is gelijk. Daarom mag je tijdens een titratie ook water toevoegen.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 7 ------------------------------ */
-  {
-    nr: 7,
-    kort: 'Titratie berekenen',
-    titel: 'Rekenen aan een titratie',
-    leerdoel: 'Je kunt met de resultaten van een titratie de molariteit of het gehalte berekenen.',
-    uitleg: [
-      'Een titratieberekening bestaat altijd uit dezelfde drie stappen:',
-      '**1.** Bereken hoeveel **mol** je uit de buret hebt toegevoegd: volume (in L) × molariteit.',
-      '**2.** Gebruik de **molverhouding** uit de reactievergelijking. Zo weet je hoeveel mol er in de erlenmeyer zat.',
-      '**3.** Deel dat door het **gepipetteerde volume** (in L). Je hebt nu de molariteit van de onbekende oplossing.',
-      'Vergeet stap 2 niet. {H^+} en {OH^-} reageren 1 : 1, maar een deeltje als {H2SO4} staat twee {H^+}-ionen af. Dan is de verhouding tussen {H2SO4} en {OH^-} 1 : 2.'
-    ],
-    regel: ['**buret: mL → mol. Dan de molverhouding. Dan mol → mol/L.**', 'Gebruik in stap 1 het volume uit de buret en in stap 3 het volume uit de pipet.'],
-    sim: 'titratrainer',
-    voorbeeld: [
-      { naam: 'molverhouding 1 : 1', vraag: 'Je pipetteert 20,00 mL kaliloog. Er is 16,42 mL zoutzuur van 0,0985 mol/L nodig. Bereken de molariteit van de kaliloog.', eq: 'H^+ (aq) + OH^- (aq) -> H2O (l)', regels: ['**1.** 0,01642 L × 0,0985 mol/L = {1,617·10^-3} mol {H^+}', '**2.** De verhouding is 1 : 1, dus er was {1,617·10^-3} mol {OH^-}.', '**3.** {1,617·10^-3} mol : 0,02000 L = **0,0809 mol/L**'] },
-      { naam: 'molverhouding 1 : 2', vraag: 'Je pipetteert 10,00 mL van een oplossing van wijnsteenzuur, {H2C4H4O6}. Er is 18,60 mL natronloog van 0,1020 mol/L nodig. Bereken de molariteit van het wijnsteenzuur.', eq: 'H2C4H4O6 (aq) + 2 OH^- (aq) -> C4H4O6^2- (aq) + 2 H2O (l)', regels: ['**1.** 0,01860 L × 0,1020 mol/L = {1,897·10^-3} mol {OH^-}', '**2.** De verhouding is 1 : 2, dus {1,897·10^-3} : 2 = {9,486·10^-4} mol {H2C4H4O6}.', '**3.** {9,486·10^-4} mol : 0,01000 L = **0,09486 mol/L**'] }
-    ],
-    opgaven: [
-      {
-        id: '7.1', type: 'stappen', vraag: 'Je pipetteert 10,00 mL natronloog en titreert met zoutzuur van 0,1000 mol/L. Bij het eindpunt heb je 14,25 mL toegevoegd.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol {H^+} heb je toegevoegd?', antwoord: 1.425e-3, eenheid: 'mol', signif: 4, fouten: [[1.425, 'Reken mL eerst om naar liter.'], [1e-3, 'Gebruik het volume uit de buret, niet dat uit de pipet.']], uitwerking: '0,01425 L × 0,1000 mol/L = {1,425·10^-3} mol.' },
-          { type: 'getal', label: 'b. Hoeveel mol {OH^-} zat er in de erlenmeyer?', antwoord: 1.425e-3, eenheid: 'mol', signif: 4, fouten: [[2.85e-3, '{H^+} en {OH^-} reageren 1 : 1.'], [7.125e-4, '{H^+} en {OH^-} reageren 1 : 1.']], uitwerking: 'De molverhouding is 1 : 1. Dus ook {1,425·10^-3} mol.' },
-          { type: 'getal', label: 'c. Bereken de molariteit van de natronloog.', antwoord: 0.1425, eenheid: 'mol/L', signif: 4, fouten: [[0.1, 'Deel door het gepipetteerde volume, niet door het volume uit de buret.'], [1.425e-5, 'Je hebt vermenigvuldigd. Je moet delen door 0,01000 L.']], uitwerking: '{1,425·10^-3} mol : 0,01000 L = 0,1425 mol/L.' }
-        ],
-        hint: '14,25 mL = 0,01425 L.'
-      },
-      {
-        id: '7.2', type: 'stappen', vraag: 'In een oude fles zit zoutzuur. Je pipetteert 25,00 mL en titreert met natronloog van 0,250 mol/L. Er is 12,40 mL nodig.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol {OH^-} heb je toegevoegd?', antwoord: 3.10e-3, eenheid: 'mol', signif: 3, fouten: [[3.10, 'Reken mL eerst om naar liter.'], [6.25e-3, 'Gebruik het volume uit de buret.']], uitwerking: '0,01240 L × 0,250 mol/L = {3,10·10^-3} mol.' },
-          { type: 'getal', label: 'b. Bereken de molariteit van het zoutzuur.', antwoord: 0.124, eenheid: 'mol/L', signif: 3, fouten: [[0.25, 'Deel door het gepipetteerde volume: 0,02500 L.'], [7.75e-5, 'Je hebt vermenigvuldigd in plaats van gedeeld.']], uitwerking: 'Verhouding 1 : 1. {3,10·10^-3} mol : 0,02500 L = 0,124 mol/L.' },
-          { type: 'getal', label: 'c. Bereken de pH van dit zoutzuur.', antwoord: 0.907, eenheid: '', dec: 3, fouten: [[13.093, 'Zoutzuur bevat {H^+}. Dan is −log direct de pH.']], uitwerking: 'pH = −log(0,124) = 0,907.' }
-        ],
-        hint: 'Buret: 12,40 mL. Pipet: 25,00 mL.'
-      },
-      {
-        id: '7.3', type: 'stappen', vraag: 'Accuzuur is een oplossing van zwavelzuur. Een monteur verdunt het en titreert 10,00 mL met natronloog van 0,200 mol/L. Er is 21,30 mL nodig. Zwavelzuur en {OH^-} reageren in de molverhouding 1 : 2.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol {OH^-} is er toegevoegd?', antwoord: 4.26e-3, eenheid: 'mol', signif: 3, fouten: [[4.26, 'Reken mL eerst om naar liter.']], uitwerking: '0,02130 L × 0,200 mol/L = {4,26·10^-3} mol.' },
-          { type: 'getal', label: 'b. Hoeveel mol zwavelzuur zat er in de erlenmeyer?', antwoord: 2.13e-3, eenheid: 'mol', signif: 3, fouten: [[4.26e-3, 'De verhouding is niet 1 : 1.'], [8.52e-3, 'Voor elk {H2SO4} zijn 2 {OH^-} nodig. Er is dus minder zwavelzuur.']], uitwerking: '{4,26·10^-3} : 2 = {2,13·10^-3} mol.' },
-          { type: 'getal', label: 'c. Bereken de molariteit van het verdunde zwavelzuur.', antwoord: 0.213, eenheid: 'mol/L', signif: 3, fouten: [[0.1, 'Deel door het gepipetteerde volume.'], [0.426, 'Je bent de molverhouding vergeten.']], uitwerking: '{2,13·10^-3} mol : 0,01000 L = 0,213 mol/L.' }
-        ],
-        hint: 'Er is twee keer zoveel {OH^-} nodig als er zwavelzuur is.'
-      },
-      {
-        id: '7.4', type: 'stappen', vraag: 'Een glazenwasser onderzoekt een middel met ammoniak. 5,00 mL wordt getitreerd met zoutzuur van 0,500 mol/L. Er is 17,60 mL nodig. De reactie is {NH3} + {H^+} → {NH4^+}.',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de molariteit van ammoniak in het middel.', antwoord: 1.76, eenheid: 'mol/L', signif: 3, fouten: [[8.8e-3, 'Dit is het aantal mol. Deel nog door het gepipetteerde volume.'], [0.5, 'Deel door het gepipetteerde volume: 0,00500 L.']], uitwerking: '0,01760 L × 0,500 mol/L = {8,80·10^-3} mol {H^+}. Verhouding 1 : 1. {8,80·10^-3} mol : 0,00500 L = 1,76 mol/L.' },
-          { type: 'getal', label: 'b. Hoeveel gram ammoniak zit er in 1 liter? De molaire massa is 17,03 g/mol.', antwoord: 29.97, eenheid: 'g/L', signif: 3, fouten: [[9.68, 'Je hebt andersom gedeeld. Vermenigvuldig met de molaire massa.'], [0.103, 'Je hebt gedeeld. Vermenigvuldig met de molaire massa.']], uitwerking: '1,76 mol/L × 17,03 g/mol = 30,0 g/L.' }
-        ],
-        hint: 'Doe stap 1, 2 en 3 achter elkaar. Rond tussendoor niet af.'
-      },
-      {
-        id: '7.5', type: 'stappen', vraag: 'Wassoda bestaat uit natriumcarbonaat en kristalwater. Je lost 1,30 g wassoda op en titreert alles met zoutzuur van 0,500 mol/L. Er is 18,40 mL nodig. De reactie is {CO3^2-} + 2 {H^+} → {CO2} + {H2O}.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol {H^+} heb je toegevoegd?', antwoord: 9.20e-3, eenheid: 'mol', signif: 3, fouten: [[9.2, 'Reken mL eerst om naar liter.']], uitwerking: '0,01840 L × 0,500 mol/L = {9,20·10^-3} mol.' },
-          { type: 'getal', label: 'b. Hoeveel mol {CO3^2-} zat er in de wassoda?', antwoord: 4.60e-3, eenheid: 'mol', signif: 3, fouten: [[9.2e-3, 'De verhouding is 1 : 2.'], [1.84e-2, 'Er is minder {CO3^2-} dan {H^+}. Deel door 2.']], uitwerking: '{9,20·10^-3} : 2 = {4,60·10^-3} mol.' },
-          { type: 'getal', label: 'c. Hoeveel gram natriumcarbonaat is dat? De molaire massa is 105,99 g/mol.', antwoord: 0.488, eenheid: 'gram', signif: 3, fouten: [[0.975, 'Je hebt de molverhouding niet gebruikt.']], uitwerking: '{4,60·10^-3} mol × 105,99 g/mol = 0,488 g.' },
-          { type: 'getal', label: 'd. Bereken het massapercentage natriumcarbonaat in de wassoda.', antwoord: 37.5, eenheid: '%', signif: 3, fouten: [[0.375, 'Vermenigvuldig nog met 100%.'], [266, 'Je hebt andersom gedeeld. Deel het deel door het geheel.'], [62.5, 'Dit is het percentage kristalwater.']], uitwerking: '0,488 g : 1,30 g × 100% = 37,5%.' }
-        ],
-        hint: 'Massapercentage = massa van het deel : totale massa × 100%.'
-      },
-      {
-        id: '7.6', type: 'keuze', vraag: 'Je titreert natronloog met zoutzuur, maar let even niet op en voegt te veel toe. Je rekent met het afgelezen volume. Hoe is de berekende molariteit van de natronloog?',
-        opties: [['te hoog', 'Je denkt dat er meer {OH^-} was dan er echt in zat.'], ['te laag', 'Een groter volume zoutzuur geeft een groter berekend aantal mol {OH^-}.'], ['precies goed', 'Je rekent met een volume dat te groot is.']], antwoord: 'A',
-        hint: 'Een te groot volume geeft in stap 1 te veel mol.',
-        uitwerking: 'A: te veel mL geeft te veel mol {H^+}, dus ook te veel berekende mol {OH^-}.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 8 ------------------------------ */
-  {
-    nr: 8,
-    verdieping: true,
-    kort: 'Sterk en zwak',
-    titel: 'Sterke en zwakke zuren en basen',
-    leerdoel: 'Je kunt het verschil uitleggen tussen sterke en zwakke zuren en basen, en berekenen welk deel heeft gereageerd.',
-    uitleg: [
-      'Op je huid mag je best een druppel azijn krijgen, maar geen druppel zoutzuur van dezelfde molariteit. Dat komt doordat azijnzuur een zwak zuur is.',
-      'Een **sterk zuur** reageert helemaal met water. Alle moleculen staan een {H^+}-ion af. Dit is een **aflopende reactie**, met een enkele pijl: {HCl} (g) → {H^+} (aq) + {Cl^-} (aq).',
-      'Bij een **zwak zuur** reageert maar een klein deel van de moleculen. Er ontstaat een **evenwicht**, met een dubbele pijl: {CH3COOH} (aq) ⇄ {H^+} (aq) + {CH3COO^-} (aq). Bijna alle moleculen azijnzuur blijven heel.',
-      'Voor basen geldt hetzelfde. Een **sterke base** geeft volledig {OH^-}-ionen, een **zwakke base** reageert maar voor een klein deel met water. Een zwakke base heeft daardoor een minder hoge pH dan een sterke base van dezelfde molariteit.',
-      'Let op: zwak is iets anders dan verdund. Zwak gaat over **welk deel** van de deeltjes reageert. Verdund gaat over **hoeveel** je hebt opgelost.'
-    ],
-    tabellen: [
-      { kop: 'Zuren', rijen: [['sterk', 'zwak'], ['{HCl}', '{CH3COOH}'], ['{HNO3}', '{H2CO3}'], ['{H2SO4}', '{HF}']] },
-      { kop: 'Basen', rijen: [['sterk', 'zwak'], ['{OH^-}', '{NH3}'], ['{O^2-}', '{CO3^2-}'], ['', '{HCO3^-}']] }
-    ],
-    regel: ['**Sterk: alles reageert, →. Zwak: een klein deel reageert, ⇄.**', '**percentage dat heeft gereageerd = {[H^+]} of {[OH^-]} : molariteit × 100%**'],
-    sim: 'zwak',
-    voorbeeld: [
-      { naam: 'welk deel heeft gereageerd?', vraag: 'Ammonia van 0,20 mol/L heeft een pH van 11,28. Hoeveel procent van de moleculen {NH3} heeft met water gereageerd?', regels: ['pOH = 14,00 − 11,28 = 2,72. {[OH^-]} = {10^(-2,72)} = {1,9·10^-3} mol/L.', 'Voor elk {OH^-}-ion heeft één molecuul {NH3} gereageerd.', '{1,9·10^-3} : 0,20 × 100% = **0,95%**. Meer dan 99% van de moleculen is dus nog heel.'] }
-    ],
-    opgaven: [
-      {
-        id: '8.1', type: 'koppel', vraag: 'Welke pijl hoort in de vergelijking van de reactie met water?',
-        opties: ['→ aflopend', '⇄ evenwicht'],
-        rijen: [['salpeterzuur, een sterk zuur', '→ aflopend', 'Bij een sterk zuur reageert alles.'], ['ammoniak, een zwakke base', '⇄ evenwicht'], ['koolzuur, een zwak zuur', '⇄ evenwicht', 'Bij een zwak zuur blijven de meeste moleculen heel.'], ['het oxide-ion, een sterke base', '→ aflopend', 'Een sterke base reageert helemaal.']],
-        hint: 'Sterk is aflopend, zwak is evenwicht.',
-        uitwerking: 'Salpeterzuur en het oxide-ion: enkele pijl. Ammoniak en koolzuur: dubbele pijl.'
-      },
-      {
-        id: '8.2', type: 'koppel', vraag: 'Je vergelijkt 100 mL salpeterzuur van 0,10 mol/L met 100 mL azijnzuur van 0,10 mol/L. Welke oplossing…',
-        opties: ['salpeterzuur', 'azijnzuur', 'geen verschil'],
-        rijen: [['… heeft de hoogste {[H^+]}?', 'salpeterzuur', 'Het sterke zuur staat al zijn {H^+} af.'], ['… heeft de hoogste pH?', 'azijnzuur', 'Minder {H^+} betekent een hogere pH.'], ['… geleidt de stroom het best?', 'salpeterzuur', 'Tel de ionen.'], ['… heeft de meeste natronloog nodig om alles te neutraliseren?', 'geen verschil', 'Tijdens de titratie staat ook azijnzuur uiteindelijk al zijn {H^+} af. Het aantal mol zuur is gelijk.']],
-        hint: 'Kijk in de animatie hoeveel ionen er in elke oplossing zitten.',
-        uitwerking: 'Salpeterzuur heeft de hoogste {[H^+]} en geleidt het best. Azijnzuur heeft de hoogste pH. Er is evenveel natronloog nodig, want er is evenveel mol zuur.'
-      },
-      {
-        id: '8.3', type: 'stappen', vraag: 'Propaanzuur, {C2H5COOH}, houdt brood langer goed. Het is een zwak zuur. Een oplossing van 0,050 mol/L heeft een pH van 3,09.',
-        stappen: [
-          { type: 'vergelijking', label: 'a. Geef de vergelijking van het evenwicht dat ontstaat in water.', antwoord: 'C2H5COOH (aq) <-> H^+ (aq) + C2H5COO^- (aq)', vakken: [1, 2], fouten: [['OH^-', 'Een zuur staat {H^+} af.'], ['C2H5CO^-', 'Het zuur verliest alleen een {H^+}-ion. Beide O-atomen blijven.']], uitwerking: 'Het H-atoom van de COOH-groep wordt als {H^+} afgestaan. Er blijft {C2H5COO^-} over.' },
-          { type: 'getal', label: 'b. Bereken de {[H^+]}.', antwoord: 8.13e-4, eenheid: 'mol/L', signif: 2, fouten: [[1.23e-11, 'Dit is {[OH^-]}. Bij een zuur gebruik je de pH direct.']], uitwerking: '{[H^+]} = {10^(-3,09)} = {8,1·10^-4} mol/L.' },
-          { type: 'getal', label: 'c. Hoeveel procent van de moleculen heeft gereageerd?', antwoord: 1.63, eenheid: '%', signif: 2, fouten: [[0.0163, 'Vermenigvuldig nog met 100%.'], [6150, 'Je hebt andersom gedeeld.']], uitwerking: '{8,1·10^-4} : 0,050 × 100% = 1,6%.' }
-        ],
-        hint: 'Het zuur staat één {H^+} af, dat van de COOH-groep.'
-      },
-      {
-        id: '8.4', type: 'stappen', vraag: 'Een oplossing van natriumcarbonaat van 0,10 mol/L heeft een pH van 11,65. Het carbonaat-ion is een zwakke base.',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de {[OH^-]}.', antwoord: 4.47e-3, eenheid: 'mol/L', signif: 2, fouten: [[2.24e-12, 'Dit is {[H^+]}. Bereken eerst de pOH.'], [2.35, 'Dit is de pOH.']], uitwerking: 'pOH = 2,35. {[OH^-]} = {10^(-2,35)} = {4,5·10^-3} mol/L.' },
-          { type: 'getal', label: 'b. Hoeveel procent van de carbonaat-ionen heeft gereageerd?', antwoord: 4.47, eenheid: '%', signif: 2, fouten: [[0.0447, 'Vermenigvuldig nog met 100%.'], [95.5, 'Dit is het deel dat níet heeft gereageerd.']], uitwerking: '{4,5·10^-3} : 0,10 × 100% = 4,5%.' }
-        ],
-        hint: 'Voor elk {OH^-}-ion heeft één carbonaat-ion gereageerd.'
-      },
-      {
-        id: '8.5', type: 'stappen', vraag: 'Je krijgt een onbekend zuur {HZ}. Elk molecuul kan één {H^+} afstaan. De oplossing is 0,020 mol/L en heeft een pH van 1,70.',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de {[H^+]}.', antwoord: 0.01995, eenheid: 'mol/L', signif: 2, uitwerking: '{[H^+]} = {10^(-1,70)} = 0,020 mol/L.' },
-          { type: 'keuze', label: 'b. Is het een sterk of een zwak zuur?', opties: [['een zwak zuur, want de oplossing is verdund', 'Zwak en verdund betekenen niet hetzelfde.'], ['een zwak zuur, want de pH is hoger dan 1', 'De pH hangt ook af van de molariteit. Vergelijk {[H^+]} met de molariteit.'], ['een sterk zuur, want {[H^+]} is gelijk aan de molariteit', 'Alle moleculen hebben een {H^+} afgestaan.'], ['een sterk zuur, want de pH is lager dan 7', 'Dat geldt voor elke zure oplossing.']], antwoord: 'C', uitwerking: 'C: {[H^+]} is 0,020 mol/L, net zo groot als de molariteit. Alles heeft gereageerd.' }
-        ],
-        hint: 'Vergelijk je antwoord bij a met de molariteit van het zuur.'
-      },
-      {
-        id: '8.6', type: 'keuze', vraag: 'Een leerling zegt: ‘Natronloog van 0,0001 mol/L is een zwakke base.’ Wat klopt er niet?',
-        opties: [['Natronloog is een zuur.', 'Natronloog bevat {OH^-} en is basisch.'], ['Het {OH^-}-ion is een sterke base. De oplossing is alleen sterk verdund.', 'Alle natriumhydroxide is gesplitst in ionen.'], ['De oplossing is niet basisch meer.', 'De pH is 10, dus nog steeds basisch.'], ['De leerling heeft gelijk.', 'De molariteit zegt niets over sterk of zwak.']], antwoord: 'B',
-        hint: 'Zwak en verdund zijn verschillende dingen.',
-        uitwerking: 'B: sterk of zwak hoort bij de base zelf. Door verdunnen verandert dat niet.'
-      }
-    ]
   }
 ];
 
-// Bij onderdeel 8 (verdieping) hoort geen exitvraag.
 const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'formule', vraag: 'Geef de formule van het waterstofcarbonaat-ion.' },
   { id: 'E2', bij: 1, type: 'keuze', vraag: 'Welke uitspraak over een base klopt?', opties: [['Een base is een deeltje dat een {H^+}-ion afstaat.'], ['Een base is een deeltje dat een {OH^-}-ion opneemt.'], ['Een base is altijd een zout.'], ['Een base is een deeltje dat een {H^+}-ion opneemt.']] },
   { id: 'E3', bij: 2, type: 'vergelijking', vraag: 'Het nitriet-ion, {NO2^-}, is een base. Geef de vergelijking van de evenwichtsreactie met water.', vakken: [2, 2], pijl: '<->' },
   { id: 'E4', bij: 3, type: 'getal', vraag: 'In een oplossing is {[OH^-]} gelijk aan 0,0060 mol/L. Bereken de pH.', eenheid: '' },
   { id: 'E5', bij: 3, type: 'getal', vraag: 'Een oplossing heeft een pH van 9,60. Bereken de {[OH^-]}.', eenheid: 'mol/L' },
-  { id: 'E6', bij: 4, type: 'getal', vraag: 'Je lost 0,45 g natriumhydroxide (40,00 g/mol) op tot 300 mL. Bereken de pH.', eenheid: '' },
-  { id: 'E7', bij: 5, type: 'koppel', vraag: 'Is dit een zuur-basereactie?', opties: ['ja', 'nee'], rijen: [['{NH4^+} + {CO3^2-} → {NH3} + {HCO3^-}'], ['2 {CO} + {O2} → 2 {CO2}'], ['{CaO} + 2 {H^+} → {Ca^2+} + {H2O}'], ['{Ba^2+} + {SO4^2-} → {BaSO4}']] },
-  { id: 'E8', bij: 6, type: 'keuze', vraag: 'Je titreert kaliloog met zoutzuur uit de buret. In de erlenmeyer zit broomthymolblauw (geel onder pH 6,0 en blauw boven pH 7,6). Welke kleurverandering zie je?', opties: [['van geel via groen naar blauw'], ['van blauw via groen naar geel'], ['van kleurloos naar blauw'], ['van geel naar kleurloos']] },
-  { id: 'E9', bij: 7, type: 'getal', vraag: 'Je pipetteert 10,00 mL natronloog. Er is 15,75 mL zoutzuur van 0,120 mol/L nodig. Bereken de molariteit van de natronloog.', eenheid: 'mol/L' },
-  { id: 'E10', bij: 7, type: 'getal', vraag: 'Je pipetteert 20,00 mL van een oplossing van {Ba(OH)2}. Er is 18,40 mL zoutzuur van 0,150 mol/L nodig. De molverhouding {Ba(OH)2} : {H^+} is 1 : 2. Bereken de molariteit van {Ba(OH)2}.', eenheid: 'mol/L' }
+  { id: 'E6', bij: 4, type: 'getal', vraag: 'Je lost 0,45 g natriumhydroxide (40,00 g/mol) op tot 300 mL. Bereken de pH.', eenheid: '' }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1603,159 +1318,6 @@ const SIMS = {
     lus(el, dt => {
       if (w.m.length > over && (wacht -= dt) < 0) { wacht = 9; w.weg(w.m[Math.floor(Math.random() * w.m.length)]); }
       w.stap(dt); $('.vk', el).innerHTML = w.m.map(m => { const b = m.b[0]; return `<circle class="dl" cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${R}" fill="${b.kleur}"/><path d="M${(b.x - 4).toFixed(1)} ${b.y.toFixed(1)}h8" stroke="#fff" stroke-width="2.500"/>`; }).join('');
-    });
-    start();
-  },
-
-  // Onderdeel 5: wie geeft het H+-ion?
-  donor(el) {
-    const S = [
-      ['HNO3', 'NH3', 'NO3^-', 'NH4^+', 0, '{HNO3} wordt {NO3^-} en {NH3} wordt {NH4^+}.'], ['CO3^2-', 'HCOOH', 'HCO3^-', 'HCOO^-', 1, '{HCOOH} wordt {HCOO^-} en {CO3^2-} wordt {HCO3^-}.'],
-      ['Fe', '2 H^+', 'Fe^2+', 'H2', -1, 'IJzer wordt {Fe^2+}. Het neemt geen {H^+} op.'], ['O^2-', 'H2O', 'OH^-', 'OH^-', 1, 'Water wordt {OH^-} en {O^2-} wordt ook {OH^-}.'],
-      ['HS^-', 'OH^-', 'S^2-', 'H2O', 0, '{HS^-} wordt {S^2-} en {OH^-} wordt {H2O}.'], ['2 CO', 'O2', '2 CO2', '', -1, 'Dit is een verbranding. Er komt zelfs geen H in voor.'], ['NH3', 'H2PO4^-', 'NH4^+', 'HPO4^2-', 1, '{H2PO4^-} wordt {HPO4^2-} en {NH3} wordt {NH4^+}.']
-    ];
-    el.innerHTML = `<h3>Wie is de donor?</h3><p>Klik voor de pijl op het deeltje dat een <span class="f">H<sup>+</sup></span>-ion afstaat. Is het geen zuur-basereactie? Kies dan de knop eronder.</p><svg class="breedbeeld" viewBox="0 0 600 250" role="group" aria-label="Reactievergelijking met deeltjes om op te klikken"></svg><p class="tel"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    let nr = 0, t = 0, fase = 0, eerste = true, goed = 0; const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, X = [86, 226, 384, 520];
-    const naam = s => { const m = s.match(/^(\d) (.+)$/); return m ? [m[1], m[2]] : ['', s]; };
-    const teken = () => {
-      const r = S[nr], d = r[4], f = klem(t / 1200, 0, 1), g = f * f * (3 - 2 * f);
-      const vakje = (s, i) => { if (!s) return ''; const F = naam(s)[1], links = i < 2, rol = fase && d >= 0 && links ? (i === d ? 'zuur (donor)' : 'base (acceptor)') : '', kl = fase && d >= 0 && links ? (i === d ? '#F9D5D1' : '#CFE0FA') : '#fff';
-        return `<g ${links && !fase ? `class="tik" tabindex="0" role="button" data-i="${i}" aria-label="${gewoon(`{${F}}`)}"` : ''}><rect x="${X[i] - 58}" y="94" width="116" height="72" rx="14" fill="${kl}" stroke="var(--inkt)" stroke-width="2.500"/>${links && !fase ? `<rect class="raak" x="${X[i] - 58}" y="94" width="116" height="72" rx="14"/>` : ''}${svgF(s, X[i], 139, 25)}</g>${rol ? `<text x="${X[i]}" y="194">${rol}</text>` : ''}`; };
-      const a = X[Math.max(d, 0)], b = X[1 - Math.max(d, 0)];
-      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="244" rx="10"/>${r.slice(0, 4).map(vakje).join('')}<text x="156" y="139" style="font-size:26px">+</text><text x="308" y="140" style="font-size:32px">→</text>${r[3] ? `<text x="452" y="139" style="font-size:26px">+</text>` : ''}
-        ${fase && d >= 0 ? `<path d="M${a} 88Q${(a + b) / 2} 6 ${b} 88" fill="none" stroke="#D9473B" stroke-width="3.500" stroke-dasharray="7 6"/><circle cx="${(a + (b - a) * g).toFixed(1)}" cy="${(88 - 4 * 41 * g * (1 - g)).toFixed(1)}" r="19" fill="#D9473B" stroke="var(--inkt)" stroke-width="2"/>${svgF('H^+', (a + (b - a) * g).toFixed(1), (94 - 164 * g * (1 - g)).toFixed(1), 17, ';fill:#fff')}` : ''}`;
-      $('.tel', el).innerHTML = `reactie <b>${nr + 1}</b> van ${S.length} &emsp; in één keer goed: <b>${goed}</b>`;
-    };
-    const start = () => { t = 0; fase = 0; eerste = true; teken(); zeg('Vergelijk de deeltjes voor en na de pijl.'); acties(el, [['Geen zuur-basereactie', () => kies(-1)]]); $('.acties button', el).classList.add('licht'); };
-    const kies = i => {
-      const r = S[nr], d = r[4];
-      if (i !== d) { eerste = false; return zeg(d < 0 ? 'Nog niet. Zoek na de pijl een deeltje met een {H^+} minder én een deeltje met een {H^+} erbij. Zijn die er allebei?' : i < 0 ? 'Toch wel. Vergelijk de deeltjes voor de pijl met die na de pijl en tel de H-atomen.' : `{${naam(r[i])[1]}} krijgt er juist een {H^+} bij. Welk deeltje raakt er een kwijt?`); }
-      if (eerste) goed++; fase = 1; teken();
-      zeg(`**Goed!** ${d < 0 ? 'Geen zuur-basereactie. ' : ''}${r[5]}${d < 0 ? '' : ` Het zuur is {${r[d]}} en de base is {${r[1 - d]}}.`}`);
-      acties(el, [[nr < S.length - 1 ? 'Volgende reactie' : 'Begin opnieuw', () => { if (nr === S.length - 1) goed = 0; nr = (nr + 1) % S.length; start(); }]]);
-    };
-    const klik = e => { const g = e.target.closest('[data-i]'); if (g && !fase) kies(Number(g.dataset.i)); };
-    $('svg', el).onclick = klik; $('svg', el).onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klik(e); } };
-    lus(el, dt => { if (fase && t < 1200) { t += dt; teken(); } });
-    start();
-  },
-
-  // Onderdeel 6: neutraliseren op microniveau.
-  neutraal(el) {
-    const W = [3, 3, 597, 297], N = 7, w = bak(W);
-    el.innerHTML = `<h3>Wat gebeurt er met de ionen?</h3><p>In de erlenmeyer zit natronloog met broomthymolblauw. Voeg steeds een beetje zoutzuur toe en volg de ionen.</p><svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Ionen in natronloog waaraan zoutzuur wordt toegevoegd"><rect class="vl" x="3" y="3" width="594" height="294" rx="10" stroke="var(--inkt)" stroke-width="3"/><g class="vk"></g></svg><p class="kleuren"></p><p class="tel"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    legendaF(el, [[kleurVan('H^+'), '{H^+}'], [kleurVan('OH^-'), '{OH^-}'], [kleurVan('Na^+'), '{Na^+}'], [kleurVan('Cl^-'), '{Cl^-}'], [kleurVan('H2O'), 'gevormd {H2O}']]);
-    let toe, kl = 0; const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
-    const start = () => { w.leeg(); toe = 0; for (let i = 0; i < N; i++) for (const s of ['OH^-', 'Na^+']) w.erbij(s, [25, 25, 575, 275]); zeg('De oplossing is basisch: er zijn {OH^-}-ionen. De indicator is blauw.'); acties(el, [['Voeg zoutzuur toe', druppel], ['Begin opnieuw', start]]); };
-    const druppel = () => {
-      if (toe >= N + 3) return zeg('Er is nu genoeg te veel zuur. Begin opnieuw als je het nog eens wilt zien.');
-      if (!w.erbij('H^+', [30, 20, 570, 90]) || !w.erbij('Cl^-', [30, 20, 570, 90])) return; toe++;
-      zeg(toe < N ? 'Het {H^+}-ion reageert met een {OH^-}-ion tot {H2O}. Het {Cl^-}-ion en het {Na^+}-ion doen niet mee.' : toe === N ? '**Eindpunt!** Er is precies evenveel {H^+} toegevoegd als er {OH^-} was. De oplossing is neutraal en de indicator is groen.' : '**Te ver.** Er is geen {OH^-} meer over. De {H^+}-ionen blijven los in de oplossing: die is nu zuur en geel.');
-    };
-    lus(el, dt => {
-      const vrijOH = w.m.filter(m => m.soort === 'OH^-');
-      for (const h of w.m.filter(m => m.soort === 'H^+')) {
-        if (!h.doel || !w.m.includes(h.doel) || h.doel.soort !== 'OH^-') { const bezet = w.m.filter(m => m.soort === 'H^+' && m !== h).map(m => m.doel); h.doel = vrijOH.filter(o => !bezet.includes(o)).sort((a, b) => Math.hypot(a.b[0].x - h.b[0].x, a.b[0].y - h.b[0].y) - Math.hypot(b.b[0].x - h.b[0].x, b.b[0].y - h.b[0].y))[0]; h.duw = null; }
-        if (h.doel && w.naar(h, h.doel)) { const o = h.doel; w.weg(h); w.word(o, 'H2O'); o.weg = 2600; }
-      }
-      for (const m of w.m) if (m.weg !== undefined) { m.weg -= dt; m.dof = klem(m.weg / 900, 0, 1); if (m.weg < 0) w.weg(m); }
-      w.stap(dt / 2); w.stap(dt / 2); const oh = w.tel('OH^-'), h = w.tel('H^+'), doel = oh ? 0 : h ? 2 : 1; kl += (doel - kl) * (1 - Math.pow(.997, dt));
-      $('.vl', el).setAttribute('fill', kl < 1 ? mengKleur('#BCD6F7', '#CDEBC8', kl) : mengKleur('#CDEBC8', '#FCEFA6', kl - 1)); $('.vk', el).innerHTML = w.beeld();
-      $('.tel', el).innerHTML = `toegevoegd <span class="f">H<sup>+</sup></span>: <b>${toe}</b> &emsp; over <span class="f">OH<sup>−</sup></span>: <b>${oh}</b> &emsp; over <span class="f">H<sup>+</sup></span>: <b>${oh ? 0 : h}</b>`;
-    });
-    start();
-  },
-
-  // Onderdeel 6: voer zelf een titratie uit.
-  titratie(el) {
-    const I = [['broomthymolblauw', 6.0, 7.6, '#F6D84A', '#3E7BD6'], ['fenolftaleïne', 8.2, 10, '#F3F8FA', '#D0388F'], ['methylrood', 4.8, 6, '#D9473B', '#F6D84A']];
-    el.innerHTML = `<h3>Voer zelf een titratie uit</h3><p>In de erlenmeyer zit <b>10,00 mL natronloog</b> met onbekende molariteit en wat extra water. In de buret zit <b>zoutzuur van 0,1000 mol/L</b>. Stop precies als de kleur omslaat.</p>${knoppen(I.map(i => i[0]), 0)}
-      <div class="titr"><svg viewBox="0 0 300 430" role="img" aria-label="Buret boven een erlenmeyer"></svg><svg viewBox="0 0 330 330" role="img" aria-label="Grafiek van de pH tegen het toegevoegde volume"></svg></div><p class="tel"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div><div class="na"></div>`;
-    const [A, G] = el.querySelectorAll('.titr svg'); let ind = 0, eq, begin, v, open, punten, klaar, druppels, teller = 0;
-    const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
-    const pH = x => { const n = (eq - x) * 1e-4, V = (35 + x) / 1000, c = n / V, h = (-c + Math.sqrt(c * c + 4e-14)) / 2, o = 1e-14; return c > 0 ? 14 + Math.log10((c + Math.sqrt(c * c + 4 * o)) / 2) : -Math.log10(h); };
-    const kleur = p => { const [, a, b, laag, hoogK] = I[ind]; const f = klem((p - a) / (b - a), 0, 1); return ind ? mengKleur(laag, hoogK, f) : f < .5 ? mengKleur(laag, '#4FA96B', 2 * f) : mengKleur('#4FA96B', hoogK, 2 * f - 1); };
-    const start = () => { eq = tussen(12, 24, 1) + kiesUit([0, .05]); begin = tussen(.2, 2.4, 1) + kiesUit([0, .05]); v = 0; open = false; klaar = false; druppels = []; punten = [[0, pH(0)]]; $('.na', el).innerHTML = ''; zeg('Lees eerst de beginstand van de buret af en schrijf hem op.'); knop(); teken(); };
-    const bij = d => { if (klaar) return; for (let k = 0; k < Math.max(1, Math.round(d / .05)); k++) { if (v > 36) { open = false; break; } v = Number((v + .05).toFixed(2)); punten.push([v, pH(v)]); } if (!druppels.length || druppels[druppels.length - 1] > 260) druppels.push(0); teken(); };
-    const knop = () => { acties(el, [[open ? 'Kraan dicht' : 'Kraan open', () => { open = !open; if (open) zeg('Let op de kleur. Draai de kraan op tijd dicht en ga druppel voor druppel verder.'); knop(); }], ['Eén druppel (0,05 mL)', () => { open = false; knop(); bij(.05); }], ['Dit is het eindpunt', stop], ['Begin opnieuw', start]]); };
-    const stop = () => {
-      open = false; const p = pH(v), d = v - eq;
-      if (!v) { knop(); return zeg('Je hebt nog niets toegevoegd.'); }
-      if (d < -.12) { knop(); return zeg(ind === 1 && p < 10 || p < I[ind][2] ? 'Je bent er bijna. De kleur verandert al, maar nog niet helemaal.' : 'De kleur is nog niet omgeslagen. Er zit dus nog {OH^-} in de erlenmeyer. Ga verder.'); }
-      if (d > .16) { zeg(`Je bent te ver gegaan. Er zit nu te veel zoutzuur in de erlenmeyer. In het lab moet je dan opnieuw beginnen.`); return acties(el, [['Begin opnieuw', start]]); }
-      klaar = true; teken(); zeg('**Mooi, dat is het eindpunt.** Lees de eindstand af en reken de titratie uit.'); acties(el, [['Nieuwe titratie', start]]);
-      const vr = [{ type: 'getal', label: 'Toegevoegd volume zoutzuur', eenheid: 'mL', antwoord: v, marge: .03, uitwerking: `${cijf(begin + v, 2)} − ${cijf(begin, 2)} = **${cijf(v, 2)} mL**`, fouten: [[begin + v, 'Dit is de eindstand. Trek de beginstand eraf.']] }, { type: 'getal', label: 'Molariteit van de natronloog', eenheid: 'mol/L', antwoord: v / 100, signif: 4, marge: v / 100 * .012, uitwerking: `${cijf(v / 1000, 5)} L × 0,1000 mol/L = ${wet(v * 1e-4, 4)} mol {H^+}, dus ook zoveel mol {OH^-}. Gedeeld door 0,01000 L is dat **${cijf(v / 100, 4)} mol/L**.` }];
-      $('.na', el).innerHTML = vr.map((s, i) => `<div class="tstap" data-i="${i}"><p>${s.label}</p><div class="rij"><input type="text" ${RUSTIG} maxlength="20" aria-label="${s.label}"><span>${s.eenheid}</span><button class="knop klein">Controleer</button><button class="knop licht klein">Uitwerking</button></div><div class="mld" aria-live="polite"></div></div>`).join('');
-      el.querySelectorAll('.na .tstap').forEach((d, i) => { const [a, b] = d.querySelectorAll('button'), kijk = () => { const w = $('input', d).value, r = kijkNa(vr[i], w); $('.mld', d).innerHTML = !leesGetal(w) ? meld('let', '<p>Vul een getal in, bijvoorbeeld 0,25.</p>') : r.goed ? meld('goed', `<p><b>✓ Goed.</b> ${tekst(r.uitleg)}</p>`) : meld('fout', `<p><b>Nog niet goed.</b> ${tekst(r.uitleg || 'Reken nog eens na.')}</p>`); }; a.onclick = kijk; b.onclick = () => { $('.mld', d).innerHTML = meld('info', `<p>${tekst(vr[i].uitwerking)}</p>`); }; $('input', d).onkeydown = e => { if (e.key === 'Enter') kijk(); }; });
-    };
-    const teken = () => {
-      const st = begin + v, p = pH(v), Y = s => 24 + s * 4.6, y = Y(st), K = kleur(p);
-      // In de loep staat 1 mL van de schaal, met streepjes per 0,1 mL.
-      const L = 236, M = 104, s0 = Math.floor((st - .6) * 10) / 10, loep = Array.from({ length: 14 }, (_, i) => Number((s0 + i * .1).toFixed(1))).map(s => [s, M + (s - st) * 78]).filter(([s, q]) => Math.abs(q - M) < 50 && s >= 0).map(([s, q]) => { const heel = Math.abs(s - Math.round(s)) < .01, half = Math.abs(s * 2 - Math.round(s * 2)) < .01; return `<path d="M${L - 44} ${q.toFixed(1)}h${heel ? 32 : half ? 24 : 15}" stroke="var(--inkt)" stroke-width="${heel ? 2.6 : 1.6}"/>${half ? `<text class="as links" x="${L - 6}" y="${(q + 5).toFixed(1)}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${cijf(s, 1)}</text>` : ''}`; }).join('');
-      A.innerHTML = `<defs><clipPath id="loep"><circle cx="${L}" cy="${M}" r="54"/></clipPath></defs><path d="M20 424H280" stroke="var(--inkt)" stroke-width="5" stroke-linecap="round"/><path d="M40 424V14M40 40H88M40 190H88" stroke="#6b7590" stroke-width="6" stroke-linecap="round"/>
-        <rect x="92" y="${y.toFixed(1)}" width="26" height="${(258 - y).toFixed(1)}" fill="#CDEBED"/><path d="M92 10V258L101 270V290H109V270L118 258V10" fill="none" stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round"/>${Array.from({ length: 51 }, (_, i) => `<path d="M118 ${Y(i)}h${i % 10 ? i % 5 ? -6 : -10 : -15}" stroke="var(--inkt)" stroke-width="1.200"/>`).join('')}
-        <rect x="${open ? 102 : 88}" y="${open ? 262 : 272}" width="${open ? 6 : 34}" height="${open ? 26 : 7}" rx="3" fill="#D9473B" stroke="var(--inkt)" stroke-width="1.500"/>
-        <path d="M118 ${y.toFixed(1)}L186 ${M}" stroke="#6b7590" stroke-width="1.500"/><circle cx="${L}" cy="${M}" r="54" fill="#fff"/><g clip-path="url(#loep)"><rect x="${L - 54}" y="${M}" width="108" height="60" fill="#CDEBED"/><path d="M${L - 54} ${M}h108" stroke="#0A6468" stroke-width="2.500"/>${loep}</g><circle cx="${L}" cy="${M}" r="54" fill="none" stroke="var(--inkt)" stroke-width="4"/><text x="${L}" y="182" style="font-size:17px">${cijf(st, 2)} mL</text>
-        <path d="M71 372L88 330H122L139 372L152 404a8 8 0 0 1 -7 12H65a8 8 0 0 1 -7 -12z" transform="translate(0 0)" fill="${K}"/><path d="M90 304V328L58 404a8 8 0 0 0 7 12H145a8 8 0 0 0 7 -12L120 328V304M84 304H126" fill="none" stroke="var(--inkt)" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"/>
-        ${druppels.map(d => `<path d="M105 ${(292 + d * .1).toFixed(1)}c5 7 6 9 6 12a6 6 0 0 1 -12 0c0 -3 1 -5 6 -12z" fill="#9FD3D8" stroke="var(--inkt)" stroke-width="1"/>`).join('')}<circle cx="222" cy="368" r="34" fill="${K}" stroke="var(--inkt)" stroke-width="3"/><text x="222" y="322">kleur</text>`;
-      const gx = x => 44 + x * 7.6, gy = q => 284 - q * 18.5, [, a, b] = I[ind];
-      G.innerHTML = `${[0, 5, 10, 15, 20, 25, 30, 35].map(x => `<path class="ruit" d="M${gx(x)} 25V284"/><text class="as" x="${gx(x)}" y="302">${x}</text>`).join('')}${[0, 2, 4, 6, 8, 10, 12, 14].map(q => `<path class="ruit" d="M44 ${gy(q)}H314"/><text class="as rechts" x="38" y="${gy(q) + 5}">${q}</text>`).join('')}<rect x="44" y="${gy(b)}" width="270" height="${gy(a) - gy(b)}" fill="#FFE094" opacity=".75"/><text class="as rechts" x="312" y="${gy((a + b) / 2) + 5}" style="font-size:12px">omslaggebied</text><path class="asl" d="M44 25V284H314"/>
-        <path class="kromme" d="M${punten.map(q => `${gx(q[0]).toFixed(1)} ${gy(q[1]).toFixed(1)}`).join('L')}"/><circle class="punt" cx="${gx(v)}" cy="${gy(p)}" r="6"/><text class="as links" x="8" y="15">pH</text><text class="as rechts" x="316" y="322">toegevoegd volume (mL)</text>`;
-      $('.tel', el).innerHTML = `beginstand: <b>${cijf(begin, 2)} mL</b> &emsp; stand nu: <b>${cijf(st, 2)} mL</b>`;
-    };
-    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { ind = i; drukIn(el, i); start(); }; });
-    lus(el, dt => {
-      if (!open && !druppels.length) return;
-      if (open && (teller -= dt) < 0) { teller = 60; bij(.1); if (!open) knop(); }
-      druppels = druppels.map(d => d + dt * 1.6).filter(d => d < 700).slice(-6); teken();
-    });
-    start();
-  },
-
-  titratrainer(el) {
-    trainer(el, 'Oefenmachine: titratieberekeningen', 'Elke som heeft andere getallen. Werk de drie stappen af en rond pas aan het eind af.', ['molverhouding 1 : 1', 'molverhouding 1 : 2'], nr => {
-      const V = tussen(10.5, 24.5, 1) + kiesUit([0, .05]), P = kiesUit([10, 20, 25]), c = kiesUit([.0980, .105, .112, .125, .150, .200, .250]), k = nr ? 2 : 1, n = V / 1000 * c, S = nr
-        ? kiesUit([['zwavelzuur, {H2SO4}', 'natronloog', '{OH^-}', '{H2SO4}', 'H2SO4 (aq) + 2 OH^- (aq) -> SO4^2- (aq) + 2 H2O (l)'], ['natriumcarbonaat, {Na2CO3}', 'zoutzuur', '{H^+}', '{CO3^2-}', 'CO3^2- (aq) + 2 H^+ (aq) -> CO2 (g) + H2O (l)'], ['calciumhydroxide, {Ca(OH)2}', 'zoutzuur', '{H^+}', '{Ca(OH)2}', 'Ca(OH)2 (aq) + 2 H^+ (aq) -> Ca^2+ (aq) + 2 H2O (l)']])
-        : kiesUit([['kaliumhydroxide', 'zoutzuur', '{H^+}', '{OH^-}', 'H^+ (aq) + OH^- (aq) -> H2O (l)'], ['ammoniak', 'zoutzuur', '{H^+}', '{NH3}', 'NH3 (aq) + H^+ (aq) -> NH4^+ (aq)'], ['azijnzuur', 'natronloog', '{OH^-}', '{CH3COOH}', 'CH3COOH (aq) + OH^- (aq) -> CH3COO^- (aq) + H2O (l)']]);
-      const c3 = cijf(c, 3 + (c < .1 ? 1 : 0)), liter = cijf(P / 1000, 5);
-      return {
-        vraag: `Je pipetteert ${cijf(P, 2)} mL van een oplossing van ${S[0]}. Er is ${cijf(V, 2)} mL ${S[1]} van ${c3} mol/L nodig.`, eq: S[4],
-        stappen: [{ type: 'getal', label: `1. Hoeveel mol ${S[2]} is er toegevoegd?`, eenheid: 'mol', antwoord: n, signif: 3, fouten: [[P / 1000 * c, 'Gebruik het volume uit de buret, niet dat uit de pipet.'], [V * c, 'Reken mL eerst om naar liter.']], uitwerking: `${cijf(V / 1000, 5)} L × ${c3} mol/L = **${wet(n, 3)}** mol` },
-          { type: 'getal', label: `2. Hoeveel mol ${S[3]} zat er in de erlenmeyer?`, eenheid: 'mol', antwoord: n / k, signif: 3, fouten: k === 2 ? [[n, 'Kijk naar de coëfficiënten: de verhouding is 1 : 2.'], [2 * n, 'Je moet delen door 2, niet vermenigvuldigen.']] : [], uitwerking: k === 2 ? `De verhouding is 1 : 2. ${wet(n, 4)} : 2 = **${wet(n / 2, 3)}** mol` : `De verhouding is 1 : 1. Dus ook **${wet(n, 3)}** mol` },
-          { type: 'getal', label: '3. Bereken de molariteit.', eenheid: 'mol/L', antwoord: n / k / P * 1000, signif: 3, fouten: [[n / k / V * 1000, 'Deel door het volume uit de pipet.'], ...(k === 2 ? [[n / P * 1000, 'Je hebt de molverhouding niet gebruikt.']] : [])], uitwerking: `${wet(n / k, 4)} mol : ${liter} L = **${cijf(Number((n / k / P * 1000).toPrecision(3)))}** mol/L` }]
-      };
-    });
-  },
-
-  // Onderdeel 8: sterk en zwak naast elkaar, met een evenwicht dat heen en weer gaat.
-  zwak(el) {
-    const S = [
-      ['zoutzuur', 1.00, 1, 'Zoutzuur bevat een **sterk zuur**. Alle moleculen {HCl} zijn gesplitst in {H^+} en {Cl^-}. Je vindt geen enkel molecuul {HCl} meer.', ['H^+', 'Cl^-']], ['azijnzuur', 2.88, .18, 'Azijnzuur is een **zwak zuur**. Bijna alle moleculen zijn nog heel. Let op: steeds splitst er ergens een molecuul en vormt zich ergens anders weer een.', ['CH3COOH', 'CH3COO^-', 'H^+']],
-      ['natronloog', 13.00, 1, 'Natronloog bevat een **sterke base**. Er zijn alleen {Na^+}- en {OH^-}-ionen.', ['Na^+', 'OH^-']], ['ammonia', 11.12, .18, 'Ammoniak is een **zwakke base**. Bijna alle moleculen {NH3} zijn nog heel. Af en toe neemt er een een {H^+}-ion op van water, en even later gaat de reactie weer terug.', ['NH3', 'NH4^+', 'OH^-']]
-    ], W = [3, 3, 597, 297], w = bak(W);
-    el.innerHTML = `<h3>Alles of een klein beetje?</h3><p>Alle oplossingen zijn 0,10 mol/L. Kies er een en kijk welke deeltjes erin zitten. Watermoleculen zijn niet getekend.</p>${knoppen(S.map(s => s[0]), 0)}
-      <svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Deeltjes in een oplossing"><rect x="3" y="3" width="594" height="294" rx="10" fill="#E3F3F5" stroke="var(--inkt)" stroke-width="3"/><g class="vk"></g></svg><p class="kleuren"></p>
-      <div class="meters"><span>pH: <b class="ph"></b></span><span>stroomgeleiding: <i class="gel"><i></i></i></span><span class="deel"></span></div><p class="bekzeg" aria-live="polite"></p>`;
-    let nr = 0, wacht = 0, paar = null;
-    const start = () => {
-      w.leeg(); paar = null; wacht = 900; const [, pH, gel, zin, soorten] = S[nr], plek = [40, 40, 560, 260];
-      if (nr === 1) for (let i = 0; i < 11; i++) w.erbij('CH3COOH', plek); else if (nr === 3) for (let i = 0; i < 14; i++) w.erbij('NH3', plek); else for (let i = 0; i < 12; i++) soorten.forEach(s => w.erbij(s, plek));
-      $('.bekzeg', el).innerHTML = tekst(zin + (nr % 2 ? ' In het echt is het nog minder: ongeveer 1 op de 75 heeft gereageerd.' : '')); legendaF(el, soorten.map(s => [kleurVan(s), `{${s}}`])); $('.ph', el).textContent = cijf(pH, 2); $('.gel i', el).style.width = gel * 100 + '%';
-    };
-    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); start(); }; });
-    lus(el, dt => {
-      if (nr % 2) {
-        const [heel, ion, klein] = S[nr][4];
-        if (!paar && (wacht -= dt) < 0) { const m = kiesUit(w.m.filter(x => x.soort === heel)); w.word(m, ion); const k = w.naast(klein, m); if (k) paar = [m, k, 0]; else { w.word(m, heel); wacht = 200; } }
-        else if (paar) {
-          const [m, k] = paar; paar[2] += dt; const d = Math.hypot(m.b[0].x - k.b[0].x, m.b[0].y - k.b[0].y) || 1;
-          if (paar[2] < 700) k.duw = [(k.b[0].x - m.b[0].x) / d * .0006, (k.b[0].y - m.b[0].y) / d * .0006];
-          else if (paar[2] < 4200) k.duw = null;
-          else if (w.naar(k, m)) { w.weg(k); w.word(m, heel); paar = null; wacht = 700; }
-        }
-      }
-      w.stap(dt / 2); w.stap(dt / 2); $('.vk', el).innerHTML = w.beeld();
-      const n = w.tel(S[nr][4][0]); $('.deel', el).innerHTML = nr % 2 ? `heel gebleven: <b>${n} van de ${w.tel(S[nr][4][1]) + n}</b>` : 'heel gebleven: <b>niets</b>';
     });
     start();
   }
