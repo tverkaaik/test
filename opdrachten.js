@@ -116,7 +116,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Atomen',
-    bestand: '',
+    bestand: 'atomen.html',
     onderwerp: 'Deeltjes en straling',
     klas: '3 mavo',
     omschrijving: 'Zoek atoomsoorten op in het periodiek systeem, bepaal het aantal protonen, neutronen en elektronen en vergelijk isotopen.'
