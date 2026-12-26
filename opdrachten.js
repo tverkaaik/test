@@ -108,7 +108,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Moleculen',
-    bestand: '',
+    bestand: 'moleculen.html',
     onderwerp: 'Deeltjes en straling',
     klas: '3 mavo',
     omschrijving: 'Bekijk hoe moleculen zich gedragen in een vaste stof, een vloeistof en een gas en herken zuivere stoffen en mengsels in tekeningen.'
