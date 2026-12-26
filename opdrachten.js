@@ -72,6 +72,14 @@ const OPDRACHTEN = [
     omschrijving: 'Meet de pH met indicatoren, bekijk wat zuren in water doen, stel vergelijkingen op en reken met molariteit, [H⁺] en pH. Met exitticket.'
   },
 
+  {
+    titel: 'Basen en titratie',
+    bestand: 'basen.html',
+    onderwerp: 'Zuren en basen',
+    klas: '4 havo',
+    omschrijving: 'Ontdek wat basen in water doen, reken met [OH⁻], pOH en pH, herken zuur-basereacties en voer zelf een titratie uit. Met verdieping en exitticket.'
+  },
+
   /* ----- mavo ----- */
 
   {
