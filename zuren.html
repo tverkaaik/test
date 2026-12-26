@@ -33,6 +33,8 @@
    Soorten vragen (type):
      koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
                   De leerling kiest bij elke rij uit een lijstje. De feedback mag weg.
+                  Met slepen: true sleept de leerling de rijen in de goede volgorde. De opties zijn dan de plekken:
+                  ['stap 1', 'stap 2', ...], evenveel als er rijen zijn. Zet de rijen zelf niet al in de goede volgorde.
      getal        antwoord: 0.25, eenheid: 'mol/L', signif: 2
                   Met signif krijgt de leerling een opmerking als het aantal significante cijfers niet klopt.
                   Voor een pH gebruik je decimalen: 2. Dan kijkt de pagina naar het aantal cijfers achter de komma.
@@ -111,7 +113,7 @@ const ONDERDELEN = [
         uitwerking: 'A: de atoombinding in het molecuul breekt. Er ontstaan {H^+}- en {Br^-}-ionen.'
       },
       {
-        id: '1.5', type: 'koppel', vraag: 'Bronwater met prik smaakt een beetje zuur, bronwater zonder prik niet. Zet de zinnen van de verklaring in de goede volgorde.',
+        id: '1.5', type: 'koppel', slepen: true, vraag: 'Bronwater met prik smaakt een beetje zuur, bronwater zonder prik niet. Zet de zinnen van de verklaring in de goede volgorde.',
         opties: ['zin 1', 'zin 2', 'zin 3', 'zin 4'],
         rijen: [['Daarbij ontstaan {H^+}-ionen.', 'zin 3', 'Eerst moet er een zuur zijn dat {H^+} kan afstaan.'], ['Het opgeloste {CO2} vormt met water een beetje koolzuur, {H2CO3}.', 'zin 2'], ['Dus proef je iets zuurs en is de pH lager dan 7.', 'zin 4', 'Dit is de conclusie.'], ['In de fabriek wordt {CO2} in het water opgelost.', 'zin 1', 'Begin met het verschil tussen de twee soorten water.']],
         hint: 'Van buiten naar binnen: gas erin → zuur → ionen → smaak.',
@@ -269,7 +271,7 @@ const ONDERDELEN = [
         hint: 'Kijk eerst hoeveel {H^+} uit één molecuul {H2SO4} ontstaat.'
       },
       {
-        id: '4.2', type: 'koppel', vraag: 'Je wilt uit de pH van een zwavelzuuroplossing berekenen hoeveel gram zwavelzuur erin zit. Zet de stappen in de goede volgorde.',
+        id: '4.2', type: 'koppel', slepen: true, vraag: 'Je wilt uit de pH van een zwavelzuuroplossing berekenen hoeveel gram zwavelzuur erin zit. Zet de stappen in de goede volgorde.',
         opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4'],
         rijen: [['delen door 2', 'stap 3', 'Dit is de stap van mol {H^+} naar mol {H2SO4}.'], ['vermenigvuldigen met het volume in liter', 'stap 2', 'Dit is de stap van {[H^+]} naar mol {H^+}.'], ['vermenigvuldigen met de molaire massa', 'stap 4', 'Dit is de stap van mol naar gram.'], ['10{^-pH} berekenen', 'stap 1', 'Begin met wat je weet: de pH.']],
         hint: 'Loop in het schema van rechts naar links.',
@@ -466,6 +468,16 @@ figure{margin:0}figure svg{display:block}figcaption{font-size:.93rem;color:var(-
 .schuif{display:block;font-weight:600;max-width:600px;margin:10px 0;font-variant-numeric:tabular-nums}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
 .blok+.blok{margin-top:20px}
 .koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label>span{flex:1 1 13em}
+.alleen-voorlezen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sleep{list-style:none;counter-reset:plek;display:grid;gap:8px;margin:0;padding:0}
+.sleep li{counter-increment:plek;position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 6px 6px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none}
+.sleep li::before{content:counter(plek);flex:none;width:30px;height:30px;border-radius:50%;background:var(--geel);font-weight:800;line-height:30px;text-align:center}
+.sleep li>span{flex:1}
+.sleep li:hover{border-color:var(--zacht)}
+.sleep li.vast{z-index:2;border-color:var(--inkt);box-shadow:0 8px 20px #00134333;cursor:grabbing}
+.greep{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--zacht);cursor:inherit;touch-action:none}
+.greep svg{display:block;margin:auto}
+.rand{margin:6px 0 6px 14px;font-size:.92rem;font-weight:700;color:var(--zacht)}
 .koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
 .meter{display:inline-block;background:#23303F;color:#C9F2D0;border-radius:7px;padding:2px 11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0 5px}.meter small{opacity:.75}
 .chips{display:flex;flex-wrap:wrap;gap:6px 18px;max-width:none;font-size:.95rem;margin:0}.chip b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--inkt);color:#fff;font-size:.85em;margin-right:3px}
@@ -746,6 +758,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getA
 function invoerveld(v, naam) {
   if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
     `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  // De volgorde staat als rijnummers in het verborgen veld, bijvoorbeeld '20143'. Leeg betekent: nog niets versleept.
+  if (v.slepen) {
+    // Bij 'stap 1' of 'zin 1' is het nummer genoeg. Woorden als 'laagst' en 'hoogst' staan boven en onder de lijst.
+    const rand = i => /^(\D+ )?\d+$/.test(v.opties[0]) ? '' : `<p class="rand">${i ? '↓' : '↑'} ${tekst(v.opties.at(i).replace(/^\d+ \((.*)\)$/, '$1'))}</p>`;
+    return `${rand(0)}<ol class="sleep">${v.rijen.map((r, i) => `<li data-rij="${i}"><span>${tekst(r[0])}</span><button type="button" class="greep" aria-label="Verplaats met pijltje omhoog of omlaag: ${veilig(kaal(r[0]))}"><svg width="16" height="24" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true">${[4, 12, 20].map(y => `<circle cx="4" cy="${y}" r="2"/><circle cx="12" cy="${y}" r="2"/>`).join('')}</svg></button></li>`).join('')}</ol>${rand(-1)}<input type="hidden" class="volgorde"><p class="klein">Sleep met de muis, of met je vinger aan de stippen. Met het toetsenbord: Tab en de pijltjes.</p><div class="alleen-voorlezen" aria-live="polite"></div>`;
+  }
   if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
   return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
 }
@@ -753,6 +771,12 @@ function invoerveld(v, naam) {
 // Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
 function leesInvoer(v, el) {
   if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.slepen) {
+    const veld = $('.volgorde', el), w = veld.value;
+    if (w) return { waarde: v.rijen.map((_, i) => LETTERS[w.indexOf(i)]).join('') };
+    veld.value = v.rijen.map((_, i) => i).join('');         // wie nog een keer klikt, kiest bewust voor deze volgorde
+    return { melding: 'Je hebt nog niets versleept. Staat alles volgens jou al goed? Klik dan nog een keer op de knop.' };
+  }
   if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
   const w = $('input', el).value.trim();
   return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 0,25 of 2,5*10^-4.' };
@@ -771,7 +795,7 @@ function tekenOpgave(o, el) {
       const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
       const r = juist ? kijkNa(s, juist[1]) : null;
       html += juist
-        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.slepen ? `<ol>${[...juist[1]].map((_, i) => `<li>${tekst(s.rijen[juist[1].indexOf(LETTERS[i])][0])}</li>`).join('')}</ol>` : s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
         : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
     } else {
       html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
@@ -786,6 +810,56 @@ function tekenOpgave(o, el) {
   if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
   el.innerHTML = html;
 }
+
+/* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.
+   Zo raakt een vinger of het toetsenbord de rij onderweg niet kwijt. */
+function herstelVolgorde(el) {
+  const veld = $('.volgorde', el); if (!veld || !veld.value) return;
+  const lijst = $('.sleep', el);
+  for (const i of veld.value) lijst.append($(`[data-rij="${i}"]`, lijst));
+}
+// Laat rij li van plek wisselen met de rij erboven (-1) of eronder (1). Geeft true terug als dat kon.
+function wissel(li, kant) {
+  const buur = kant < 0 ? li.previousElementSibling : li.nextElementSibling; if (!buur) return false;
+  const van = buur.offsetTop;
+  if (kant < 0) li.after(buur); else li.before(buur);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) buur.animate([{ transform: `translateY(${van - buur.offsetTop}px)` }, { transform: 'none' }], 150);
+  li.parentNode.parentNode.querySelector('.volgorde').value = [...li.parentNode.children].map(x => x.dataset.rij).join('');
+  return true;
+}
+document.addEventListener('pointerdown', e => {
+  const li = e.target.closest('.sleep li');
+  // Met een vinger sleep je aan de stippen, zodat je over de rest van de rij gewoon kunt scrollen.
+  if (!li || e.button || (e.pointerType === 'touch' && !e.target.closest('.greep'))) return;
+  let begin = e.clientY + scrollY;
+  const beweeg = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    const y = ev.clientY + scrollY;
+    for (const kant of [-1, 1]) {
+      for (;;) {
+        const buur = kant < 0 ? li.previousElementSibling : li.nextElementSibling, oud = li.offsetTop;
+        if (!buur || (y - begin) * kant < Math.abs(buur.offsetTop + buur.offsetHeight / 2 - oud - li.offsetHeight / 2) / 2) break;
+        wissel(li, kant); begin += li.offsetTop - oud;
+      }
+    }
+    // De rij gaat niet verder dan de rand van de lijst.
+    const lijst = li.parentNode, top = lijst.firstElementChild.offsetTop, onder = lijst.lastElementChild.offsetTop + lijst.lastElementChild.offsetHeight;
+    li.style.transform = `translateY(${Math.min(onder - li.offsetTop - li.offsetHeight, Math.max(top - li.offsetTop, y - begin))}px)`;
+  };
+  const los = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    li.classList.remove('vast'); li.style.transform = '';
+    removeEventListener('pointermove', beweeg); removeEventListener('pointerup', los); removeEventListener('pointercancel', los);
+  };
+  li.classList.add('vast');
+  addEventListener('pointermove', beweeg); addEventListener('pointerup', los); addEventListener('pointercancel', los);
+});
+document.addEventListener('keydown', e => {
+  const greep = e.target.closest('.greep'), kant = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!greep || !kant) return;
+  e.preventDefault();
+  const li = greep.closest('li');
+  if (wissel(li, kant)) li.parentNode.parentNode.querySelector('.alleen-voorlezen').textContent = `Nu op plek ${[...li.parentNode.children].indexOf(li) + 1}`;
+});
 
 function koppelOpgave(o, el) {
   delete opnieuw[o.id];
@@ -804,6 +878,7 @@ function koppelOpgave(o, el) {
     }
     const nu = $(`[data-sid="${s.sid}"]`, el);
     [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    herstelVolgorde(nu);
     $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
     const eerste = $('input[type=text]', nu); if (eerste) { eerste.focus(); eerste.select(); }
   };
@@ -822,6 +897,7 @@ function koppelOpgave(o, el) {
     if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
       const nu = $(`[data-sid="${s.sid}"]`, el);
       [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+      herstelVolgorde(nu);
     }
   });
   el.addEventListener('keydown', e => {
@@ -1139,7 +1215,7 @@ function paginaExit(m) {
     }).join('')}
     <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
   m.querySelectorAll('[data-ex]').forEach(el => {
-    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const v = stapInfo[el.dataset.ex], knop = $('.knop', el); if (!knop) return;
     const leg = () => {
       const inv = leesInvoer(v, el);
       if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
@@ -1147,7 +1223,11 @@ function paginaExit(m) {
       const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
       noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
       paginaExit(m); tekenMenu();
-      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      for (const [id, w] of rest) {
+        const ander = $(`[data-ex="${id}"]`, m);
+        ander.querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+        herstelVolgorde(ander);
+      }
       if (exitKlaar()) scrollTo(0, 0);
     };
     knop.onclick = leg;
