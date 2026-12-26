@@ -48,7 +48,7 @@
 const INSTELLINGEN = {
   titel: 'Bindingen en oplosbaarheid',
   ondertitel: 'Havo 4 · Moleculaire stoffen',
-  intro: 'Waarom kookt water pas bij 100 °C, terwijl aardgas al bij −162 °C kookt? En waarom krijg je vette handen niet schoon met alleen water? Het antwoord zit in de bindingen tussen moleculen. Die ga je hier zelf bekijken, tekenen en verbreken.',
+  intro: 'Waarom kookt water pas bij 100 °C, terwijl aardgas al bij −161 °C kookt? En waarom krijg je vette handen niet schoon met alleen water? Het antwoord zit in de bindingen tussen moleculen. Die ga je hier zelf bekijken, tekenen en verbreken.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
@@ -79,7 +79,7 @@ const ONDERDELEN = [
     regel: ['**Grotere molecuulmassa of groter contactoppervlak → sterkere vanderwaalsbinding → hoger kookpunt.**', 'Vergelijk eerst de massa’s. Zijn die gelijk, kijk dan naar de vorm.'],
     sim: ['koken', 'contact'],
     voorbeeld: [
-      { naam: 'verschil in massa', vraag: 'Welke stof heeft het hoogste kookpunt: {CF4} of {CBr4}?', regels: ['De moleculen hebben dezelfde vorm. Vergelijk dus de massa’s.', '{CF4}: 12,0 + 4 × 19,0 = 88,0 u. {CBr4}: 12,0 + 4 × 79,9 = 331,6 u.', 'De moleculen {CBr4} zijn zwaarder. De vanderwaalsbinding is sterker, dus **{CBr4} heeft het hoogste kookpunt**. (Het is 463 K, tegen 145 K voor {CF4}.)'] },
+      { naam: 'verschil in massa', vraag: 'Welke stof heeft het hoogste kookpunt: {CCl4} of {CBr4}?', regels: ['De moleculen hebben dezelfde vorm. Vergelijk dus de massa’s.', '{CCl4}: 12,0 + 4 × 35,5 = 154,0 u. {CBr4}: 12,0 + 4 × 79,9 = 331,6 u.', 'De moleculen {CBr4} zijn zwaarder. De vanderwaalsbinding is sterker, dus **{CBr4} heeft het hoogste kookpunt**. (Het is 463 K, tegen 350 K voor {CCl4}.)'] },
       { naam: 'verschil in vorm', vraag: 'Heptaan en 2,2-dimethylpentaan zijn allebei {C7H16}. Heptaan kookt bij 372 K en 2,2-dimethylpentaan bij 352 K. Verklaar het verschil.', struct: ['heptaan', '2,2-dimethylpentaan'], regels: ['De molecuulmassa is gelijk, dus het verschil komt door de vorm.', 'Heptaan is een lange keten. 2,2-dimethylpentaan is vertakt en dus boller.', 'Tussen moleculen heptaan is het contactoppervlak groter. **De vanderwaalsbinding is daar sterker en het kookpunt hoger.**'] }
     ],
     opgaven: [
@@ -338,7 +338,7 @@ const ONDERDELEN = [
     regel: ['Zo vergelijk je kookpunten. Zijn de moleculen ongeveer even zwaar, begin dan bij stap 1:', '**1.** Tel de OH- en NH-groepen. Meer groepen → meer waterstofbruggen → hoger kookpunt.', '**2.** Gelijk? Vergelijk de molecuulmassa.', '**3.** Ook gelijk? Vergelijk de vorm.'],
     sim: 'race',
     voorbeeld: [
-      { naam: 'dezelfde formule', vraag: 'Ethanol en methoxymethaan zijn allebei {C2H6O}. Ethanol kookt bij 351 K, methoxymethaan bij 249 K. Verklaar het verschil.', struct: ['ethanol', 'methoxymethaan'], regels: ['De molecuulmassa’s zijn gelijk. Aan de massa kan het dus niet liggen.', 'Ethanol heeft een **OH-groep**. De moleculen vormen onderling waterstofbruggen. In methoxymethaan zitten alle H-atomen aan een C-atoom. Daar is er alleen de vanderwaalsbinding.', 'Bij ethanol moet je dus ook de waterstofbruggen verbreken. Dat kost meer energie: **het kookpunt is hoger**.'] }
+      { naam: 'dezelfde formule', vraag: 'Ethanol en methoxymethaan zijn allebei {C2H6O}. Ethanol kookt bij 351 K, methoxymethaan bij 248 K. Verklaar het verschil.', struct: ['ethanol', 'methoxymethaan'], regels: ['De molecuulmassa’s zijn gelijk. Aan de massa kan het dus niet liggen.', 'Ethanol heeft een **OH-groep**. De moleculen vormen onderling waterstofbruggen. In methoxymethaan zitten alle H-atomen aan een C-atoom. Daar is er alleen de vanderwaalsbinding.', 'Bij ethanol moet je dus ook de waterstofbruggen verbreken. Dat kost meer energie: **het kookpunt is hoger**.'] }
     ],
     opgaven: [
       {
@@ -369,7 +369,7 @@ const ONDERDELEN = [
         opties: ['1 (laagst)', '2', '3', '4 (hoogst)'],
         rijen: [['hexaan-1-ol', '3', 'Dit molecuul heeft één OH-groep.'], ['heptaan', '2', 'Geen OH-groep, maar wel zwaarder dan propaan.'], ['pentaan-1,5-diol', '4 (hoogst)', 'Dit molecuul heeft twee OH-groepen.'], ['propaan', '1 (laagst)', 'Dit is het lichtste molecuul en het heeft geen OH-groep.']],
         hint: 'Kijk eerst naar de OH-groepen en dan naar de massa.',
-        uitwerking: 'Propaan (231 K), heptaan (372 K), hexaan-1-ol (430 K), pentaan-1,5-diol (512 K).'
+        uitwerking: 'Propaan (231 K), heptaan (372 K), hexaan-1-ol (431 K), pentaan-1,5-diol (512 K).'
       },
       {
         id: '5.5', type: 'koppel', slepen: true, vraag: 'Glycerol heeft drie OH-groepen en kookt pas bij 563 K. Zet de uitleg in de goede volgorde.', struct: ['propaan-1,2,3-triol'],
@@ -852,7 +852,7 @@ function structuur(naam, U = 38) {
 const brugLijn = (a, b, r = 11) => { const d = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / d, uy = (b.y - a.y) / d; return `<line class="brug" x1="${(a.x + ux * r).toFixed(1)}" y1="${(a.y + uy * r).toFixed(1)}" x2="${(b.x - ux * r).toFixed(1)}" y2="${(b.y - uy * r).toFixed(1)}"/>`; };
 
 // De oplosbaarheid van ureum en koolstofdioxide in gram per kg water, met de temperatuur erbij.
-const LIJN = { ureum: [[0, 667], [20, 1080], [40, 1670], [60, 2510], [80, 4000]], co2: [[0, 3.35], [10, 2.32], [20, 1.69], [30, 1.26], [40, .97], [50, .76], [60, .58]] };
+const LIJN = { ureum: [[0, 667], [20, 1080], [40, 1670], [60, 2510], [80, 4000]], co2: [[0, 3.36], [10, 2.34], [20, 1.71], [30, 1.3], [40, 1.02], [50, .84], [60, .69]] };
 // Vloeiende lijn door de meetpunten (monotone kubische interpolatie).
 function leesLijn(p, x) {
   const n = p.length, h = [], s = []; for (let i = 0; i < n - 1; i++) { h[i] = p[i + 1][0] - p[i][0]; s[i] = (p[i + 1][1] - p[i][1]) / h[i]; }
@@ -1383,7 +1383,7 @@ const zigzag = (n, kop = 0, r = 8) => { const L = n + kop, d = r * 1.62; return 
 const SIMS = {
   // Onderdeel 1: verwarm een alkaan en kijk wanneer hij smelt en kookt.
   koken(el) {
-    const S = [['propaan', 3, 85, 231, 20], ['pentaan', 5, 143, 309, 18], ['heptaan', 7, 183, 372, 15], ['nonaan', 9, 220, 424, 12]], W = [3, 3, 597, 297];
+    const S = [['propaan', 3, 86, 231, 20], ['pentaan', 5, 143, 309, 18], ['heptaan', 7, 183, 372, 15], ['nonaan', 9, 220, 424, 12]], W = [3, 3, 597, 297];
     el.innerHTML = `<h3>Breng een stof aan de kook</h3><p>Kies een stof en schuif de temperatuur langzaam omhoog. Bij welke temperatuur laten de moleculen elkaar los?</p>${knoppen(S.map(s => s[0]), 0)}
       <svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Moleculen in een afgesloten bak"><rect class="doos" x="3" y="3" width="594" height="294" rx="10"/><g class="vk"></g></svg>
       <p class="kleuren"></p><label class="schuif"><span></span><input type="range" min="60" max="480" step="1" value="60"></label><p class="tel"></p><p class="bekzeg" aria-live="polite"></p>`;

@@ -353,10 +353,10 @@ const ONDERDELEN = [
       },
       {
         id: '4.5', type: 'stappen', vraag: 'In de tabel staan vier alkanen met hun kookpunt. Kamertemperatuur is 20 °C.',
-        tabel: [['alkaan', 'C-atomen', 'kookpunt'], ['propaan', '3', '−42 °C'], ['butaan', '4', '−1 °C'], ['pentaan', '5', '36 °C'], ['hexaan', '6', '69 °C']],
+        tabel: [['alkaan', 'C-atomen', 'kookpunt'], ['propaan', '3', '−42 °C'], ['butaan', '4', '0 °C'], ['pentaan', '5', '36 °C'], ['hexaan', '6', '69 °C']],
         stappen: [
-          { type: 'keuze', label: 'a. Wat gebeurt er met het kookpunt als het molecuul langer wordt?', opties: [['Het kookpunt wordt lager.', 'Kijk goed: −42, −1, 36, 69.'], ['Het kookpunt blijft gelijk.', 'Elke stof in de tabel heeft een ander kookpunt.'], ['Het kookpunt wordt hoger.', 'Van −42 °C naar 69 °C.']], antwoord: 'C', uitwerking: 'C: hoe meer C-atomen, hoe hoger het kookpunt.' },
-          { type: 'keuze', label: 'b. Welke stoffen zijn gas bij kamertemperatuur?', opties: [['propaan en butaan', 'Hun kookpunt ligt lager dan 20 °C.'], ['pentaan en hexaan', 'Hun kookpunt ligt hoger dan 20 °C. Ze zijn nog vloeibaar.'], ['alle vier', 'Vergelijk elk kookpunt met 20 °C.']], antwoord: 'A', uitwerking: 'A: −42 °C en −1 °C zijn lager dan 20 °C. Deze stoffen zijn dus al verdampt.' }
+          { type: 'keuze', label: 'a. Wat gebeurt er met het kookpunt als het molecuul langer wordt?', opties: [['Het kookpunt wordt lager.', 'Kijk goed: −42, 0, 36, 69.'], ['Het kookpunt blijft gelijk.', 'Elke stof in de tabel heeft een ander kookpunt.'], ['Het kookpunt wordt hoger.', 'Van −42 °C naar 69 °C.']], antwoord: 'C', uitwerking: 'C: hoe meer C-atomen, hoe hoger het kookpunt.' },
+          { type: 'keuze', label: 'b. Welke stoffen zijn gas bij kamertemperatuur?', opties: [['propaan en butaan', 'Hun kookpunt ligt lager dan 20 °C.'], ['pentaan en hexaan', 'Hun kookpunt ligt hoger dan 20 °C. Ze zijn nog vloeibaar.'], ['alle vier', 'Vergelijk elk kookpunt met 20 °C.']], antwoord: 'A', uitwerking: 'A: −42 °C en 0 °C zijn lager dan 20 °C. Deze stoffen zijn dus al verdampt.' }
         ],
         hint: 'Een stof is een gas als de temperatuur hoger is dan het kookpunt.'
       },
@@ -1250,7 +1250,7 @@ const SIMS = {
 
   // Onderdeel 4: maak een alkaan langer of korter en kijk naar de formule en het kookpunt.
   bouwen(el) {
-    const NAAM = ['methaan', 'ethaan', 'propaan', 'butaan', 'pentaan', 'hexaan', 'heptaan', 'octaan', 'nonaan', 'decaan'], KOOK = [-162, -89, -42, -1, 36, 69, 98, 126, 151, 174];
+    const NAAM = ['methaan', 'ethaan', 'propaan', 'butaan', 'pentaan', 'hexaan', 'heptaan', 'octaan', 'nonaan', 'decaan'], KOOK = [-161, -88, -42, 0, 36, 69, 99, 126, 151, 174];
     el.innerHTML = `<h3>Bouw een alkaan</h3><p>Maak het molecuul langer of korter. Let op het aantal H-atomen. Bij welke lengte wordt de stof vloeibaar?</p>
       <svg class="breedbeeld" viewBox="0 0 600 240" role="img"></svg><p class="bekzeg" aria-live="polite"></p>
       <div class="keer"><button class="knop min">C-atoom eraf</button><button class="knop plus">C-atoom erbij</button></div>`;

@@ -235,16 +235,16 @@ const ONDERDELEN = [
       'De vormingswarmte van {CO2} is −3,935·{10^5} J per mol. Het minteken betekent dat er warmte vrijkomt. Per mol {CO2} is dat 393,5 kJ.',
       'Het gaat steeds om 1 mol van het product. Daarom staan er soms breuken voor de pijl, zoals bij {NH3}: ½ {N2} + 1½ {H2} → {NH3}.',
       'Ga je de andere kant op, dan **ontleed** je de stof in niet-ontleedbare stoffen. De energie is even groot, maar het teken draait om. De **ontledingswarmte** van {CO2} is dus +3,935·{10^5} J per mol.',
-      'In Binas staan de vormingswarmten in tabel 57A (anorganische stoffen) en 57B (organische stoffen). Hieronder staan de waarden die je op deze pagina nodig hebt, in **·{10^5} J per mol**. Een waarde in jouw Binas kan een klein beetje anders zijn afgerond.'
+      'In Binas staan de vormingswarmten in tabel 57A (anorganische stoffen) en 57B (organische stoffen). Hieronder staan de waarden die je op deze pagina nodig hebt, in **·{10^5} J per mol**. De waarden komen uit de 7e editie van Binas. In een andere editie kan een waarde een klein beetje anders zijn.'
     ],
     tabellenNa: [
-      { kop: 'Anorganische stoffen', rijen: [['stof', '·{10^5} J/mol', 'stof', '·{10^5} J/mol'], ['{CO} (g)', '−1,105', '{MgO} (s)', '−6,02'], ['{CO2} (g)', '−3,935', '{CaO} (s)', '−6,35'], ['{H2O} (l)', '−2,86', '{CaCO3} (s)', '−12,07'], ['{H2O} (g)', '−2,42', '{Fe2O3} (s)', '−8,24'], ['{NH3} (g)', '−0,46', '{Al2O3} (s)', '−16,76'], ['{NO} (g)', '+0,90', '{SO2} (g)', '−2,97'], ['{NO2} (g)', '+0,33', '{SO3} (g)', '−3,96']] },
+      { kop: 'Anorganische stoffen', rijen: [['stof', '·{10^5} J/mol', 'stof', '·{10^5} J/mol'], ['{CO} (g)', '−1,105', '{MgO} (s)', '−6,02'], ['{CO2} (g)', '−3,935', '{CaO} (s)', '−6,35'], ['{H2O} (l)', '−2,86', '{CaCO3} (s)', '−12,08'], ['{H2O} (g)', '−2,42', '{Fe2O3} (s)', '−8,24'], ['{NH3} (g)', '−0,459', '{Al2O3} (s)', '−16,76'], ['{NO} (g)', '+0,913', '{SO2} (g)', '−2,97'], ['{NO2} (g)', '+0,332', '{SO3} (g)', '−3,96']] },
       { kop: 'Organische stoffen', rijen: [['stof', '·{10^5} J/mol'], ['methaan, {CH4} (g)', '−0,75'], ['ethaan, {C2H6} (g)', '−0,84'], ['butaan, {C4H10} (g)', '−1,26'], ['etheen, {C2H4} (g)', '+0,52'], ['ethanol, {C2H5OH} (l)', '−2,78']] }
     ],
     regel: ['**Vormingswarmte:** voor het maken van 1 mol stof uit niet-ontleedbare stoffen.', '**Ontledingswarmte = −1 × vormingswarmte.**', 'De vormingswarmte van een **niet-ontleedbare stof is 0**. Daarom vind je die niet in de tabel.'],
     sim: 'vorming',
     voorbeeld: [
-      { naam: 'vormen en ontleden', vraag: 'Hoeveel energie hoort er bij het vormen van 2 mol ammoniak, {NH3}? En bij het ontleden van 2 mol {NH3}?', regels: ['In de tabel staat −0,46·{10^5} J per mol.', 'Vormen: 2 × −0,46·{10^5} = **−0,92·{10^5} J**. Er komt 92 kJ vrij.', 'Ontleden: 2 × +0,46·{10^5} = **+0,92·{10^5} J**. Er is 92 kJ nodig.'] }
+      { naam: 'vormen en ontleden', vraag: 'Hoeveel energie hoort er bij het vormen van 2 mol ammoniak, {NH3}? En bij het ontleden van 2 mol {NH3}?', regels: ['In de tabel staat −0,459·{10^5} J per mol.', 'Vormen: 2 × −0,459·{10^5} = **−0,918·{10^5} J**. Er komt 91,8 kJ vrij.', 'Ontleden: 2 × +0,459·{10^5} = **+0,918·{10^5} J**. Er is 91,8 kJ nodig.'] }
     ],
     opgaven: [
       {
@@ -265,7 +265,7 @@ const ONDERDELEN = [
         stappen: [
           { type: 'getal', label: 'a. De vormingswarmte van {SO2} (g):', antwoord: -2.97, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-3.96, 'Dit is de waarde van {SO3}.']], uitwerking: 'In de tabel staat −2,97·{10^5} J/mol.' },
           { type: 'getal', label: 'b. De ontledingswarmte van {Fe2O3} (s):', antwoord: 8.24, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-8.24, 'Dit is de vormingswarmte. Bij ontleden draait het teken om.']], uitwerking: '−1 × −8,24 = +8,24·{10^5} J/mol.' },
-          { type: 'getal', label: 'c. De ontledingswarmte van {NO} (g):', antwoord: -0.9, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[0.9, 'Dit is de vormingswarmte. Bij ontleden draait het teken om.']], uitwerking: '−1 × +0,90 = −0,90·{10^5} J/mol. Bij het ontleden van {NO} komt dus warmte vrij.' }
+          { type: 'getal', label: 'c. De ontledingswarmte van {NO} (g):', antwoord: -0.913, marge: .004, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[0.913, 'Dit is de vormingswarmte. Bij ontleden draait het teken om.']], uitwerking: '−1 × +0,913 = −0,913·{10^5} J/mol. Bij het ontleden van {NO} komt dus warmte vrij.' }
         ],
         hint: 'Ontledingswarmte = −1 × vormingswarmte.'
       },
@@ -306,7 +306,7 @@ const ONDERDELEN = [
     regel: ['**Stap 1.** Schrijf de kloppende reactievergelijking op, met toestandsaanduidingen.', '**Stap 2.** Zoek van elke stof de vormingswarmte op.', '**Stap 3.** Draai bij de **beginstoffen** het teken om, want die ontleed je.', '**Stap 4.** Vermenigvuldig met de coëfficiënten.', '**Stap 5.** Tel alles op. Dat is ΔE van de reactie zoals die er staat.'],
     sim: ['omweg', 'rekenmachine'],
     voorbeeld: [
-      { naam: 'kalk branden', vraag: 'In een kalkoven ontleedt calciumcarbonaat. Bereken de reactiewarmte.', eq: 'CaCO3 (s) -> CaO (s) + CO2 (g)', tabel: [['·{10^5} J', '{CaCO3}', '{CaO}', '{CO2}'], ['vormingswarmte', '−12,07', '−6,35', '−3,935'], ['ontleden of vormen', 'ontleden', 'vormen', 'vormen'], ['bijdrage', '1 × +12,07', '1 × −6,35', '1 × −3,935']], regels: ['ΔE = 12,07 − 6,35 − 3,935 = 1,785, afgerond **+1,79·{10^5} J**.', 'ΔE is positief: de reactie is endotherm. De oven moet blijven branden, anders stopt de reactie.'] },
+      { naam: 'kalk branden', vraag: 'In een kalkoven ontleedt calciumcarbonaat. Bereken de reactiewarmte.', eq: 'CaCO3 (s) -> CaO (s) + CO2 (g)', tabel: [['·{10^5} J', '{CaCO3}', '{CaO}', '{CO2}'], ['vormingswarmte', '−12,08', '−6,35', '−3,935'], ['ontleden of vormen', 'ontleden', 'vormen', 'vormen'], ['bijdrage', '1 × +12,08', '1 × −6,35', '1 × −3,935']], regels: ['ΔE = 12,08 − 6,35 − 3,935 = 1,795, afgerond **+1,80·{10^5} J**.', 'ΔE is positief: de reactie is endotherm. De oven moet blijven branden, anders stopt de reactie.'] },
       { naam: 'met coëfficiënten', vraag: 'Etheen verbrandt volledig en er ontstaat waterdamp. Bereken de reactiewarmte.', eq: 'C2H4 (g) + 3 O2 (g) -> 2 CO2 (g) + 2 H2O (g)', tabel: [['·{10^5} J', '{C2H4}', '{O2}', '{CO2}', '{H2O} (g)'], ['vormingswarmte', '+0,52', '0', '−3,935', '−2,42'], ['bijdrage', '1 × −0,52', '3 × 0', '2 × −3,935', '2 × −2,42']], regels: ['ΔE = −0,52 + 0 − 7,87 − 4,84 = **−13,23·{10^5} J**.', 'De vormingswarmte van etheen is positief. Bij het ontleden wordt dat dus negatief.'] }
     ],
     opgaven: [
@@ -345,10 +345,10 @@ const ONDERDELEN = [
         hint: 'De twee berekeningen verschillen alleen in de waarde voor water.'
       },
       {
-        id: '4.5', type: 'keuze', vraag: 'In een hete motor reageren stikstof en zuurstof: {N2} (g) + {O2} (g) → 2 {NO} (g). De vormingswarmte van {NO} is +0,90·{10^5} J per mol. Een klasgenoot schrijft: ΔE = −0,90·{10^5} J. Welke fouten zitten erin?',
+        id: '4.5', type: 'keuze', vraag: 'In een hete motor reageren stikstof en zuurstof: {N2} (g) + {O2} (g) → 2 {NO} (g). De vormingswarmte van {NO} is +0,913·{10^5} J per mol. Een klasgenoot schrijft: ΔE = −0,913·{10^5} J. Welke fouten zitten erin?',
         opties: [['Alleen het teken is fout.', 'Kijk ook naar de coëfficiënt van {NO}.'], ['Alleen de coëfficiënt is vergeten.', 'Kijk ook of je {NO} vormt of ontleedt.'], ['Het teken is fout en de coëfficiënt is vergeten.', '{NO} wordt gevormd en er ontstaat 2 mol.'], ['De vormingswarmten van {N2} en {O2} ontbreken.', 'Die zijn nul, dus die veranderen het antwoord niet.']], antwoord: 'C',
         hint: 'Bereken ΔE eerst zelf en vergelijk.',
-        uitwerking: 'C: ΔE = 2 × +0,90 = +1,80·{10^5} J. Het teken draai je alleen om bij beginstoffen.'
+        uitwerking: 'C: ΔE = 2 × +0,913 = +1,826, afgerond +1,83·{10^5} J. Het teken draai je alleen om bij beginstoffen.'
       },
       {
         id: '4.6', type: 'stappen', vraag: 'Zuiveringszout, {NaHCO3}, laat een cake rijzen. In een hete oven ontleedt het:', eq: '2 NaHCO3 (s) -> Na2CO3 (s) + H2O (g) + CO2 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{NaHCO3} (s)', '−9,51'], ['{Na2CO3} (s)', '−11,31'], ['{H2O} (g)', '−2,42'], ['{CO2} (g)', '−3,935']],
@@ -378,7 +378,7 @@ const ONDERDELEN = [
     regel: ['**gram → mol:** delen door de molaire massa', '**mol → energie:** keer de reactiewarmte per mol', 'Staat er in een vraag “per mol {NH3}”, kijk dan naar de coëfficiënt van {NH3} en niet naar die van een andere stof.'],
     sim: ['brander', 'permol'],
     voorbeeld: [
-      { naam: 'per mol', vraag: 'Een fabriek maakt {NO} uit ammoniak. Bereken de reactiewarmte per mol {NH3}.', eq: '4 NH3 (g) + 5 O2 (g) -> 4 NO (g) + 6 H2O (g)', tabel: [['·{10^5} J', '{NH3}', '{O2}', '{NO}', '{H2O} (g)'], ['vormingswarmte', '−0,46', '0', '+0,90', '−2,42'], ['bijdrage', '4 × +0,46', '5 × 0', '4 × +0,90', '6 × −2,42']], regels: ['ΔE = 1,84 + 0 + 3,60 − 14,52 = −9,08·{10^5} J. Dit geldt voor 4 mol {NH3}.', 'Per mol {NH3}: −9,08·{10^5} : 4 = **−2,27·{10^5} J**.'] },
+      { naam: 'per mol', vraag: 'Een fabriek maakt {NO} uit ammoniak. Bereken de reactiewarmte per mol {NH3}.', eq: '4 NH3 (g) + 5 O2 (g) -> 4 NO (g) + 6 H2O (g)', tabel: [['·{10^5} J', '{NH3}', '{O2}', '{NO}', '{H2O} (g)'], ['vormingswarmte', '−0,459', '0', '+0,913', '−2,42'], ['bijdrage', '4 × +0,459', '5 × 0', '4 × +0,913', '6 × −2,42']], regels: ['ΔE = 1,836 + 0 + 3,652 − 14,52 = −9,032·{10^5} J. Dit geldt voor 4 mol {NH3}.', 'Per mol {NH3}: −9,032·{10^5} : 4 = **−2,26·{10^5} J**.'] },
       { naam: 'per gram', vraag: 'Magnesium in vuurwerk verbrandt: 2 {Mg} (s) + {O2} (g) → 2 {MgO} (s). ΔE = −12,04·{10^5} J. Hoeveel kJ komt er vrij bij 1,50 g magnesium?', regels: ['Per mol {Mg}: −12,04·{10^5} : 2 = −6,02·{10^5} J.', '1,50 g : 24,31 g per mol = 0,0617 mol {Mg}.', '0,0617 × 6,02·{10^5} = 3,71·{10^4} J = **37,1 kJ**.'] }
     ],
     opgaven: [
@@ -411,10 +411,10 @@ const ONDERDELEN = [
         hint: 'Van gram naar mol, en dan van mol naar energie.'
       },
       {
-        id: '5.4', type: 'keuze', vraag: 'De verbranding van waterstof levert 2,86·{10^5} J per mol. Bij methaan is dat 8,91·{10^5} J per mol. Toch gebruikt een raket liever waterstof. Welke verklaring klopt?',
-        opties: [['Waterstof levert per mol de meeste energie.', 'Vergelijk de twee getallen in de vraag.'], ['Waterstof heeft een kleine molaire massa en levert daardoor per gram de meeste energie.', 'Per gram is dat ongeveer 142 kJ, bij methaan 56 kJ.'], ['Waterstof heeft geen zuurstof nodig.', 'Ook waterstof reageert bij verbranding met zuurstof.']], antwoord: 'B',
+        id: '5.4', type: 'keuze', vraag: 'De verbranding van waterstof levert 2,86·{10^5} J per mol. Bij methaan is dat 8,90·{10^5} J per mol. Toch gebruikt een raket liever waterstof. Welke verklaring klopt?',
+        opties: [['Waterstof levert per mol de meeste energie.', 'Vergelijk de twee getallen in de vraag.'], ['Waterstof heeft een kleine molaire massa en levert daardoor per gram de meeste energie.', 'Per gram is dat ongeveer 142 kJ, bij methaan 55 kJ.'], ['Waterstof heeft geen zuurstof nodig.', 'Ook waterstof reageert bij verbranding met zuurstof.']], antwoord: 'B',
         hint: 'Een raket moet zo licht mogelijk zijn. Deel de energie per mol door de molaire massa.',
-        uitwerking: 'B: waterstof 286 kJ : 2,016 g = 142 kJ per gram. Methaan 891 kJ : 16,04 g = 56 kJ per gram.'
+        uitwerking: 'B: waterstof 286 kJ : 2,016 g = 142 kJ per gram. Methaan 890 kJ : 16,04 g = 55 kJ per gram.'
       },
       {
         id: '5.5', type: 'stappen', vraag: 'Een zak bevat 2,50 kg houtskool. Neem aan dat het zuivere koolstof is en dat het volledig verbrandt: C (s) + {O2} (g) → {CO2} (g). ΔE = −3,935·{10^5} J.',
@@ -445,11 +445,11 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '6.1', type: 'stappen', vraag: 'Bij de volledige verbranding van 1 mol azijnzuur is ΔE = −8,75·{10^5} J. De vormingswarmte van azijnzuur is x.', eq: 'CH3COOH (l) + 2 O2 (g) -> 2 CO2 (g) + 2 H2O (l)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{CO2} (g)', '−3,935'], ['{H2O} (l)', '−2,86']],
+        id: '6.1', type: 'stappen', vraag: 'Bij de volledige verbranding van 1 mol propyn, {C3H4}, is ΔE = −19,37·{10^5} J. De vormingswarmte van propyn is x.', eq: 'C3H4 (g) + 4 O2 (g) -> 3 CO2 (g) + 2 H2O (l)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{CO2} (g)', '−3,935'], ['{H2O} (l)', '−2,86']],
         stappen: [
-          { type: 'getal', label: 'a. Hoeveel energie hoort er bij het vormen van alle producten samen?', antwoord: -13.59, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-6.795, 'Er ontstaat van elk product 2 mol.']], uitwerking: '2 × −3,935 + 2 × −2,86 = −13,59·{10^5} J.' },
-          { type: 'keuze', label: 'b. Welke som klopt?', opties: [['x − 13,59 = −8,75', 'Azijnzuur is een beginstof. Die ontleed je.'], ['−x − 13,59 = −8,75', 'De beginstof krijgt het omgekeerde teken.'], ['−x − 8,75 = −13,59', 'De uitkomst van de som is ΔE van de reactie.']], antwoord: 'B', uitwerking: 'B: ontleden van azijnzuur (−x) plus vormen van de producten is samen ΔE.' },
-          { type: 'getal', label: 'c. Bereken de vormingswarmte van azijnzuur.', antwoord: -4.84, marge: .011, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-22.34, 'Los de som van b nog eens stap voor stap op.']], uitwerking: '−x = −8,75 + 13,59 = 4,84. Dus x = −4,84·{10^5} J per mol.' }
+          { type: 'getal', label: 'a. Hoeveel energie hoort er bij het vormen van alle producten samen?', antwoord: -17.525, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-6.795, 'Er ontstaat 3 mol {CO2} en 2 mol water.']], uitwerking: '3 × −3,935 + 2 × −2,86 = −17,525·{10^5} J.' },
+          { type: 'keuze', label: 'b. Welke som klopt?', opties: [['x − 17,525 = −19,37', 'Propyn is een beginstof. Die ontleed je.'], ['−x − 17,525 = −19,37', 'De beginstof krijgt het omgekeerde teken.'], ['−x − 19,37 = −17,525', 'De uitkomst van de som is ΔE van de reactie.']], antwoord: 'B', uitwerking: 'B: ontleden van propyn (−x) plus vormen van de producten is samen ΔE.' },
+          { type: 'getal', label: 'c. Bereken de vormingswarmte van propyn.', antwoord: 1.845, marge: .011, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-1.845, 'Je hebt −x berekend. Draai het teken nog om.'], [36.895, 'Los de som van b nog eens stap voor stap op.']], uitwerking: '−x = −19,37 + 17,525 = −1,845. Dus x = +1,845, afgerond +1,85·{10^5} J per mol.' }
         ],
         hint: 'De bijdragen van alle stoffen zijn samen gelijk aan ΔE.'
       },
@@ -458,8 +458,8 @@ const ONDERDELEN = [
         stappen: [
           { type: 'getal', label: 'a. Hoeveel graden stijgt de temperatuur?', antwoord: 80, eenheid: 'graden', fouten: [[98, 'Dit is de eindtemperatuur.']], uitwerking: '98 − 18 = 80 graden.' },
           { type: 'getal', label: 'b. Hoeveel kJ is hiervoor nodig?', antwoord: 250.8, marge: 1.5, eenheid: 'kJ', fouten: [[250800, 'Dit is het aantal joule. Reken om naar kJ.'], [307.2, 'Gebruik de temperatuurstijging en niet de eindtemperatuur.']], uitwerking: 'Q = 4,18 × 750 × 80 = 250.800 J = 251 kJ.' },
-          { type: 'getal', label: 'c. Je kookt op ethanol. De verbranding levert 1367 kJ per mol en de molaire massa is 46,07 g per mol. Hoeveel gram ethanol heb je minstens nodig?', antwoord: 8.45, marge: .08, signif: 3, eenheid: 'g', fouten: [[.183, 'Dit is het aantal mol. Reken nog om naar gram.'], [251, 'Reken eerst uit hoeveel mol ethanol je nodig hebt.']], uitwerking: '250,8 : 1367 = 0,1835 mol. 0,1835 × 46,07 = 8,45 g.' },
-          { type: 'getal', label: 'd. Slechts 40% van de warmte komt in het water. Hoeveel gram ethanol gebruik je dan echt?', antwoord: 21.1, marge: .25, signif: 3, eenheid: 'g', fouten: [[3.38, 'Je hebt juist meer ethanol nodig, niet minder.'], [14.1, 'De berekende 8,45 g is 40% van wat je echt verbruikt.']], uitwerking: '8,45 g is 40%. Dus 8,45 : 0,40 = 21,1 g.' }
+          { type: 'getal', label: 'c. Je kookt op ethanol. De verbranding levert 1366 kJ per mol en de molaire massa is 46,07 g per mol. Hoeveel gram ethanol heb je minstens nodig?', antwoord: 8.46, marge: .08, signif: 3, eenheid: 'g', fouten: [[.184, 'Dit is het aantal mol. Reken nog om naar gram.'], [251, 'Reken eerst uit hoeveel mol ethanol je nodig hebt.']], uitwerking: '250,8 : 1366 = 0,1836 mol. 0,1836 × 46,07 = 8,46 g.' },
+          { type: 'getal', label: 'd. Slechts 40% van de warmte komt in het water. Hoeveel gram ethanol gebruik je dan echt?', antwoord: 21.1, marge: .25, signif: 3, eenheid: 'g', fouten: [[3.38, 'Je hebt juist meer ethanol nodig, niet minder.'], [14.1, 'De berekende 8,46 g is 40% van wat je echt verbruikt.']], uitwerking: '8,46 g is 40%. Dus 8,46 : 0,40 = 21,1 g.' }
         ],
         hint: 'Q = 4,18 × massa × temperatuurstijging.'
       },
@@ -480,9 +480,9 @@ const EXITTICKET = [
   { id: 'E3', bij: 2, type: 'getal', vraag: 'Hoe groot is ΔE van de reactie uit de vorige vraag? Let op het teken.', eenheid: 'kJ' },
   { id: 'E4', bij: 2, type: 'keuze', vraag: 'Wat verandert er in een energiediagram als je een katalysator gebruikt?', opties: [['De producten komen lager te liggen.'], ['De reactie-energie wordt kleiner.'], ['De top komt lager te liggen.'], ['De beginstoffen komen hoger te liggen.']] },
   { id: 'E5', bij: 3, type: 'keuze', vraag: 'Bij welke vergelijking hoort de vormingswarmte van {HCl} (g)?', opties: [['{H2} (g) + {Cl2} (g) → 2 {HCl} (g)'], ['½ {H2} (g) + ½ {Cl2} (g) → {HCl} (g)'], ['H (g) + {Cl} (g) → {HCl} (g)'], ['{HCl} (g) → ½ {H2} (g) + ½ {Cl2} (g)']] },
-  { id: 'E6', bij: 3, type: 'getal', vraag: 'De vormingswarmte van {ZnO} is −3,48·{10^5} J per mol. Hoeveel energie hoort er bij het ontleden van 2 mol {ZnO}?', eenheid: '· 10⁵ J', macht: 5 },
-  { id: 'E7', bij: 4, type: 'getal', vraag: 'Zinkerts wordt geroost met zuurstof. Bereken de reactiewarmte van de vergelijking.', eq: '2 ZnS (s) + 3 O2 (g) -> 2 ZnO (s) + 2 SO2 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{ZnS} (s)', '−2,06'], ['{ZnO} (s)', '−3,48'], ['{SO2} (g)', '−2,97']], eenheid: '· 10⁵ J', macht: 5 },
-  { id: 'E8', bij: 5, type: 'getal', vraag: 'Bij deze verbranding is ΔE = −31,22·{10^5} J. Bereken de reactiewarmte per mol ethaan.', eq: '2 C2H6 (g) + 7 O2 (g) -> 4 CO2 (g) + 6 H2O (l)', eenheid: '· 10⁵ J', macht: 5 },
+  { id: 'E6', bij: 3, type: 'getal', vraag: 'De vormingswarmte van {ZnO} is −3,51·{10^5} J per mol. Hoeveel energie hoort er bij het ontleden van 2 mol {ZnO}?', eenheid: '· 10⁵ J', macht: 5 },
+  { id: 'E7', bij: 4, type: 'getal', vraag: 'Zinkerts wordt geroost met zuurstof. Bereken de reactiewarmte van de vergelijking.', eq: '2 ZnS (s) + 3 O2 (g) -> 2 ZnO (s) + 2 SO2 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{ZnS} (s)', '−2,06'], ['{ZnO} (s)', '−3,51'], ['{SO2} (g)', '−2,97']], eenheid: '· 10⁵ J', macht: 5 },
+  { id: 'E8', bij: 5, type: 'getal', vraag: 'Bij deze verbranding is ΔE = −31,18·{10^5} J. Bereken de reactiewarmte per mol ethaan.', eq: '2 C2H6 (g) + 7 O2 (g) -> 4 CO2 (g) + 6 H2O (l)', eenheid: '· 10⁵ J', macht: 5 },
   { id: 'E9', bij: 5, type: 'getal', vraag: 'De verbranding van waterstof levert 286 kJ per mol {H2}. De molaire massa van {H2} is 2,016 g per mol. Hoeveel kJ komt er vrij bij 5,00 g waterstof?', eenheid: 'kJ' }
 ];
 
@@ -1289,7 +1289,7 @@ function trainer(el, kop, uitleg, namen, maak) {
 }
 
 // De vormingswarmten voor de oefenmachines, in ·10^5 J/mol. Een stof die hier niet staat, is niet-ontleedbaar.
-const VORMING = { 'CO (g)': -1.105, 'CO2 (g)': -3.935, 'H2O (l)': -2.86, 'H2O (g)': -2.42, 'NH3 (g)': -.46, 'NO (g)': .9, 'NO2 (g)': .33, 'CaO (s)': -6.35, 'CaCO3 (s)': -12.07, 'Fe2O3 (s)': -8.24, 'Al2O3 (s)': -16.76, 'CH4 (g)': -.75, 'C2H6 (g)': -.84, 'C2H4 (g)': .52, 'C4H10 (g)': -1.26, 'C2H5OH (l)': -2.78 };
+const VORMING = { 'CO (g)': -1.105, 'CO2 (g)': -3.935, 'H2O (l)': -2.86, 'H2O (g)': -2.42, 'NH3 (g)': -.459, 'NO (g)': .913, 'NO2 (g)': .332, 'CaO (s)': -6.35, 'CaCO3 (s)': -12.08, 'Fe2O3 (s)': -8.24, 'Al2O3 (s)': -16.76, 'CH4 (g)': -.75, 'C2H6 (g)': -.84, 'C2H4 (g)': .52, 'C4H10 (g)': -1.26, 'C2H5OH (l)': -2.78 };
 const warmteVan = v => VORMING[v] || 0;
 const getal3 = x => cijf(x, Math.abs(rond(x, 2) - x) > 1e-6 ? 3 : 2);
 const metPlus = x => (x > 0 ? '+' : '') + getal3(x);
@@ -1398,7 +1398,7 @@ const SIMS = {
 
   // Onderdeel 3: vorm 1 mol van een stof uit niet-ontleedbare stoffen en ontleed hem weer.
   vorming(el) {
-    const S = [['CO2', 'C + O2', -3.935], ['H2O', 'H2 + ½ O2', -2.86, ' (l)'], ['NH3', '½ N2 + 1½ H2', -.46], ['NO', '½ N2 + ½ O2', .9], ['C2H4', '2 C + 2 H2', .52]];
+    const S = [['CO2', 'C + O2', -3.935], ['H2O', 'H2 + ½ O2', -2.86, ' (l)'], ['NH3', '½ N2 + 1½ H2', -.459], ['NO', '½ N2 + ½ O2', .913], ['C2H4', '2 C + 2 H2', .52]];
     el.innerHTML = `<h3>Vormen en ontleden</h3><p>De niet-ontleedbare stoffen liggen op de nullijn. Vorm 1 mol van een stof en kijk waar die terechtkomt.</p>${knoppen(S.map(s => `{${s[0]}}${s[3] || ''}`), 0)}<svg class="breedbeeld" viewBox="0 0 600 330" role="img" aria-label="Energieschaal met de niet-ontleedbare stoffen op nul"></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
     const zeg = zegIn(el), Y = v => 104 - v * 45; let nr = 0, p = 0, doel = 0, t = 0;
     const klaar = () => {

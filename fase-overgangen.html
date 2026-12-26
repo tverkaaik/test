@@ -342,9 +342,9 @@ const ONDERDELEN = [
       },
       {
         id: '4.4', type: 'koppel', vraag: 'Je verwarmt vier stoffen tot 400 K. In welke fase is elke stof dan?',
-        tabel: [['stof', 'smeltpunt (K)', 'kookpunt (K)'], ['jodium', '387', '457'], ['tin', '505', '2875'], ['ammoniak', '195', '240'], ['azijnzuur', '290', '391']],
+        tabel: [['stof', 'smeltpunt (K)', 'kookpunt (K)'], ['jodium', '387', '458'], ['tin', '505', '2875'], ['ammoniak', '195', '240'], ['azijnzuur', '290', '391']],
         opties: ['vast', 'vloeibaar', 'gas'],
-        rijen: [['jodium', 'vloeibaar', '400 K ligt tussen 387 K en 457 K.'], ['tin', 'vast', '400 K ligt onder 505 K.'], ['ammoniak', 'gas', '400 K ligt boven 240 K.'], ['azijnzuur', 'gas', '400 K ligt boven 391 K.']],
+        rijen: [['jodium', 'vloeibaar', '400 K ligt tussen 387 K en 458 K.'], ['tin', 'vast', '400 K ligt onder 505 K.'], ['ammoniak', 'gas', '400 K ligt boven 240 K.'], ['azijnzuur', 'gas', '400 K ligt boven 391 K.']],
         hint: 'Maak voor elke stof een temperatuurlijn op papier.',
         uitwerking: 'Jodium is vloeibaar, tin is vast, en ammoniak en azijnzuur zijn gassen.'
       },
@@ -433,7 +433,7 @@ const EXITTICKET = [
   { id: 'E3', bij: 2, type: 'keuze', vraag: 'In een vriezer ontstaat een laagje ijs uit waterdamp. Welk schema hoort hierbij?', opties: [['water (l) → water (s)'], ['water (g) → water (s)'], ['water (s) → water (g)'], ['water (g) → water (l)']] },
   { id: 'E4', bij: 3, type: 'getal', eenheid: 'K', vraag: 'In een zwembad is het water 28 °C. Hoeveel kelvin is dat?' },
   { id: 'E5', bij: 3, type: 'getal', eenheid: '°C', vraag: 'Op een berg is het 250 K. Hoeveel graden Celsius is dat?' },
-  { id: 'E6', bij: 4, type: 'keuze', vraag: 'Jodium heeft een smeltpunt van 387 K en een kookpunt van 457 K. In welke fase is jodium bij 420 K?', opties: [['vast'], ['vloeibaar'], ['gas']] },
+  { id: 'E6', bij: 4, type: 'keuze', vraag: 'Jodium heeft een smeltpunt van 387 K en een kookpunt van 458 K. In welke fase is jodium bij 420 K?', opties: [['vast'], ['vloeibaar'], ['gas']] },
   { id: 'E7', bij: 4, type: 'keuze', vraag: 'Aceton heeft een smeltpunt van 178 K en een kookpunt van 329 K. In welke fase is aceton bij 70 °C?', opties: [['vast'], ['vloeibaar'], ['gas']] },
   { id: 'E8', bij: 5, type: 'keuze', vraag: 'Je verwarmt een vaste stof. Wat zie je aan het diagram?', diagram: { punten: [[0, 15], [3, 35], [9, 55], [12, 85]] }, opties: [['Het is een zuivere stof, want de temperatuur stijgt steeds.'], ['Het is een zuivere stof, want er is een vlak stuk.'], ['Het is een mengsel, want de temperatuur stijgt ook tijdens het smelten.'], ['Het is een mengsel, want de proef duurt 12 minuten.']] },
   { id: 'E9', bij: 5, type: 'getal', eenheid: '°C', vraag: 'Je laat een zuivere vloeistof afkoelen tot alles vast is. Lees het stolpunt af.', diagram: { koel: true, punten: [[0, 90], [4, 40], [9, 40], [12, 15]] } }
@@ -1195,7 +1195,7 @@ const SIMS = {
 
   // Onderdeel 4: schuif de temperatuur langs de temperatuurlijn. De stof in het glas verandert mee.
   lijn(el) {
-    const stoffen = [['kwik', 234, 630], ['broom', 266, 332], ['jodium', 387, 457], ['ammoniak', 195, 240]], MAX = 700, X = t => 14 + t / MAX * 512;
+    const stoffen = [['kwik', 234, 630], ['broom', 266, 332], ['jodium', 387, 458], ['ammoniak', 195, 240]], MAX = 700, X = t => 14 + t / MAX * 512;
     let nr = 0, t = 295, fase = '';
     el.innerHTML = `<h3>Probeer het zelf</h3><p>Kies een stof en schuif de temperatuur. Wanneer smelt de stof? Wanneer kookt hij?</p>${knoppen(stoffen.map(s => s[0]), 0)}
       <svg class="tlijn schaal" viewBox="0 0 540 118" role="img" aria-label="Temperatuurlijn"></svg><label class="schuif lang">Temperatuur<input type="range" min="0" max="${MAX}" step="5"></label>
