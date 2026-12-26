@@ -363,6 +363,8 @@ zinnen: {
 "↓ sterkst": "↓ 最强",
 "↑ laagst": "↑ 最低",
 "↓ hoogst": "↓ 最高",
+"§: **§**": "§：**§**",
+"Klik eerst bij elke rij een antwoord aan.": "请先为每一行点击一个答案。",
 },
 termen: {
 },

@@ -23,6 +23,11 @@ const VERTAALD = {
   'basen': 'zh',
   'zuur-basetitraties': 'zh',
   'zuur-basereacties': 'zh',
+  'reactie-energie': 'zh',
+  reactiewarmte: 'zh',
+  'kraken': 'zh',
+  'naamgeving-koolwaterstoffen': 'zh',
+  'evenwichten': 'zh',
   'bindingen': 'zh',
   'zouten': 'zh',
   'molariteit-zoutoplossingen': 'zh',
@@ -183,7 +188,7 @@ const bronF = n => {
 };
 const bron = n => n.nodeType === 3 ? n.nodeValue : isF(n) ? bronF(n) : '**' + [...n.childNodes].map(bron).join('') + '**';
 const veilig = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const formule = f => '<span class="f">' + veilig(f).replace(/_n/g, '<sub><i>n</i></sub>').replace(/\^\(([^)]+)\)|\^(-?pO?H|[-+\d,x…]+)/g, (_, a, b) => `<sup>${(a || b).replace('-', '–')}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
+const formule = f => '<span class="f">' + veilig(f).replace(/^C_nH(2n(?:\+2)?)$/, 'C<sub>n</sub>H<sub>$1</sub>').replace(/_n/g, '<sub><i>n</i></sub>').replace(/\^\(([^)]+)\)|\^(-?pO?H|[-+\d,x…]+)/g, (_, a, b) => `<sup>${(a || b).replace('-', '–')}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
 // In het Arabisch lopen formules, getallen en sommen gewoon van links naar rechts.
 const LINKS = /(?:\{[^}]+\}|[(\[]?[−+-]?[0-9A-Za-z][0-9A-Za-z°%⁺⁻₀-₉⁰-⁹.,/]*[)\]]?)(?: ?[-+−=→⇌×·:/%] ?(?:\*\*)?(?:\{[^}]+\}|[(\[]?[−+-]?[0-9A-Za-z][0-9A-Za-z°%⁺⁻₀-₉⁰-⁹.,/]*[)\]]?)| (?:\{[^}]+\}|[0-9A-Za-z°][0-9A-Za-z°%/³²]*))*/g;
 const richting = s => taal !== 'ar' ? s : s.replace(LINKS, m => { const [, a, b] = m.match(/^(.*?)([.,:/]*)$/); return '\u2066' + a + '\u2069' + b; });
