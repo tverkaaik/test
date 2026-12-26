@@ -1531,7 +1531,7 @@ const SIMS = {
       mld.innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${tekst(!m ? kijkFormuleNa({ antwoord: som.w }, w).uitleg || 'Schrijf de formule als C…H…, bijvoorbeeld C2H6.' : c !== som.c && h !== som.h ? 'Het aantal C-atomen en het aantal H-atomen kloppen allebei nog niet.' : c !== som.c ? 'Het aantal H-atomen klopt. Tel de C-atomen nog eens.' : 'Het aantal C-atomen klopt. Tel de H-atomen nog eens.')}</p>`);
     };
     const toonUit = () => { hulp = true; $('.mld', el).innerHTML = meld('info', `<p>${tekst(`${som.uit} Het is **{${som.w}}**.`)}</p>`); acties(el, [['Nieuwe vergelijking', nieuweSom]]); };
-    $('.som', el).onkeydown = e => { if (e.key === 'Enter' && $('.acties button', el).textContent === 'Controleer') kijk(); };
+    $('.som', el).onkeydown = e => { if (e.key === 'Enter' && $('.acties button', el).textContent === (window.VERTAAL ? VERTAAL('Controleer') : 'Controleer')) kijk(); };
     el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); nieuweSom(); }; });
     nieuweSom();
   },
