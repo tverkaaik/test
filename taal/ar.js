@@ -29,6 +29,8 @@ zinnen: {
 "Brandstoffen en kunststoffen": "الوقود والبلاستيك",
 "Het periodiek systeem": "الجدول الدوري",
 "Ontdek wat atomen, moleculen en symbolen zijn, zoek de weg in het periodiek systeem en voorspel eigenschappen van stoffen. Met exitticket.": "اكتشف ما هي الذرات والجزيئات والرموز، وتعلّم استخدام الجدول الدوري وتوقّع خصائص المواد. مع بطاقة خروج.",
+"Atoombouw": "بنية الذرة",
+"Vergelijk atoommodellen, schiet deeltjes op goud, bouw zelf atomen en reken met isotopen en de relatieve atoommassa. Met exitticket.": "قارن بين النماذج الذرية، وأطلق جسيمات على الذهب، وابنِ ذرات بنفسك، واحسب باستخدام النظائر والكتلة الذرية النسبية. مع بطاقة خروج.",
 "De mol": "المول",
 "Molverhouding": "النسبة المولية",
 "Bindingen en oplosbaarheid": "الروابط والذوبانية",
