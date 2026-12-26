@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kraken</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<script src="taal.js?v=1"></script>
+<!--
+  Oefenpagina kraken voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {C6H14}         wordt een formule met kleine cijfers (C₆H₁₄)
+
+   Plaatjes bij een vraag, voorbeeld of uitleg:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]            een tabel, de eerste rij is de kop
+     eq: 'C10H22 -> C8H18 + C2H4'                              een vergelijking in molecuulformules
+     eqNa: '...'                                               hetzelfde, maar dan onder de tekst van een voorbeeld
+     structuur: 'CCCCC -> CC + C=CC'                           een vergelijking in structuurformules, of één losse structuurformule
+                'CCCC'      vier C-atomen op een rij           (de pagina vult de H-atomen zelf aan)
+                'C=CC'      = is een dubbele binding
+                'CC(C)CC'   tussen haakjes staat een vertakking
+
+   Soorten vragen (type):
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+                  Bij 2 of 3 opties klikt de leerling een rondje aan. Bij meer opties wordt het een keuzelijstje.
+                  Met slepen: true sleept de leerling de rijen in de goede volgorde. De opties zijn dan de plekken:
+                  ['stap 1', 'stap 2', ...], evenveel als er rijen zijn. Zet de rijen zelf niet al in de goede volgorde.
+                  Met kleuren: ['#E08A2C', ...] klikt de leerling een kleur aan. Geef bij elke optie één kleurcode.
+     binding      keten: 7, antwoord: ['3', '4']
+                  De leerling klikt een binding aan in een rechte keten van 7 C-atomen. Binding 1 zit helemaal links.
+                  Vaak zijn twee bindingen goed, omdat je de keten vanaf beide kanten kunt lezen.
+     naam         antwoord: 'pent-1-een', ook: [ ['1-penteen', 'opmerking'], ... ]
+     formule      antwoord: 'C5H10', ook: [ ['andere goede formule', 'opmerking'], ... ]
+     vergelijking antwoord: 'C10H22 -> C8H18 + C2H4', vakken: [1, 2]
+                  vakken = aantal formules voor en na de pijl
+     getal        antwoord: 0.25, eenheid: 'mol', signif: 2      (aantal significante cijfers)
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+                  Met structuren: true zijn de opties structuurformules, zoals 'CCC + C=CC'.
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]
+   verdieping: true bij een onderdeel zet het woord Verdieping erbij.
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Kraken',
+  ondertitel: 'Havo 5 · Koolstofchemie',
+  intro: 'Uit aardolie komen veel lange moleculen, terwijl er juist veel vraag is naar korte. Daarom worden lange moleculen in stukken gebroken: kraken. Je bekijkt wat er dan met de bindingen gebeurt, stelt kraakvergelijkingen op en voorspelt welke stoffen ontstaan. Je moet al weten wat alkanen en alkenen zijn en hoe je ze een naam geeft. Houd pen en papier bij de hand.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 6 weg om de verdieping te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kraken-h5-v2'.
+  versie: 'kraken-h5-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Waarom kraken?',
+    titel: 'Waarom kraken we?',
+    leerdoel: 'Je kunt uitleggen waarom er gekraakt wordt en wat het verschil is tussen kraken en destilleren.',
+    uitleg: [
+      'Aardolie is een mengsel van heel veel koolwaterstoffen. In een raffinaderij wordt het met **gefractioneerde destillatie** gescheiden in fracties. Stoffen met korte ketens hebben een laag kookpunt en stoffen met lange ketens een hoog kookpunt.',
+      'De verdeling past alleen niet bij wat we nodig hebben. Er zitten te veel lange ketens in aardolie en te weinig korte. Juist de korte zijn gewild: voor benzine en als grondstof voor bijvoorbeeld kunststoffen.',
+      'Daarom worden lange moleculen in kortere gebroken. Dat heet **kraken**. Bij kraken breken **atoombindingen**, dus er ontstaan nieuwe stoffen. Het is een chemische reactie. Er is één beginstof en er ontstaan meer stoffen, dus het is een ontledingsreactie.',
+      'Voor het breken van atoombindingen is veel energie nodig. Kraken gebeurt daarom bij hoge temperatuur en je moet steeds warmte toevoeren.'
+    ],
+    regel: ['**Destilleren** is scheiden: alleen de vanderwaalsbindingen tussen de moleculen breken. De moleculen blijven heel.', '**Kraken** is een reactie: atoombindingen in de moleculen breken. Er ontstaan kleinere moleculen.'],
+    sim: 'raffinaderij',
+    voorbeeld: { naam: 'scheiden of reageren?', vraag: 'Je verhit decaan op twee manieren. Bij proef 1 verdampt het en vang je de damp weer op als decaan. Bij proef 2 vang je een mengsel op van onder andere pentaan en penteen. Bij welke proef is er gekraakt?', regels: ['Proef 1: je begint en eindigt met decaan. De moleculen zijn heel gebleven. Dit is **geen** reactie, alleen verdampen en condenseren.', 'Proef 2: er zijn nieuwe stoffen met kortere ketens. Er zijn dus atoombindingen gebroken. Hier is **gekraakt**.'] },
+    opgaven: [
+      {
+        id: '1.1', type: 'koppel', vraag: 'Hoort de zin bij destilleren of bij kraken?',
+        opties: ['destilleren', 'kraken'],
+        rijen: [
+          ['Atoombindingen worden verbroken.', 'kraken', 'Atoombindingen zitten binnen een molecuul.'],
+          ['Alleen vanderwaalsbindingen worden verbroken.', 'destilleren', 'Vanderwaalsbindingen zitten tussen de moleculen. De moleculen zelf blijven heel.'],
+          ['Je maakt gebruik van een verschil in kookpunt.', 'destilleren', 'Een verschil in stofeigenschap gebruik je om te scheiden.'],
+          ['De beginstof is na afloop verdwenen.', 'kraken', 'Bij scheiden houd je alle stoffen die je had.'],
+          ['Er ontstaan stoffen met kortere ketens.', 'kraken', 'Bij scheiden ontstaan geen nieuwe stoffen.']
+        ],
+        hint: 'Vraag je bij elke zin af of de moleculen heel blijven.',
+        uitwerking: 'Destilleren: vanderwaalsbindingen breken en een verschil in kookpunt. Kraken: atoombindingen breken, de beginstof verdwijnt en er ontstaan kortere ketens.'
+      },
+      {
+        id: '1.2', type: 'koppel', slepen: true, vraag: 'Zet deze alkanen op volgorde van kookpunt.',
+        opties: ['1 (laagste kookpunt)', '2', '3', '4', '5 (hoogste kookpunt)'],
+        rijen: [
+          ['{C12H26}', '3', 'Tel de C-atomen.'],
+          ['{C30H62}', '5 (hoogste kookpunt)', 'Dit zijn de grootste moleculen.'],
+          ['{C4H10}', '1 (laagste kookpunt)', 'Dit zijn de kleinste moleculen.'],
+          ['{C16H34}', '4', 'Tel de C-atomen.'],
+          ['{C8H18}', '2', 'Tel de C-atomen.']
+        ],
+        hint: 'Hoe groter het molecuul, hoe sterker de vanderwaalsbindingen.',
+        uitwerking: 'Van laag naar hoog: {C4H10}, {C8H18}, {C12H26}, {C16H34}, {C30H62}. Grotere moleculen hebben sterkere vanderwaalsbindingen.'
+      },
+      {
+        id: '1.3', type: 'stappen', vraag: 'In de tabel zie je hoeveel een raffinaderij uit 100 ton aardolie haalt en hoeveel er van elke fractie verkocht kan worden. De getallen zijn verzonnen.',
+        tabel: [['fractie', 'aanbod (ton)', 'vraag (ton)'], ['gassen', '4', '9'], ['benzine', '25', '40'], ['diesel', '33', '33'], ['zware olie', '38', '18']],
+        stappen: [
+          { type: 'keuze', label: 'a. Welke fractie kan de raffinaderij het best kraken?', opties: [['gassen', 'Hier is juist te weinig van, en de moleculen zijn al klein.'], ['benzine', 'Hier is juist te weinig van.'], ['diesel', 'Van diesel is er precies genoeg.'], ['zware olie', 'Hier is te veel van en de moleculen zijn groot.']], antwoord: 'D', uitwerking: 'D: van zware olie is er te veel, en die bestaat uit lange ketens.' },
+          { type: 'getal', label: 'b. Hoeveel ton van die fractie moet er gekraakt worden, zodat er niets overblijft?', antwoord: 20, eenheid: 'ton', fouten: [[38, 'Een deel wordt als zware olie verkocht.'], [18, 'Dit is de vraag. Hoeveel is er te veel?']], uitwerking: '38 − 18 = 20 ton.' },
+          { type: 'getal', label: 'c. Bij het kraken van die hoeveelheid ontstaat 5 ton gas. De rest is benzine. Hoeveel ton benzine komt erbij?', antwoord: 15, eenheid: 'ton', fouten: [[20, 'Trek het gas er nog af.'], [25, 'De totale massa blijft gelijk: samen is het 20 ton.'], [40, 'Dit is de benzine die je in totaal hebt. Hoeveel komt erbij?']], uitwerking: 'De massa blijft gelijk: 20 − 5 = 15 ton. Er is dan 25 + 15 = 40 ton benzine, precies genoeg.' }
+        ],
+        hint: 'Zoek de fractie waarvan het aanbod groter is dan de vraag.'
+      },
+      {
+        id: '1.4', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Kraken is een ontledingsreactie.', 'juist', 'Er is één beginstof en er ontstaan meer stoffen.'],
+          ['Voor kraken is zuurstof nodig.', 'onjuist', 'Met zuurstof zou de stof verbranden.'],
+          ['Tijdens het kraken moet je warmte blijven toevoeren.', 'juist', 'Het breken van atoombindingen kost energie.'],
+          ['Na het kraken heb je meestal één zuivere stof.', 'onjuist', 'Er ontstaan altijd minstens twee stoffen.']
+        ],
+        hint: 'Vergelijk kraken met verbranden. Wat zijn de beginstoffen?',
+        uitwerking: 'Juist, onjuist, juist, onjuist.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Bindingen breken',
+    titel: 'Wat gebeurt er met de bindingen?',
+    leerdoel: 'Je kunt uitleggen waarom bij het kraken van een alkaan een alkaan én een alkeen ontstaan.',
+    uitleg: [
+      'Een alkaan is een **verzadigde** koolwaterstof: er zitten alleen enkele bindingen tussen de C-atomen. Bij kraken breekt een van die C–C-bindingen.',
+      'Je hebt dan twee stukken. Aan elk stuk zit een C-atoom met maar drie bindingen, en dat kan niet: een C-atoom heeft er altijd vier.',
+      'De oplossing: één H-atoom gaat van het ene stuk naar het andere. Het stuk dat het H-atoom krijgt, is weer compleet. Dat is een **alkaan**. In het stuk dat het H-atoom kwijt is, ontstaat een **dubbele binding**. Dat is een **alkeen**, een **onverzadigde** koolwaterstof.'
+    ],
+    tabel: [['', 'algemene formule', 'bindingen tussen C', 'voorbeeld'], ['alkaan', '{CnH2n+2}', 'alleen enkele: verzadigd', '{C5H12}'], ['alkeen', '{CnH2n}', 'één dubbele: onverzadigd', '{C5H10}']],
+    regel: ['**alkaan → kleiner alkaan + alkeen**', 'De dubbele binding ontstaat altijd bij het C-atoom waar de keten is gebroken.'],
+    sim: 'breek',
+    voorbeeld: [
+      { naam: 'octaan kraken', vraag: 'Octaan breekt tussen het derde en vierde C-atoom. Het korte stuk krijgt het H-atoom. Welke stoffen ontstaan er?', structuur: 'CCCCCCCC -> CCC + C=CCCC', regels: ['Het korte stuk heeft 3 C-atomen en krijgt een H-atoom erbij: **propaan**, {C3H8}.', 'Het lange stuk heeft 5 C-atomen en krijgt een dubbele binding op de breekplek: **pent-1-een**, {C5H10}.'] },
+      { naam: 'alkaan of alkeen?', vraag: 'Zijn {C11H22} en {C12H26} verzadigd of onverzadigd?', regels: ['{C11H22}: 2 × 11 = 22. Dit past bij {CnH2n}, dus het is een alkeen: **onverzadigd**.', '{C12H26}: 2 × 12 + 2 = 26. Dit past bij {CnH2n+2}, dus het is een alkaan: **verzadigd**.'] }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'koppel', vraag: 'Deze stoffen zitten in een gekraakt mengsel. De ketens zijn niet ringvormig. Zijn ze verzadigd of onverzadigd?',
+        opties: ['verzadigd', 'onverzadigd'],
+        rijen: [
+          ['{C7H16}', 'verzadigd', '2 × 7 + 2 = 16.'],
+          ['{C3H6}', 'onverzadigd', 'Een alkaan met 3 C-atomen heeft 8 H-atomen.'],
+          ['{C14H28}', 'onverzadigd', 'Een alkaan met 14 C-atomen heeft 30 H-atomen.'],
+          ['but-1-een', 'onverzadigd', 'Let op het einde van de naam: -een.'],
+          ['{C18H38}', 'verzadigd', '2 × 18 + 2 = 38.']
+        ],
+        hint: 'Reken voor elke formule uit hoeveel H-atomen een alkaan zou hebben: 2n + 2.',
+        uitwerking: 'Verzadigd: {C7H16} en {C18H38}. Onverzadigd: {C3H6}, {C14H28} en but-1-een.'
+      },
+      {
+        id: '2.2', type: 'binding', keten: 7, vraag: 'Uit heptaan ontstaan butaan en propeen. Klik een binding aan die gebroken kan zijn.',
+        antwoord: ['3', '4'],
+        fouten: [['1', 'Dan krijg je een stuk met 1 C-atoom en een stuk met 6.'], ['6', 'Dan krijg je een stuk met 1 C-atoom en een stuk met 6.'], ['2', 'Dan krijg je een stuk met 2 C-atomen en een stuk met 5.'], ['5', 'Dan krijg je een stuk met 2 C-atomen en een stuk met 5.']],
+        hint: 'Butaan heeft 4 C-atomen en propeen heeft er 3.',
+        uitwerking: 'Je moet een stuk van 3 en een stuk van 4 C-atomen krijgen. Dat kan met de derde of de vierde binding, want je kunt de keten vanaf beide kanten lezen.'
+      },
+      {
+        id: '2.3', type: 'keuze', vraag: 'Sam denkt dat octaan bij kraken in twee moleculen butaan kan breken: 8 C-atomen is immers 2 × 4. Waarom kan dat niet?',
+        opties: [['Een keten breekt nooit precies in het midden.', 'Dat kan wel. Kijk eens naar het aantal H-atomen.'], ['Er zijn dan 2 H-atomen te weinig.', 'Octaan heeft 18 H-atomen. Twee moleculen butaan hebben er samen 20.'], ['Er zijn dan 2 H-atomen te veel.', 'Tel nog eens: octaan heeft er 18, en twee keer butaan is 2 × 10.'], ['Butaan is een gas.', 'Bij kraken kunnen prima gassen ontstaan.']], antwoord: 'B',
+        hint: 'Tel de H-atomen in {C8H18} en in 2 {C4H10}.',
+        uitwerking: 'B: {C8H18} heeft 18 H-atomen en 2 {C4H10} heeft er 20. Een van de stukken moet dus een alkeen zijn: {C4H10} + {C4H8}.'
+      },
+      {
+        id: '2.4', type: 'stappen', vraag: 'Dodecaan, {C12H26}, breekt tussen het vijfde en zesde C-atoom. Het kortste stuk krijgt het H-atoom.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel C-atomen heeft het langste stuk?', antwoord: 7, eenheid: 'C-atomen', fouten: [[6, 'Tel vanaf het zesde C-atoom tot en met het twaalfde.'], [5, 'Dit is het kortste stuk.']], uitwerking: '12 − 5 = 7 C-atomen.' },
+          { type: 'formule', label: 'b. Wat is de formule van het kortste stuk?', antwoord: 'C5H12', fouten: [['C5H10', 'Dit stuk krijgt het H-atoom en is dus een alkaan.'], ['C5H11', 'Er komt nog een H-atoom bij.']], uitwerking: 'Het is een alkaan met 5 C-atomen: {C5H12}.' },
+          { type: 'formule', label: 'c. Wat is de formule van het langste stuk?', antwoord: 'C7H14', fouten: [['C7H16', 'Dit stuk staat een H-atoom af en krijgt een dubbele binding.'], ['C7H15', 'Er gaat nog een H-atoom weg.']], uitwerking: 'Het is een alkeen met 7 C-atomen: {C7H14}. Controle: 12 + 14 = 26 H-atomen.' }
+        ],
+        hint: 'Het stuk dat het H-atoom krijgt, wordt een alkaan.'
+      },
+      {
+        id: '2.5', type: 'keuze', vraag: 'Bij het kraken van octaan ontstaat soms methaan. Welke stof ontstaat er dan ook?',
+        opties: [['heptaan, {C7H16}', 'Tel de H-atomen: 4 + 16 = 20. Octaan heeft er 18.'], ['hept-1-een, {C7H14}', 'Methaan heeft maar één C-atoom. De dubbele binding moet dus in het andere stuk zitten.'], ['twee keer propeen, {C3H6}', 'Dan heb je samen maar 7 C-atomen.'], ['alleen methaan', 'Er blijven nog 7 C-atomen over.']], antwoord: 'B',
+        hint: 'Voor een dubbele binding heb je twee C-atomen nodig.',
+        uitwerking: 'B: er blijven 7 C-atomen en 18 − 4 = 14 H-atomen over. Dat is het alkeen {C7H14}.'
+      },
+      {
+        id: '2.6', type: 'koppel', vraag: 'Kan deze stof ontstaan als er in heptaan één C–C-binding breekt?',
+        opties: ['ja', 'nee'],
+        rijen: [
+          ['ethaan', 'ja', 'Het andere stuk is dan {C5H10}.'],
+          ['octeen', 'nee', 'Een stuk van heptaan kan niet meer dan 6 C-atomen hebben.'],
+          ['hex-1-een', 'ja', 'Het andere stuk is dan methaan.'],
+          ['hexaan', 'nee', 'Het andere stuk zou dan een alkeen met 1 C-atoom zijn, en dat bestaat niet.'],
+          ['propaan', 'ja', 'Het andere stuk is dan but-1-een.']
+        ],
+        hint: 'Bedenk steeds welk stuk er overblijft. Een alkeen heeft minstens 2 C-atomen.',
+        uitwerking: 'Ethaan, hex-1-een en propaan kunnen ontstaan. Octeen is te groot. Bij hexaan blijft er één C-atoom over, en daarmee kun je geen dubbele binding maken.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Kraakvergelijkingen',
+    titel: 'Kraakvergelijkingen opstellen',
+    leerdoel: 'Je kunt de reactievergelijking van een kraakreactie opstellen in molecuulformules.',
+    uitleg: [
+      'Bij kraken verdwijnt er geen enkel atoom. Het aantal C-atomen en het aantal H-atomen is voor en na de pijl gelijk. Daarmee kun je een ontbrekende stof altijd vinden.',
+      '**1.** Schrijf de formule van de beginstof op. Een alkaan is {CnH2n+2}.',
+      '**2.** Schrijf de bekende producten op.',
+      '**3.** Trek de C-atomen en de H-atomen van elkaar af. Zo vind je de ontbrekende stof.',
+      'Een lang molecuul kan op meer plekken breken. Elke C–C-binding die extra breekt, levert een extra alkeen op. Uit één alkaanmolecuul ontstaat dan nog steeds **één alkaan**, en de rest zijn **alkenen**.'
+    ],
+    regel: ['**Tel de C-atomen en tel de H-atomen. Voor en na de pijl is het aantal gelijk.**'],
+    sim: 'kraakmachine',
+    voorbeeld: [
+      { naam: 'het ontbrekende product', vraag: 'Undecaan, {C11H24}, wordt gekraakt. Er ontstaat {C8H18} en nog één stof. Welke?', regels: ['C-atomen: 11 − 8 = **3**. H-atomen: 24 − 18 = **6**.', 'Het andere product is {C3H6}. Dit past bij {CnH2n}, dus het is een alkeen.'], eqNa: 'C11H24 -> C8H18 + C3H6' },
+      { naam: 'meer dan twee moleculen', vraag: 'Uit één molecuul {C15H32} ontstaan heptaan, twee moleculen propeen en nog één molecuul. Welke stof is dat?', regels: ['C-atomen: 15 − 7 − 2 × 3 = **2**.', 'H-atomen: 32 − 16 − 2 × 6 = **4**.', 'Het laatste molecuul is {C2H4}, etheen.'], eqNa: 'C15H32 -> C7H16 + 2 C3H6 + C2H4' }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'formule', vraag: 'Welke formule hoort op de plek van de puntjes?', eq: 'C10H22 -> C8H18 + …', antwoord: 'C2H4',
+        fouten: [['C2H6', 'Tel de H-atomen: 18 + 6 = 24. Je hebt er maar 22.'], ['C2H2', 'Tel de H-atomen nog eens: 22 − 18.']],
+        hint: '10 − 8 C-atomen en 22 − 18 H-atomen.',
+        uitwerking: 'C: 10 − 8 = 2. H: 22 − 18 = 4. Het is {C2H4}, etheen.'
+      },
+      {
+        id: '3.2', type: 'formule', vraag: 'Bij het kraken van een alkaan ontstaan alleen {C9H20} en {C4H8}, van elk evenveel moleculen. Welk alkaan is er gekraakt?', antwoord: 'C13H28',
+        fouten: [['C13H26', 'Tel de H-atomen: 20 + 8.'], ['C13H30', 'Tel de H-atomen: 20 + 8.'], ['C5H12', 'Je hebt afgetrokken. De beginstof is juist groter.']],
+        hint: 'Alle atomen van de producten komen uit de beginstof.',
+        uitwerking: 'C: 9 + 4 = 13. H: 20 + 8 = 28. Het is {C13H28}, en dat past bij {CnH2n+2}.'
+      },
+      {
+        id: '3.3', type: 'getal', vraag: 'Eén molecuul {C14H30} wordt gekraakt tot één molecuul octaan en een aantal moleculen etheen. Hoeveel moleculen etheen ontstaan er?', antwoord: 3, eenheid: 'moleculen',
+        fouten: [[6, 'Er zijn 6 C-atomen over, maar in elk molecuul etheen zitten er 2.'], [1, 'Er zijn nog 6 C-atomen over.'], [12, 'Dit is het aantal H-atomen dat over is.']],
+        hint: 'Hoeveel C-atomen zijn er nog over naast octaan?',
+        uitwerking: '14 − 8 = 6 C-atomen over. Dat zijn 6 : 2 = 3 moleculen {C2H4}. Controle: 18 + 3 × 4 = 30 H-atomen.'
+      },
+      {
+        id: '3.4', type: 'vergelijking', vraag: 'Geef de vergelijking voor het kraken van dodecaan tot octaan en één andere stof.', antwoord: 'C12H26 -> C8H18 + C4H8', vakken: [1, 2],
+        fouten: [['C12H24', 'Dodecaan is een alkaan: 2 × 12 + 2 = 26 H-atomen.'], ['C4H10', 'Tel de H-atomen: 26 − 18.'], ['C8H16', 'Octaan is een alkaan: 2 × 8 + 2 = 18 H-atomen.']],
+        hint: 'Dodeca betekent 12.',
+        uitwerking: '{C12H26} → {C8H18} + {C4H8}'
+      },
+      {
+        id: '3.5', type: 'vergelijking', vraag: 'Uit één molecuul {C16H34} ontstaan decaan en propeen, en verder niets. Geef de kloppende vergelijking.', antwoord: 'C16H34 -> C10H22 + 2 C3H6', vakken: [1, 2],
+        fouten: [['C6H12', 'Dit klopt als aantal atomen, maar er ontstaat propeen. Gebruik een coëfficiënt.'], ['C3H8', 'Dit is propaan. Propeen heeft een dubbele binding.'], ['C10H20', 'Decaan is een alkaan.']],
+        hint: 'Naast decaan zijn er 6 C-atomen over.',
+        uitwerking: '{C16H34} → {C10H22} + 2 {C3H6}'
+      },
+      {
+        id: '3.6', type: 'keuze', vraag: 'Welke vergelijking kan een kraakreactie van decaan zijn?',
+        opties: [['{C10H22} → 2 {C5H12}', 'Tel de H-atomen: na de pijl zijn het er 24.'], ['{C10H22} → {C6H12} + {C4H8}', 'Tel de H-atomen: na de pijl zijn het er 20.'], ['{C10H22} → {C7H16} + {C2H4}', 'Tel de C-atomen: na de pijl zijn het er 9.'], ['{C10H22} → {C6H14} + 2 {C2H4}', 'De C- en H-atomen kloppen, en er ontstaan één alkaan en twee alkenen.']], antwoord: 'D',
+        hint: 'Tel bij elke vergelijking eerst de C-atomen en dan de H-atomen.',
+        uitwerking: 'D: 6 + 2 × 2 = 10 C-atomen en 14 + 2 × 4 = 22 H-atomen.'
+      },
+      {
+        id: '3.7', type: 'formule', vraag: 'Ook ethaan kun je kraken. Dan breken er C–H-bindingen in plaats van de C–C-binding. Wat ontstaat er naast etheen?', eq: 'C2H6 -> C2H4 + …', antwoord: 'H2',
+        fouten: [['H', 'Losse H-atomen komen niet voor als stof. Waterstof bestaat uit moleculen.'], ['CH4', 'Alle C-atomen zitten al in etheen.'], ['2H', 'Waterstof bestaat uit moleculen van twee atomen. Schrijf de 2 dus erachter.']],
+        hint: 'Welke atomen zijn er over? In welke vorm komt dat element voor?',
+        uitwerking: 'Er zijn 2 H-atomen over. Die vormen samen een molecuul waterstof: {H2}.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Structuurformules',
+    titel: 'Structuurformules en namen',
+    leerdoel: 'Je kunt een kraakreactie in structuurformules weergeven en de producten een naam geven.',
+    uitleg: [
+      'In structuurformules zie je precies waar de keten is gebroken. Zo pak je het aan:',
+      '**1.** Teken de beginstof en zet een streep door de C–C-binding die breekt.',
+      '**2.** Teken de twee losse stukken.',
+      '**3.** Maak van het ene stuk een alkaan: vul aan met één H-atoom.',
+      '**4.** Maak van het andere stuk een alkeen: zet de dubbele binding aan de kant van de breekplek en haal daar één H-atoom weg.',
+      '**5.** Controleer of elk C-atoom vier bindingen heeft.',
+      'De dubbele binding zit dus aan het uiteinde van de keten. Bij een onvertakt alkeen vanaf 4 C-atomen eindigt de naam daarom op **-1-een**. Etheen en propeen hebben geen plaatsnummer nodig, want daar is maar één mogelijkheid.'
+    ],
+    regel: ['**De dubbele binding komt op de breekplek, dus aan het uiteinde van het nieuwe molecuul.**'],
+    sim: 'uitdaging',
+    voorbeeld: [
+      { naam: 'hexaan kraken', vraag: 'Hexaan breekt tussen het eerste en tweede C-atoom. Geef de vergelijking in structuurformules.', structuur: 'CCCCCC -> C + C=CCCC', regels: ['Het stuk met 1 C-atoom kan geen dubbele binding krijgen. Het wordt dus {CH4}, **methaan**.', 'Het stuk met 5 C-atomen wordt **pent-1-een**.'] },
+      { naam: 'een vertakt alkaan', vraag: '2-methylpentaan breekt tussen het derde en vierde C-atoom van de hoofdketen. Het vertakte stuk krijgt het H-atoom.', structuur: 'CC(C)CCC -> CC(C)C + C=C', regels: ['Het vertakte stuk heeft 4 C-atomen en wordt **methylpropaan**.', 'Van het andere stuk met 2 C-atomen wordt **etheen** gemaakt.'] }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'naam', vraag: 'Deze stof is ontstaan bij het kraken van een alkaan. Geef de systematische naam.', structuur: 'C=CCCCC',
+        antwoord: 'hex-1-een', ook: [['1-hexeen', 'De officiële schrijfwijze is hex-1-een.']],
+        fouten: [['hexaan', 'Er zit een dubbele binding in.'], ['hexeen', 'Geef ook aan waar de dubbele binding zit.'], ['pent-1-een', 'Tel de C-atomen nog eens.'], ['hex-5-een', 'Nummer vanaf de kant waar de dubbele binding het laagste nummer krijgt.'], ['hex-2-een', 'De dubbele binding begint bij C-atoom 1.'], ['hept-1-een', 'Tel de C-atomen nog eens.']],
+        hint: 'Tel de C-atomen en nummer vanaf de kant van de dubbele binding.',
+        uitwerking: '6 C-atomen en een dubbele binding bij C-atoom 1: hex-1-een.'
+      },
+      {
+        id: '4.2', type: 'keuze', structuren: true, vraag: 'Nonaan, {C9H20}, breekt tussen het vierde en vijfde C-atoom. Welke producten kunnen ontstaan?',
+        opties: [['CCCC + CCCCC', 'Dit zijn twee alkanen. Er zijn dan 2 H-atomen te veel.'], ['C=CCC + C=CCCC', 'Dit zijn twee alkenen. Er zijn dan 2 H-atomen te weinig.'], ['CCCC + CC=CCC', 'De dubbele binding moet op de breekplek zitten, dus aan het uiteinde.'], ['CCCC + C=CCCC', 'Eén alkaan en één alkeen, met de dubbele binding op de breekplek.']], antwoord: 'D',
+        hint: 'Je zoekt één alkaan en één alkeen. Let ook op de plek van de dubbele binding.',
+        uitwerking: 'D: butaan en pent-1-een.'
+      },
+      {
+        id: '4.3', type: 'binding', keten: 8, vraag: 'Uit octaan ontstaan ethaan en hex-1-een. Klik een binding aan die gebroken kan zijn.',
+        antwoord: ['2', '6'],
+        fouten: [['1', 'Dan krijg je methaan en een stuk met 7 C-atomen.'], ['7', 'Dan krijg je methaan en een stuk met 7 C-atomen.'], ['3', 'Dan krijg je stukken met 3 en 5 C-atomen.'], ['5', 'Dan krijg je stukken met 3 en 5 C-atomen.'], ['4', 'Dan krijg je twee stukken met 4 C-atomen.']],
+        hint: 'Ethaan heeft 2 C-atomen.',
+        uitwerking: 'Een stuk van 2 en een stuk van 6 C-atomen: de tweede binding, van links of van rechts geteld.'
+      },
+      {
+        id: '4.4', type: 'stappen', vraag: 'Bij het kraken van decaan ontstaan heptaan en nog één stof.',
+        stappen: [
+          { type: 'formule', label: 'a. Wat is de molecuulformule van die andere stof?', antwoord: 'C3H6', fouten: [['C3H8', 'Heptaan is al het alkaan. Tel de H-atomen: 22 − 16.']], uitwerking: 'C: 10 − 7 = 3. H: 22 − 16 = 6. Dus {C3H6}.' },
+          { type: 'naam', label: 'b. Wat is de naam van die stof?', antwoord: 'propeen', ook: [['prop-1-een', 'Het nummer mag je hier weglaten.']], fouten: [['propaan', 'Propaan is {C3H8}.'], ['etheen', 'Etheen heeft 2 C-atomen.']], uitwerking: '3 C-atomen en een dubbele binding: propeen.' },
+          { type: 'keuze', label: 'c. Waarom staat er in deze naam geen plaatsnummer?', opties: [['Omdat er geen dubbele binding in zit.', 'De naam eindigt op -een. Er zit dus wel een dubbele binding in.'], ['Omdat de dubbele binding in het midden zit.', 'Er zijn 3 C-atomen en dus 2 bindingen. Er is geen midden.'], ['Omdat de dubbele binding altijd bij C-atoom 1 begint, van welke kant je ook telt.', 'Er is maar één mogelijkheid.']], antwoord: 'C', uitwerking: 'C: met 3 C-atomen is er maar één stof mogelijk.' }
+        ],
+        hint: 'Decaan heeft 10 C-atomen en heptaan heeft er 7.'
+      },
+      {
+        id: '4.5', type: 'keuze', structuren: true, vraag: '2-methylbutaan breekt tussen het tweede en derde C-atoom van de hoofdketen. Het stuk met de vertakking staat een H-atoom af. Welke producten ontstaan er?', structuur: 'CC(C)CC',
+        opties: [['CC(C)=C + C', 'Dit ontstaat als de keten tussen het derde en vierde C-atoom breekt.'], ['C=CC + CC', 'Het stuk met de vertakking heeft 3 C-atomen en wordt propeen.'], ['CCC + CC', 'Dit zijn twee alkanen. Er moet een alkeen bij zitten.'], ['CCC + C=C', 'Nu heeft het andere stuk het H-atoom afgestaan.']], antwoord: 'B',
+        hint: 'Teken 2-methylbutaan, zet een streep door de goede binding en tel de C-atomen in elk stuk.',
+        uitwerking: 'B: het stuk met de vertakking heeft 3 C-atomen en wordt propeen. Het andere stuk heeft 2 C-atomen en wordt ethaan.'
+      },
+      {
+        id: '4.6', type: 'naam', vraag: 'Bij het kraken van undecaan, {C11H24}, ontstaan hexaan en één andere, onvertakte stof. Geef de systematische naam van die stof.',
+        antwoord: 'pent-1-een', ook: [['1-penteen', 'De officiële schrijfwijze is pent-1-een.']],
+        fouten: [['penteen', 'Geef ook aan waar de dubbele binding zit.'], ['pentaan', 'Hexaan is al het alkaan. De andere stof is dus een alkeen.'], ['pent-2-een', 'De dubbele binding ontstaat op de breekplek, aan het uiteinde.'], ['but-1-een', 'Er zijn 11 − 6 C-atomen over.']],
+        hint: 'Hoeveel C-atomen blijven er over? Waar zit de dubbele binding na het breken?',
+        uitwerking: '11 − 6 = 5 C-atomen. Hexaan is het alkaan, dus dit is het alkeen, met de dubbele binding aan het uiteinde: pent-1-een.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Mengsel en producten',
+    titel: 'Van mengsel naar product',
+    leerdoel: 'Je kunt uitleggen waarom bij kraken een mengsel ontstaat en waar de producten voor worden gebruikt.',
+    uitleg: [
+      'In een kraakinstallatie zitten enorm veel moleculen. Het ene molecuul breekt vooraan, het andere in het midden. Daardoor ontstaat altijd een **mengsel** van alkanen en alkenen met verschillende lengtes.',
+      'Met de omstandigheden stuur je welke stoffen je vooral krijgt. Bij ongeveer 850 °C krijg je veel kleine alkenen, zoals etheen. Met een **katalysator** verloopt het kraken al bij ongeveer 500 °C. Een katalysator verlaagt de activeringsenergie. Zo krijg je vooral moleculen die geschikt zijn voor benzine.',
+      'Het mengsel wordt daarna gescheiden met **gefractioneerde destillatie**, want de stoffen hebben verschillende kookpunten.'
+    ],
+    tabel: [['product', 'waarvoor?', 'waarom?'], ['alkanen met middellange ketens', 'benzine', 'vloeibaar en goed brandbaar'], ['kleine alkanen', 'gas om op te stoken', 'goed brandbaar'], ['kleine alkenen', 'grondstof voor kunststoffen', 'de dubbele binding kan openklappen']],
+    regel: ['**Alkenen zijn waardevol, omdat ze een dubbele binding hebben.** Daarmee kunnen de moleculen aan elkaar koppelen tot een polymeer.'],
+    sim: 'reactor',
+    voorbeeld: { naam: 'alle mogelijke producten', vraag: 'In pentaan breekt één C–C-binding. Welke combinaties van producten zijn mogelijk?', tabel: [['breuk', 'alkaan', 'alkeen'], ['1 + 4 C-atomen', 'methaan', 'but-1-een'], ['2 + 3 C-atomen', 'ethaan', 'propeen'], ['2 + 3 C-atomen', 'propaan', 'etheen']], regels: ['Breken in 2 + 3 geeft twee mogelijkheden: het ene of het andere stuk kan het alkeen worden.', 'Bij 1 + 4 is er maar één mogelijkheid, want een alkeen heeft minstens 2 C-atomen nodig.', 'Zelfs uit een zuivere stof ontstaat dus al een mengsel van **zes** stoffen.'] },
+    opgaven: [
+      {
+        id: '5.1', type: 'koppel', vraag: 'Wordt dit kraakproduct vooral gebruikt als brandstof of als grondstof voor kunststof?',
+        opties: ['brandstof', 'kunststof'],
+        rijen: [
+          ['propeen', 'kunststof', 'Propeen heeft een dubbele binding.'],
+          ['een mengsel van {C7H16} en {C8H18}', 'brandstof', 'Deze alkanen zitten in benzine.'],
+          ['etheen', 'kunststof', 'Hiervan maak je polyetheen.'],
+          ['propaan', 'brandstof', 'Propaan is een alkaan en heeft geen dubbele binding.']
+        ],
+        hint: 'Kijk welke stoffen een dubbele binding hebben.',
+        uitwerking: 'De alkenen propeen en etheen zijn grondstof voor kunststof. De alkanen worden vooral verbrand.'
+      },
+      {
+        id: '5.2', type: 'stappen', vraag: 'In heptaan breekt één C–C-binding. Je kijkt naar alle moleculen samen.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel verschillende alkanen kunnen er ontstaan?', antwoord: 5, eenheid: 'alkanen', fouten: [[6, 'Kijk nog eens naar het grootste alkaan. Welk stuk blijft er dan over?'], [3, 'Beide stukken kunnen het alkaan worden, het korte en het lange.']], uitwerking: 'Methaan, ethaan, propaan, butaan en pentaan. Dat zijn er 5.' },
+          { type: 'keuze', label: 'b. Waarom zit hexaan daar niet bij?', opties: [['Het stuk dat overblijft heeft 1 C-atoom en kan geen alkeen worden.', 'Voor een dubbele binding zijn twee C-atomen nodig.'], ['Hexaan heeft meer C-atomen dan heptaan.', 'Hexaan heeft 6 C-atomen en heptaan 7.'], ['Hexaan is een vloeistof.', 'De fase bepaalt niet of een stof kan ontstaan.']], antwoord: 'A', uitwerking: 'A: er zou een alkeen met 1 C-atoom moeten ontstaan, en dat bestaat niet.' }
+        ],
+        hint: 'Schrijf alle manieren op: 1 + 6, 2 + 5, 3 + 4. Kijk steeds welk stuk het alkaan kan zijn.'
+      },
+      {
+        id: '5.3', type: 'koppel', slepen: true, vraag: 'Hoe kom je van aardolie bij zuiver etheen? Zet de stappen in de goede volgorde.',
+        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4', 'stap 5'],
+        rijen: [
+          ['In de moleculen breken C–C-bindingen.', 'stap 3', 'Dit gebeurt als de fractie heet genoeg is.'],
+          ['Het hete gasmengsel wordt snel afgekoeld, zodat de reactie stopt.', 'stap 4', 'Dit kan pas als er gekraakt is.'],
+          ['Aardolie wordt gescheiden in fracties.', 'stap 1', 'Hiermee begint het in een raffinaderij.'],
+          ['Etheen wordt met destillatie van de andere producten gescheiden.', 'stap 5', 'Dit is de laatste stap.'],
+          ['Een van de fracties wordt sterk verhit.', 'stap 2', 'Je hebt eerst een fractie nodig.']
+        ],
+        hint: 'Er wordt twee keer gescheiden: een keer aan het begin en een keer aan het eind.',
+        uitwerking: '1 aardolie scheiden, 2 fractie verhitten, 3 bindingen breken, 4 afkoelen, 5 etheen afscheiden.'
+      },
+      {
+        id: '5.4', type: 'keuze', vraag: 'Een fabriek gaat kraken met een katalysator. Wat is het gevolg?',
+        opties: [['De fabriek kan bij een lagere temperatuur kraken en verbruikt minder energie.', 'De activeringsenergie is lager.'], ['Er breken geen atoombindingen meer.', 'Zonder het breken van atoombindingen is er geen reactie.'], ['De katalysator raakt op, net als een beginstof.', 'Een katalysator wordt gebruikt, maar niet verbruikt.'], ['Er is na afloop meer massa aan producten.', 'De totale massa blijft altijd gelijk.']], antwoord: 'A',
+        hint: 'Wat doet een katalysator met de activeringsenergie?',
+        uitwerking: 'A: met een katalysator is de activeringsenergie lager. Dan gaat de reactie ook bij een lagere temperatuur snel genoeg.'
+      },
+      {
+        id: '5.5', type: 'stappen', vraag: 'Een fabriek kraakt 1000 kg decaan volgens deze vergelijking. Het doel is etheen. Gebruik deze molaire massa’s: {C10H22} = 142,28 g/mol en {C2H4} = 28,05 g/mol.', eq: 'C10H22 -> C4H10 + 3 C2H4',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram etheen ontstaat er uit 1 mol decaan?', antwoord: 84.15, eenheid: 'gram', marge: .11, fouten: [[28.05, 'Er ontstaat 3 mol etheen uit 1 mol decaan.'], [9.35, 'Je hebt gedeeld door 3. Er ontstaat juist 3 keer zoveel mol.']], uitwerking: 'Uit 1 mol decaan ontstaat 3 mol etheen: 3 × 28,05 = 84,15 g.' },
+          { type: 'getal', label: 'b. Hoeveel kg etheen ontstaat er uit 1000 kg decaan? Rond af op een heel getal.', antwoord: 591.4, marge: 2.6, eenheid: 'kg', fouten: [[197.1, 'Je hebt de molverhouding 1 : 3 niet gebruikt.'], [1690.8, 'Je hebt andersom gedeeld. Er kan niet meer dan 1000 kg ontstaan.']], uitwerking: '142,28 g decaan geeft 84,15 g etheen. Dus 1000 kg geeft 1000 × 84,15 : 142,28 = 591 kg.' },
+          { type: 'getal', label: 'c. Bereken de atoomeconomie voor etheen in procenten.', antwoord: 59.1, marge: .3, eenheid: '%', fouten: [[0.591, 'Vermenigvuldig nog met 100%.'], [40.9, 'Dit is het deel dat butaan wordt.'], [19.7, 'Er ontstaan 3 mol etheen.']], uitwerking: 'Atoomeconomie = massa gewenst product : massa beginstoffen × 100% = 84,15 : 142,28 × 100% = 59,1%.' }
+        ],
+        hint: 'Kijk naar de coëfficiënt voor {C2H4}. Atoomeconomie = massa gewenst product : totale massa beginstoffen × 100%.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 6 ------------------------------ */
+  {
+    nr: 6,
+    kort: 'Kraken in het lab',
+    titel: 'Kraken in het lab',
+    verdieping: true,
+    leerdoel: 'Je kunt uitleggen hoe je met broomwater aantoont dat er bij kraken een onverzadigde stof is ontstaan.',
+    uitleg: [
+      'In het lab kun je zelf kraken. Je verhit bijvoorbeeld paraffineolie, een mengsel van lange alkanen, en leidt de damp over een hete katalysator. Het gas dat ontstaat vang je op.',
+      'Hoe weet je dat er echt gekraakt is? Je leidt het gas door **broomwater**. Dat is een oplossing van broom, {Br2}, en is oranje. Broom reageert snel met een dubbele binding. De oranje kleur verdwijnt dan.',
+      'Dit is een **additiereactie**: de dubbele binding klapt open en aan elk van de twee C-atomen komt een Br-atoom. Een alkaan heeft geen dubbele binding. Daarmee blijft broomwater oranje.'
+    ],
+    eq: 'C2H4 + Br2 -> C2H4Br2',
+    regel: ['**Broomwater wordt kleurloos: er is een onverzadigde stof aanwezig.**', 'De lange alkanen in paraffine zijn verzadigd. Het alkeen moet dus bij het kraken zijn ontstaan.'],
+    sim: 'broomwater',
+    voorbeeld: { naam: 'twee flessen', vraag: 'Je hebt twee flessen gas zonder etiket. In de ene zit butaan en in de andere but-1-een. Hoe ontdek je in welke fles het but-1-een zit?', regels: ['Leid van elk gas wat door broomwater.', 'But-1-een heeft een dubbele binding: het broomwater wordt **kleurloos**.', 'Butaan is verzadigd: het broomwater blijft **oranje**.'] },
+    opgaven: [
+      {
+        id: '6.1', type: 'koppel', vraag: 'Je leidt een gas door broomwater. Klik de kleur aan die je daarna ziet.',
+        kleuren: ['#E08A2C', '#F3F8FA'],
+        opties: ['oranje', 'kleurloos'],
+        rijen: [
+          ['ethaan', 'oranje', 'Ethaan heeft geen dubbele binding.'],
+          ['propeen', 'kleurloos', 'Propeen heeft een dubbele binding.'],
+          ['een mengsel van methaan en etheen', 'kleurloos', 'Eén onverzadigde stof in het mengsel is genoeg.'],
+          ['een mengsel van methaan en propaan', 'oranje', 'Beide stoffen zijn verzadigd.']
+        ],
+        hint: 'Zit er een stof met een dubbele binding in?',
+        uitwerking: 'Met propeen en met het mengsel met etheen wordt het kleurloos. In de andere twee zitten alleen alkanen.'
+      },
+      {
+        id: '6.2', type: 'keuze', vraag: 'Noor kraakt paraffine. Het gas ontkleurt broomwater. Wat mag Noor concluderen?',
+        opties: [['Het gas bestaat alleen uit alkenen.', 'Er kunnen ook alkanen in zitten. Die zie je met deze proef niet.'], ['In het gas zit minstens één onverzadigde stof.', 'Meer kun je met deze proef niet zeggen.'], ['Het gas is etheen.', 'Andere alkenen geven hetzelfde resultaat.'], ['Er is geen reactie geweest.', 'De kleur verandert juist door een reactie.']], antwoord: 'B',
+        hint: 'Wat laat broomwater precies zien, en wat niet?',
+        uitwerking: 'B: broomwater toont alleen aan dat er een stof met een dubbele binding in zit.'
+      },
+      {
+        id: '6.3', type: 'formule', vraag: 'Propeen reageert met broom. Geef de molecuulformule van het product.', eq: 'C3H6 + Br2 -> …', antwoord: 'C3H6Br2',
+        fouten: [['C3H5Br', 'Bij additie komen beide Br-atomen aan het molecuul en gaat er niets af.'], ['C3H4Br2', 'Bij additie gaan er geen H-atomen weg.'], ['C3H6Br', 'Er komen twee Br-atomen bij.'], ['C3H8', 'Er komt broom bij, geen waterstof.']],
+        hint: 'Er is maar één product. Alle atomen zitten daarin.',
+        uitwerking: 'Bij additie komen beide atomen van {Br2} aan het molecuul: {C3H6Br2}.'
+      },
+      {
+        id: '6.4', type: 'keuze', vraag: 'De slang met het gas komt onder water uit. Na de proef haal je eerst de slang uit het water en zet je pas daarna de brander uit. Waarom in die volgorde?',
+        opties: [['Anders lost het gas op in het water.', 'De meeste koolwaterstoffen lossen juist slecht op in water.'], ['Anders gaat het kraken door.', 'Zonder brander koelt alles af en stopt de reactie.'], ['Anders wordt het koude water in de hete buis gezogen en kan die barsten.', 'Afkoelend gas krimpt, en daardoor wordt het water opgezogen.']], antwoord: 'C',
+        hint: 'Wat gebeurt er met het volume van een gas dat afkoelt?',
+        uitwerking: 'C: het gas in de buis krimpt bij afkoelen en zuigt het water op. Dat koude water kan het hete glas laten barsten.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'keuze', vraag: 'Wat is het belangrijkste verschil tussen kraken en destilleren?', opties: [['Bij kraken breken vanderwaalsbindingen en bij destilleren atoombindingen.'], ['Bij kraken breken atoombindingen en bij destilleren alleen vanderwaalsbindingen.'], ['Bij kraken worden de moleculen langer en bij destilleren korter.'], ['Kraken doe je met zuurstof en destilleren zonder zuurstof.']] },
+  { id: 'E2', bij: 2, type: 'koppel', vraag: 'Deze stoffen zijn ontstaan bij kraken. Zijn ze verzadigd of onverzadigd?', opties: ['verzadigd', 'onverzadigd'], rijen: [['{C9H18}'], ['{C10H22}'], ['{C4H8}']] },
+  { id: 'E3', bij: 3, type: 'formule', vraag: 'Welke formule hoort op de plek van de puntjes?', eq: 'C17H36 -> C11H24 + …' },
+  { id: 'E4', bij: 3, type: 'vergelijking', vraag: 'Uit één molecuul {C15H32} ontstaan {C9H20} en etheen, en verder niets. Geef de kloppende vergelijking.', vakken: [1, 2] },
+  { id: 'E5', bij: 4, type: 'binding', keten: 7, vraag: 'Uit heptaan ontstaan ethaan en pent-1-een. Klik een binding aan die gebroken kan zijn.' },
+  { id: 'E6', bij: 4, type: 'naam', vraag: 'Bij het kraken van nonaan, {C9H20}, ontstaan pentaan en één andere, onvertakte stof. Geef de systematische naam van die stof.' },
+  { id: 'E7', bij: 5, type: 'keuze', vraag: 'Waarom ontstaat er bij het kraken van zuiver octaan toch een mengsel met veel verschillende stoffen?', opties: [['Octaan is zelf een mengsel van verschillende stoffen.'], ['De katalysator reageert met octaan.'], ['Niet elk molecuul breekt op dezelfde plek.'], ['Er komen atomen bij uit de lucht.']] }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.jo{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:4px 14px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
+.jo>span{flex:1 1 16em;padding:6px 0}
+.jo>div{display:flex;gap:4px;margin:0 -8px}
+.jo label{display:flex;min-width:64px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
+.jo label:hover{background:var(--geel-licht)}
+.jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+.eq{font-size:clamp(1.1rem,2.7vw,1.4rem);font-weight:600;margin:14px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.eq .term{white-space:nowrap}.eq .cg{margin-right:7px}.eq .op{color:var(--zacht);font-weight:500}
+.breuk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.1rem;font-weight:600}.br{display:inline-flex;flex-direction:column;text-align:center}.br>span{padding:2px 8px}.br>span+span{border-top:2px solid var(--inkt)}
+input[type=text].form{width:9.5em}.prev{min-height:1.7em;font-size:1.15rem;font-weight:700}
+.vgl{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}.vgl .op{font-weight:700;font-size:1.2rem}
+.vt{display:flex;gap:5px;align-items:center}.vt input[type=text].co{width:3em;padding:10px 4px;text-align:center}.vt input[type=text].form{width:7.2em}.vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.verd{display:inline-block;background:var(--inkt);color:#fff;border-radius:7px;padding:3px 11px;font-size:.85rem;font-weight:700;vertical-align:middle}
+svg text{font-size:16px;font-weight:700;fill:var(--inkt);text-anchor:middle}svg text.rechts{text-anchor:end}svg text.links{text-anchor:start}svg text.as{font-size:14px;font-weight:600}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem;max-width:none}.kleuren span{display:inline-flex;align-items:center;gap:7px}.kleuren span.f{gap:0;display:inline}.kleuren i{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--inkt)}
+.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}
+.breedbeeld{display:block;width:100%;max-width:640px;height:auto;margin:14px 0}
+.knop.licht[aria-pressed=true]:hover{background:var(--geel)}
+.bekzeg{min-height:3.3em}.acties{margin-top:4px}.tel{margin:.4em 0;font-variant-numeric:tabular-nums}.tel b{font-size:1.15rem}
+.schuif{display:block;font-weight:600;max-width:600px;margin:10px 0;font-variant-numeric:tabular-nums}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label>span{flex:1 1 13em}
+.alleen-voorlezen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sleep{list-style:none;counter-reset:plek;display:grid;gap:8px;margin:0;padding:0}
+.sleep li{counter-increment:plek;position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 6px 6px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none}
+.sleep li::before{content:counter(plek);flex:none;width:30px;height:30px;border-radius:50%;background:var(--geel);font-weight:800;line-height:30px;text-align:center}
+.sleep li>span{flex:1}
+.sleep li:hover{border-color:var(--zacht)}
+.sleep li.vast{z-index:2;border-color:var(--inkt);box-shadow:0 8px 20px #00134333;cursor:grabbing}
+.greep{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--zacht);cursor:inherit;touch-action:none}
+.greep svg{display:block;margin:auto}
+.rand{margin:6px 0 6px 14px;font-size:.92rem;font-weight:700;color:var(--zacht)}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.tik{cursor:pointer}.tik .raak{fill:transparent}.tik:hover .raak{fill:#FFE09488}.tik:focus-visible{outline:none}.tik:focus-visible .raak{fill:#FFE094aa;stroke:var(--inkt);stroke-width:4}
+.ruit{stroke:#D3E5E7;stroke-width:1;fill:none}.asl{fill:none;stroke:var(--inkt);stroke-width:2.5}.kromme{fill:none;stroke:#C2262E;stroke-width:3.5;stroke-linejoin:round}.punt{fill:#C2262E;stroke:#fff;stroke-width:1.5}
+.knop.klein:not(.licht){color:#fff}
+.tstap{margin:12px 0}.tstap>p{margin:0 0 6px;font-weight:600}
+.titr{display:grid;grid-template-columns:300fr 330fr;gap:18px;align-items:center;max-width:720px;margin:14px 0}.titr svg{width:100%;height:auto}
+.meters{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}.meters b{font-size:1.15rem}.gel{display:inline-block;width:110px;height:14px;border:2px solid var(--inkt);border-radius:8px;overflow:hidden;vertical-align:middle;background:#fff}.gel i{display:block;height:100%;background:#FFD24A;transition:width .5s}
+.structs{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:14px 0}.structs .tek{margin:4px 0}.structs .op{font-weight:700;font-size:1.3rem}.opts .structs{margin:0}.opts label>span{min-width:0}
+.tek{display:block;max-width:100%;height:auto;margin:14px 0}.tek .b{stroke:var(--inkt);stroke-width:2.2;stroke-linecap:round}.tek text{font-weight:600;font-size:20px;text-anchor:start}
+.ketting{display:flex;align-items:center;margin:14px 0 4px;font-weight:600;white-space:nowrap}
+.ketting label{position:relative;flex:0 1 52px;min-width:16px;height:52px;margin:0 1px;border-radius:8px;cursor:pointer}
+.ketting label::before{content:"";position:absolute;left:2px;right:2px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#C2262E}
+.ketting label:hover{background:var(--geel-licht)}.ketting label:has(input:checked){background:var(--geel)}
+.ketting label:has(input:checked)::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--inkt);transform:rotate(18deg)}
+.ketting label:has(input:focus-visible){outline:3px solid var(--teal-donker);outline-offset:1px}
+.ketting input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ketenvak{max-width:none}.keten text{font-size:24px;font-weight:600}.keten.rood text{fill:#A32A1E}.bd{stroke:var(--inkt);stroke-width:3;stroke-linecap:round}.bd.kan{stroke:#C2262E;stroke-width:4}.bd.breekt{stroke:#C2262E;stroke-width:4;stroke-dasharray:5 6}.open{fill:#C2262E}svg text.stof{font-size:19px;fill:var(--teal-donker)}
+.weeg{min-height:0}
+.klikrij{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.klikrij>span{flex:1 1 13em}
+.klikrij>div{display:flex;gap:8px}
+.klikrij label{position:relative;display:grid;justify-items:center;min-width:76px;padding:7px 5px 4px;border:2px solid transparent;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer}
+.klikrij label:hover{background:var(--geel-licht)}
+.klikrij label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.klikrij label:has(input:focus-visible){outline:3px solid var(--teal-donker);outline-offset:2px}
+.klikrij input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kolf{width:40px;height:46px}
+.fb .kolf{width:22px;height:25px;vertical-align:-6px;margin-right:4px}
+.tweetab>div{max-width:100%}
+@media(max-width:560px){svg.breedbeeld text.as{font-size:15px}.sch{font-size:.88rem}.sch td,.sch th{white-space:normal;padding-right:7px}.koppel label>span{flex:1 1 auto}.koppel select{flex:0 1 11.5em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.titr{grid-template-columns:1fr;gap:6px}.titr svg{max-width:340px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="havo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en formules, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en formules ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Cijfers achter een letter of haakje worden klein en laag. Wat achter ^ staat, wordt klein en hoog.
+const hoog = s => s.replace(/-/g, '−');
+// {CnH2n+2} en {CnH2n} zijn de algemene formules van alkanen en alkenen.
+const formule = s => '<span class="f">' + veilig(s).replace(/^CnH(2n(?:\+2)?)$/, 'C<sub>n</sub>H<sub>$1</sub>').replace(/\^\(([^)]+)\)|\^([-+\d]+)/g, (_, a, b) => `<sup>${hoog(a || b)}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
+const tekst = s => veilig(s).replace(/(\d) (?=°C|g\b|mol\b|mL\b|L\b)/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b[CHON]-ato(om|men)/g, '<span class="f">$&</span>');
+const kaal = s => String(s).replace(/[{}*]/g, '').replace(/\^\(([^)]+)\)/g, '^$1');
+// Hetzelfde in gewone tekens, voor plekken waar geen opmaak kan: keuzelijstjes en schermlezers.
+const LAAG = '₀₁₂₃₄₅₆₇₈₉', HOOG = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', p: 'ᵖ', O: 'ᴼ', H: 'ᴴ' };
+const gewoon = s => String(s).replace(/\{([^}]+)\}/g, (_, f) => f.replace(/([A-Za-z)])(\d+)/g, (_, a, n) => a + [...n].map(c => LAAG[c]).join('')).replace(/\^\(([^)]+)\)|\^([-+\d]+)/g, (_, a, b) => [...(a || b)].map(c => HOOG[c] || c).join(''))).replace(/\*/g, '');
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+const PIJL = { '->': '→', '<->': '⇄' };
+const pijlVan = v => v.pijl || (String(v.antwoord || '').includes('<->') ? '<->' : '->');
+function vergelijking(eq) {
+  const p = pijlVan({ antwoord: eq }), term = t => { const m = t.trim().match(/^(\d+)\s+(.+)$/); return `<span class="term">${m ? `<span class="cg">${m[1]}</span>${formule(m[2])}` : formule(t.trim())}</span>`; };
+  return `<div class="eq">${eq.split(p).map(z => z.split(' + ').map(term).join('<span class="op">+</span>')).join(`<span class="op">${PIJL[p]}</span>`)}</div>`;
+}
+
+// Van een ion: de formule zonder lading, en de lading als getal ('SO4^2-' geeft 'SO4' en -2).
+const romp = ion => ion.split('^')[0];
+const lading = ion => { const m = (ion.split('^')[1] || '').match(/^(\d*)([+-])$/); return m ? (m[2] === '-' ? -1 : 1) * Number(m[1] || 1) : 0; };
+
+// Leest een structuur zoals 'CC(C)C=C' en geeft elk atoom een plek: x is de kolom, y de rij.
+// De eerste vertakking aan een atoom komt eronder, de tweede erboven. Een dubbele binding in een vertakking (C=O) komt erboven.
+const BINDINGEN = { C: 4, N: 3, O: 2, F: 1, Cl: 1, Br: 1, I: 1 };
+function leesStructuur(s) {
+  const at = [], bind = [], stapel = [], delen = s.match(/Cl|Br|[CNOFI=()]/g);
+  let vorige = -1, dubbel = 1, richting = 0;
+  delen.forEach((c, k) => {
+    if (BINDINGEN[c]) {
+      const v = at[vorige];
+      at.push({ el: c, x: v ? v.x + (richting ? 0 : 1) : 0, y: v ? v.y + richting : 0, b: 0, onder: 0 });
+      if (v) { bind.push([vorige, at.length - 1, dubbel]); v.b += dubbel; at[at.length - 1].b += dubbel; }
+      vorige = at.length - 1; dubbel = 1;
+    } else if (c === '=') dubbel = 2;
+    else if (c === '(') { stapel.push(vorige); richting = delen[k + 1] === '=' || at[vorige].onder++ ? -1 : 1; }
+    else { vorige = stapel.pop(); richting = 0; }
+  });
+  for (const a of at) a.h = BINDINGEN[a.el] - a.b;
+  return { at, bind };
+}
+// Tekent de structuur als plaatje (SVG). Met nummers wordt de keten geel en genummerd.
+// Met stijl kies je de schrijfwijze. Met h geef je een atoom expres een verkeerd aantal H-atomen.
+function tekening(s, { stijl = '', h: anders = {}, alleH = !!stijl, nummers = null } = {}) {
+  const { at, bind } = leesStructuur(s), letterH = stijl !== 'streepjes', kolom = [0];
+  at.forEach((a, i) => { if (i in anders) a.h = anders[i]; if (stijl === 'kaal') a.h = 0; });
+  const X = a => kolom[a.x], Y = a => a.y * H, los = a => alleH && a.el === 'C';
+  // Het eerste atoom krijgt zijn H-atomen links (H₃C), de andere rechts (CH₃).
+  const voor = a => a.x === 0 && a.y === 0 && at.some(b => b.y === 0 && b.x === 1);
+  const breedH = a => los(a) || !a.h ? 0 : a.h === 1 ? 14 : 23;
+  const links = a => 10 + (voor(a) ? breedH(a) : 0), rechts = a => (a.el === 'Cl' ? 15 : a.el === 'Br' ? 18 : 10) + (voor(a) ? 0 : breedH(a));
+  // Alle bindingen tussen C-atomen zijn even lang. Met losse H-atomen liggen de C-atomen op een vast rooster,
+  // dat ruimer is als twee C-atomen naast elkaar allebei een vertakking hebben.
+  const tak = k => at.some(a => a.x === k && a.y && a.el === 'C'), naast = at.some(a => tak(a.x) && tak(a.x + 1));
+  const H = !alleH ? 52 : naast ? 100 : 56, rij = (k, f) => f(at.find(a => a.x === k && !a.y));
+  for (let x = 1; at.some(a => a.x === x); x++) kolom[x] = kolom[x - 1] + (alleH ? H : rij(x - 1, rechts) + 34 + rij(x, links));
+  const lijn = (x1, y1, x2, y2, k = 'b') => `<line class="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  let onder = '', boven = '', x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+  const ruim = (a, b, c, d) => { x0 = Math.min(x0, a); x1 = Math.max(x1, b); y0 = Math.min(y0, c); y1 = Math.max(y1, d); };
+  for (const [i, j, n] of bind) {
+    const a = at[i], b = at[j], plat = a.y === b.y, st = Math.sign(b.y - a.y);
+    if (nummers && nummers[i] && nummers[j]) onder += lijn(X(a), Y(a), X(b), Y(b), 'h');
+    for (const d of n === 2 ? [-3.2, 3.2] : [0])
+      boven += plat ? lijn(X(a) + rechts(a) + 4, Y(a) + d, X(b) - links(b) - 3, Y(b) + d) : lijn(X(a) + d, Y(a) + st * 13, X(b) + d, Y(b) - st * 13);
+  }
+  at.forEach((a, i) => {
+    const x = X(a), y = Y(a), nr = nummers && nummers[i];
+    ruim(x - links(a) - 5, x + rechts(a) + 5, y - 17, y + 17);
+    if (nr) {
+      onder += `<rect class="h" x="${x - links(a) - 3}" y="${y - 13}" width="${links(a) + rechts(a) + 6}" height="26" rx="8"/>`;
+      boven += `<text class="n" x="${x - (a.y ? alleH ? 20 : 22 : at.some(b => b.x === a.x && b.y === -1) ? 13 : 9)}" y="${!a.y ? y - 18 : alleH ? y - 15 : y + 5}" text-anchor="middle">${nr}</text>`;
+      ruim(x - (a.y ? 28 : 19), x, y - (a.y ? 0 : 30), y);
+    }
+    boven += `<text x="${x - (a.el === 'I' ? 3 : 7)}" y="${y + 7}">${a.el}</text>`;
+    if (!los(a) && a.h) boven += `<text x="${voor(a) ? x - 8 - breedH(a) : x + 8}" y="${y + 7}">H${a.h > 1 ? `<tspan font-size="13" dy="4">${a.h}</tspan>` : ''}</text>`;
+    if (los(a)) {
+      // Vrije plekken voor H: eerst boven en onder, dan links en rechts.
+      const bezet = bind.filter(b => b[0] === i || b[1] === i).map(b => at[b[0] === i ? b[1] : b[0]]).map(b => Math.sign(b.x - a.x) + ',' + Math.sign(b.y - a.y));
+      for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]].filter(p => !bezet.includes(p.join())).slice(0, a.h)) {
+        const hx = x + dx * 40, hy = y + dy * 40;
+        boven += lijn(x + dx * 13, y + dy * 13, hx - dx * 13, hy - dy * 13) + (letterH ? `<text x="${hx}" y="${hy + 7}" text-anchor="middle">H</text>` : '');
+        ruim(hx - 12, hx + 12, hy - 14, hy + 14);
+      }
+    }
+  });
+  const b = x1 - x0, h = y1 - y0;
+  let k = 0;
+  const lees = s.replace(/Cl|Br|[CNOFI]/g, e => { const a = at[k++], hs = a.h ? 'H' + (a.h > 1 ? a.h : '') : ''; return (voor(a) ? hs + e : e + hs) + ' '; });
+  return `<svg class="tek" role="img" aria-label="Structuurformule: ${lees.trim()}" width="${b}" height="${h}" viewBox="${x0} ${y0} ${b} ${h}">${onder}${boven}</svg>`;
+}
+// Eén of meer structuurformules met + en → ertussen: 'CCCCC -> CC + C=CC'.
+const structuren = s => `<div class="structs">${s.split(/ (\+|->) /).map(d => d === '+' || d === '->' ? `<span class="op">${d === '+' ? '+' : '→'}</span>` : tekening(d)).join('')}</div>`;
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.eq ? vergelijking(v.eq) : '') + (v.structuur ? structuren(v.structuur) : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "0,25", "0.25", "2,5·10^-4", "2,5*10-4" en "2,5e-4". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  let s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^(ph|poh|\[oh-?\]|\[h\+?\])=/, '');
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]);
+  s = s.replace(/(mol\/l|moll\^?-1|g\/l|mol|ml|gram|g|l|m|%)$/, '').replace(/^10\^\(?([-+]?\d+)\)?$/, '1e$1').replace(/[·*x×.]10\^\(?([-+]?\d+)\)?$/, 'e$1').replace(/[·*x×]10([-+]?\d+)$/, 'e$1').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s) ? { waarde: Number(s), cijfers: s.replace(/e.*$/, '').replace(/[-+.]/g, '').replace(/^0+/, '').length, dec: (s.replace(/e.*$/, '').split('.')[1] || '').length } : null;
+}
+
+// Woorden: hoofdletters, spaties en streepjes maken niet uit.
+const netjes = s => String(s).toLowerCase().replace(/[-‐‑‒–—−\s,.;']/g, '');
+function kijkNaamNa(v, waarde) {
+  const zelfde = ([x]) => netjes(x) === netjes(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: '' };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+// Een koppelvraag met twee of drie opties krijgt keuzerondjes in plaats van keuzelijsten.
+const metRondjes = v => v.type === 'koppel' && !v.slepen && !v.kleuren && v.opties.length < 4;
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${r[0].replace(/\*/g, '').replace(/\.$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Maakt van wat de leerling typt één vaste schrijfwijze: 'CO32-', 'CO3 2-', 'CO3^2-' en 'CO₃²⁻' worden allemaal 'CO3^2-'.
+function schoon(invoer) {
+  let s = String(invoer).trim().replace(/[₀-₉]/g, c => LAAG.indexOf(c)).replace(/[−–—‐‑₋]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => '^' + [...m].map(c => '0123456789+-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c)]).join('')).replace(/\[/g, '(').replace(/\]/g, ')');
+  if (!s.includes('^')) s = s.replace(/\s+(\d*[+-]\d?)$/, '^$1');
+  s = s.replace(/\s+/g, '').replace(/\^+/g, '^').replace(/\^\(([^)]*)\)/, '^$1');
+  if (s.includes('^') || !/[+-]\d?$/.test(s)) return s;
+  const om = s.match(/^(.*[A-Za-z0-9)])([+-]\d)$/);                     // teken en getal omgedraaid: Ca+2
+  if (om) return om[1] + '^' + om[2];
+  const [, kop, cijfers, teken] = s.match(/^(.*?)(\d*)([+-])$/);
+  // Eén cijfer achter één element is de lading (Fe3+). Anders is het een index (NO3-). Bij twee cijfers is het laatste de lading (CO32-).
+  if (cijfers.length === 1) return /^[A-Z]?[a-z]?$/.test(kop) ? `${kop}^${cijfers}${teken}` : `${kop}${cijfers}^${teken}`;
+  return `${kop}${cijfers.slice(0, -1)}${cijfers.length || kop ? '^' : ''}${cijfers.slice(-1)}${teken}`;
+}
+
+const HOOFDLETTER = 'Let op hoofdletters en kleine letters. Elk symbool begint met een hoofdletter en een eventuele tweede letter is klein.';
+// Vergelijkt één ingevulde formule met de bedoelde formule, met of zonder lading.
+function kijkDeeltjeNa(antwoord, waarde) {
+  if (waarde === antwoord) return { goed: true, uitleg: '' };
+  const [r, l = ''] = waarde.split('^'), q = lading(antwoord), om = l.match(/^([+-])(\d)$/);
+  const gelijk = l && (om ? (om[1] === '-' ? -1 : 1) * om[2] : lading(waarde)) === q;
+  if (r === romp(antwoord)) {
+    if (!l) return { goed: false, uitleg: 'De atomen kloppen, maar de lading mist nog.' };
+    if (!q) return { goed: false, uitleg: 'De atomen kloppen, maar dit deeltje heeft geen lading.' };
+    if (!gelijk) return { goed: false, uitleg: 'De atomen kloppen, maar de lading niet.' };
+    return { goed: true, uitleg: om ? `Schrijf het getal voor het teken: {${antwoord}}.` : `Een lading van 1 schrijf je zonder het getal: {${antwoord}}.` };
+  }
+  if (r.toLowerCase() === romp(antwoord).toLowerCase()) return { goed: false, uitleg: HOOFDLETTER };
+  return { goed: false, uitleg: '' };
+}
+function kijkFormuleNa(v, waarde) {
+  const w = schoon(waarde), r = kijkDeeltjeNa(v.antwoord, w); if (r.goed) return r;
+  const ook = (v.ook || []).find(([x]) => x === w); if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(([x]) => x === w);
+  return f ? { goed: false, uitleg: f[1] } : r;
+}
+
+// Vergelijkingen worden bewaard als tekst: 'C16H34 -> C10H22 + 2 C3H6'.
+const leesVergelijking = s => String(s).split(/<->|->/).map(z => z.split(' + ').map(t => {
+  const m = t.trim().match(/^(?:(\S+) )?(\S+)$/);
+  return m ? { n: m[1] === undefined ? 1 : Number(m[1]), f: m[2] } : { n: NaN, f: t.trim() };
+}));
+function kijkVergelijkingNa(v, waarde) {
+  const goed = leesVergelijking(v.antwoord), mijn = leesVergelijking(waarde), fout = uitleg => ({ goed: false, uitleg });
+  if (mijn.length !== 2) return fout('');
+  const past = (a, b) => kijkDeeltjeNa(b.f, a.f).goed, paren = [], mis = [];
+  for (const k of [0, 1]) {
+    const over = [...goed[k]];
+    for (const x of mijn[k]) { const i = over.findIndex(y => past(x, y)); if (i >= 0) paren.push([x, over.splice(i, 1)[0]]); else mis.push([x, k, over]); }
+  }
+  if (mis.length) {
+    const [x, k, over] = mis[0], vast = (v.fouten || []).find(([f]) => f === x.f);
+    if (vast) return fout(`Kijk nog eens naar {${x.f}}. ${vast[1]}`);
+    if (goed[1 - k].some(y => past(x, y))) return fout(`Kijk nog eens naar {${x.f}}. Hoort dit deeltje voor of na de pijl?`);
+    if (goed[k].some(y => past(x, y))) return fout(`{${x.f}} staat er dubbel. Gebruik een coëfficiënt, of zoek het andere deeltje.`);
+    return fout(`Kijk nog eens naar {${x.f}}. ${over.map(y => kijkDeeltjeNa(y.f, x.f).uitleg).find(Boolean) || 'Dit deeltje hoort hier niet.'}`);
+  }
+  const factor = paren[0][0].n / paren[0][1].n;
+  if (paren.some(([a, b]) => !(a.n > 0) || Math.abs(a.n - b.n * factor) > 1e-9)) return fout('De formules kloppen. De vergelijking is nog niet kloppend. Tel de atomen voor en na de pijl.');
+  return { goed: true, uitleg: factor !== 1 ? 'De vergelijking is kloppend. Gebruik wel de kleinste hele getallen.' : '' };
+}
+
+// Een getal is goed als het dicht genoeg bij het antwoord ligt. Bij een pH telt het verschil, bij andere getallen het percentage.
+function kijkGetalNa(v, waarde) {
+  const g = leesGetal(waarde); if (!g) return { goed: false, uitleg: '' };
+  const speling = x => v.dec !== undefined ? (v.dec === 1 ? .055 : .011) : Math.abs(x) * (v.signif ? Math.min(.02, 6 * 10 ** -v.signif) : .001) + 1e-12;
+  const raak = (x, m = speling(x)) => Math.abs(g.waarde - x) <= m + 1e-12;
+  const vorm = v.dec !== undefined ? (g.dec === v.dec ? '' : `Je getal klopt. Noteer het met ${v.dec} ${v.dec === 1 ? 'decimaal' : 'decimalen'}.`) : v.signif && g.cijfers !== v.signif ? `Je getal klopt. Noteer het in ${v.signif} ${v.signif === 1 ? 'significant cijfer' : 'significante cijfers'}.` : '';
+  if (raak(v.antwoord, v.marge)) return { goed: true, uitleg: vorm };
+  const f = (v.fouten || []).find(([w]) => raak(w)); if (f) return { goed: false, uitleg: f[1] };
+  if (v.dec !== undefined) return { goed: false, uitleg: Math.abs(g.waarde - v.antwoord) < .11 ? 'Je zit er heel dichtbij. Rond pas af bij het eindantwoord en reken nog eens na.' : '' };
+  const tien = [10, 100, 1000].find(k => raak(v.antwoord * k) || raak(v.antwoord / k));
+  if (tien) return { goed: false, uitleg: `Je zit er precies een factor ${tien} naast. Controleer de komma, de macht van 10 en het omrekenen van eenheden.` };
+  return { goed: false, uitleg: Math.abs(g.waarde - v.antwoord) <= Math.abs(v.antwoord) * .06 ? 'Je zit er heel dichtbij. Rond pas af bij het eindantwoord en reken nog eens na.' : '' };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'binding') {
+    const f = (v.fouten || []).find(([x]) => x === String(waarde));
+    return { goed: v.antwoord.includes(String(waarde)), uitleg: f && !v.antwoord.includes(String(waarde)) ? f[1] : '' };
+  }
+  return { koppel: kijkKoppelNa, naam: kijkNaamNa, formule: kijkFormuleNa, vergelijking: kijkVergelijkingNa }[v.type]?.(v, waarde) || kijkGetalNa(v, waarde);
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonGetal = w => { const m = String(w).replace(/\s+/g, '').match(/^([-−+\d.,]+)(?:e|[·*x×]10\^?\(?)([-−+]?\d+)\)?/i); return m ? `${veilig(komma(m[1]))}·10<sup>${veilig(m[2].replace('-', '−').replace('+', ''))}</sup>` : leesGetal(w) ? veilig(komma(leesGetal(w).cijfers ? String(w).replace(/[^-−+\d.,]/g, '') : w)) : veilig(w); };
+const toonWaarde = (v, w) => v.type === 'getal' ? toonGetal(w) + (v.eenheid ? ' ' + veilig(v.eenheid) : '')
+  : v.type === 'binding' ? `binding tussen C-atoom ${veilig(w)} en ${Number(w) + 1}`
+  : v.type === 'formule' ? formule(schoon(w))
+  : v.type === 'vergelijking' ? leesVergelijking(w).map(z => z.map(x => `${x.n === 1 ? '' : veilig(x.n) + ' '}${formule(x.f)}`).join(' + ')).join(` ${PIJL[pijlVan({ antwoord: w })]} `)
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${tekst(keuzeVan(v, w, i))}`).join('; ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' && s.rijen.every(r => r[1]) ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort + (d.verdieping ? ' (verdieping)' : ''), `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij formules in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+// Een erlenmeyer met een gekleurde oplossing.
+const kolf = kleur => `<svg class="kolf" viewBox="0 0 40 46" aria-hidden="true"><path d="M11.6 24H28.4L36 39a3.5 3.5 0 0 1 -3 5H7a3.5 3.5 0 0 1 -3 -5z" fill="${kleur}"/><path d="M12 2H28M15 2V17L4 39a3.5 3.5 0 0 0 3 5H33a3.5 3.5 0 0 0 3 -5L25 17V2" fill="none" stroke="#001343" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const plaatje = (v, n) => v.kleuren ? kolf(v.kleuren[n]) : '';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${v.structuren ? structuren(o[0]) : tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  // Een rechte keten waarin elke C–C-binding een keuzerondje is.
+  if (v.type === 'binding') return `<div class="ketting" style="font-size:clamp(.7rem,${(25 / v.keten).toFixed(2)}vw,1.35rem)" role="radiogroup" aria-label="Koolstofketen">${Array.from({ length: v.keten }, (_, i) => `${i ? `<label><input type="radio" name="${naam}" value="${i}" aria-label="Binding tussen C-atoom ${i} en ${i + 1}"></label>` : ''}${formule(i === 0 ? 'H3C' : i < v.keten - 1 ? 'CH2' : 'CH3')}`).join('')}</div>`;
+  // De volgorde staat als rijnummers in het verborgen veld, bijvoorbeeld '20143'. Leeg betekent: nog niets versleept.
+  if (v.slepen) {
+    // Bij 'stap 1' of 'zin 1' is het nummer genoeg. Woorden als 'laagst' en 'hoogst' staan boven en onder de lijst.
+    const rand = i => /^(\D+ )?\d+$/.test(v.opties[0]) ? '' : `<p class="rand">${i ? '↓' : '↑'} ${tekst(v.opties.at(i).replace(/^\d+ \((.*)\)$/, '$1'))}</p>`;
+    return `${rand(0)}<ol class="sleep">${v.rijen.map((r, i) => `<li data-rij="${i}"><span>${tekst(r[0])}</span><button type="button" class="greep" aria-label="Verplaats met pijltje omhoog of omlaag: ${veilig(kaal(r[0]))}"><svg width="16" height="24" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true">${[4, 12, 20].map(y => `<circle cx="4" cy="${y}" r="2"/><circle cx="12" cy="${y}" r="2"/>`).join('')}</svg></button></li>`).join('')}</ol>${rand(-1)}<input type="hidden" class="volgorde"><p class="klein">Sleep met de muis, of met je vinger aan de stippen. Met het toetsenbord: Tab en de pijltjes.</p><div class="alleen-voorlezen" aria-live="polite"></div>`;
+  }
+  if (v.kleuren) return v.rijen.map((r, i) => `<div class="klikrij" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div${v.opties.length > 3 ? ' class="vier"' : ''}>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${plaatje(v, n)}${veilig(o)}</label>`).join('')}</div></div>`).join('');
+  if (metRondjes(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${o}</label>`).join('')}</div></div>`).join('');
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(gewoon(o))}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
+  if (v.type === 'formule') return `<input type="text" class="form" ${RUSTIG} maxlength="24" aria-label="Formule"><span class="prev"></span>`;
+  if (v.type === 'vergelijking') {
+    const vak = nr => `<span class="vt"><input type="text" class="co" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Getal voor formule ${nr}"><input type="text" class="form" ${RUSTIG} maxlength="18" placeholder="formule" aria-label="Formule ${nr}"></span>`;
+    let nr = 0;
+    return `<div><div class="vgl">${v.vakken.map(n => Array.from({ length: n }, () => vak(++nr)).join('<span class="op">+</span>')).join(`<span class="op pijl">${PIJL[pijlVan(v)]}</span>`)}</div><div class="prev" style="margin-top:10px"></div></div>`;
+  }
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+const typtip = v => v.type === 'formule' ? '<p class="klein">Typ de cijfers er gewoon achter, bijvoorbeeld C2H6. Rechts zie je hoe de pagina je antwoord leest.</p>'
+  : v.type === 'vergelijking' ? '<p class="klein">Zet het getal in het smalle vak. Is het 1, dan mag je dat leeg laten. Typ een formule als C2H6.</p>' : '';
+
+// Leest de vakken van een vergelijking en maakt er één regel tekst van.
+function leesVakken(el) {
+  const zijden = [[]];
+  for (const k of $('.vgl', el).children) {
+    if (k.classList.contains('vt')) { const [co, f] = k.querySelectorAll('input'); zijden[zijden.length - 1].push({ co: co.value.trim().replace(/\s+/g, ''), f: schoon(f.value) }); }
+    else if (k.classList.contains('pijl')) zijden.push([]);
+  }
+  return zijden;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze' || v.type === 'binding') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: v.type === 'binding' ? 'Klik eerst een binding aan.' : 'Kies eerst een antwoord.' }; }
+  if (v.slepen) {
+    const veld = $('.volgorde', el), w = veld.value;
+    if (w) return { waarde: v.rijen.map((_, i) => LETTERS[w.indexOf(i)]).join('') };
+    veld.value = v.rijen.map((_, i) => i).join('');         // wie nog een keer klikt, kiest bewust voor deze volgorde
+    return { melding: 'Je hebt nog niets versleept. Staat alles volgens jou al goed? Klik dan nog een keer op de knop.' };
+  }
+  if (v.kleuren) { const w = [...el.querySelectorAll('.klikrij')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: 'Klik eerst bij elke rij een kleur aan.' }; }
+  if (metRondjes(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: `Maak eerst bij elke rij een keuze.` }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'vergelijking') {
+    const z = leesVakken(el), alle = z.flat();
+    if (alle.some(x => !x.f)) return { melding: 'Vul in elk vak een formule in.' };
+    if (alle.some(x => x.co && !/^[1-9]\d?$/.test(x.co))) return { melding: 'Voor een formule hoort een heel getal, of niets.' };
+    return { waarde: z.map(d => d.map(x => `${x.co && x.co !== '1' ? x.co + ' ' : ''}${x.f}`).join(' + ')).join(` ${pijlVan(v)} `) };
+  }
+  const w = $('input', el).value.trim();
+  if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
+  if (v.type === 'formule') return w ? { waarde: schoon(w) } : { melding: 'Vul eerst een formule in.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 0,25.' };
+}
+// Laat tijdens het typen zien hoe de pagina de formule leest.
+function werkVoorbeeldBij(el) {
+  el.querySelectorAll('.prev').forEach(p => {
+    const vgl = p.previousElementSibling;
+    if (vgl.classList.contains('vgl')) {
+      const z = leesVakken(p.parentElement);
+      p.innerHTML = z.flat().some(x => x.f) ? z.map(d => d.map(x => `${x.co && x.co !== '1' ? veilig(x.co) + ' ' : ''}${x.f ? formule(x.f) : '…'}`).join(' + ')).join(` ${$('.pijl', vgl).textContent} `) : '';
+    } else p.innerHTML = vgl.value.trim() ? formule(schoon(vgl.value)) : '';
+  });
+}
+for (const g of ['input', 'change']) addEventListener(g, e => { const vak = e.target.closest('.blok'); if (vak) werkVoorbeeldBij(vak); });
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.slepen ? `<ol>${[...juist[1]].map((_, i) => `<li>${tekst(s.rijen[juist[1].indexOf(LETTERS[i])][0])}</li>`).join('')}</ol>` : s.rijen.map((x, i) => `<p>${tekst(x[0].replace(/\.$/, ''))}: ${plaatje(s, LETTERS.indexOf(juist[1][i]))}<b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (['keuze', 'koppel', 'binding'].includes(s.type) ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) + typtip(s) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+/* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.
+   Zo raakt een vinger of het toetsenbord de rij onderweg niet kwijt. */
+function herstelVolgorde(el) {
+  const veld = $('.volgorde', el); if (!veld || !veld.value) return;
+  const lijst = $('.sleep', el);
+  for (const i of veld.value) lijst.append($(`[data-rij="${i}"]`, lijst));
+}
+// Laat rij li van plek wisselen met de rij erboven (-1) of eronder (1). Geeft true terug als dat kon.
+function wissel(li, kant) {
+  const buur = kant < 0 ? li.previousElementSibling : li.nextElementSibling; if (!buur) return false;
+  const van = buur.offsetTop;
+  if (kant < 0) li.after(buur); else li.before(buur);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) buur.animate([{ transform: `translateY(${van - buur.offsetTop}px)` }, { transform: 'none' }], 150);
+  li.parentNode.parentNode.querySelector('.volgorde').value = [...li.parentNode.children].map(x => x.dataset.rij).join('');
+  return true;
+}
+document.addEventListener('pointerdown', e => {
+  const li = e.target.closest('.sleep li');
+  // Met een vinger sleep je aan de stippen, zodat je over de rest van de rij gewoon kunt scrollen.
+  if (!li || e.button || (e.pointerType === 'touch' && !e.target.closest('.greep'))) return;
+  let begin = e.clientY + scrollY;
+  const beweeg = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    const y = ev.clientY + scrollY;
+    for (const kant of [-1, 1]) {
+      for (;;) {
+        const buur = kant < 0 ? li.previousElementSibling : li.nextElementSibling, oud = li.offsetTop;
+        if (!buur || (y - begin) * kant < Math.abs(buur.offsetTop + buur.offsetHeight / 2 - oud - li.offsetHeight / 2) / 2) break;
+        wissel(li, kant); begin += li.offsetTop - oud;
+      }
+    }
+    // De rij gaat niet verder dan de rand van de lijst.
+    const lijst = li.parentNode, top = lijst.firstElementChild.offsetTop, onder = lijst.lastElementChild.offsetTop + lijst.lastElementChild.offsetHeight;
+    li.style.transform = `translateY(${Math.min(onder - li.offsetTop - li.offsetHeight, Math.max(top - li.offsetTop, y - begin))}px)`;
+  };
+  const los = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    li.classList.remove('vast'); li.style.transform = '';
+    removeEventListener('pointermove', beweeg); removeEventListener('pointerup', los); removeEventListener('pointercancel', los);
+  };
+  li.classList.add('vast');
+  addEventListener('pointermove', beweeg); addEventListener('pointerup', los); addEventListener('pointercancel', los);
+});
+document.addEventListener('keydown', e => {
+  const greep = e.target.closest('.greep'), kant = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!greep || !kant) return;
+  e.preventDefault();
+  const li = greep.closest('li');
+  if (wissel(li, kant)) li.parentNode.parentNode.querySelector('.alleen-voorlezen').textContent = `Nu op plek ${[...li.parentNode.children].indexOf(li) + 1}`;
+});
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    herstelVolgorde(nu);
+    werkVoorbeeldBij(nu);
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste && s.type !== 'vergelijking') { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+      herstelVolgorde(nu);
+      werkVoorbeeldBij(nu);
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a>${d.verdieping ? ' <span class="verd">Verdieping</span>' : ''}<br>${tekst(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2>${d.verdieping ? '<p><span class="verd">Verdieping</span> Dit onderdeel gaat verder dan de basisstof. Vraag je docent of je het moet kennen. Het komt niet terug in het exitticket.</p>' : ''}<p class="doel">${tekst(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${tekst(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${beeld(d)}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${[].concat(d.sim || []).map((_, k) => `<div class="blok" id="spelen${k}"></div>`).join('')}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v)}${regels(v)}${v.eqNa ? vergelijking(v.eqNa) : ''}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  [].concat(d.sim || []).forEach((naam, k) => SIMS[naam]($('#spelen' + k)));
+}
+
+/* ---------- G. Animaties ---------- */
+
+const knoppen = (namen, kies) => `<div class="keer keuze">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}"><span>${tekst(x)}</span></button>`).join('')}</div>`;
+const drukIn = (el, i) => el.querySelectorAll('.keuze button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const klem = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// Roept fn steeds aan met de verstreken tijd in ms, zolang el op de pagina staat.
+function lus(el, fn) {
+  let vorig = 0;
+  requestAnimationFrame(function beurt(nu) {
+    if (!el.isConnected) return;
+    const dt = Math.min(nu - (vorig || nu), 40); vorig = nu;
+    if (dt) fn(dt);
+    requestAnimationFrame(beurt);
+  });
+}
+// Zet de knoppen onder de animatie. Elke knop: [tekst, wat er gebeurt]. Een lege lijst betekent: even wachten.
+function acties(el, lijst) {
+  const vak = $('.acties', el);
+  if (!lijst.length) { vak.querySelectorAll('button').forEach(b => { b.disabled = true; }); return; }
+  vak.innerHTML = lijst.map(([t], i) => `<button class="knop${i ? ' licht' : ''}">${t}</button>`).join('');
+  vak.querySelectorAll('button').forEach((b, i) => { b.onclick = lijst[i][1]; });
+}
+
+/* Moleculen van bolletjes die bewegen en botsen, maar elkaar nooit raken.
+   Elk molecuul heeft een stand:
+     vast    elk bolletje trilt rond zijn eigen plek (doel)
+     vl      vloeibaar: zakt naar beneden en schuift langs de andere moleculen
+     gas     vliegt rechtdoor en kaatst terug
+     los     dwaalt rustig rond, zoals in een oplossing
+   m.duw = [x, y] is een extra kracht, bijvoorbeeld omhoog voor een stof die drijft. */
+const RUIMTE = 5;                                                // kleinste ruimte tussen twee moleculen
+function maakMoleculen(vak) {
+  let mols = [];
+  const W = vak, w = {
+    get m() { return mols; },
+    leeg() { mols = []; },
+    weg(m) { mols = mols.filter(x => x !== m); },
+    // vorm: lijst bolletjes [x, y, straal, kleur, soort] rond het midden
+    maak(vorm, x, y, hoek, extra = {}) {
+      const c = Math.cos(hoek), s = Math.sin(hoek);
+      const b = vorm.map(([a, d, r, kleur, soort]) => ({ x: x + a * c - d * s, y: y + a * s + d * c, vx: 0, vy: 0, r, kleur, soort }));
+      const st = []; for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length && j < i + 3; j++) st.push([i, j, Math.hypot(vorm[i][0] - vorm[j][0], vorm[i][1] - vorm[j][1])]);
+      const h = Math.random() * 6.28, m = { b, st, stand: 'vl', f: [0, 0], fd: 0, V: [Math.cos(h), Math.sin(h)], snel: .07, wild: 1, t: 0, ...extra };
+      mols.push(m); return m;
+    },
+    vrij(m) { return !mols.some(q => q !== m && q.b.some(a => m.b.some(b => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r + RUIMTE))) && m.b.every(b => b.x > W[0] + b.r && b.x < W[2] - b.r && b.y > W[1] + b.r && b.y < W[3] - b.r); },
+    // Zet n moleculen op willekeurige plekken zonder dat ze elkaar raken.
+    strooi(n, vorm, [x0, y0, x1, y1], extra) {
+      let gelukt = 0;
+      for (let i = 0; i < n; i++) for (let k = 0; k < 600; k++) {
+        const m = w.maak(vorm, x0 + Math.random() * (x1 - x0), y0 + Math.random() * (y1 - y0), Math.random() * 6.28, extra);
+        if (w.vrij(m)) { gelukt++; break; }
+        mols.pop();
+      }
+      return gelukt;
+    },
+    stap(dt) {
+      const rem = Math.pow(.985, dt), rust = rustig ? .35 : 1;
+      for (const m of mols) {
+        m.t += dt; if (m.geest) m.geest = Math.max(0, m.geest - dt);
+        const k = Math.pow(.9975, dt); m.kx = m.ky = 0; m.f[0] = m.f[0] * k + (Math.random() - .5) * .3 * dt / 16; m.f[1] = m.f[1] * k + (Math.random() - .5) * .3 * dt / 16; m.fd = m.fd * k + (Math.random() - .5) * .2 * dt / 16;
+        const n = m.b.length, mx = m.b.reduce((s, b) => s + b.x, 0) / n, my = m.b.reduce((s, b) => s + b.y, 0) / n;
+        m.x = mx; m.y = my;
+        let gx = 0, gy = 0; for (const b of m.b) { gx += b.vx / n; gy += b.vy / n; }
+        if (m.stand === 'gas') {
+          const d = Math.hypot(gx, gy); if (d > .01) m.V = [gx / d, gy / d];
+          const s = m.snel * rust; for (const b of m.b) { b.vx += (m.V[0] * s - gx); b.vy += (m.V[1] * s - gy); }
+        }
+        m.b.forEach((b, i) => {
+          b.ox = b.x; b.oy = b.y;
+          if (m.stand === 'vast') {
+            const [dx, dy] = m.doel[i], s = 1 - Math.pow(.994, dt), A = (m.tril || 0) * rust;
+            const tx = dx + Math.sin(m.t * .011 + m.nr * 2.3) * A, ty = dy + Math.cos(m.t * .013 + m.nr * 1.7) * A;
+            b.x += (tx - b.x) * s; b.y += (ty - b.y) * s; return;
+          }
+          if (m.stand !== 'gas') {
+            const a = m.wild * rust * .0016 * dt, z = m.stand === 'vl' ? .00045 * dt : 0;
+            b.vx = b.vx * rem + m.f[0] * a - (b.y - my) * m.fd * a * .05 + (m.duw ? m.duw[0] * dt : 0); b.vy = b.vy * rem + m.f[1] * a + (b.x - mx) * m.fd * a * .05 + z + (m.duw ? m.duw[1] * dt : 0);
+          }
+          b.x += b.vx * dt; b.y += b.vy * dt;
+        });
+      }
+      for (let k = 0; k < 7; k++) {
+        for (let i = 0; i < mols.length; i++) for (let j = i + 1; j < mols.length; j++) {
+          const p = mols[i], q = mols[j]; if (p.geest || q.geest || (p.stand === 'vast' && q.stand === 'vast')) continue;
+          if (Math.abs(p.x - q.x) > 190 || Math.abs(p.y - q.y) > 190) continue;
+          for (const a of p.b) for (const b of q.b) {
+            const D = a.r + b.r + RUIMTE, dx = a.x - b.x, dy = a.y - b.y; if (dx >= D || dx <= -D || dy >= D || dy <= -D) continue;
+            const d = Math.hypot(dx, dy) || .01; if (d >= D) continue;
+            const wa = p.stand === 'vast' ? 0 : 1 / (a.r * a.r), wb = q.stand === 'vast' ? 0 : 1 / (b.r * b.r), u = (D - d) / (wa + wb) / d;
+            a.x += dx * u * wa; a.y += dy * u * wa; b.x -= dx * u * wb; b.y -= dy * u * wb;
+            if (!k) { p.kx += dx / d; p.ky += dy / d; q.kx -= dx / d; q.ky -= dy / d; }
+          }
+        }
+        for (const m of mols) {
+          if (m.stand === 'vast') continue;
+          for (const [i, j, L] of m.st) { const a = m.b[i], b = m.b[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, u = (d - L) / d / (a.r * a.r + b.r * b.r); a.x += dx * u * b.r * b.r; a.y += dy * u * b.r * b.r; b.x -= dx * u * a.r * a.r; b.y -= dy * u * a.r * a.r; }
+          const g = m.grens || W;
+          for (const b of m.b) {
+            if (b.x < g[0] + b.r + 2) { b.x = g[0] + b.r + 2; b.kx = 1; } if (b.x > g[2] - b.r - 2) { b.x = g[2] - b.r - 2; b.kx = -1; }
+            if (b.y < g[1] + b.r + 2) { b.y = g[1] + b.r + 2; b.ky = 1; } if (b.y > g[3] - b.r - 2) { b.y = g[3] - b.r - 2; b.ky = -1; }
+          }
+        }
+      }
+      for (const m of mols) {
+        let kx = 0, ky = 0;
+        for (const b of m.b) { const v = [(b.x - b.ox) / dt, (b.y - b.oy) / dt], n = Math.hypot(...v), mx = .16; b.vx = n > mx ? v[0] / n * mx : v[0]; b.vy = n > mx ? v[1] / n * mx : v[1]; kx = kx || b.kx || 0; ky = ky || b.ky || 0; b.kx = b.ky = 0; }
+        // Na een botsing gaan twee moleculen uit elkaar.
+        const kn = Math.hypot(m.kx, m.ky);
+        if (kn && m.stand === 'gas') { let vx = 0, vy = 0; for (const b of m.b) { vx += b.vx / m.b.length; vy += b.vy / m.b.length; } const s = m.snel * .8, ex = m.kx / kn * s - vx * .6, ey = m.ky / kn * s - vy * .6; for (const b of m.b) { b.vx += ex; b.vy += ey; } }
+        else if (kn && m.stand === 'los') { m.f[0] += m.kx / kn * .06; m.f[1] += m.ky / kn * .06; }
+        if (m.stand === 'gas' && (kx || ky)) for (const b of m.b) { if (kx) b.vx = kx * Math.max(Math.abs(b.vx), m.snel * .6); if (ky) b.vy = ky * Math.max(Math.abs(b.vy), m.snel * .6); }
+      }
+    },
+    // Alle paren moleculen die vlak naast elkaar liggen, met de twee dichtstbijzijnde bolletjes.
+    paren(ver = 5, mag = () => true) {
+      const uit = [];
+      for (let i = 0; i < mols.length; i++) for (let j = i + 1; j < mols.length; j++) {
+        let beste = ver, paar = null;
+        if (Math.abs(mols[i].x - mols[j].x) > 200 || Math.abs(mols[i].y - mols[j].y) > 200) continue;
+        for (const a of mols[i].b) for (const b of mols[j].b) { if (!mag(a, b)) continue; const d = Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r - RUIMTE; if (d < beste) { beste = d; paar = [a, b, mols[i], mols[j]]; } }
+        if (paar) uit.push(paar);
+      }
+      return uit;
+    },
+    teken(paren = [], klas = () => 'vdw') {
+      const f = x => x.toFixed(1);
+      return paren.map(p => `<line class="${klas(p)}" x1="${f(p[0].x)}" y1="${f(p[0].y)}" x2="${f(p[1].x)}" y2="${f(p[1].y)}"/>`).join('')
+        + mols.map(m => (m.b.length > 1 ? `<path d="M${m.b.map(b => f(b.x) + ' ' + f(b.y)).join('L')}" fill="none" stroke="var(--inkt)" stroke-width="${m.dik || 6}" stroke-linejoin="round"/>` : '') + m.b.map(b => `<circle class="dl" cx="${f(b.x)}" cy="${f(b.y)}" r="${b.r}" fill="${b.kleur}"/>${b.letter ? `<text x="${f(b.x)}" y="${f(b.y + 5)}" style="font-size:14px;fill:${b.lk || '#fff'}">${b.letter}</text>` : ''}`).join('')).join('');
+    }
+  };
+  return w;
+}
+const mengKleur = (a, b, t) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = h(a), y = h(b); return `rgb(${x.map((v, i) => Math.round(v + klem(t, 0, 1) * (y[i] - v))).join(',')})`; };
+const kiesUit = L => L[Math.floor(Math.random() * L.length)];
+const soepel = x => x * x * (3 - 2 * x);
+const STAM = ['', 'meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non', 'dec'];
+const alkaan = c => STAM[c] + 'aan', alkeen = c => STAM[c] + (c < 4 ? 'een' : '-1-een');
+const fAan = c => `C${c > 1 ? c : ''}H${2 * c + 2}`, fEen = c => `C${c}H${2 * c}`;
+const Hoofd = s => s[0].toUpperCase() + s.slice(1);
+const onderkant = '<p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>';
+const zegIn = el => s => { $('.bekzeg', el).innerHTML = tekst(s); };
+
+/* Een keten die je zelf breekt, in drie stappen: binding breken, H-atoom verplaatsen, klaar.
+   Met een doel (het alkaan dat moet ontstaan) wordt het een puzzel. */
+function kraakKeten(el, puzzel) {
+  const D = 72, GAT = 32, svg = $('svg', el), zeg = zegIn(el);
+  let n = 8, doel = 0, k = 0, links = true, fase = 'heel', t = 0, H = [];
+  // De tekening is precies zo breed als de keten nodig heeft, zodat korte ketens op een telefoon groot blijven.
+  const breed = () => (n - 1) * D + 136, midden = i => 34 + GAT + i * D;
+  const x = (i, w) => midden(i) + (i < k ? -GAT : GAT) * w;
+  // Eén C-atoom met zijn H-atomen. Het eerste atoom van een molecuul krijgt de H-atomen links.
+  const groep = (px, h, voor, rood) => {
+    const hs = h ? `<text class="links" x="${px + (voor ? (h > 1 ? -34 : -26) : 9)}" y="108">H${h > 1 ? `<tspan dy="6" style="font-size:16px">${h}</tspan>` : ''}</text>` : '';
+    return `<g class="keten${rood ? ' rood' : ''}"><text x="${px}" y="108">C</text>${hs}</g>`;
+  };
+  const teken = () => {
+    const weg = fase === 'heel' ? 0 : fase === 'breekt' ? soepel(klem((t - 700) / 700, 0, 1)) : 1, spring = fase === 'springt' ? soepel(klem(t / 1100, 0, 1)) : 0, klaar = fase === 'klaar';
+    const tril = fase === 'breekt' && t < 700 && !rustig ? 2.5 : 0, los = fase !== 'heel' && !(fase === 'breekt' && t < 700);
+    const gever = links ? k : k - 1, nemer = links ? k - 1 : k, dubbelNa = links ? k : k - 2, bron = links ? k + 1 : k - 2;
+    let s = '';
+    for (let i = 0; i < n - 1; i++) {
+      const breuk = i === k - 1 && fase !== 'heel'; if (breuk && los) continue;
+      const voorB = fase === 'klaar' && i + 1 === k, a = x(i, weg) + (i === 0 || (klaar && i === k) ? 12 : H[i] > 1 ? 40 : H[i] ? 30 : 12), b = x(i + 1, weg) - 13;
+      const lijn = d => `<line x1="${a}" x2="${b}" y1="${100 + d}" y2="${100 + d}" class="bd${breuk ? ' breekt' : ''}"/>`;
+      s += klaar && i === dubbelNa ? lijn(-4) + lijn(4) : lijn(0);
+      if (fase === 'heel') s += `<g class="tik" data-k="${i + 1}" role="button" tabindex="0" aria-label="Breek tussen C-atoom ${i + 1} en ${i + 2}"><rect class="raak" x="${(a + b) / 2 - 25}" y="66" width="50" height="68" rx="8"/><line x1="${a}" x2="${b}" y1="100" y2="100" class="bd kan"/></g>`;
+    }
+    for (let i = 0; i < n; i++) {
+      const wild = tril ? Math.sin(t * .06 + i * 2) * tril : 0, eerste = (i === 0 && !(klaar && k === 1)) || (klaar && i === k && k < n - 1);
+      s += groep(x(i, weg) + wild, H[i] - (spring && i === bron ? 1 : 0), eerste, los && !klaar && (i === k || i === k - 1));
+    }
+    if (los && !klaar) s += [k - 1, k].map(i => `<circle class="open" cx="${i === k ? x(i, weg) - 17 : x(i, weg) + (i === 0 ? 17 : H[i] > 1 ? 45 : 36)}" cy="100" r="4.500"/>`).join('');
+    if (fase === 'springt') { const a = x(bron, 1) + 18, b = x(nemer, 1) + (links ? 46 : -20), q = a + (b - a) * spring; s += `<circle cx="${q}" cy="${84 - Math.sin(spring * Math.PI) * 52}" r="15" fill="#FFE094" stroke="var(--inkt)" stroke-width="2"/><text x="${q}" y="${91 - Math.sin(spring * Math.PI) * 52}" style="font-size:18px">H</text>`; }
+    if (klaar) {
+      const a = (x(0, 1) + x(k - 1, 1)) / 2 + 6, b = (x(k, 1) + x(n - 1, 1)) / 2 + 6;
+      s += `<text x="${(x(k - 1, 1) + x(k, 1)) / 2 + 3}" y="109" style="font-size:28px">+</text><text x="${Math.max(44, a)}" y="160" class="stof">${links ? alkaan(k) : alkeen(k)}</text><text x="${Math.min(breed() - 44, b)}" y="160" class="stof">${links ? alkeen(n - k) : alkaan(n - k)}</text>`;
+    }
+    svg.innerHTML = s;
+  };
+  const begin = (n2 = n, d = 0) => {
+    n = n2; doel = d; k = 0; t = 0; fase = 'heel'; H = Array.from({ length: n }, (_, i) => i && i < n - 1 ? 2 : 3); acties(el, []); $('.acties', el).innerHTML = ''; $('.weeg', el).innerHTML = '';
+    svg.setAttribute('viewBox', `0 0 ${breed()} 176`); svg.style.maxWidth = breed() * 1.1 + 'px';
+    zeg(puzzel ? `Laat uit **${alkaan(n)}** de stoffen **${alkaan(doel)}** en **${alkeen(n - doel)}** ontstaan. Klik op de binding die moet breken.` : `**${Hoofd(alkaan(n))}**, {${fAan(n)}}. Klik op een binding om de keten daar te breken.`); teken();
+  };
+  const breek = i => { k = i; fase = 'breekt'; t = 0; zeg('De keten wordt heel heet. De binding breekt…'); };
+  const kies = naarLinks => {
+    if ((naarLinks ? n - k : k) < 2) return zeg('Dat kan niet. Het andere stuk heeft maar één C-atoom en kan dus geen dubbele binding krijgen. Kies de andere kant.');
+    links = naarLinks; fase = 'springt'; t = 0; acties(el, []); zeg('Het H-atoom verhuist naar het andere stuk…');
+  };
+  const vraagKant = () => {
+    zeg('Bij de stippen heeft een C-atoom nog maar **drie** bindingen. Eén H-atoom moet verhuizen. Welk stuk krijgt het H-atoom?');
+    acties(el, [[`Het linkerstuk (${k} C)`, () => kies(true)], [`Het rechterstuk (${n - k} C)`, () => kies(false)]]);
+  };
+  const af = () => {
+    H[links ? k - 1 : k]++; H[links ? k + 1 : k - 2]--; fase = 'klaar';
+    const a = links ? k : n - k, b = n - a;
+    $('.weeg', el).innerHTML = (f => vergelijking(`${fAan(n)} -> ${f(fAan(a), fEen(b))}`) + tabel([['', 'voor', 'na'], ['C-atomen', String(n), `${f(a, b)} = ${n}`], ['H-atomen', String(2 * n + 2), `${f(2 * a + 2, 2 * b)} = ${2 * n + 2}`]]))((p, q) => links ? `${p} + ${q}` : `${q} + ${p}`);
+    if (puzzel) return puzzel(a === doel, a, b, zeg);
+    zeg(`Het stuk dat het H-atoom kreeg is nu **${alkaan(a)}**, een alkaan. Het andere stuk heeft een dubbele binding op de breekplek: **${alkeen(b)}**, een alkeen.`);
+    acties(el, [['Kraak opnieuw', () => begin()]]);
+  };
+  const klik = e => { const b = e.target.closest('.tik'); if (b && fase === 'heel') { e.preventDefault(); breek(Number(b.dataset.k)); } };
+  svg.onclick = klik; svg.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') klik(e); };
+  lus(el, dt => {
+    if (fase !== 'breekt' && fase !== 'springt') return;
+    t += dt;
+    if (fase === 'breekt' && t > 1400) { fase = 'los'; vraagKant(); } else if (fase === 'springt' && t > 1100) af();
+    teken();
+  });
+  return begin;
+}
+const smal = innerWidth < 560;
+const ketenVak = '<svg class="breedbeeld ketenvak" viewBox="0 0 640 176" role="group" aria-label="Een koolstofketen die je kunt breken"></svg><div class="weeg"></div>' + onderkant;
+
+const SIMS = {
+  // Onderdeel 1: aanbod en vraag van een raffinaderij. De getallen zijn verzonnen.
+  raffinaderij(el) {
+    const N = ['gassen', 'benzine', 'diesel', 'zware olie'], AAN = [3, 22, 35, 40], VRAAG = [8, 42, 35, 15], KL = ['#9AD5D8', '#F6D84A', '#E9A23B', '#7A4B2B'], Y = v => 226 - v * 4;
+    el.innerHTML = `<h3>Maak aanbod en vraag gelijk</h3><p>Een raffinaderij haalt fracties uit 100 ton aardolie. De gekleurde staaf is wat er is, de zwarte streep is wat klanten willen. Kraak zware olie tot alles klopt. De getallen zijn verzonnen.</p>
+      <svg class="breedbeeld" viewBox="0 0 600 264" role="img" aria-label="Staafdiagram van aanbod en vraag per fractie"></svg><label class="schuif"><span></span><input type="range" min="0" max="40" value="0" step="1"></label><p class="bekzeg" aria-live="polite"></p>`;
+    const r = $('input', el), teken = () => {
+      const k = Number(r.value), nu = [AAN[0] + k * .2, AAN[1] + k * .8, AAN[2], AAN[3] - k], c = x => komma(Number(x.toFixed(1)));
+      $('.schuif span', el).textContent = `Gekraakt: ${k} ton zware olie`;
+      $('svg', el).innerHTML = [0, 10, 20, 30, 40, 50].map(v => `<path class="ruit" d="M52 ${Y(v)}H590"/><text class="as rechts" x="44" y="${Y(v) + 5}">${v}</text>`).join('') + '<text class="as links" x="4" y="14">ton</text>'
+        + N.map((naam, i) => { const x = 82 + i * 132, h = Y(nu[i]); return `<rect x="${x}" y="${h}" width="76" height="${226 - h}" fill="${KL[i]}" stroke="var(--inkt)" stroke-width="2"/><path d="M${x - 14} ${Y(VRAAG[i])}h104" stroke="var(--inkt)" stroke-width="5"/><text x="${x + 38}" y="250">${naam}</text>`; }).join('') + '<path class="asl" d="M52 20V226H592"/>';
+      const over = nu[3] - VRAAG[3], tekort = VRAAG[1] - nu[1];
+      zegIn(el)(!k ? 'Er is te veel zware olie en te weinig gas en benzine. Schuif om te kraken.' : over > 0 ? `Er is nog **${c(over)} ton** zware olie te veel en **${c(tekort)} ton** benzine te weinig.` : !over ? '**Precies goed.** Van elke fractie is er evenveel als er gevraagd wordt. De totale massa is nog steeds 100 ton: bij kraken verdwijnt niets.' : `Nu is er te veel gekraakt: er is **${c(-over)} ton** zware olie te weinig en **${c(-tekort)} ton** benzine te veel.`);
+    };
+    r.oninput = teken; teken();
+  },
+
+  // Onderdeel 2: breek zelf een keten.
+  breek(el) {
+    const K = [5, 7, 8];
+    el.innerHTML = `<h3>Breek zelf een keten</h3><p>Kies een alkaan en klik op een rode binding. Daarna bepaal je welk stuk het H-atoom krijgt.</p>${knoppen(K.map(alkaan), smal ? 0 : 2)}${ketenVak}`;
+    const begin = kraakKeten(el);
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { drukIn(el, i); begin(K[i]); }; });
+    begin(smal ? 5 : 8);
+  },
+
+  // Onderdeel 3: steeds een nieuwe vergelijking met een ontbrekende formule.
+  kraakmachine(el) {
+    el.innerHTML = `<h3>Oefenmachine: vind de ontbrekende formule</h3><p>Elke vergelijking is nieuw. Tel de C-atomen en de H-atomen.</p>${knoppen(['één alkeen', 'meer alkenen', 'beginstof zoeken'], 0)}<div class="som"></div><p class="tel" aria-live="polite"></p><div class="keer acties"></div>`;
+    let nr = 0, som, goed = 0, hulp = false;
+    const heel = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), keer = (c, f) => (c > 1 ? c + ' ' : '') + f;
+    const maak = () => {
+      if (nr === 1) {
+        const c1 = heel(2, 3), m = heel(1, 3), c2 = kiesUit([2, 3, 4, 5].filter(c => c !== c1)), a = heel(4, 10), n = a + m * c1 + c2;
+        return { eq: `${fAan(n)} -> ${fAan(a)} + ${keer(m, fEen(c1))} + …`, w: fEen(c2), c: c2, h: 2 * c2, uit: `C: ${n} − ${a} − ${m > 1 ? `${m} × ` : ''}${c1} = ${c2}. H: ${2 * n + 2} − ${2 * a + 2} − ${m > 1 ? `${m} × ` : ''}${2 * c1} = ${2 * c2}.` };
+      }
+      const a = heel(3, 12), b = heel(2, 7), n = a + b;
+      if (nr === 2) return { eq: `… -> ${fAan(a)} + ${fEen(b)}`, w: fAan(n), c: n, h: 2 * n + 2, uit: `C: ${a} + ${b} = ${n}. H: ${2 * a + 2} + ${2 * b} = ${2 * n + 2}.` };
+      const aan = Math.random() < .35;
+      return aan ? { eq: `${fAan(n)} -> … + ${fEen(b)}`, w: fAan(a), c: a, h: 2 * a + 2, uit: `C: ${n} − ${b} = ${a}. H: ${2 * n + 2} − ${2 * b} = ${2 * a + 2}.` } : { eq: `${fAan(n)} -> ${fAan(a)} + …`, w: fEen(b), c: b, h: 2 * b, uit: `C: ${n} − ${a} = ${b}. H: ${2 * n + 2} − ${2 * a + 2} = ${2 * b}.` };
+    };
+    const nieuweSom = () => {
+      som = maak(); hulp = false;
+      $('.som', el).innerHTML = `${vergelijking(som.eq)}<div class="rij"><input type="text" class="form" ${RUSTIG} maxlength="12" aria-label="Ontbrekende formule"><span class="prev"></span></div><div class="mld" aria-live="polite"></div>`;
+      acties(el, [['Controleer', kijk], ['Laat het antwoord zien', toonUit], ['Nieuwe vergelijking', nieuweSom]]);
+    };
+    const kijk = () => {
+      const w = schoon($('.som input', el).value), m = w.match(/^C(\d*)H(\d*)$/), mld = $('.mld', el);
+      if (!w) { mld.innerHTML = meld('let', '<p>Vul eerst een formule in.</p>'); return; }
+      if (w === som.w) { if (!hulp) goed++; mld.innerHTML = meld('goed', `<p><b>✓ Goed.</b> ${tekst(som.uit)}</p>`); $('.tel', el).innerHTML = goed ? `zonder hulp opgelost: <b>${goed}</b>` : ''; acties(el, [['Nieuwe vergelijking', nieuweSom]]); return; }
+      const c = m && Number(m[1] || 1), h = m && Number(m[2] || 1);
+      mld.innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${tekst(!m ? kijkFormuleNa({ antwoord: som.w }, w).uitleg || 'Schrijf de formule als C…H…, bijvoorbeeld C2H6.' : c !== som.c && h !== som.h ? 'Het aantal C-atomen en het aantal H-atomen kloppen allebei nog niet.' : c !== som.c ? 'Het aantal H-atomen klopt. Tel de C-atomen nog eens.' : 'Het aantal C-atomen klopt. Tel de H-atomen nog eens.')}</p>`);
+    };
+    const toonUit = () => { hulp = true; $('.mld', el).innerHTML = meld('info', `<p>${tekst(`${som.uit} Het is **{${som.w}}**.`)}</p>`); acties(el, [['Nieuwe vergelijking', nieuweSom]]); };
+    $('.som', el).onkeydown = e => { if (e.key === 'Enter' && $('.acties button', el).textContent === 'Controleer') kijk(); };
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); nieuweSom(); }; });
+    nieuweSom();
+  },
+
+  // Onderdeel 4: laat precies de gevraagde stoffen ontstaan.
+  uitdaging(el) {
+    el.innerHTML = `<h3>Puzzel: maak de gevraagde stoffen</h3><p>Breek de goede binding en laat het H-atoom naar het goede stuk gaan.</p>${ketenVak}<p class="tel" aria-live="polite"></p>`;
+    let goed = 0, vorige = '', nu;
+    const nieuwe = () => { do { const n = 5 + Math.floor(Math.random() * (smal ? 3 : 4)); nu = [n, 1 + Math.floor(Math.random() * (n - 2))]; } while (String(nu) === vorige); vorige = String(nu); begin(...nu); };
+    const begin = kraakKeten(el, (klopt, a, b, zeg) => {
+      if (klopt) { goed++; $('.tel', el).innerHTML = `puzzels opgelost: <b>${goed}</b>`; zeg(`**✓ Goed.** Je hebt ${alkaan(a)} en ${alkeen(b)} gemaakt.`); acties(el, [['Volgende puzzel', nieuwe]]); }
+      else { zeg(`Je hebt nu **${alkaan(a)}** en **${alkeen(b)}** gemaakt. ${b === nu[1] ? 'De keten is op een goede plek gebroken, maar het H-atoom ging naar het verkeerde stuk.' : `Je zocht ${alkaan(nu[1])} en ${alkeen(nu[0] - nu[1])}. Tel hoeveel C-atomen elk stuk moet hebben.`}`); acties(el, [['Probeer opnieuw', () => begin(...nu)], ['Andere puzzel', nieuwe]]); }
+    });
+    nieuwe();
+  },
+
+  // Onderdeel 5: veel moleculen tegelijk, elk breekt op een willekeurige plek.
+  reactor(el) {
+    const W = [3, 3, 617, 297], R = 6.5, P = 19, AAN = '#2F5F9E', EEN = '#F2A33A', w = maakMoleculen(W);
+    el.innerHTML = `<h3>In de kraakinstallatie</h3><p>Er zitten zeven moleculen decaan in het vat. Elk bolletje is een C-atoom, de H-atomen zijn niet getekend. Verhit het vat en kijk wat er ontstaat.</p><svg class="breedbeeld" viewBox="0 0 620 300" role="img" aria-label="Vat met koolstofketens die bij verhitten breken"><rect class="doos" x="3" y="3" width="614" height="294" rx="10"/><g></g></svg><p class="kleuren"><span><i style="background:${AAN}"></i> alkaan</span><span><i style="background:${EEN}"></i> alkeen</span></p><svg class="breedbeeld staafjes" viewBox="0 0 620 176" role="img" aria-label="Aantal moleculen per ketenlengte"></svg>${onderkant}`;
+    const vat = $('g', el), staaf = $('.staafjes', el), zeg = zegIn(el); let heet = false, wacht = 0, breuken = 0;
+    const lengtes = () => new Set(w.m.map(m => (m.een ? 'e' : 'a') + m.b.length)).size;
+    const tel = () => {
+      const c = Array.from({ length: 10 }, () => [0, 0]); for (const m of w.m) c[m.b.length - 1][m.een ? 1 : 0]++;
+      staaf.innerHTML = c.map(([a, e], i) => { const x = 40 + i * 58; let y = 128, s = ''; for (let q = 0; q < a + e; q++) { s += `<rect x="${x}" y="${y - 12}" width="34" height="11" rx="2" fill="${q < a ? AAN : EEN}" stroke="var(--inkt)" stroke-width="1.200"/>`; y -= 12; } return s + `<text x="${x + 17}" y="148">${i + 1}</text>`; }).join('') + '<path class="asl" d="M28 129H604"/><text class="as" x="314" y="171">aantal C-atomen in het molecuul</text>';
+    };
+    const knop = () => acties(el, [[heet ? 'Stop met verhitten' : 'Verhit het vat', () => { heet = !heet; wacht = 500; if (heet) zeg('De moleculen bewegen sneller. Af en toe breekt er ergens een C–C-binding.'); else zeg(breuken ? `Er zijn ${breuken} bindingen gebroken. Je hebt nu ${lengtes()} verschillende stoffen in het vat: een **mengsel**.` : 'Er is nog niets gebroken.'); for (const m of w.m) m.snel = heet ? .085 : .03; knop(); }], ['Nieuwe lading', start]]);
+    const start = () => {
+      heet = false; breuken = 0; w.leeg(); const vorm = Array.from({ length: 10 }, (_, i) => [(i - 4.5) * P, 0, R, AAN, 'C']);
+      for (let i = 0; i < 7; i++) w.strooi(1, vorm, [100, 20, 520, 280], { stand: 'gas', snel: .03 });
+      zeg('Alle moleculen zijn nog hetzelfde: decaan, een zuivere stof.'); knop(); tel();
+    };
+    const breek = () => {
+      const kan = w.m.filter(m => !m.een && m.b.length > 2); if (!kan.length) return false;
+      const m = kiesUit(kan), n = m.b.length, k = 1 + Math.floor(Math.random() * (n - 1)), eenLinks = n - k < 2 || (k > 1 && Math.random() < .5), d = [m.b[n - 1].x - m.b[0].x, m.b[n - 1].y - m.b[0].y], L = Math.hypot(...d) || 1;
+      w.weg(m);
+      [m.b.slice(0, k), m.b.slice(k)].forEach((b, i) => {
+        const een = (i === 0) === eenLinks, st = []; for (let p = 0; p < b.length; p++) for (let q = p + 1; q < b.length && q < p + 3; q++) st.push([p, q, (q - p) * P]);
+        const kant = i ? 1 : -1; for (const x of b) { x.kleur = een ? EEN : AAN; x.vx += kant * d[0] / L * .05; x.vy += kant * d[1] / L * .05; }
+        w.m.push({ ...m, b, st, f: [0, 0], fd: 0, V: [kant * d[0] / L, kant * d[1] / L], een: een ? (i ? [0, 1] : [k - 2, k - 1]) : null });
+      });
+      breuken++; return true;
+    };
+    lus(el, dt => {
+      if (heet && (wacht -= dt) < 0) { wacht = 1100; if (breek()) tel(); else { heet = false; zeg('Alle alkanen zijn nu zo kort mogelijk. Lang doorgaan met verhitten geeft vooral heel kleine moleculen.'); knop(); } }
+      w.stap(dt / 2); w.stap(dt / 2);
+      const f = x => x.toFixed(1);
+      vat.innerHTML = w.m.map(m => m.b.slice(1).map((b, i) => { const a = m.b[i], dub = m.een && m.een[0] === i, lijn = (kl, br) => `<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}" stroke="${kl}" stroke-width="${br}"/>`; return dub ? lijn('var(--inkt)', 9) + lijn('#fff', 4) : lijn('var(--inkt)', 3); }).join('') + m.b.map(b => `<circle class="dl" cx="${f(b.x)}" cy="${f(b.y)}" r="${R}" fill="${b.kleur}"/>`).join('')).join('');
+    });
+    start();
+  },
+
+  // Onderdeel 6: de proef met broomwater.
+  broomwater(el) {
+    const G = [['propaan', false], ['propeen', true], ['gas uit gekraakte paraffine', true]];
+    el.innerHTML = `<h3>Test het gas met broomwater</h3><p>Kies een gas en leid het door het broomwater.</p>${knoppen(G.map(g => g[0]), 0)}<svg class="breedbeeld" viewBox="0 0 600 262" role="img" aria-label="Gas borrelt door een reageerbuis met broomwater"></svg>${onderkant}`;
+    const svg = $('svg', el), zeg = zegIn(el); let g = 0, t = 0, aan = false, bel = [], kl = 0;
+    const teken = () => {
+      const K = mengKleur('#E08A2C', '#F3F8FA', kl);
+      svg.innerHTML = `<path d="M262 96H338V214a38 38 0 0 1 -76 0z" fill="${K}"/><path d="M258 30H342M262 30V214a38 38 0 0 0 76 0V30" fill="none" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M40 14H300V212" fill="none" stroke="var(--inkt)" stroke-width="13" stroke-linejoin="round"/><path d="M38 14H300V214" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+        ${bel.map(b => `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r}" fill="#fff" stroke="var(--inkt)" stroke-width="1.500"/>`).join('')}<text class="links" x="40" y="46">${G[g][0]}</text><text class="links" x="362" y="150">broomwater:</text><text class="links" x="362" y="174">${kl < .1 ? 'oranje' : kl > .9 ? 'kleurloos' : 'wordt lichter'}</text>`;
+    };
+    const start = () => { t = 0; aan = false; bel = []; kl = 0; zeg('Het broomwater is oranje. Voorspel eerst wat er gaat gebeuren.'); acties(el, [['Leid het gas door', () => { aan = true; acties(el, []); zeg('Het gas borrelt door het broomwater…'); }]]); teken(); };
+    lus(el, dt => {
+      if (!aan && !bel.length) return;
+      if (aan) {
+        t += dt; if (G[g][1]) kl = soepel(klem((t - 700) / 2800, 0, 1));
+        if (!bel.length || bel[bel.length - 1].oud > 190) { const kant = bel.length && bel[bel.length - 1].kant > 0 ? -1 : 1; bel.push({ x: 300 + kant * 15, y: 222, r: 5, oud: 0, kant }); }
+        if (t > 4200) { aan = false; zeg([`Het broomwater blijft **oranje**. Propaan is verzadigd en reageert niet met broom.`, 'Het broomwater wordt **kleurloos**. Propeen is onverzadigd: broom reageert met de dubbele binding.', 'Het broomwater wordt **kleurloos**. In het gas zit dus een onverzadigde stof. Die zat niet in de paraffine en is bij het kraken ontstaan.'][g]); acties(el, [['Nog een keer', start]]); }
+      }
+      for (const b of bel) { b.oud += dt; b.y -= dt * .075; b.x += Math.sin(b.oud * .008) * .15; }
+      bel = bel.filter(b => b.y > 104); teken();
+    });
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { g = i; drukIn(el, i); start(); }; });
+    start();
+  }
+};
+
+/* ---------- Exitticket en inleveren ---------- */
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${['keuze', 'koppel', 'binding'].includes(v.type) ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}${typtip(v)}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('.knop', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) {
+        const ander = $(`[data-ex="${id}"]`, m);
+        ander.querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+        herstelVolgorde(ander);
+      }
+      m.querySelectorAll('[data-ex]').forEach(werkVoorbeeldBij);
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>

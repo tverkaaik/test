@@ -49,6 +49,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Kraken',
+    bestand: 'kraken.html',
+    onderwerp: 'Koolstofchemie',
+    klas: '5 havo',
+    omschrijving: 'Breek zelf koolstofketens, stel kraakvergelijkingen op en voorspel welke alkanen en alkenen ontstaan. Met verdieping en exitticket.'
+  },
+
+  {
     titel: 'Chemisch evenwicht',
     bestand: 'evenwichten.html',
     onderwerp: 'Evenwichten',
