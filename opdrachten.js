@@ -124,7 +124,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Straling',
-    bestand: '',
+    bestand: 'straling.html',
     onderwerp: 'Deeltjes en straling',
     klas: '3 mavo',
     omschrijving: 'Vergelijk alfa-, bèta- en gammastraling, bekijk waar straling voor wordt gebruikt en bedenk hoe je jezelf ertegen beschermt.'
