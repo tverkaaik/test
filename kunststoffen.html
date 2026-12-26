@@ -425,14 +425,14 @@ const ONDERDELEN = [
       'Gewoon plastic is **niet biologisch afbreekbaar**. Bacteriën en schimmels kunnen het niet opeten. Het blijft daardoor heel lang in de natuur.',
       'Door zon, wind en golven breekt plastic wel in steeds kleinere stukjes. Dat zijn **microplastics**. Dieren eten ze op. In zee drijft op sommige plekken zo veel plastic bij elkaar dat we het **plasticsoep** noemen.',
       'Een **bioplastic** is gemaakt van planten, zoals mais, suikerriet of aardappelen. Planten groeien steeds weer aan. Het zijn **hernieuwbare grondstoffen**. Aardolie raakt op en is dus niet hernieuwbaar.',
-      'Veel bioplastics zijn ook **biologisch afbreekbaar**. Een voorbeeld is **PLA**. Bacteriën en schimmels breken PLA af in een warme composthoop. In zee gaat dat heel langzaam. Ook bioplastic hoort dus niet op straat.'
+      'Veel bioplastics zijn ook **biologisch afbreekbaar**. Een voorbeeld is **PLA**. Bacteriën en schimmels breken PLA af in een warme **composteerfabriek**. Op straat of in zee vergaat het bijna niet. Gooi bioplastic dus nooit in de natuur.'
     ],
-    tabellen: [{ kop: 'Gewoon plastic en PLA', rijen: [['', 'gewoon plastic', 'PLA (bioplastic)'], ['grondstof', 'aardolie', 'planten'], ['hernieuwbaar', 'nee', 'ja'], ['biologisch afbreekbaar', 'nee', 'ja, in warme compost']] }],
-    uitlegNa: ['Let op: niet elke bioplastic mag bij het gft. Een gft-zak met het **kiemplantlogo** mag er wel bij. Kijk voor andere verpakkingen op de website van je gemeente.'],
+    tabellen: [{ kop: 'Gewoon plastic en PLA', rijen: [['', 'gewoon plastic', 'PLA (bioplastic)'], ['grondstof', 'aardolie', 'planten'], ['hernieuwbaar', 'nee', 'ja'], ['biologisch afbreekbaar', 'nee', 'ja, in een composteerfabriek']] }],
+    uitlegNa: ['Let op: een gft-zak met het **kiemplantlogo** mag bij het gft. Bakjes en andere verpakkingen van composteerbaar plastic horen bij het **restafval**, ook als dat logo erop staat.'],
     regel: ['**Biologisch afbreekbaar: bacteriën en schimmels kunnen het afbreken.**', '**Bioplastic: gemaakt van hernieuwbare grondstoffen.**'],
     sim: 'vergaan',
     voorbeeld: [
-      { naam: 'een theezakje', vraag: 'Een theezakje is gemaakt van maiszetmeel. Op de doos staat: composteerbaar. Waarom is dit een bioplastic?', regels: ['Mais is een plant en groeit steeds weer aan. De grondstof is dus **hernieuwbaar**.', 'Composteerbaar betekent dat het in een composthoop wordt afgebroken. Het is **biologisch afbreekbaar**.'] },
+      { naam: 'een theezakje', vraag: 'Een theezakje is gemaakt van maiszetmeel. Op de doos staat: composteerbaar. Waarom is dit een bioplastic?', regels: ['Mais is een plant en groeit steeds weer aan. De grondstof is dus **hernieuwbaar**.', 'Composteerbaar betekent dat het in een composteerfabriek wordt afgebroken. Het is **biologisch afbreekbaar**.'] },
       { naam: 'microplastics', vraag: 'Een plastic tas waait in een rivier. Na vele jaren zie je de tas niet meer. Is het plastic weg?', regels: ['Nee. De tas is in heel kleine stukjes gebroken.', 'Deze **microplastics** zweven nog in het water. Vissen kunnen ze opeten.'] }
     ],
     opgaven: [
@@ -456,20 +456,20 @@ const ONDERDELEN = [
         uitwerking: 'Aardappelzetmeel en suikerbieten zijn hernieuwbaar. Aardolie en aardgas niet.'
       },
       {
-        id: '6.3', type: 'stappen', vraag: 'In de tabel staat ongeveer hoelang afval in de natuur blijft. Het zijn schattingen.',
-        tabel: [['afval', 'blijft ongeveer'], ['keukenpapier', '1 maand'], ['drinkpak van karton', '3 maanden'], ['plastic tas', '20 jaar'], ['beker van piepschuim', '50 jaar'], ['vislijn van nylon', '600 jaar']],
+        id: '6.3', type: 'stappen', vraag: 'In de tabel staat ongeveer hoelang afval in de natuur blijft. Het zijn schattingen. Kunststof is daarna niet weg, maar in microplastics gebroken.',
+        tabel: [['afval', 'blijft ongeveer'], ['keukenpapier', '1 maand'], ['drinkpak van karton', '3 maanden'], ['plastic tas', '10 tot 20 jaar'], ['beker van piepschuim', '50 jaar'], ['vislijn van nylon', '600 jaar']],
         stappen: [
           { type: 'keuze', label: 'a. Wat valt je op?', opties: [['Kunststoffen blijven het langst liggen.', 'De tas, de beker en de vislijn zijn van kunststof.'], ['Papier en karton blijven het langst liggen.', 'Kijk naar de getallen: papier en karton zijn juist snel weg.'], ['Al het afval verdwijnt even snel.', 'De tijden zijn heel verschillend.']], antwoord: 'A', uitwerking: 'A: de drie kunststoffen blijven tientallen tot honderden jaren liggen.' },
-          { type: 'getal', label: 'b. Hoeveel keer zo lang blijft de vislijn liggen als de plastic tas?', eenheid: 'keer', antwoord: 30, fouten: [[580, 'Je hebt afgetrokken. Bij ‘hoeveel keer’ moet je delen.'], [12, 'Je hebt gedeeld door de tijd van de beker.'], [3, 'Kijk nog eens naar de nullen.'], [300, 'Kijk nog eens naar de nullen.']], uitwerking: '600 : 20 = 30 keer zo lang.' },
+          { type: 'getal', label: 'b. Hoeveel keer zo lang blijft de vislijn liggen als de beker van piepschuim?', eenheid: 'keer', antwoord: 12, fouten: [[550, 'Je hebt afgetrokken. Bij ‘hoeveel keer’ moet je delen.'], [30, 'Je hebt gedeeld door de tijd van de plastic tas.'], [60, 'Je hebt gedeeld door de tijd van de plastic tas.'], [120, 'Kijk nog eens naar de nullen.']], uitwerking: '600 : 50 = 12 keer zo lang.' },
           { type: 'keuze', label: 'c. Waarom verdwijnt keukenpapier zo snel?', opties: [['Papier is dunner dan een plastic tas.', 'Een plastic tas is ook heel dun.'], ['Papier lost op in water.', 'Papier wordt nat en valt uit elkaar, maar het lost niet op.'], ['Papier is biologisch afbreekbaar.', 'Papier komt van bomen. Bacteriën en schimmels kunnen het afbreken.']], antwoord: 'C', uitwerking: 'C: bacteriën en schimmels breken papier af.' }
         ],
         hint: 'Zoek eerst welke producten van kunststof zijn gemaakt.'
       },
       {
         id: '6.4', type: 'keuze', vraag: 'Een snackbar gebruikt nu bakjes van PLA. Een klant zegt: ‘Dan mag ik mijn bakje wel in het park laten liggen.’ Wat antwoord je?',
-        opties: [['Klopt, PLA is na een paar dagen weg.', 'Ook in warme compost duurt het weken.'], ['Klopt niet, PLA is gemaakt van aardolie.', 'PLA is gemaakt van planten.'], ['Klopt niet, PLA breekt nooit af.', 'In een warme composthoop breekt PLA wel af.'], ['Klopt niet, buiten breekt PLA maar heel langzaam af.', 'Buiten is het niet warm genoeg.']], antwoord: 'D',
-        hint: 'Vergelijk in de animatie de composthoop met de zee.',
-        uitwerking: 'D: PLA breekt alleen vlot af in een warme composthoop. In het park blijft het lang liggen.'
+        opties: [['Klopt, PLA is na een paar dagen weg.', 'Zelfs in een composteerfabriek duurt het langer.'], ['Klopt niet, PLA is gemaakt van aardolie.', 'PLA is gemaakt van planten.'], ['Klopt niet, PLA breekt nooit af.', 'In een composteerfabriek breekt PLA wel af.'], ['Klopt niet, buiten breekt PLA bijna niet af.', 'Buiten is het niet warm genoeg.']], antwoord: 'D',
+        hint: 'Vergelijk in de animatie de composteerfabriek met de zee.',
+        uitwerking: 'D: PLA breekt alleen vlot af in een warme composteerfabriek. In het park blijft het lang liggen.'
       },
       {
         id: '6.5', type: 'koppel', vraag: 'Een schildpad eet een stuk plastic folie. Zet het verhaal in de goede volgorde.',
@@ -489,11 +489,11 @@ const ONDERDELEN = [
         rijen: [
           ['Microplastics ontstaan als plastic in stukjes breekt.', 'juist', 'Denk aan zon, wind en golven.'],
           ['Voor bioplastics heb je aardolie als grondstof nodig.', 'onjuist', 'De grondstof komt van planten.'],
-          ['Elke bioplastic mag altijd bij het gft.', 'onjuist', 'Let op het kiemplantlogo en de regels van je gemeente.'],
+          ['Elke bioplastic mag altijd bij het gft.', 'onjuist', 'Een gft-zak met kiemplantlogo mag erbij, maar een bakje van bioplastic niet.'],
           ['Als je minder plastic gebruikt, komt er ook minder in zee.', 'juist', 'Wat je niet gebruikt, wordt ook geen afval.']
         ],
         hint: 'Lees de laatste zinnen van de uitleg nog eens.',
-        uitwerking: 'Juist. Onjuist: ze zijn gemaakt van planten. Onjuist: dat verschilt per product en gemeente. Juist.'
+        uitwerking: 'Juist. Onjuist: ze zijn gemaakt van planten. Onjuist: composteerbare verpakkingen horen bij het restafval. Juist.'
       }
     ]
   }
@@ -507,7 +507,7 @@ const EXITTICKET = [
   { id: 'E5', bij: 4, type: 'keuze', vraag: 'Welke kunststof kun je gebruiken bij spuitgieten?', opties: [['een thermoplast, want die smelt bij verwarmen'], ['een thermoplast, want die blijft hard bij verwarmen'], ['een thermoharder, want die smelt bij verwarmen'], ['een thermoharder, want die blijft hard bij verwarmen']] },
   { id: 'E6', bij: 5, type: 'koppel', vraag: 'Hergebruik, recyclen of verbranden?', opties: ['hergebruik', 'recyclen', 'verbranden'], rijen: [['Je bewaart spijkers in een leeg margarinekuipje.'], ['Van oude flessen maakt een fabriek een fleecedeken.'], ['Restafval levert in een oven energie op.']] },
   { id: 'E7', bij: 5, type: 'keuze', vraag: 'Je doet snippers in water (dichtheid 1,00 g/mL). Snipper X heeft een dichtheid van 0,92 g/mL. Snipper Y heeft een dichtheid van 1,40 g/mL. Wat gebeurt er?', opties: [['X en Y drijven.'], ['X drijft en Y zinkt.'], ['X zinkt en Y drijft.'], ['X en Y zinken.']] },
-  { id: 'E8', bij: 6, type: 'koppel', vraag: 'Gewoon plastic of PLA?', opties: ['gewoon plastic', 'PLA'], rijen: [['Gemaakt van planten.'], ['Gemaakt van aardolie.'], ['Bacteriën breken het af in een warme composthoop.']] }
+  { id: 'E8', bij: 6, type: 'koppel', vraag: 'Gewoon plastic of PLA?', opties: ['gewoon plastic', 'PLA'], rijen: [['Gemaakt van planten.'], ['Gemaakt van aardolie.'], ['Bacteriën breken het af in een composteerfabriek.']] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1370,7 +1370,7 @@ const SIMS = {
 
   // Onderdeel 6: hoe snel breken een slablad, een bakje van PLA en een gewoon plastic bakje af?
   vergaan(el) {
-    const PLEK = [['warme composthoop', 'weken', 12], ['zee', 'jaren', 40]], NAAM = ['slablad', 'bakje van PLA', 'bakje van gewoon plastic'], KL = ['#7DBB5A', '#F2C230', '#6D9BE8'];
+    const PLEK = [['composteerfabriek', 'weken', 6], ['zee', 'jaren', 40]], NAAM = ['slablad', 'bakje van PLA', 'bakje van gewoon plastic'], KL = ['#7DBB5A', '#F2C230', '#6D9BE8'];
     el.innerHTML = `<h3>Wat is er na een tijd over?</h3><p>Kies een plek. Voorspel eerst wat er het langst blijft liggen. Laat daarna de tijd lopen of gebruik de schuif.</p>${knoppen(PLEK.map(p => p[0]), 0)}
       <div class="stations n3">${NAAM.map(n => `<figure><svg viewBox="0 0 180 170" role="img" aria-label="${n}"></svg><figcaption>${n}</figcaption></figure>`).join('')}</div>
       <label class="schuif"><span></span><input type="range" min="0" max="1" step="0.005" value="0"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
@@ -1387,7 +1387,7 @@ const SIMS = {
       return uit;
     });
     // weg: welk deel is afgebroken; los: welk deel is in losse stukjes gebroken
-    const stand = v => p === 0 ? { weg: v === 0 ? klem(x * 3, 0, 1) : v === 1 ? klem((x - .12) * 1.4, 0, 1) : 0, los: 0 } : { weg: v === 0 ? klem(x * 30, 0, 1) : v === 1 ? klem((x - .5) * .24, 0, 1) : 0, los: v === 0 ? 0 : klem((x - (v === 1 ? .12 : .2)) * .95, 0, 1) };
+    const stand = v => p === 0 ? { weg: v === 0 ? klem(x * 3, 0, 1) : v === 1 ? klem((x - .12) * 1.4, 0, 1) : 0, los: 0 } : { weg: v === 0 ? klem(x * 30, 0, 1) : 0, los: v === 0 ? 0 : klem((x - .2) * .95, 0, 1) };
     const teken = () => {
       vakken.forEach((svg, v) => {
         const { weg, los } = stand(v), rand = v === 0 ? '#3F7A2A' : v === 1 ? '#9A6B00' : '#2B4F94';
@@ -1402,7 +1402,7 @@ const SIMS = {
       });
       const [, eenheid, max] = PLEK[p], n = Math.round(x * max); $('.schuif span', el).textContent = `tijd: ${n} ${n === 1 ? eenheid.slice(0, -1).replace('wek', 'week').replace('jar', 'jaar') : p ? 'jaar' : eenheid}`;
       const s = p === 0 ? (x === 0 ? 'Het is hier ongeveer 60 °C en er leven veel bacteriën en schimmels.' : x < .36 ? 'De paarse **bacteriën** eten van het slablad. Ook het PLA begint langzaam te verdwijnen.' : x < .84 ? 'Het slablad is weg. Het **PLA** wordt verder afgebroken. Het gewone plastic verandert niet.' : 'Ook het PLA is weg. Het is **biologisch afbreekbaar**. Het gewone plastic is nog helemaal heel.')
-        : (x === 0 ? 'In zee is het koud. Er zijn minder bacteriën die PLA kunnen afbreken.' : x < .3 ? 'Het slablad is snel weg. De twee bakjes drijven nog rond.' : x < .75 ? 'Beide bakjes breken in stukjes. Er ontstaan **microplastics**.' : 'Na tientallen jaren zijn er nog veel stukjes over, ook van het PLA. **Bioplastic hoort dus niet in de natuur.**');
+        : (x === 0 ? 'In zee is het veel kouder dan in een composteerfabriek. PLA breekt daar bijna niet af.' : x < .3 ? 'Het slablad is snel weg. De twee bakjes drijven nog rond.' : x < .75 ? 'Beide bakjes breken in stukjes. Er ontstaan **microplastics**.' : 'Ook van het PLA zijn er nog veel stukjes over. Niemand weet precies hoelang dat duurt. **Bioplastic hoort dus niet in de natuur.**');
       if (s !== vorig) { vorig = s; $('.bekzeg', el).innerHTML = tekst(s); }
     };
     const knop = () => acties(el, [[x >= 1 ? 'Begin opnieuw' : loopt ? 'Pauze' : 'Laat de tijd lopen', () => { if (x >= 1) { x = 0; loopt = false; } else loopt = !loopt; schuif.value = x; knop(); }]]);
