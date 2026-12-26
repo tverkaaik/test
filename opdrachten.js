@@ -51,6 +51,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Rekenen met massaverhoudingen',
+    bestand: 'massaverhoudingen-havo.html',
+    onderwerp: 'Chemische reacties',
+    klas: '3 havo',
+    omschrijving: 'Reken kruislings met een massaverhouding, leid er zelf een af uit metingen en bereken wat er overblijft. Met verdieping over reactievergelijkingen en exitticket.'
+  },
+
+  {
     titel: 'De mol',
     bestand: 'mol.html',
     onderwerp: 'Rekenen aan reacties',
