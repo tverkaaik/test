@@ -27,6 +27,14 @@
 const OPDRACHTEN = [
 
   {
+    titel: 'Soorten mengsels',
+    bestand: 'soorten-mengsels.html',
+    onderwerp: 'Stoffen en mengsels',
+    klas: '3 havo',
+    omschrijving: 'Herken oplossing, suspensie, emulsie, rook, nevel en schuim, meet of een mengsel helder is en ontdek wat een emulgator doet. Met exitticket.'
+  },
+
+  {
     titel: 'Het periodiek systeem',
     bestand: 'periodiek-systeem.html',
     onderwerp: 'Bouw van stoffen',
