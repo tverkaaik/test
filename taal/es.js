@@ -29,6 +29,8 @@ zinnen: {
 "Brandstoffen en kunststoffen": "Combustibles y plásticos",
 "Het periodiek systeem": "La tabla periódica",
 "Ontdek wat atomen, moleculen en symbolen zijn, zoek de weg in het periodiek systeem en voorspel eigenschappen van stoffen. Met exitticket.": "Descubre qué son los átomos, las moléculas y los símbolos, oriéntate en la tabla periódica y predice propiedades de las sustancias. Con ticket de salida.",
+"Atoombouw": "Estructura del átomo",
+"Vergelijk atoommodellen, schiet deeltjes op goud, bouw zelf atomen en reken met isotopen en de relatieve atoommassa. Met exitticket.": "Compara modelos atómicos, dispara partículas contra oro, construye átomos y calcula con isótopos y la masa atómica relativa. Con ticket de salida.",
 "De mol": "El mol",
 "Molverhouding": "Proporción molar",
 "Bindingen en oplosbaarheid": "Enlaces y solubilidad",

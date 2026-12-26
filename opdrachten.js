@@ -35,6 +35,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Atoombouw',
+    bestand: 'atoombouw.html',
+    onderwerp: 'Bouw van stoffen',
+    klas: '3 havo',
+    omschrijving: 'Vergelijk atoommodellen, schiet deeltjes op goud, bouw zelf atomen en reken met isotopen en de relatieve atoommassa. Met exitticket.'
+  },
+
+  {
     titel: 'De mol',
     bestand: 'mol.html',
     onderwerp: 'Rekenen aan reacties',

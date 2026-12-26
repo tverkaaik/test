@@ -29,6 +29,8 @@ zinnen: {
 "Brandstoffen en kunststoffen": "燃料与塑料",
 "Het periodiek systeem": "元素周期表",
 "Ontdek wat atomen, moleculen en symbolen zijn, zoek de weg in het periodiek systeem en voorspel eigenschappen van stoffen. Met exitticket.": "了解原子、分子和符号，学会查阅元素周期表，并预测物质的性质。附课后小测。",
+"Atoombouw": "原子结构",
+"Vergelijk atoommodellen, schiet deeltjes op goud, bouw zelf atomen en reken met isotopen en de relatieve atoommassa. Met exitticket.": "比较原子模型，用粒子轰击金箔，自己组成原子，并进行同位素和相对原子质量的计算。附课后小测。",
 "De mol": "摩尔",
 "Molverhouding": "摩尔比",
 "Bindingen en oplosbaarheid": "化学键与溶解性",

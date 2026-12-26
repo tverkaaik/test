@@ -18,6 +18,7 @@
 const VERTAALD = {
   'atomen': 'en de fr es ar zh',
   'periodiek-systeem': 'zh',
+  'atoombouw': 'zh',
   'mol': 'zh',
   'molverhouding': 'zh',
   'ph-schaal': 'zh',
@@ -35,7 +36,7 @@ const VERTAALD = {
   'molariteit-zoutoplossingen': 'zh',
 };
 const TALEN = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', ar: 'العربية', zh: '中文' };
-const VERSIE = '4';
+const VERSIE = '5';
 const START = ['index', 'mavo', 'havo', 'vwo'];
 
 const script = document.currentScript, map = script.src.replace(/taal\.js.*$/, 'taal/');
@@ -181,16 +182,17 @@ function zoekVerder(s, diep) {
 /* ---------- Van pagina naar zin en terug ---------- */
 
 const isVet = n => n.nodeType === 1 && n.localName === 'b' && !n.attributes.length && n.textContent.trim() && [...n.childNodes].every(k => k.nodeType === 3 || isF(k));
-const isF = n => n.nodeType === 1 && n.localName === 'span' && n.className === 'f';
+const isF = n => n.nodeType === 1 && n.localName === 'span' && /^f( iso)?$/.test(n.className);
 const inRij = n => n.nodeType === 3 || isF(n) || isVet(n);
 // Een formule terug naar de schrijfwijze in de vertaalbestanden: {H2O}, {Mg^2+}, {MX_n}. Een C-atoom en 2,5· zijn daar gewone tekst.
 const bronF = n => {
+  if (n.className === 'f iso') return '{' + [...n.querySelectorAll('i')].map(k => k.textContent).join('/') + n.lastChild.textContent + '}';   // isotoop: {65/29Cu}
   const t = [...n.childNodes].map(k => k.localName === 'sup' ? '^' + (/^[-–−+\d,x…]+$|^[-–−]?pO?H$/.test(k.textContent) ? k.textContent.replace(/[–−]/, '-') : '(' + k.textContent + ')') : k.localName === 'sub' && k.textContent === 'n' ? '_n' : k.textContent).join('');
   return !t || /^[CHON]-ato(om|men)$|·$/.test(t) ? t : '{' + t + '}';
 };
 const bron = n => n.nodeType === 3 ? n.nodeValue : isF(n) ? bronF(n) : '**' + [...n.childNodes].map(bron).join('') + '**';
 const veilig = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const formule = f => '<span class="f">' + veilig(f).replace(/^C_nH(2n(?:\+2)?)$/, 'C<sub>n</sub>H<sub>$1</sub>').replace(/_n/g, '<sub><i>n</i></sub>').replace(/\^\(([^)]+)\)|\^(-?pO?H|[-+\d,x…]+)/g, (_, a, b) => `<sup>${(a || b).replace('-', '–')}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
+const formule = f => /^\d+\/\d+[A-Z]/.test(f) ? veilig(f).replace(/^(\d+)\/(\d+)(.*)$/, '<span class="f iso"><span><i>$1</i><i>$2</i></span>$3</span>') : '<span class="f">' + veilig(f).replace(/^C_nH(2n(?:\+2)?)$/, 'C<sub>n</sub>H<sub>$1</sub>').replace(/_n/g, '<sub><i>n</i></sub>').replace(/\^\(([^)]+)\)|\^(-?pO?H|[-+\d,x…]+)/g, (_, a, b) => `<sup>${(a || b).replace('-', '–')}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
 // In het Arabisch lopen formules, getallen en sommen gewoon van links naar rechts.
 const LINKS = /(?:\{[^}]+\}|[(\[]?[−+-]?[0-9A-Za-z][0-9A-Za-z°%⁺⁻₀-₉⁰-⁹.,/]*[)\]]?)(?: ?[-+−=→⇌×·:/%] ?(?:\*\*)?(?:\{[^}]+\}|[(\[]?[−+-]?[0-9A-Za-z][0-9A-Za-z°%⁺⁻₀-₉⁰-⁹.,/]*[)\]]?)| (?:\{[^}]+\}|[0-9A-Za-z°][0-9A-Za-z°%/³²]*))*/g;
 const richting = s => taal !== 'ar' ? s : s.replace(LINKS, m => { const [, a, b] = m.match(/^(.*?)([.,:/]*)$/); return '\u2066' + a + '\u2069' + b; });

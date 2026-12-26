@@ -29,6 +29,8 @@ zinnen: {
 "Brandstoffen en kunststoffen": "Fuels and plastics",
 "Het periodiek systeem": "The periodic table",
 "Ontdek wat atomen, moleculen en symbolen zijn, zoek de weg in het periodiek systeem en voorspel eigenschappen van stoffen. Met exitticket.": "Discover what atoms, molecules and symbols are, find your way around the periodic table and predict properties of substances. With exit ticket.",
+"Atoombouw": "Atomic structure",
+"Vergelijk atoommodellen, schiet deeltjes op goud, bouw zelf atomen en reken met isotopen en de relatieve atoommassa. Met exitticket.": "Compare atomic models, fire particles at gold, build your own atoms and calculate with isotopes and relative atomic mass. With exit ticket.",
 "De mol": "The mole",
 "Molverhouding": "Mole ratio",
 "Bindingen en oplosbaarheid": "Bonds and solubility",
