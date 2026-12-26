@@ -18,6 +18,11 @@
 const VERTAALD = {
   'atomen': 'en de fr es ar zh',
   'molverhouding': 'zh',
+  'ph-schaal': 'zh',
+  'zuren': 'zh',
+  'basen': 'zh',
+  'zuur-basetitraties': 'zh',
+  'zuur-basereacties': 'zh',
 };
 const TALEN = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', ar: 'العربية', zh: '中文' };
 const VERSIE = '2';
@@ -42,7 +47,7 @@ body header .wrap{grid-template-columns:auto 1fr auto}header .taalbalk{grid-colu
 .taalbalk svg{width:22px;height:22px;flex:none}.taalbalk select{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--inkt);border-radius:8px;background:#fff;cursor:pointer}
 @media(max-width:560px){header h1{grid-column:2/-1}header .taalbalk{grid-row:2}.taalbalk{position:relative;width:44px;height:44px;margin-top:4px;justify-content:center;border:2px solid var(--inkt);border-radius:8px;background:#fff}.taalbalk select{position:absolute;inset:-2px;width:44px;height:44px;padding:0;opacity:0;font-size:16px}.taalbalk:focus-within{outline:3px solid var(--inkt);outline-offset:2px}}
 .nogniet{background:var(--geel);padding:0 20px 14px}.nogniet p{max-width:1184px;margin:0 auto;padding:8px 14px;border-radius:8px;background:#fff;font-weight:600}
-.vt{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}button .vt,a .vt,summary .vt{text-decoration:none;cursor:inherit}svg [data-nl]{cursor:help}
+.vakterm{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}button .vakterm,a .vakterm,summary .vakterm{text-decoration:none;cursor:inherit}svg [data-nl]{cursor:help}
 .vtbel{position:fixed;z-index:99;max-width:min(320px,calc(100vw - 16px));padding:6px 12px;border-radius:8px;background:var(--inkt);color:#fff;font:600 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;direction:ltr;pointer-events:none}
 html[lang=ar] body,html[lang=zh] body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 [dir=rtl] :is(svg,.ps,.film,input,textarea,.f){direction:ltr}[dir=rtl] .f{unicode-bidi:isolate}
@@ -81,14 +86,17 @@ if (taal === 'nl' || !vertaald) return;
 html.lang = taal === 'zh' ? 'zh-Hans' : taal;
 if (taal === 'zh') stijl.textContent = stijl.textContent.replace('html[lang=zh]', 'html[lang=zh-Hans]');
 if (taal === 'ar') html.dir = 'rtl';
-const WB = new Map(), PATRONEN = [], TERMEN = new Map(), WOORDEN = new Map();
-const vlak = s => String(s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+const plat = s => s.replace(/\{([^}]*)\}/g, (_, f) => f.replace(/\^\(([^)]+)\)|\^/g, '$1')).replace(/\*\*/g, '');   // zonder opmaak, voor labels en keuzelijsten
+const WB = new Map(), PLAT = new Map(), PATRONEN = [], TERMEN = new Map(), WOORDEN = new Map();
+const vlak = s => String(s).replace(/\u00ad/g, '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 const kaal = s => vlak(s).toLowerCase().replace(/[-‐‑–—\s,.;'’]/g, '');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Elk vertaalbestand roept dit aan. Een § in een zin is een plek waar de pagina zelf iets invult.
 window.VERTALING = ({ zinnen = {}, termen = {}, woorden = {} }) => {
-  for (const [nl, v] of Object.entries(zinnen)) {
+  for (const [k, v] of Object.entries(zinnen)) {
+    const nl = k.replace(/\^\((-?pO?H|[-+\d,x…]+)\)/g, '^$1').replace(/\u00ad/g, '');
     WB.set(nl, v);
+    if (/[{*]/.test(nl) && !nl.includes('§')) PLAT.set(plat(nl), plat(v));
     if (nl.includes('§')) PATRONEN.push([new RegExp('^' + nl.split('§').map(esc).join('(.*?)') + '$'), v, nl.replace(/§/g, '').length]);
   }
   PATRONEN.sort((a, b) => b[2] - a[2]);
@@ -101,7 +109,8 @@ for (const b of [taal, ...(start ? [] : [taal + '-' + pagina])]) document.write(
 
 // Een los symbool, zoals Na of Li-7, en een som met alleen eenheden zijn in elke taal gelijk.
 const EENHEID = /(?<!\p{L})(?:mol|mmol|kmol|mL|kg|mg|kJ|MJ|cm|dm|nm|pH|pOH|log)(?!\p{L})/gu;
-const heeftTekst = s => !/^\**[A-Z][a-z]?(-\d+)?\**$/.test(s) && /[a-zà-ÿ]{2,}/i.test(s.replace(/\{[^}]*\}/g, '').replace(EENHEID, ''));
+const LOSSEFORMULE = /(?<!\p{L})\d*(?:(?:[A-Z][a-z]?\d*|[()·]\d*){2,}(?:\^[\d+-]+)?|[A-Z][a-z]?\d*\^[\d+-]+|(?<=\d )[A-Z][a-z]?|\((?:s|l|g|aq)\))(?!\p{L})/gu;
+const heeftTekst = s => !/^\**[A-Z][a-z]?(-\d+)?\**$/.test(s) && /[a-zà-ÿ]{2,}/i.test(s.replace(/\{[^}]*\}/g, '').replace(EENHEID, '').replace(LOSSEFORMULE, ''));
 const groot = s => s.replace(/^(\**)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
 const mis = window.VERTAALMIS = new Set();
 const bekend = new Map();
@@ -122,6 +131,8 @@ function zoekVerder(s, diep) {
   if (WB.has(groot(s))) { const t = WB.get(groot(s)); return taal === 'de' ? t : t.replace(/^(\**)(\p{Lu})(?=\p{Ll})/u, (_, a, b) => a + b.toLowerCase()); }
   // Dezelfde zin, maar zonder de punt aan het eind.
   if (WB.has(s + '.')) return WB.get(s + '.').replace(/[.。]$/, '');
+  if (WB.has(s + ' …')) return WB.get(s + ' …').replace(/\s*…+$/, '');
+  if (PLAT.size) { const k = s.replace(/\^/g, ''); if (PLAT.has(k)) return PLAT.get(k); }
   if (diep > 4) return null;
   // Een getal met een woord erachter, zoals 12 neutronen of 2 × zuurstof.
   const g = s.match(/^([−\d.,]+ (?:× )?)(\p{L}.*)$/u);
@@ -159,9 +170,14 @@ function zoekVerder(s, diep) {
 const isVet = n => n.nodeType === 1 && n.localName === 'b' && !n.attributes.length && n.textContent.trim() && [...n.childNodes].every(k => k.nodeType === 3 || isF(k));
 const isF = n => n.nodeType === 1 && n.localName === 'span' && n.className === 'f';
 const inRij = n => n.nodeType === 3 || isF(n) || isVet(n);
-const bron = n => n.nodeType === 3 ? n.nodeValue : isF(n) ? '{' + n.textContent + '}' : '**' + [...n.childNodes].map(bron).join('') + '**';
+// Een formule terug naar de schrijfwijze in de vertaalbestanden: {H2O}, {Mg^2+}, {MX_n}. Een C-atoom en 2,5· zijn daar gewone tekst.
+const bronF = n => {
+  const t = [...n.childNodes].map(k => k.localName === 'sup' ? '^' + (/^[-–−+\d,x…]+$|^[-–−]?pO?H$/.test(k.textContent) ? k.textContent.replace(/[–−]/, '-') : '(' + k.textContent + ')') : k.localName === 'sub' && k.textContent === 'n' ? '_n' : k.textContent).join('');
+  return !t || /^[CHON]-ato(om|men)$|·$/.test(t) ? t : '{' + t + '}';
+};
+const bron = n => n.nodeType === 3 ? n.nodeValue : isF(n) ? bronF(n) : '**' + [...n.childNodes].map(bron).join('') + '**';
 const veilig = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const formule = f => '<span class="f">' + veilig(f).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>') + '</span>';
+const formule = f => '<span class="f">' + veilig(f).replace(/_n/g, '<sub><i>n</i></sub>').replace(/\^\(([^)]+)\)|\^(-?pO?H|[-+\d,x…]+)/g, (_, a, b) => `<sup>${(a || b).replace('-', '–')}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
 // In het Arabisch lopen formules, getallen en sommen gewoon van links naar rechts.
 const LINKS = /(?:\{[^}]+\}|[(\[]?[−+-]?[0-9A-Za-z][0-9A-Za-z°%⁺⁻₀-₉⁰-⁹.,/]*[)\]]?)(?: ?[-+−=→⇌×·:/%] ?(?:\*\*)?(?:\{[^}]+\}|[(\[]?[−+-]?[0-9A-Za-z][0-9A-Za-z°%⁺⁻₀-₉⁰-⁹.,/]*[)\]]?)| (?:\{[^}]+\}|[0-9A-Za-z°][0-9A-Za-z°%/³²]*))*/g;
 const richting = s => taal !== 'ar' ? s : s.replace(LINKS, m => { const [, a, b] = m.match(/^(.*?)([.,:/]*)$/); return '\u2066' + a + '\u2069' + b; });
@@ -175,7 +191,7 @@ function termen(s) {                                       // s is al veilige HT
       : taal === 'ar' ? new RegExp(`(?<!\\p{L})(?:[وفبك]?(?:ال)?|[وف]?لل|ل)(${l})(?!\\p{L})`, 'gu')
       : new RegExp(`(?<!\\p{L})(${l})(?!\\p{L})`, 'giu');
   }
-  return s.replace(TERM, (m, w) => { const nl = TERMEN.get(w.toLowerCase()); return nl.toLowerCase() === m.toLowerCase() ? m : `<span class="vt" data-nl="${veilig(nl)}">${m}</span>`; });
+  return s.replace(TERM, (m, w) => { const nl = TERMEN.get(w.toLowerCase()); return nl.toLowerCase() === m.toLowerCase() ? m : `<span class="vakterm" data-nl="${veilig(nl)}">${m}</span>`; });
 }
 const opmaak = s => richting(s).split(/(\{[^}]+\}|\*\*)/).map((d, i, l) => i % 2 === 0 ? termen(veilig(d)) : d === '**' ? (l.slice(0, i).filter(x => x === '**').length % 2 ? '</b>' : '<b>') : formule(d.slice(1, -1))).join('');
 
@@ -195,12 +211,14 @@ function doeRij(rij, ouder) {
   const t = zoek(s);
   if (t === null) {
     // Staat er iets voor of achter dat er niet bij hoort, zoals de letter van een antwoordoptie? Vertaal dan de rest als één zin.
+    const vooraf = mis.size;
     const rest = [rij.slice(1), rij.slice(0, -1)].find(r => r.length > 1 && zoek(vlak(r.map(bron).join(''))) !== null);
     if (rest) { doeRij(rest, ouder); doeRij(rij.filter(n => !rest.includes(n)), ouder); }
     else if (rij.length > 1) rij.forEach(n => n.nodeType === 3 ? doeRij([n], ouder) : isVet(n) && loop(n));
     else if (rij[0].nodeType === 1 && isVet(rij[0]) && rij[0].childNodes.length > 1) loop(rij[0]);
     else if (isVet(rij[0]) && zoek(vlak(rij[0].textContent)) !== null) loop(rij[0]);
     else mis.add(s);
+    if (rij.length > 1 && mis.size > vooraf) mis.add('⟦' + s + '⟧');
     return;
   }
   const voor = ruw.match(/^\s*/)[0], na = ruw.match(/\s*$/)[0];
@@ -241,7 +259,7 @@ const kijker = new MutationObserver(lijst => {
     if (el && el.isConnected) doen.add(el);
   }
   for (const el of doen) if (![...doen].some(x => x !== el && x.contains(el))) {
-    if (eigen.has(el) && el.classList.contains('vt')) continue;
+    if (eigen.has(el) && el.classList.contains('vakterm')) continue;
     if (el.closest('.taalbalk,.vtbel,script,style')) continue;
     loop(el);
   }
