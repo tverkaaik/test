@@ -43,6 +43,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Reactievergelijkingen',
+    bestand: 'reactievergelijkingen-havo.html',
+    onderwerp: 'Chemische reacties',
+    klas: '3 havo',
+    omschrijving: 'Koppel getekende deeltjes aan de getallen en symbolen in een vergelijking, maak vergelijkingen kloppend en stel ze zelf op uit een tekst. Met exitticket.'
+  },
+
+  {
     titel: 'De mol',
     bestand: 'mol.html',
     onderwerp: 'Rekenen aan reacties',
