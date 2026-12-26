@@ -23,6 +23,9 @@ const VERTAALD = {
   'basen': 'zh',
   'zuur-basetitraties': 'zh',
   'zuur-basereacties': 'zh',
+  'bindingen': 'zh',
+  'zouten': 'zh',
+  'molariteit-zoutoplossingen': 'zh',
 };
 const TALEN = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', ar: 'العربية', zh: '中文' };
 const VERSIE = '2';
@@ -96,7 +99,10 @@ window.VERTALING = ({ zinnen = {}, termen = {}, woorden = {} }) => {
   for (const [k, v] of Object.entries(zinnen)) {
     const nl = k.replace(/\^\((-?pO?H|[-+\d,x…]+)\)/g, '^$1').replace(/\u00ad/g, '');
     WB.set(nl, v);
-    if (/[{*]/.test(nl) && !nl.includes('§')) PLAT.set(plat(nl), plat(v));
+    if (/[{*]/.test(nl) && !nl.includes('§')) {
+      PLAT.set(plat(nl), plat(v));
+      if (nl.endsWith('.')) PLAT.set(plat(nl).slice(0, -1), plat(v).replace(/[.。]$/, ''));
+    }
     if (nl.includes('§')) PATRONEN.push([new RegExp('^' + nl.split('§').map(esc).join('(.*?)') + '$'), v, nl.replace(/§/g, '').length]);
   }
   PATRONEN.sort((a, b) => b[2] - a[2]);
@@ -109,7 +115,7 @@ for (const b of [taal, ...(start ? [] : [taal + '-' + pagina])]) document.write(
 
 // Een los symbool, zoals Na of Li-7, en een som met alleen eenheden zijn in elke taal gelijk.
 const EENHEID = /(?<!\p{L})(?:mol|mmol|kmol|mL|kg|mg|kJ|MJ|cm|dm|nm|pH|pOH|log)(?!\p{L})/gu;
-const LOSSEFORMULE = /(?<!\p{L})\d*(?:(?:[A-Z][a-z]?\d*|[()·]\d*){2,}(?:\^[\d+-]+)?|[A-Z][a-z]?\d*\^[\d+-]+|(?<=\d )[A-Z][a-z]?|\((?:s|l|g|aq)\))(?!\p{L})/gu;
+const LOSSEFORMULE = /(?<!\p{L})\d*(?:(?:[A-Z][a-z]?\d*|[()·]\d*){2,}(?:\^[\d+-]+)?|[A-Z][a-z]?\d*\^[\d+-]+|[A-Z][a-z]?\d*[+-](?![-\p{L}])|(?<=\d )[A-Z][a-z]?|\((?:s|l|g|aq)\))(?!\p{L})/gu;
 const heeftTekst = s => !/^\**[A-Z][a-z]?(-\d+)?\**$/.test(s) && /[a-zà-ÿ]{2,}/i.test(s.replace(/\{[^}]*\}/g, '').replace(EENHEID, '').replace(LOSSEFORMULE, ''));
 const groot = s => s.replace(/^(\**)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
 const mis = window.VERTAALMIS = new Set();
