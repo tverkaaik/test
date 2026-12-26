@@ -58,16 +58,16 @@
 const INSTELLINGEN = {
   titel: 'Reactie-energie',
   ondertitel: 'Havo 5 · Reacties en energie',
-  intro: 'Bij de ene reactie komt energie vrij, bij de andere moet je er energie in stoppen. Je leert hier hoe je dat in een energiediagram laat zien en hoe je met vormingswarmten uitrekent om hoeveel energie het gaat. Je moet al weten hoe je een reactievergelijking opstelt en hoe je rekent met mol en molaire massa.',
+  intro: 'Bij de ene reactie komt energie vrij, bij de andere moet je er energie in stoppen. Je leert hier hoe je dat ziet, hoe je het in een energiediagram tekent, waarom de ene reactie sneller gaat dan de andere en wat je met de energie kunt doen. Rekenen met vormingswarmten oefen je op de pagina Reactiewarmte.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 6 weg om de verdieping te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 4 weg om het laatste onderdeel te verbergen.
+  onderdelen: [1, 2, 3, 4],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'reactie-energie-h5-v2'.
-  versie: 'reactie-energie-h5-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld door het laatste cijfer met 1 te verhogen.
+  versie: 'reactie-energie-h5-v2'
 };
 
 const ONDERDELEN = [
@@ -126,22 +126,17 @@ const ONDERDELEN = [
         hint: 'Trek de energie van de beginstoffen af van die van de producten.'
       },
       {
-        id: '1.4', type: 'koppel', vraag: 'Chemische energie kan in verschillende vormen vrijkomen. In welke vorm heb je er hier vooral iets aan? Klik het aan.',
-        opties: ['warmte', 'licht', 'elektriciteit', 'beweging'], iconen: ['vlam', 'lamp', 'stekker', 'fiets'],
-        rijen: [
-          ['Een breekstaafje op een festival geeft urenlang een groene gloed.', 'licht', 'Zo’n staafje blijft koud. Wat zie je wel?'],
-          ['Een batterij laat een zaklamp branden.', 'elektriciteit', 'De batterij zelf geeft geen licht. Wat levert die aan het lampje?'],
-          ['Je spieren verbranden glucose terwijl je de trap oploopt.', 'beweging', 'Waar gebruik je die spieren voor?'],
-          ['Een kampeerder kookt soep op een gasbrander.', 'warmte', 'Wat heeft de soep nodig?']
-        ],
-        hint: 'Kijk naar wat je met de reactie wilt bereiken.',
-        uitwerking: 'Breekstaafje: licht. Batterij: elektriciteit. Spieren: beweging. Gasbrander: warmte.'
+        id: '1.4', type: 'koppel', slepen: true, vraag: 'Zet de reacties op volgorde. Bovenaan komt de reactie waarbij de meeste energie vrijkomt.',
+        opties: ['1 (meeste energie vrij)', '2', '3', '4 (meeste energie nodig)'],
+        rijen: [['Reactie W: ΔE = +178 kJ', '4 (meeste energie nodig)', 'Dit is de grootste positieve ΔE.'], ['Reactie X: de energie gaat van 300 kJ naar 90 kJ', '1 (meeste energie vrij)', 'Bereken ΔE: producten min beginstoffen.'], ['Reactie Y: ΔE = −56 kJ', '2'], ['Reactie Z: de energie gaat van 120 kJ naar 150 kJ', '3', 'Bereken ΔE: producten min beginstoffen.']],
+        hint: 'Bereken eerst ΔE van X en Z.',
+        uitwerking: 'X: 90 − 300 = −210 kJ. Y: −56 kJ. Z: 150 − 120 = +30 kJ. W: +178 kJ.'
       },
       {
-        id: '1.5', type: 'keuze', vraag: 'Een automotor zet maar een deel van de chemische energie van benzine om in beweging. Wat gebeurt er met de rest?',
-        opties: [['Die energie blijft achter in de uitlaatgassen als chemische energie.', 'Bij volledige verbranding zijn de brandstofmoleculen omgezet. Waar merk je de rest van de energie aan?'], ['Die energie wordt vooral warmte.', 'De motor en de uitlaatgassen worden heet.'], ['Die energie gaat verloren en bestaat niet meer.', 'Energie kan niet verdwijnen.']], antwoord: 'B',
-        hint: 'Wat voel je als je je hand boven een motorkap houdt na een lange rit?',
-        uitwerking: 'B: de rest wordt warmte. Je hebt er weinig aan, maar de energie bestaat nog wel.'
+        id: '1.5', type: 'keuze', vraag: 'In een goed geïsoleerde beker reageren twee opgeloste stoffen. De temperatuur daalt van 21 °C naar 14 °C. Waar komt de energie voor de reactie vandaan?',
+        opties: [['De beker maakt energie aan.', 'Energie kan niet uit het niets ontstaan.'], ['De chemische energie van de stoffen wordt kleiner.', 'Dan zou er juist energie vrijkomen en werd het warmer.'], ['Uit de warmte van het water in de beker.', 'Het water koelt daardoor af.']], antwoord: 'C',
+        hint: 'Is de reactie exotherm of endotherm? Welke stof wordt kouder?',
+        uitwerking: 'C: de reactie is endotherm. De stoffen halen warmte uit het water, dus het water wordt kouder.'
       }
     ]
   },
@@ -151,16 +146,16 @@ const ONDERDELEN = [
     nr: 2,
     kort: 'Het energiediagram',
     titel: 'Het energiediagram',
-    leerdoel: 'Je kunt een energiediagram lezen en maken, met activeringsenergie, reactie-energie en de invloed van een katalysator.',
+    leerdoel: 'Je kunt een energiediagram lezen en maken, met de geactiveerde toestand, de activeringsenergie en de reactie-energie.',
     uitleg: [
       'Een lucifer brandt niet vanzelf. Je moet hem eerst langs het doosje strijken. Ook een exotherme reactie heeft dus een duwtje nodig: de deeltjes moeten genoeg energie hebben om te kunnen reageren.',
       'In een **energiediagram** zet je de energie van de stoffen uit. Links staat het niveau van de beginstoffen, rechts dat van de producten. Daartussen ligt een berg. De top heet de **geactiveerde toestand**.',
       '**Activeringsenergie (Ea):** de energie die nodig is om van de beginstoffen naar de top te komen.',
       '**Reactie-energie (ΔE):** het verschil tussen het niveau van de beginstoffen en dat van de producten.',
-      'Een **katalysator** maakt een andere weg mogelijk, met een lagere top. De activeringsenergie wordt kleiner, dus de reactie gaat sneller. De beginstoffen en de producten blijven dezelfde. **ΔE verandert daarom niet.**'
+      'Bij de **omgekeerde reactie** lees je hetzelfde diagram van rechts naar links. De top blijft op zijn plek, maar je begint op een ander niveau.'
     ],
-    regel: ['**Ea** meet je van de beginstoffen omhoog naar de top.', '**ΔE** meet je van de beginstoffen naar de producten. Omlaag is negatief (exotherm), omhoog is positief (endotherm).', '**Een katalysator verlaagt Ea, maar verandert ΔE niet.**'],
-    sim: ['heuvel', 'bouw'],
+    regel: ['**Ea** meet je van de beginstoffen omhoog naar de top.', '**ΔE** meet je van de beginstoffen naar de producten. Omlaag is negatief (exotherm), omhoog is positief (endotherm).'],
+    sim: 'bouw',
     voorbeeld: [
       { naam: 'een diagram aflezen', vraag: 'Lees de activeringsenergie en de reactie-energie af.', diagram: { begin: ['A en B', 60], top: 90, eind: ['C', 20], y: 100, stap: 10, bij: ['Ea', 'ΔE'] }, regels: ['Beginstoffen: 60 kJ. Top: 90 kJ. Producten: 20 kJ.', 'Ea = 90 − 60 = **30 kJ**.', 'ΔE = 20 − 60 = **−40 kJ**. De reactie is exotherm.'] }
     ],
@@ -184,20 +179,7 @@ const ONDERDELEN = [
         hint: 'Lees eerst de drie niveaus af: beginstoffen, top en producten.'
       },
       {
-        id: '2.3', type: 'keuze', vraag: 'Een barbecue brandt urenlang door nadat je hem één keer hebt aangestoken. Hoe kan dat?',
-        opties: [['Na het aansteken is er geen activeringsenergie meer.', 'Elk nieuw deeltje dat reageert, moet weer over de top.'], ['De reactie is exotherm. De vrijgekomen warmte levert de activeringsenergie voor de volgende deeltjes.', 'De reactie houdt zichzelf zo op gang.'], ['Houtskool is een katalysator.', 'Houtskool is een beginstof. Het raakt op.']], antwoord: 'B',
-        hint: 'Waar komt de energie vandaan waarmee de volgende deeltjes over de top komen?',
-        uitwerking: 'B: er komt meer energie vrij dan er nodig is om de volgende deeltjes over de top te helpen.'
-      },
-      {
-        id: '2.4', type: 'koppel', vraag: 'Je voegt een katalysator toe aan een reactie. Wat gebeurt er?',
-        opties: ['kleiner', 'gelijk', 'groter'], rondjes: true,
-        rijen: [['De activeringsenergie wordt of blijft', 'kleiner', 'De top van de nieuwe weg ligt lager.'], ['De reactie-energie wordt of blijft', 'gelijk', 'De beginstoffen en de producten veranderen niet.'], ['De chemische energie van de producten wordt of blijft', 'gelijk', 'Er ontstaan dezelfde producten.'], ['De reactiesnelheid wordt of blijft', 'groter', 'Meer deeltjes hebben genoeg energie om over de top te komen.']],
-        hint: 'Zet in de eerste animatie de katalysator aan en uit. Wat blijft op zijn plek?',
-        uitwerking: 'Kleiner, gelijk, gelijk, groter.'
-      },
-      {
-        id: '2.5', type: 'keuze', vraag: 'Een reactie heeft ΔE = +30 kJ en Ea = 70 kJ. Welk energiediagram hoort erbij?',
+        id: '2.3', type: 'keuze', vraag: 'Een reactie heeft ΔE = +30 kJ en Ea = 70 kJ. Welk energiediagram hoort erbij?',
         opties: [
           ['', 'Hier is de activeringsenergie 70 kJ, maar de producten liggen lager dan de beginstoffen.', { begin: ['begin', 40], top: 110, eind: ['eind', 10], y: 120, stap: 20 }],
           ['', 'De producten liggen 30 kJ hoger. De top ligt hier 40 kJ boven de beginstoffen.', { begin: ['begin', 20], top: 60, eind: ['eind', 50], y: 120, stap: 20 }],
@@ -208,14 +190,21 @@ const ONDERDELEN = [
         uitwerking: 'C: van 20 naar 50 kJ is +30 kJ. Van 20 naar de top bij 90 kJ is 70 kJ.'
       },
       {
-        id: '2.6', type: 'stappen', vraag: 'Een fabriek laat dezelfde reactie verlopen zonder en met katalysator.',
-        diagram: { begin: ['beginstoffen', 80], top: 180, eind: ['producten', 30], kat: 130, y: 200, stap: 20 },
+        id: '2.4', type: 'stappen', vraag: 'Je tekent zelf een energiediagram. De beginstoffen zet je op 50 kJ. Van de reactie weet je: Ea = 95 kJ en ΔE = −35 kJ.',
         stappen: [
-          { type: 'getal', label: 'a. Hoeveel kJ is de activeringsenergie met katalysator?', antwoord: 50, marge: 4, eenheid: 'kJ', fouten: [[100, 'Dit is de activeringsenergie zonder katalysator.'], [130, 'Dit is de hoogte van de top. Meet vanaf de beginstoffen.']], uitwerking: 'De lage top ligt bij 130 kJ: 130 − 80 = 50 kJ.' },
-          { type: 'getal', label: 'b. Hoe groot is ΔE met katalysator?', antwoord: -50, marge: 4, eenheid: 'kJ', fouten: [], uitwerking: 'ΔE = 30 − 80 = −50 kJ, met of zonder katalysator.' },
-          { type: 'getal', label: 'c. Hoeveel kJ is de activeringsenergie van de omgekeerde reactie, zonder katalysator?', antwoord: 150, marge: 4, eenheid: 'kJ', fouten: [[100, 'Dit is Ea van de reactie naar rechts. Begin nu bij de producten.'], [180, 'Dit is de hoogte van de top.']], uitwerking: 'Je begint nu bij 30 kJ en moet naar 180 kJ: 150 kJ.' }
+          { type: 'getal', label: 'a. Op welke hoogte teken je de top?', antwoord: 145, eenheid: 'kJ', fouten: [[95, 'Ea meet je vanaf de beginstoffen, niet vanaf nul.']], uitwerking: '50 + 95 = 145 kJ.' },
+          { type: 'getal', label: 'b. Op welke hoogte teken je de producten?', antwoord: 15, eenheid: 'kJ', fouten: [[85, 'ΔE is negatief. Liggen de producten dan hoger of lager?'], [110, 'Meet vanaf de beginstoffen en niet vanaf de top.']], uitwerking: '50 − 35 = 15 kJ.' }
         ],
-        hint: 'De gestippelde lijn is de weg met katalysator.'
+        hint: 'Begin steeds bij het niveau van de beginstoffen.'
+      },
+      {
+        id: '2.5', type: 'stappen', vraag: 'Lees dit diagram nu van rechts naar links: het gaat om de omgekeerde reactie.',
+        diagram: { begin: ['A en B', 60], top: 160, eind: ['C', 100], y: 180, stap: 20 },
+        stappen: [
+          { type: 'getal', label: 'a. Hoe groot is ΔE van de reactie van C naar A en B?', antwoord: -40, marge: 3, eenheid: 'kJ', fouten: [], uitwerking: 'Je gaat van 100 naar 60 kJ: ΔE = 60 − 100 = −40 kJ.' },
+          { type: 'getal', label: 'b. Hoe groot is de activeringsenergie van die reactie?', antwoord: 60, marge: 3, eenheid: 'kJ', fouten: [[100, 'Dit is Ea van de reactie van links naar rechts.'], [160, 'Dit is de hoogte van de top.']], uitwerking: 'Van C (100 kJ) naar de top (160 kJ) is 60 kJ.' }
+        ],
+        hint: 'C is nu de beginstof.'
       }
     ]
   },
@@ -223,72 +212,73 @@ const ONDERDELEN = [
   /* ------------------------------ 3 ------------------------------ */
   {
     nr: 3,
-    kort: 'Vormingswarmte',
-    titel: 'Vormingswarmte',
-    leerdoel: 'Je kunt uitleggen wat vormingswarmte is, je kunt vormingswarmten gebruiken en je weet wat ontledingswarmte is.',
+    kort: 'Snelheid en katalysator',
+    titel: 'Activeringsenergie, snelheid en katalysator',
+    leerdoel: 'Je kunt met de activeringsenergie uitleggen waarom de ene reactie sneller gaat dan de andere en wat een katalysator doet.',
     uitleg: [
-      'Hoeveel chemische energie er precies in een stof zit, kun je niet meten. Een verschil in energie wel. Scheikundigen hebben daarom een nulpunt afgesproken: de **niet-ontleedbare stoffen**, zoals {O2}, {H2}, C en Fe. Een niet-ontleedbare stof bestaat uit één atoomsoort.',
-      'De **vormingswarmte** is de energie die vrijkomt of nodig is als er **1 mol** van een stof ontstaat uit niet-ontleedbare stoffen. Voor koolstofdioxide hoort daar deze reactie bij:'
+      'Deeltjes bewegen en botsen voortdurend tegen elkaar. De meeste botsingen leveren niets op: de deeltjes kaatsen gewoon terug. Alleen als ze hard genoeg botsen, komen ze over de top van de energieberg en reageren ze. Dat heet een **effectieve botsing**.',
+      '**Lage activeringsenergie:** veel botsingen zijn hard genoeg, dus de reactie gaat snel. **Hoge activeringsenergie:** maar weinig botsingen zijn hard genoeg, dus de reactie gaat langzaam. Welke Ea een reactie heeft, hangt af van de stoffen.',
+      '**Hogere temperatuur:** de deeltjes bewegen sneller. Ze botsen vaker en harder, dus er zijn meer effectieve botsingen. De berg zelf wordt niet lager.',
+      'Een **katalysator** maakt een andere weg mogelijk, met een lagere top. Nu zijn ook minder harde botsingen effectief. De katalysator raakt niet op. De beginstoffen en de producten blijven dezelfde. **ΔE verandert daarom niet.** Katalysatoren in levende wezens heten **enzymen**.'
     ],
-    eq: 'C (s) + O2 (g) -> CO2 (g)',
-    uitlegNa: [
-      'De vormingswarmte van {CO2} is −3,935·{10^5} J per mol. Het minteken betekent dat er warmte vrijkomt. Per mol {CO2} is dat 393,5 kJ.',
-      'Het gaat steeds om 1 mol van het product. Daarom staan er soms breuken voor de pijl, zoals bij {NH3}: ½ {N2} + 1½ {H2} → {NH3}.',
-      'Ga je de andere kant op, dan **ontleed** je de stof in niet-ontleedbare stoffen. De energie is even groot, maar het teken draait om. De **ontledingswarmte** van {CO2} is dus +3,935·{10^5} J per mol.',
-      'In Binas staan de vormingswarmten in tabel 57A (anorganische stoffen) en 57B (organische stoffen). Hieronder staan de waarden die je op deze pagina nodig hebt, in **·{10^5} J per mol**. De waarden komen uit de 7e editie van Binas. In een andere editie kan een waarde een klein beetje anders zijn.'
-    ],
-    tabellenNa: [
-      { kop: 'Anorganische stoffen', rijen: [['stof', '·{10^5} J/mol', 'stof', '·{10^5} J/mol'], ['{CO} (g)', '−1,105', '{MgO} (s)', '−6,02'], ['{CO2} (g)', '−3,935', '{CaO} (s)', '−6,35'], ['{H2O} (l)', '−2,86', '{CaCO3} (s)', '−12,08'], ['{H2O} (g)', '−2,42', '{Fe2O3} (s)', '−8,24'], ['{NH3} (g)', '−0,459', '{Al2O3} (s)', '−16,76'], ['{NO} (g)', '+0,913', '{SO2} (g)', '−2,97'], ['{NO2} (g)', '+0,332', '{SO3} (g)', '−3,96']] },
-      { kop: 'Organische stoffen', rijen: [['stof', '·{10^5} J/mol'], ['methaan, {CH4} (g)', '−0,75'], ['ethaan, {C2H6} (g)', '−0,84'], ['butaan, {C4H10} (g)', '−1,26'], ['etheen, {C2H4} (g)', '+0,52'], ['ethanol, {C2H5OH} (l)', '−2,78']] }
-    ],
-    regel: ['**Vormingswarmte:** voor het maken van 1 mol stof uit niet-ontleedbare stoffen.', '**Ontledingswarmte = −1 × vormingswarmte.**', 'De vormingswarmte van een **niet-ontleedbare stof is 0**. Daarom vind je die niet in de tabel.'],
-    sim: 'vorming',
+    regel: ['**Hoe lager Ea, hoe sneller de reactie** bij dezelfde temperatuur.', '**Een hogere temperatuur** verandert Ea en ΔE niet, maar geeft wel meer effectieve botsingen.', '**Een katalysator verlaagt Ea, maar verandert ΔE niet.**'],
+    sim: ['heuvel', 'botsen'],
     voorbeeld: [
-      { naam: 'vormen en ontleden', vraag: 'Hoeveel energie hoort er bij het vormen van 2 mol ammoniak, {NH3}? En bij het ontleden van 2 mol {NH3}?', regels: ['In de tabel staat −0,459·{10^5} J per mol.', 'Vormen: 2 × −0,459·{10^5} = **−0,918·{10^5} J**. Er komt 91,8 kJ vrij.', 'Ontleden: 2 × +0,459·{10^5} = **+0,918·{10^5} J**. Er is 91,8 kJ nodig.'] }
+      { naam: 'met en zonder katalysator', vraag: 'De rode lijn is een reactie zonder katalysator, de gestippelde lijn is dezelfde reactie met katalysator. Hoeveel kleiner wordt Ea?', diagram: { begin: ['beginstoffen', 40], top: 100, eind: ['producten', 20], kat: 70, y: 120, stap: 10 }, regels: ['Zonder katalysator: Ea = 100 − 40 = 60 kJ.', 'Met katalysator: Ea = 70 − 40 = 30 kJ. Dat is **30 kJ kleiner**.', 'ΔE = 20 − 40 = −20 kJ, met én zonder katalysator.'] }
     ],
     opgaven: [
       {
-        id: '3.1', type: 'koppel', vraag: 'Is de vormingswarmte van deze stof nul?',
-        opties: ['ja', 'nee'],
-        rijen: [['{Cl2} (g)', 'ja', 'Uit hoeveel atoomsoorten bestaat deze stof?'], ['{CO} (g)', 'nee', 'Let op de hoofdletter O: er zijn twee atoomsoorten.'], ['{Co} (s)', 'ja', 'Dit is kobalt, een metaal.'], ['{H2O} (l)', 'nee', 'Water kun je ontleden.'], ['{Al} (s)', 'ja', 'Een metaal is een niet-ontleedbare stof.']],
-        hint: 'Een niet-ontleedbare stof bestaat uit één atoomsoort.',
-        uitwerking: '{Cl2}, {Co} en {Al} bestaan uit één atoomsoort, dus ja. {CO} en {H2O} zijn verbindingen, dus nee.'
+        id: '3.1', type: 'keuze', vraag: 'Een barbecue brandt urenlang door nadat je hem één keer hebt aangestoken. Hoe kan dat?',
+        opties: [['Na het aansteken is er geen activeringsenergie meer.', 'Elk nieuw deeltje dat reageert, moet weer over de top.'], ['De reactie is exotherm. De vrijgekomen warmte levert de activeringsenergie voor de volgende deeltjes.', 'De reactie houdt zichzelf zo op gang.'], ['Houtskool is een katalysator.', 'Houtskool is een beginstof. Het raakt op.']], antwoord: 'B',
+        hint: 'Waar komt de energie vandaan waarmee de volgende deeltjes over de top komen?',
+        uitwerking: 'B: er komt meer energie vrij dan er nodig is om de volgende deeltjes over de top te helpen.'
       },
       {
-        id: '3.2', type: 'keuze', vraag: 'Bij welke vergelijking hoort de vormingswarmte van magnesiumoxide, {MgO}?',
-        opties: [['{Mg} (s) + ½ {O2} (g) → {MgO} (s)', 'Er ontstaat precies 1 mol uit niet-ontleedbare stoffen.'], ['2 {Mg} (s) + {O2} (g) → 2 {MgO} (s)', 'Deze vergelijking klopt, maar er ontstaat 2 mol.'], ['{MgCO3} (s) → {MgO} (s) + {CO2} (g)', 'De beginstof is hier een verbinding.'], ['{MgO} (s) → {Mg} (s) + ½ {O2} (g)', 'Dit is het ontleden van {MgO}.']], antwoord: 'A',
-        hint: 'Controleer twee dingen: staan er alleen niet-ontleedbare stoffen voor de pijl, en ontstaat er 1 mol?',
-        uitwerking: 'A: 1 mol {MgO} ontstaat uit magnesium en zuurstof.'
+        id: '3.2', type: 'koppel', vraag: 'Je voegt een katalysator toe aan een reactie. Wat gebeurt er?',
+        opties: ['kleiner', 'gelijk', 'groter'], rondjes: true,
+        rijen: [['De activeringsenergie wordt of blijft', 'kleiner', 'De top van de nieuwe weg ligt lager.'], ['De reactie-energie wordt of blijft', 'gelijk', 'De beginstoffen en de producten veranderen niet.'], ['De chemische energie van de producten wordt of blijft', 'gelijk', 'Er ontstaan dezelfde producten.'], ['De reactiesnelheid wordt of blijft', 'groter', 'Meer deeltjes hebben genoeg energie om over de top te komen.']],
+        hint: 'Zet in de eerste animatie de katalysator aan en uit. Wat blijft op zijn plek?',
+        uitwerking: 'Kleiner, gelijk, gelijk, groter.'
       },
       {
-        id: '3.3', type: 'stappen', vraag: 'Gebruik de tabel bij de uitleg. Let op het teken.',
+        id: '3.3', type: 'stappen', vraag: 'Een fabriek laat dezelfde reactie verlopen zonder en met katalysator.',
+        diagram: { begin: ['beginstoffen', 80], top: 180, eind: ['producten', 30], kat: 130, y: 200, stap: 20 },
         stappen: [
-          { type: 'getal', label: 'a. De vormingswarmte van {SO2} (g):', antwoord: -2.97, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-3.96, 'Dit is de waarde van {SO3}.']], uitwerking: 'In de tabel staat −2,97·{10^5} J/mol.' },
-          { type: 'getal', label: 'b. De ontledingswarmte van {Fe2O3} (s):', antwoord: 8.24, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-8.24, 'Dit is de vormingswarmte. Bij ontleden draait het teken om.']], uitwerking: '−1 × −8,24 = +8,24·{10^5} J/mol.' },
-          { type: 'getal', label: 'c. De ontledingswarmte van {NO} (g):', antwoord: -0.913, marge: .004, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[0.913, 'Dit is de vormingswarmte. Bij ontleden draait het teken om.']], uitwerking: '−1 × +0,913 = −0,913·{10^5} J/mol. Bij het ontleden van {NO} komt dus warmte vrij.' }
+          { type: 'getal', label: 'a. Hoeveel kJ is de activeringsenergie met katalysator?', antwoord: 50, marge: 4, eenheid: 'kJ', fouten: [[100, 'Dit is de activeringsenergie zonder katalysator.'], [130, 'Dit is de hoogte van de top. Meet vanaf de beginstoffen.']], uitwerking: 'De lage top ligt bij 130 kJ: 130 − 80 = 50 kJ.' },
+          { type: 'getal', label: 'b. Hoe groot is ΔE met katalysator?', antwoord: -50, marge: 4, eenheid: 'kJ', fouten: [], uitwerking: 'ΔE = 30 − 80 = −50 kJ, met of zonder katalysator.' },
+          { type: 'getal', label: 'c. Hoeveel kJ is de activeringsenergie van de omgekeerde reactie, zonder katalysator?', antwoord: 150, marge: 4, eenheid: 'kJ', fouten: [[100, 'Dit is Ea van de reactie naar rechts. Begin nu bij de producten.'], [180, 'Dit is de hoogte van de top.']], uitwerking: 'Je begint nu bij 30 kJ en moet naar 180 kJ: 150 kJ.' }
         ],
-        hint: 'Ontledingswarmte = −1 × vormingswarmte.'
+        hint: 'De gestippelde lijn is de weg met katalysator.'
       },
       {
-        id: '3.4', type: 'vergelijking', vraag: 'Geef de vergelijking die hoort bij de vormingswarmte van ethaan, {C2H6} (g).',
-        antwoord: '2 C (s) + 3 H2 (g) -> C2H6 (g)', vakken: [2, 1],
-        fouten: [['H', 'Waterstof komt voor als moleculen {H2}.'], ['C2', 'Koolstof schrijf je als C. Zet het aantal ervoor.'], ['H6', 'Waterstof komt voor als moleculen {H2}. Zet het aantal ervoor.']],
-        hint: 'Uit welke twee niet-ontleedbare stoffen kun je ethaan maken? Koolstof is een vaste stof.',
-        uitwerking: '2 C (s) + 3 {H2} (g) → {C2H6} (g). Er ontstaat 1 mol ethaan.'
-      },
-      {
-        id: '3.5', type: 'stappen', vraag: 'Reken met de vormingswarmten uit de tabel.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel energie hoort er bij het vormen van 3,0 mol {CaO}?', antwoord: -19.05, marge: .06, macht: 5, eenheid: '· 10⁵ J', fouten: [[-6.35, 'Dit is de waarde voor 1 mol.']], uitwerking: '3,0 × −6,35 = −19,05, afgerond −19·{10^5} J.' },
-          { type: 'getal', label: 'b. Hoeveel energie hoort er bij het ontleden van 0,50 mol {Al2O3}?', antwoord: 8.38, marge: .03, macht: 5, eenheid: '· 10⁵ J', fouten: [[16.76, 'Dit is de waarde voor 1 mol.'], [33.52, 'Je hebt gedeeld door 0,50. Je moet vermenigvuldigen.']], uitwerking: '0,50 × +16,76 = +8,38·{10^5} J.' }
+        id: '3.4', type: 'koppel', vraag: 'Je verwarmt een reactiemengsel van 20 °C naar 60 °C. Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['De deeltjes gaan sneller bewegen.', 'juist', 'Dat is wat een hogere temperatuur betekent.'],
+          ['De activeringsenergie wordt kleiner.', 'onjuist', 'Daar is een katalysator voor nodig.'],
+          ['Er zijn per seconde meer effectieve botsingen.', 'juist', 'De deeltjes botsen vaker en harder.'],
+          ['Elke botsing is nu effectief.', 'onjuist', 'Er zijn nog steeds deeltjes die te langzaam gaan.'],
+          ['ΔE blijft gelijk.', 'juist', 'De niveaus van de beginstoffen en de producten schuiven niet.']
         ],
-        hint: 'De waarden in de tabel gelden voor 1 mol.'
+        hint: 'Verandert de berg, of veranderen de deeltjes?',
+        uitwerking: 'Juist, onjuist, juist, onjuist, juist.'
       },
       {
-        id: '3.6', type: 'keuze', vraag: 'Water staat twee keer in de tabel: als vloeistof (−2,86) en als gas (−2,42). Waarom komt er meer warmte vrij als er vloeibaar water ontstaat?',
-        opties: [['Vloeibaar water bestaat uit andere moleculen dan waterdamp.', 'De moleculen zijn in beide gevallen {H2O}.'], ['In vloeibaar water zitten meer moleculen per mol.', 'In 1 mol zitten altijd evenveel moleculen.'], ['Bij het condenseren van waterdamp komt extra warmte vrij.', 'Dat is het verschil van 0,44·{10^5} J per mol.']], antwoord: 'C',
-        hint: 'Wat moet er met waterdamp gebeuren om vloeibaar water te krijgen?',
-        uitwerking: 'C: het verschil is de warmte die bij het condenseren vrijkomt. Let daarom altijd op (l) of (g).'
+        id: '3.5', type: 'keuze', vraag: 'Welk diagram hoort bij de reactie die het snelst verloopt? De temperatuur is steeds gelijk.',
+        opties: [
+          ['', 'De producten liggen heel laag, maar de top ligt 80 kJ hoger dan de beginstoffen.', { begin: ['begin', 100], top: 180, eind: ['eind', 20], y: 200, stap: 20 }],
+          ['', 'De top ligt maar 40 kJ hoger dan de beginstoffen. Hier is Ea het kleinst.', { begin: ['begin', 80], top: 120, eind: ['eind', 100], y: 200, stap: 20 }],
+          ['', 'De top ligt het laagst, maar vanaf de beginstoffen is het nog 80 kJ.', { begin: ['begin', 20], top: 100, eind: ['eind', 60], y: 200, stap: 20 }],
+          ['', 'De top ligt 60 kJ hoger dan de beginstoffen. Er is een kleinere Ea bij.', { begin: ['begin', 100], top: 160, eind: ['eind', 40], y: 200, stap: 20 }]
+        ], antwoord: 'B',
+        hint: 'De snelheid hangt af van Ea, niet van ΔE. Meet Ea vanaf de beginstoffen.',
+        uitwerking: 'B: Ea is 40 kJ. Bij A en C is Ea 80 kJ en bij D 60 kJ.'
+      },
+      {
+        id: '3.6', type: 'keuze', vraag: 'Je lichaam breekt melksuiker af bij 37 °C. In een glas melk van 37 °C gebeurt dat nauwelijks. Wat is de verklaring?',
+        opties: [['In je lichaam is ΔE van de reactie groter.', 'De stoffen zijn dezelfde, dus ΔE is ook hetzelfde.'], ['Een enzym in je darmen verlaagt de activeringsenergie.', 'Daardoor zijn er bij 37 °C genoeg effectieve botsingen.'], ['In je lichaam bewegen de moleculen veel sneller.', 'De temperatuur is gelijk, dus de moleculen bewegen gemiddeld even snel.']], antwoord: 'B',
+        hint: 'De temperatuur is gelijk. Wat kan er dan nog anders zijn?',
+        uitwerking: 'B: het enzym lactase is een katalysator. De activeringsenergie is lager, dus de reactie gaat veel sneller.'
       }
     ]
   },
@@ -296,194 +286,79 @@ const ONDERDELEN = [
   /* ------------------------------ 4 ------------------------------ */
   {
     nr: 4,
-    kort: 'Reactiewarmte berekenen',
-    titel: 'De reactiewarmte berekenen',
-    leerdoel: 'Je kunt met vormingswarmten de reactiewarmte van een reactie berekenen.',
+    kort: 'Energie omzetten',
+    titel: 'Energie-omzetting en rendement',
+    leerdoel: 'Je kunt energie-omzettingen beschrijven, een rendement berekenen en uitleggen wat de kwaliteit van energie is.',
     uitleg: [
-      'Van Utrecht naar Maastricht kun je rechtstreeks rijden of met een omweg. Het hoogteverschil tussen de twee steden is in beide gevallen hetzelfde. Met energie werkt het ook zo: alleen het begin en het eind tellen.',
-      'Daarom mag je op papier een handige omweg nemen. Je **ontleedt** eerst alle beginstoffen in niet-ontleedbare stoffen. Daarna **vorm** je daar de producten uit. Van beide stappen kun je de warmte opzoeken. In het echt verloopt de reactie niet zo, maar het verschil in energie is gelijk.'
+      'Een brandstof verbrand je om iets te bereiken: een warm huis, een rijdende auto of stroom. De chemische energie wordt dan omgezet in een andere vorm. Dat heet een **energie-omzetting**.',
+      'Bijna altijd ontstaat er ook een vorm waar je niets aan hebt. Meestal is dat warmte die in de lucht verdwijnt. De energie is niet weg, maar je kunt hem niet meer goed gebruiken. Het deel dat je wel nuttig gebruikt, is het **rendement**:'
     ],
-    regel: ['**Stap 1.** Schrijf de kloppende reactievergelijking op, met toestandsaanduidingen.', '**Stap 2.** Zoek van elke stof de vormingswarmte op.', '**Stap 3.** Draai bij de **beginstoffen** het teken om, want die ontleed je.', '**Stap 4.** Vermenigvuldig met de coëfficiënten.', '**Stap 5.** Tel alles op. Dat is ΔE van de reactie zoals die er staat.'],
-    sim: ['omweg', 'rekenmachine'],
-    voorbeeld: [
-      { naam: 'kalk branden', vraag: 'In een kalkoven ontleedt calciumcarbonaat. Bereken de reactiewarmte.', eq: 'CaCO3 (s) -> CaO (s) + CO2 (g)', tabel: [['·{10^5} J', '{CaCO3}', '{CaO}', '{CO2}'], ['vormingswarmte', '−12,08', '−6,35', '−3,935'], ['ontleden of vormen', 'ontleden', 'vormen', 'vormen'], ['bijdrage', '1 × +12,08', '1 × −6,35', '1 × −3,935']], regels: ['ΔE = 12,08 − 6,35 − 3,935 = 1,795, afgerond **+1,80·{10^5} J**.', 'ΔE is positief: de reactie is endotherm. De oven moet blijven branden, anders stopt de reactie.'] },
-      { naam: 'met coëfficiënten', vraag: 'Etheen verbrandt volledig en er ontstaat waterdamp. Bereken de reactiewarmte.', eq: 'C2H4 (g) + 3 O2 (g) -> 2 CO2 (g) + 2 H2O (g)', tabel: [['·{10^5} J', '{C2H4}', '{O2}', '{CO2}', '{H2O} (g)'], ['vormingswarmte', '+0,52', '0', '−3,935', '−2,42'], ['bijdrage', '1 × −0,52', '3 × 0', '2 × −3,935', '2 × −2,42']], regels: ['ΔE = −0,52 + 0 − 7,87 − 4,84 = **−13,23·{10^5} J**.', 'De vormingswarmte van etheen is positief. Bij het ontleden wordt dat dus negatief.'] }
-    ],
-    opgaven: [
-      {
-        id: '4.1', type: 'koppel', slepen: true, vraag: 'Zet de stappen van de berekening in de goede volgorde.',
-        opties: ['1', '2', '3', '4', '5'],
-        rijen: [['Tel alle bijdragen bij elkaar op.', '5', 'Dit is de laatste stap.'], ['Draai het teken om bij de beginstoffen.', '3'], ['Maak de reactievergelijking kloppend.', '1', 'Zonder vergelijking weet je niet welke stoffen je nodig hebt.'], ['Vermenigvuldig met de coëfficiënten.', '4'], ['Zoek de vormingswarmten op.', '2']],
-        hint: 'De vijf stappen staan in het kader bij de uitleg.',
-        uitwerking: '1: vergelijking. 2: vormingswarmten opzoeken. 3: teken omdraaien bij de beginstoffen. 4: vermenigvuldigen. 5: optellen.'
-      },
-      {
-        id: '4.2', type: 'stappen', vraag: 'Koolstofmono-oxide is brandbaar. Bereken de reactiewarmte van deze reactie:', eq: '2 CO (g) + O2 (g) -> 2 CO2 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{CO} (g)', '−1,105'], ['{CO2} (g)', '−3,935']],
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel energie hoort er bij het ontleden van 2 mol {CO}?', antwoord: 2.21, marge: .006, macht: 5, eenheid: '· 10⁵ J', fouten: [[1.105, 'Dit is de waarde voor 1 mol. Kijk naar de coëfficiënt.'], [-2.21, 'Bij ontleden draait het teken om.']], uitwerking: '2 × +1,105 = +2,21·{10^5} J.' },
-          { type: 'getal', label: 'b. Hoeveel energie hoort er bij het ontleden van 1 mol {O2}?', antwoord: 0, macht: 5, eenheid: '· 10⁵ J', fouten: [], uitwerking: '{O2} is een niet-ontleedbare stof: 0 J.' },
-          { type: 'getal', label: 'c. Hoeveel energie hoort er bij het vormen van 2 mol {CO2}?', antwoord: -7.87, marge: .006, macht: 5, eenheid: '· 10⁵ J', fouten: [[-3.935, 'Dit is de waarde voor 1 mol. Kijk naar de coëfficiënt.']], uitwerking: '2 × −3,935 = −7,87·{10^5} J.' },
-          { type: 'getal', label: 'd. Bereken ΔE.', antwoord: -5.66, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-10.08, 'Je hebt het teken van {CO} niet omgedraaid.'], [-2.83, 'Dit is de waarde per mol {CO}. Hier gaat het om de hele vergelijking.']], uitwerking: '2,21 + 0 − 7,87 = −5,66·{10^5} J. De reactie is exotherm.' }
-        ],
-        hint: 'De beginstoffen ontleed je, de producten vorm je.'
-      },
-      {
-        id: '4.3', type: 'stappen', vraag: 'Met deze heftige reactie lassen monteurs rails aan elkaar. Er ontstaat vloeibaar ijzer, maar reken hier met vast ijzer.', eq: 'Fe2O3 (s) + 2 Al (s) -> Al2O3 (s) + 2 Fe (s)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{Fe2O3} (s)', '−8,24'], ['{Al2O3} (s)', '−16,76']],
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de reactiewarmte.', antwoord: -8.52, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-25, 'Je hebt het teken van de beginstof niet omgedraaid.'], [8.52, 'Je hebt producten en beginstoffen verwisseld. De beginstoffen ontleed je.']], uitwerking: 'Al en Fe zijn niet-ontleedbaar en tellen als 0. ΔE = +8,24 − 16,76 = −8,52·{10^5} J.' },
-          { type: 'keuze', label: 'b. Waarom smelt het ijzer dat ontstaat?', opties: [['De reactie is sterk exotherm en verhit de producten.', 'Er komt per mol {Fe2O3} 852 kJ vrij.'], ['De reactie is endotherm en neemt warmte op uit de rails.', 'Kijk naar het teken van je antwoord bij a.'], ['Aluminium verlaagt het smeltpunt van ijzer als katalysator.', 'Aluminium is een beginstof en reageert weg.']], antwoord: 'A', uitwerking: 'A: ΔE is negatief en groot. De vrijgekomen warmte smelt het ijzer.' }
-        ],
-        hint: 'Welke stoffen in de vergelijking zijn niet-ontleedbaar?'
-      },
-      {
-        id: '4.4', type: 'stappen', vraag: 'Een cv-ketel verbrandt methaan. In een oude ketel verdwijnt het water als damp door de schoorsteen. In een hr-ketel condenseert het en ontstaat vloeibaar water.', eq: 'CH4 (g) + 2 O2 (g) -> CO2 (g) + 2 H2O', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{CH4} (g)', '−0,75'], ['{CO2} (g)', '−3,935'], ['{H2O} (g)', '−2,42'], ['{H2O} (l)', '−2,86']],
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de reactiewarmte als er {H2O} (g) ontstaat.', antwoord: -8.025, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-9.525, 'Je hebt het teken van {CH4} niet omgedraaid.'], [-5.605, 'Er ontstaat 2 mol water.'], [-8.905, 'Je hebt de waarde van vloeibaar water gebruikt.']], uitwerking: '0,75 − 3,935 − 2 × 2,42 = −8,025, afgerond −8,03·{10^5} J.' },
-          { type: 'getal', label: 'b. Bereken de reactiewarmte als er {H2O} (l) ontstaat.', antwoord: -8.905, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-10.405, 'Je hebt het teken van {CH4} niet omgedraaid.'], [-6.045, 'Er ontstaat 2 mol water.']], uitwerking: '0,75 − 3,935 − 2 × 2,86 = −8,905, afgerond −8,91·{10^5} J.' },
-          { type: 'getal', label: 'c. Hoeveel kJ levert de hr-ketel extra per mol methaan?', antwoord: 88, marge: 1.1, eenheid: 'kJ', fouten: [[.88, 'Dit is in ·{10^5} J. Reken om naar kJ.'], [8.8, 'Reken nog eens om: 1 kJ is 1000 J.']], uitwerking: '8,905 − 8,025 = 0,88·{10^5} J = 88.000 J = 88 kJ. Die warmte komt vrij bij het condenseren.' }
-        ],
-        hint: 'De twee berekeningen verschillen alleen in de waarde voor water.'
-      },
-      {
-        id: '4.5', type: 'keuze', vraag: 'In een hete motor reageren stikstof en zuurstof: {N2} (g) + {O2} (g) → 2 {NO} (g). De vormingswarmte van {NO} is +0,913·{10^5} J per mol. Een klasgenoot schrijft: ΔE = −0,913·{10^5} J. Welke fouten zitten erin?',
-        opties: [['Alleen het teken is fout.', 'Kijk ook naar de coëfficiënt van {NO}.'], ['Alleen de coëfficiënt is vergeten.', 'Kijk ook of je {NO} vormt of ontleedt.'], ['Het teken is fout en de coëfficiënt is vergeten.', '{NO} wordt gevormd en er ontstaat 2 mol.'], ['De vormingswarmten van {N2} en {O2} ontbreken.', 'Die zijn nul, dus die veranderen het antwoord niet.']], antwoord: 'C',
-        hint: 'Bereken ΔE eerst zelf en vergelijk.',
-        uitwerking: 'C: ΔE = 2 × +0,913 = +1,826, afgerond +1,83·{10^5} J. Het teken draai je alleen om bij beginstoffen.'
-      },
-      {
-        id: '4.6', type: 'stappen', vraag: 'Zuiveringszout, {NaHCO3}, laat een cake rijzen. In een hete oven ontleedt het:', eq: '2 NaHCO3 (s) -> Na2CO3 (s) + H2O (g) + CO2 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{NaHCO3} (s)', '−9,51'], ['{Na2CO3} (s)', '−11,31'], ['{H2O} (g)', '−2,42'], ['{CO2} (g)', '−3,935']],
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de reactiewarmte.', antwoord: 1.355, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-8.155, 'Er ontleedt 2 mol {NaHCO3}.'], [-36.685, 'Je hebt het teken van de beginstof niet omgedraaid.']], uitwerking: '2 × 9,51 − 11,31 − 2,42 − 3,935 = +1,355, afgerond +1,36·{10^5} J.' },
-          { type: 'keuze', label: 'b. Wat betekent dit voor de cake in de oven?', opties: [['De reactie levert de warmte om de cake te bakken.', 'Kijk naar het teken van ΔE.'], ['De oven moet warmte leveren om de reactie te laten verlopen.', 'De reactie is endotherm.'], ['De reactie verloopt ook in de koelkast.', 'Er is warmte nodig.']], antwoord: 'B', uitwerking: 'B: ΔE is positief, dus de reactie neemt warmte op.' }
-        ],
-        hint: 'Er is één beginstof, met coëfficiënt 2.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 5 ------------------------------ */
-  {
-    nr: 5,
-    kort: 'Per mol en per gram',
-    titel: 'Reactiewarmte per mol en per gram',
-    leerdoel: 'Je kunt de reactiewarmte omrekenen naar 1 mol van een stof en naar een aantal gram.',
-    uitleg: [
-      'De ΔE die je berekent, hoort bij de vergelijking zoals die er staat. Staat er 4 {NH3}, dan geldt de uitkomst voor 4 mol {NH3}. Wil je de reactiewarmte **per mol** weten, dan deel je door de coëfficiënt van die stof:'
-    ],
-    breuk: ['ΔE per mol', 'ΔE van de vergelijking', 'coëfficiënt van de stof'],
+    breuk: ['rendement', 'nuttige energie', 'energie die je erin stopt', '× 100%'],
     uitlegNa: [
-      'Heb je een aantal gram? Reken dan eerst om naar mol met de molaire massa. Daarna vermenigvuldig je met de reactiewarmte per mol.',
-      'Let ook op de eenheden: **1 kJ = {10^3} J** en **1 MJ = {10^6} J**. Dus {10^5} J is hetzelfde als 100 kJ.'
+      'De ene vorm van energie is ook handiger dan de andere. Met elektriciteit kun je verwarmen, verlichten, rijden en rekenen. Met lauw water kun je bijna niets. Kun je een vorm van energie voor veel dingen gebruiken, dan is de **kwaliteit van de energie** hoog.',
+      'Bij elke omzetting blijft de totale hoeveelheid energie gelijk, maar de kwaliteit neemt af.'
     ],
-    regel: ['**gram → mol:** delen door de molaire massa', '**mol → energie:** keer de reactiewarmte per mol', 'Staat er in een vraag “per mol {NH3}”, kijk dan naar de coëfficiënt van {NH3} en niet naar die van een andere stof.'],
-    sim: ['brander', 'permol'],
+    regel: ['**Rendement = nuttige energie : energie erin × 100%**', '**Nuttige energie + niet-nuttige energie = energie die je erin stopt.**', 'Hoge kwaliteit: elektriciteit. Lage kwaliteit: lauwe lucht of lauw water.'],
+    sim: 'omzetting',
     voorbeeld: [
-      { naam: 'per mol', vraag: 'Een fabriek maakt {NO} uit ammoniak. Bereken de reactiewarmte per mol {NH3}.', eq: '4 NH3 (g) + 5 O2 (g) -> 4 NO (g) + 6 H2O (g)', tabel: [['·{10^5} J', '{NH3}', '{O2}', '{NO}', '{H2O} (g)'], ['vormingswarmte', '−0,459', '0', '+0,913', '−2,42'], ['bijdrage', '4 × +0,459', '5 × 0', '4 × +0,913', '6 × −2,42']], regels: ['ΔE = 1,836 + 0 + 3,652 − 14,52 = −9,032·{10^5} J. Dit geldt voor 4 mol {NH3}.', 'Per mol {NH3}: −9,032·{10^5} : 4 = **−2,26·{10^5} J**.'] },
-      { naam: 'per gram', vraag: 'Magnesium in vuurwerk verbrandt: 2 {Mg} (s) + {O2} (g) → 2 {MgO} (s). ΔE = −12,04·{10^5} J. Hoeveel kJ komt er vrij bij 1,50 g magnesium?', regels: ['Per mol {Mg}: −12,04·{10^5} : 2 = −6,02·{10^5} J.', '1,50 g : 24,31 g per mol = 0,0617 mol {Mg}.', '0,0617 × 6,02·{10^5} = 3,71·{10^4} J = **37,1 kJ**.'] }
+      { naam: 'een houtkachel', vraag: 'Bij het verbranden van 1,0 kg hout komt 16 MJ vrij (Binas-tabel 28B). Een kachel geeft daarvan 12 MJ aan de kamer. Bereken het rendement.', regels: ['Nuttig is de warmte in de kamer: 12 MJ.', 'Rendement = 12 : 16 × 100% = **75%**.', 'De andere 4 MJ gaat met de rook door de schoorsteen naar buiten.'] }
     ],
     opgaven: [
       {
-        id: '5.1', type: 'stappen', vraag: 'Reken de eenheden om.',
-        stappen: [
-          { type: 'getal', label: 'a. 2,86·{10^5} J =', antwoord: 286, eenheid: 'kJ', fouten: [], uitwerking: '2,86·{10^5} J : 1000 = 286 kJ.' },
-          { type: 'getal', label: 'b. 57,6·{10^5} J =', antwoord: 5.76, eenheid: 'MJ', fouten: [[5760, 'Dit is het aantal kJ.']], uitwerking: '57,6·{10^5} J = 5,76·{10^6} J = 5,76 MJ.' },
-          { type: 'getal', label: 'c. 45 kJ =', antwoord: .45, macht: 5, eenheid: '· 10⁵ J', fouten: [], uitwerking: '45 kJ = 45.000 J = 0,45·{10^5} J.' }
+        id: '4.1', type: 'koppel', vraag: 'Chemische energie kan in verschillende vormen vrijkomen. In welke vorm heb je er hier vooral iets aan? Klik het aan.',
+        opties: ['warmte', 'licht', 'elektriciteit', 'beweging'], iconen: ['vlam', 'lamp', 'stekker', 'fiets'],
+        rijen: [
+          ['Een breekstaafje op een festival geeft urenlang een groene gloed.', 'licht', 'Zo’n staafje blijft koud. Wat zie je wel?'],
+          ['Een batterij laat een zaklamp branden.', 'elektriciteit', 'De batterij zelf geeft geen licht. Wat levert die aan het lampje?'],
+          ['Je spieren verbranden glucose terwijl je de trap oploopt.', 'beweging', 'Waar gebruik je die spieren voor?'],
+          ['Een kampeerder kookt soep op een gasbrander.', 'warmte', 'Wat heeft de soep nodig?']
         ],
-        hint: '1 kJ is 1000 J en 1 MJ is 1000 kJ.'
+        hint: 'Kijk naar wat je met de reactie wilt bereiken.',
+        uitwerking: 'Breekstaafje: licht. Batterij: elektriciteit. Spieren: beweging. Gasbrander: warmte.'
       },
       {
-        id: '5.2', type: 'stappen', vraag: 'Een stap in de productie van zwavelzuur is de reactie van zwaveldioxide met zuurstof:', eq: '2 SO2 (g) + O2 (g) -> 2 SO3 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{SO2} (g)', '−2,97'], ['{SO3} (g)', '−3,96']],
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de reactiewarmte van de vergelijking.', antwoord: -1.98, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-.99, 'Dit is de waarde per mol {SO2}. Reken eerst met de hele vergelijking.'], [-13.86, 'Je hebt het teken van de beginstof niet omgedraaid.']], uitwerking: '2 × 2,97 − 2 × 3,96 = 5,94 − 7,92 = −1,98·{10^5} J.' },
-          { type: 'getal', label: 'b. Hoe groot is de reactiewarmte per mol {SO2}?', antwoord: -.99, marge: .006, macht: 5, eenheid: '· 10⁵ J', fouten: [[-1.98, 'Dit geldt voor 2 mol {SO2}.'], [-3.96, 'Je hebt vermenigvuldigd. Je moet delen door de coëfficiënt.']], uitwerking: '−1,98 : 2 = −0,99·{10^5} J.' },
-          { type: 'getal', label: 'c. Hoe groot is de reactiewarmte per mol {O2}?', antwoord: -1.98, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-.99, 'Kijk nu naar de coëfficiënt van {O2}.']], uitwerking: 'De coëfficiënt van {O2} is 1, dus −1,98·{10^5} J.' }
-        ],
-        hint: 'Deel door de coëfficiënt van de stof die in de vraag staat.'
+        id: '4.2', type: 'keuze', vraag: 'Een automotor zet maar een deel van de chemische energie van benzine om in beweging. Wat gebeurt er met de rest?',
+        opties: [['Die energie blijft achter in de uitlaatgassen als chemische energie.', 'Bij volledige verbranding zijn de brandstofmoleculen omgezet. Waar merk je de rest van de energie aan?'], ['Die energie wordt vooral warmte.', 'De motor en de uitlaatgassen worden heet.'], ['Die energie gaat verloren en bestaat niet meer.', 'Energie kan niet verdwijnen.']], antwoord: 'B',
+        hint: 'Wat voel je als je je hand boven een motorkap houdt na een lange rit?',
+        uitwerking: 'B: de rest wordt warmte. Je hebt er weinig aan, maar de energie bestaat nog wel.'
       },
       {
-        id: '5.3', type: 'stappen', vraag: 'Een campinggasje bevat butaan. Dat verbrandt volledig:', eq: '2 C4H10 (g) + 13 O2 (g) -> 8 CO2 (g) + 10 H2O (l)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{C4H10} (g)', '−1,26'], ['{CO2} (g)', '−3,935'], ['{H2O} (l)', '−2,86']],
+        id: '4.3', type: 'stappen', vraag: 'Een elektriciteitscentrale verbrandt Gronings aardgas. Volgens Binas-tabel 28B levert dat 32 MJ per kubieke meter. De centrale verbrandt 5,0 kubieke meter en maakt daar 88 MJ elektrische energie van.',
         stappen: [
-          { type: 'getal', label: 'a. Bereken de reactiewarmte van de vergelijking.', antwoord: -57.56, marge: .06, macht: 5, eenheid: '· 10⁵ J', fouten: [[-62.6, 'Je hebt het teken van butaan niet omgedraaid.'], [-58.82, 'Er ontleedt 2 mol butaan.'], [-28.78, 'Dit is de waarde per mol butaan. Die komt bij b.']], uitwerking: '2 × 1,26 − 8 × 3,935 − 10 × 2,86 = 2,52 − 31,48 − 28,60 = −57,56·{10^5} J.' },
-          { type: 'getal', label: 'b. Hoe groot is de reactiewarmte per mol butaan?', antwoord: -28.78, marge: .03, macht: 5, eenheid: '· 10⁵ J', fouten: [[-57.56, 'Dit geldt voor 2 mol butaan.']], uitwerking: '−57,56 : 2 = −28,78·{10^5} J.' },
-          { type: 'getal', label: 'c. Het busje bevat 190 g butaan. De molaire massa is 58,12 g per mol. Hoeveel mol is dat?', antwoord: 3.27, signif: 3, eenheid: 'mol', fouten: [[11043, 'Je hebt vermenigvuldigd. Deel het aantal gram door de molaire massa.'], [.306, 'Je hebt omgekeerd gedeeld.']], uitwerking: '190 : 58,12 = 3,27 mol.' },
-          { type: 'getal', label: 'd. Hoeveel MJ komt er vrij als het hele busje leegbrandt?', antwoord: 9.41, marge: .06, signif: 3, eenheid: 'MJ', fouten: [[94.1, '{10^6} J is 1 MJ. Je hebt nu het aantal keer {10^5} J.'], [18.8, 'Gebruik de waarde per mol butaan.']], uitwerking: '3,27 × 28,78·{10^5} = 94,1·{10^5} J = 9,41 MJ.' }
+          { type: 'getal', label: 'a. Hoeveel MJ komt er vrij bij het verbranden?', antwoord: 160, eenheid: 'MJ', fouten: [[6.4, 'Je hebt gedeeld. Elke kubieke meter levert 32 MJ.']], uitwerking: '5,0 × 32 = 160 MJ.' },
+          { type: 'getal', label: 'b. Bereken het rendement.', antwoord: 55, eenheid: '%', marge: .6, fouten: [[45, 'Dit is het deel dat niet nuttig is.'], [182, 'Je hebt omgekeerd gedeeld.'], [.55, 'Vermenigvuldig nog met 100%.']], uitwerking: '88 : 160 × 100% = 55%.' },
+          { type: 'getal', label: 'c. Hoeveel MJ gaat er als warmte verloren?', antwoord: 72, eenheid: 'MJ', fouten: [[88, 'Dit is de nuttige energie.'], [45, 'Dit is het percentage. Reken het om naar MJ.']], uitwerking: '160 − 88 = 72 MJ. Met die warmte kun je nog wel huizen verwarmen.' }
         ],
-        hint: 'Van gram naar mol, en dan van mol naar energie.'
+        hint: 'Rendement is het nuttige deel gedeeld door wat je erin stopt.'
       },
       {
-        id: '5.4', type: 'keuze', vraag: 'De verbranding van waterstof levert 2,86·{10^5} J per mol. Bij methaan is dat 8,90·{10^5} J per mol. Toch gebruikt een raket liever waterstof. Welke verklaring klopt?',
-        opties: [['Waterstof levert per mol de meeste energie.', 'Vergelijk de twee getallen in de vraag.'], ['Waterstof heeft een kleine molaire massa en levert daardoor per gram de meeste energie.', 'Per gram is dat ongeveer 142 kJ, bij methaan 55 kJ.'], ['Waterstof heeft geen zuurstof nodig.', 'Ook waterstof reageert bij verbranding met zuurstof.']], antwoord: 'B',
-        hint: 'Een raket moet zo licht mogelijk zijn. Deel de energie per mol door de molaire massa.',
-        uitwerking: 'B: waterstof 286 kJ : 2,016 g = 142 kJ per gram. Methaan 890 kJ : 16,04 g = 55 kJ per gram.'
+        id: '4.4', type: 'stappen', vraag: 'Een auto rijdt op benzine. Eén liter levert 33 MJ (Binas-tabel 28B). Het rendement van de motor is 25%.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel MJ bewegingsenergie levert een tank met 40 L benzine?', antwoord: 330, marge: 3, eenheid: 'MJ', fouten: [[1320, 'Dit is alle energie uit de benzine. Neem daar 25% van.'], [990, 'Dit is het deel dat niet nuttig is.'], [5280, 'Je hebt gedeeld door 0,25. Neem 25% van de energie.']], uitwerking: '40 × 33 = 1320 MJ. 25% daarvan is 330 MJ.' },
+          { type: 'getal', label: 'b. Een elektrische auto heeft een rendement van 88%. Hoeveel MJ elektrische energie is nodig voor dezelfde 330 MJ beweging?', antwoord: 375, marge: 3, eenheid: 'MJ', fouten: [[290.4, 'Je hebt 88% van 330 genomen. De auto heeft juist meer nodig dan 330 MJ.']], uitwerking: '330 : 0,88 = 375 MJ.' }
+        ],
+        hint: 'Schrijf eerst op welke energie nuttig is en welke je erin stopt.'
       },
       {
-        id: '5.5', type: 'stappen', vraag: 'Een zak bevat 2,50 kg houtskool. Neem aan dat het zuivere koolstof is en dat het volledig verbrandt: C (s) + {O2} (g) → {CO2} (g). ΔE = −3,935·{10^5} J.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol koolstof is dit? De molaire massa is 12,01 g per mol.', antwoord: 208.2, signif: 3, eenheid: 'mol', fouten: [[.208, 'Reken eerst de kilogrammen om naar gram.']], uitwerking: '2500 g : 12,01 = 208 mol.' },
-          { type: 'getal', label: 'b. Hoeveel MJ komt er vrij?', antwoord: 81.9, marge: .5, signif: 3, eenheid: 'MJ', fouten: [[819, '{10^6} J is 1 MJ. Je hebt nu het aantal keer {10^5} J.']], uitwerking: '208 × 3,935·{10^5} = 819·{10^5} J = 81,9 MJ.' }
-        ],
-        hint: 'Begin met het aantal gram.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 6 ------------------------------ */
-  {
-    nr: 6,
-    verdieping: true,
-    kort: 'Terugrekenen en verwarmen',
-    titel: 'Terugrekenen en water verwarmen',
-    leerdoel: 'Je kunt een onbekende vormingswarmte berekenen en uitrekenen hoeveel brandstof nodig is om water te verwarmen.',
-    uitleg: [
-      '**Terugrekenen.** Sommige vormingswarmten kun je niet rechtstreeks meten, omdat de stof niet vanzelf uit de niet-ontleedbare stoffen ontstaat. Vaak kun je de stof wel verbranden en de reactiewarmte meten. Je vult dan alles in wat je weet en noemt de onbekende vormingswarmte **x**. De stof is een beginstof, dus in de som staat **−x**.',
-      '**Water verwarmen.** Om 1 gram water 1 graad warmer te maken, is 4,18 J nodig. Dat heet de **soortelijke warmte** van water. De warmte Q die het water opneemt, is 4,18 keer de massa in gram keer de temperatuurstijging.'
-    ],
-    regel: ['**Q = c × m × ΔT**, met c = 4,18 J per gram per graad voor water.', 'Een temperatuurstijging is in °C en in K even groot.', 'In het echt gaat er altijd warmte verloren aan de omgeving. Je hebt dus meer brandstof nodig dan je uitrekent.'],
-    sim: 'verwarmen',
-    voorbeeld: [
-      { naam: 'terugrekenen', vraag: 'Bij de volledige verbranding van 1 mol vloeibaar aceton is ΔE = −17,91·{10^5} J. Bereken de vormingswarmte van aceton.', eq: 'C3H6O (l) + 4 O2 (g) -> 3 CO2 (g) + 3 H2O (l)', regels: ['Noem de vormingswarmte x. Alles staat in ·{10^5} J.', '−x + 3 × −3,935 + 3 × −2,86 = −17,91', '−x − 20,385 = −17,91', '−x = 2,475, dus x = −2,475, afgerond **−2,48·{10^5} J per mol**.'] }
-    ],
-    opgaven: [
-      {
-        id: '6.1', type: 'stappen', vraag: 'Bij de volledige verbranding van 1 mol propyn, {C3H4}, is ΔE = −19,37·{10^5} J. De vormingswarmte van propyn is x.', eq: 'C3H4 (g) + 4 O2 (g) -> 3 CO2 (g) + 2 H2O (l)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{CO2} (g)', '−3,935'], ['{H2O} (l)', '−2,86']],
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel energie hoort er bij het vormen van alle producten samen?', antwoord: -17.525, marge: .011, macht: 5, eenheid: '· 10⁵ J', fouten: [[-6.795, 'Er ontstaat 3 mol {CO2} en 2 mol water.']], uitwerking: '3 × −3,935 + 2 × −2,86 = −17,525·{10^5} J.' },
-          { type: 'keuze', label: 'b. Welke som klopt?', opties: [['x − 17,525 = −19,37', 'Propyn is een beginstof. Die ontleed je.'], ['−x − 17,525 = −19,37', 'De beginstof krijgt het omgekeerde teken.'], ['−x − 19,37 = −17,525', 'De uitkomst van de som is ΔE van de reactie.']], antwoord: 'B', uitwerking: 'B: ontleden van propyn (−x) plus vormen van de producten is samen ΔE.' },
-          { type: 'getal', label: 'c. Bereken de vormingswarmte van propyn.', antwoord: 1.845, marge: .011, macht: 5, eenheid: '· 10⁵ J/mol', fouten: [[-1.845, 'Je hebt −x berekend. Draai het teken nog om.'], [36.895, 'Los de som van b nog eens stap voor stap op.']], uitwerking: '−x = −19,37 + 17,525 = −1,845. Dus x = +1,845, afgerond +1,85·{10^5} J per mol.' }
-        ],
-        hint: 'De bijdragen van alle stoffen zijn samen gelijk aan ΔE.'
-      },
-      {
-        id: '6.2', type: 'stappen', vraag: 'Je wilt 750 g water verwarmen van 18 °C naar 98 °C.',
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel graden stijgt de temperatuur?', antwoord: 80, eenheid: 'graden', fouten: [[98, 'Dit is de eindtemperatuur.']], uitwerking: '98 − 18 = 80 graden.' },
-          { type: 'getal', label: 'b. Hoeveel kJ is hiervoor nodig?', antwoord: 250.8, marge: 1.5, eenheid: 'kJ', fouten: [[250800, 'Dit is het aantal joule. Reken om naar kJ.'], [307.2, 'Gebruik de temperatuurstijging en niet de eindtemperatuur.']], uitwerking: 'Q = 4,18 × 750 × 80 = 250.800 J = 251 kJ.' },
-          { type: 'getal', label: 'c. Je kookt op ethanol. De verbranding levert 1366 kJ per mol en de molaire massa is 46,07 g per mol. Hoeveel gram ethanol heb je minstens nodig?', antwoord: 8.46, marge: .08, signif: 3, eenheid: 'g', fouten: [[.184, 'Dit is het aantal mol. Reken nog om naar gram.'], [251, 'Reken eerst uit hoeveel mol ethanol je nodig hebt.']], uitwerking: '250,8 : 1366 = 0,1836 mol. 0,1836 × 46,07 = 8,46 g.' },
-          { type: 'getal', label: 'd. Slechts 40% van de warmte komt in het water. Hoeveel gram ethanol gebruik je dan echt?', antwoord: 21.1, marge: .25, signif: 3, eenheid: 'g', fouten: [[3.38, 'Je hebt juist meer ethanol nodig, niet minder.'], [14.1, 'De berekende 8,46 g is 40% van wat je echt verbruikt.']], uitwerking: '8,46 g is 40%. Dus 8,46 : 0,40 = 21,1 g.' }
-        ],
-        hint: 'Q = 4,18 × massa × temperatuurstijging.'
-      },
-      {
-        id: '6.3', type: 'keuze', vraag: 'Iemand meet de verbrandingswarmte van een brandstof door er water mee te verwarmen in een open bekerglas. De gemeten waarde is veel kleiner dan de berekende. Welke verklaring klopt niet?',
-        opties: [['Een deel van de warmte gaat naar de lucht.', 'Dit is wel een goede verklaring: die warmte komt niet in het water.'], ['Het bekerglas zelf wordt ook warm.', 'Dit is wel een goede verklaring: die warmte zit niet in het water.'], ['De brandstof verbrandt niet volledig.', 'Dit is wel een goede verklaring: er komt dan minder warmte vrij.'], ['De wet van behoud van energie geldt hier niet.', 'Die wet geldt altijd. De warmte is alleen ergens anders gebleven.']], antwoord: 'D',
-        hint: 'Bij drie verklaringen komt er minder warmte in het water terecht.',
-        uitwerking: 'D: de wet van behoud van energie geldt altijd. De andere drie zijn echte oorzaken.'
+        id: '4.5', type: 'koppel', slepen: true, vraag: 'Je hebt vier keer 10 MJ energie, elke keer in een andere vorm. Zet ze op volgorde van kwaliteit.',
+        opties: ['1 (hoogste kwaliteit)', '2', '3', '4 (laagste kwaliteit)'],
+        rijen: [['stoom van 300 °C', '3', 'Hiermee kun je nog een turbine laten draaien.'], ['lauw water van 25 °C', '4 (laagste kwaliteit)', 'Wat kun je hier nog mee?'], ['elektriciteit', '1 (hoogste kwaliteit)', 'Hiermee kun je bijna alles.'], ['benzine', '2', 'Je kunt er warmte, beweging of stroom mee maken, maar altijd met verlies.']],
+        hint: 'Bij welke vorm heb je de meeste mogelijkheden?',
+        uitwerking: '1: elektriciteit. 2: benzine. 3: stoom van 300 °C. 4: lauw water.'
       }
     ]
   }
 ];
 
-// Bij onderdeel 6 (verdieping) hoort geen exitvraag.
 const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'koppel', vraag: 'Is de reactie exotherm of endotherm?', opties: ['exotherm', 'endotherm'], iconen: ['vlam', 'vlok'], rijen: [['Een waxinelichtje brandt.'], ['Een koelzak wordt ijskoud als de stoffen erin met elkaar reageren.'], ['De chemische energie gaat van 210 kJ naar 340 kJ.']] },
-  { id: 'E2', bij: 2, type: 'getal', vraag: 'Lees de activeringsenergie van deze reactie af.', eenheid: 'kJ', diagram: { begin: ['beginstoffen', 60], top: 140, eind: ['producten', 20], y: 160, stap: 20 } },
-  { id: 'E3', bij: 2, type: 'getal', vraag: 'Hoe groot is ΔE van de reactie uit de vorige vraag? Let op het teken.', eenheid: 'kJ' },
-  { id: 'E4', bij: 2, type: 'keuze', vraag: 'Wat verandert er in een energiediagram als je een katalysator gebruikt?', opties: [['De producten komen lager te liggen.'], ['De reactie-energie wordt kleiner.'], ['De top komt lager te liggen.'], ['De beginstoffen komen hoger te liggen.']] },
-  { id: 'E5', bij: 3, type: 'keuze', vraag: 'Bij welke vergelijking hoort de vormingswarmte van {HCl} (g)?', opties: [['{H2} (g) + {Cl2} (g) → 2 {HCl} (g)'], ['½ {H2} (g) + ½ {Cl2} (g) → {HCl} (g)'], ['H (g) + {Cl} (g) → {HCl} (g)'], ['{HCl} (g) → ½ {H2} (g) + ½ {Cl2} (g)']] },
-  { id: 'E6', bij: 3, type: 'getal', vraag: 'De vormingswarmte van {ZnO} is −3,51·{10^5} J per mol. Hoeveel energie hoort er bij het ontleden van 2 mol {ZnO}?', eenheid: '· 10⁵ J', macht: 5 },
-  { id: 'E7', bij: 4, type: 'getal', vraag: 'Zinkerts wordt geroost met zuurstof. Bereken de reactiewarmte van de vergelijking.', eq: '2 ZnS (s) + 3 O2 (g) -> 2 ZnO (s) + 2 SO2 (g)', tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{ZnS} (s)', '−2,06'], ['{ZnO} (s)', '−3,51'], ['{SO2} (g)', '−2,97']], eenheid: '· 10⁵ J', macht: 5 },
-  { id: 'E8', bij: 5, type: 'getal', vraag: 'Bij deze verbranding is ΔE = −31,18·{10^5} J. Bereken de reactiewarmte per mol ethaan.', eq: '2 C2H6 (g) + 7 O2 (g) -> 4 CO2 (g) + 6 H2O (l)', eenheid: '· 10⁵ J', macht: 5 },
-  { id: 'E9', bij: 5, type: 'getal', vraag: 'De verbranding van waterstof levert 286 kJ per mol {H2}. De molaire massa van {H2} is 2,016 g per mol. Hoeveel kJ komt er vrij bij 5,00 g waterstof?', eenheid: 'kJ' }
+  { id: 'E2', bij: 1, type: 'getal', vraag: 'De beginstoffen hebben samen 640 kJ chemische energie, de producten 415 kJ. Bereken ΔE. Let op het teken.', eenheid: 'kJ' },
+  { id: 'E3', bij: 2, type: 'getal', vraag: 'Lees de activeringsenergie van deze reactie af.', eenheid: 'kJ', diagram: { begin: ['beginstoffen', 60], top: 140, eind: ['producten', 20], y: 160, stap: 20 } },
+  { id: 'E4', bij: 2, type: 'getal', vraag: 'Hoe groot is ΔE van de reactie uit de vorige vraag? Let op het teken.', eenheid: 'kJ' },
+  { id: 'E5', bij: 3, type: 'keuze', vraag: 'Wat verandert er in een energiediagram als je een katalysator gebruikt?', opties: [['De producten komen lager te liggen.'], ['De reactie-energie wordt kleiner.'], ['De top komt lager te liggen.'], ['De beginstoffen komen hoger te liggen.']] },
+  { id: 'E6', bij: 3, type: 'koppel', vraag: 'Juist of onjuist?', opties: ['juist', 'onjuist'], rijen: [['Bij een hogere temperatuur zijn er meer effectieve botsingen.'], ['Een reactie met een grote activeringsenergie gaat snel.'], ['Een enzym verlaagt de activeringsenergie.']] },
+  { id: 'E7', bij: 4, type: 'getal', vraag: 'Een gasfornuis verbrandt aardgas. Er komt 2,5 MJ vrij. Het water in de pan neemt 1,1 MJ op. Bereken het rendement.', eenheid: '%' },
+  { id: 'E8', bij: 4, type: 'keuze', vraag: 'Een laptop zet 1 MJ elektrische energie uiteindelijk om in 1 MJ lauwe lucht. Wat klopt?', opties: [['De hoeveelheid energie is gelijk, de kwaliteit is lager.'], ['De hoeveelheid energie is kleiner, de kwaliteit is gelijk.'], ['De hoeveelheid en de kwaliteit zijn gelijk.'], ['De hoeveelheid en de kwaliteit zijn kleiner.']] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1261,43 +1136,6 @@ const rond = (x, d = 3) => Number(x.toFixed(d));
 const kiesUit = L => L[Math.floor(Math.random() * L.length)];
 const zegIn = el => s => { $('.bekzeg', el).innerHTML = tekst(s); };
 
-// Een oefenmachine: steeds nieuwe getallen. maak() geeft { vraag, eq, tabel, stappen: [{ label, uitwerking, ...een vraag van het type getal }] }.
-function trainer(el, kop, uitleg, namen, maak) {
-  el.innerHTML = `<h3>${kop}</h3><p>${tekst(uitleg)}</p>${knoppen(namen, 0)}<div class="som"></div><p class="tel" aria-live="polite"></p><div class="keer acties"></div>`;
-  let nr = 0, som, goed = 0, hulp = false, vorige = '';
-  const stand = () => { $('.tel', el).innerHTML = goed ? `zonder hulp opgelost: <b>${goed}</b>` : ''; };
-  const nieuweSom = () => {
-    for (let k = 0; k < 9; k++) { som = maak(nr); if (som.vraag + som.eq !== vorige) break; }
-    vorige = som.vraag + som.eq; hulp = false;
-    $('.som', el).innerHTML = `<p class="vraag" style="margin-top:16px">${tekst(som.vraag)}</p>${beeld(som)}${som.stappen.map((s, i) => `<div class="tstap" data-i="${i}"><p>${tekst(s.label)}</p><div class="rij"><input type="text" ${RUSTIG} maxlength="20" aria-label="${veilig(gewoon(s.label))}"><span>${veilig(s.eenheid)}</span></div><div class="mld" aria-live="polite"></div></div>`).join('')}`;
-    acties(el, [['Controleer', kijk], ['Laat de uitwerking zien', toonUit], ['Nieuwe som', nieuweSom]]);
-  };
-  const vakken = () => [...el.querySelectorAll('.tstap')];
-  const kijk = () => {
-    let alles = true;
-    vakken().forEach((v, i) => {
-      const s = som.stappen[i], w = $('input', v).value.trim(), r = w && leesGetal(w) ? kijkNa(s, w) : null;
-      if (!r || !r.goed) alles = false;
-      $('.mld', v).innerHTML = !w ? '' : !r ? meld('let', '<p>Vul een getal in, bijvoorbeeld −1,25.</p>') : r.goed ? meld('goed', `<p><b>✓ Goed.</b> ${tekst(r.uitleg)}</p>`) : meld('fout', `<p><b>Nog niet goed.</b> ${tekst(r.uitleg || 'Reken nog eens na.')}</p>`);
-    });
-    if (alles) { if (!hulp) goed++; stand(); acties(el, [['Nieuwe som', nieuweSom]]); }
-  };
-  const toonUit = () => { hulp = true; vakken().forEach((v, i) => { $('.mld', v).innerHTML = meld('info', `<p>${tekst(som.stappen[i].uitwerking)}</p>`); }); acties(el, [['Nieuwe som', nieuweSom]]); };
-  $('.som', el).onkeydown = e => { if (e.key === 'Enter') { const b = $('.acties button', el); if (b.textContent === 'Controleer') kijk(); } };
-  el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); nieuweSom(); }; });
-  nieuweSom();
-}
-
-// De vormingswarmten voor de oefenmachines, in ·10^5 J/mol. Een stof die hier niet staat, is niet-ontleedbaar.
-const VORMING = { 'CO (g)': -1.105, 'CO2 (g)': -3.935, 'H2O (l)': -2.86, 'H2O (g)': -2.42, 'NH3 (g)': -.459, 'NO (g)': .913, 'NO2 (g)': .332, 'CaO (s)': -6.35, 'CaCO3 (s)': -12.08, 'Fe2O3 (s)': -8.24, 'Al2O3 (s)': -16.76, 'CH4 (g)': -.75, 'C2H6 (g)': -.84, 'C2H4 (g)': .52, 'C4H10 (g)': -1.26, 'C2H5OH (l)': -2.78 };
-const warmteVan = v => VORMING[v] || 0;
-const getal3 = x => cijf(x, Math.abs(rond(x, 2) - x) > 1e-6 ? 3 : 2);
-const metPlus = x => (x > 0 ? '+' : '') + getal3(x);
-// Telt de bijdragen van een vergelijking op: [ontleden van de beginstoffen, vormen van de producten].
-const bijdragen = eq => leesVergelijking(eq).map((z, k) => rond(z.reduce((s, x) => s + (k ? 1 : -1) * x.n * warmteVan(`${x.f} (${x.t})`), 0)));
-const somtekst = (eq, k) => leesVergelijking(eq)[k].filter(x => VORMING[`${x.f} (${x.t})`]).map(x => `${x.n} × ${metPlus((k ? 1 : -1) * warmteVan(`${x.f} (${x.t})`))}`).join(' en ');
-const JE5 = '· 10⁵ J';
-
 // Vlam en golfpijltje voor warmte.
 const vlam = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0c-24 0 -23 -21 -10 -34c5 -5 8 -9 8 -17c14 8 28 25 23 38c-3 9 -10 13 -21 13z" fill="#F5A623" stroke="#001343" stroke-width="2"/><path d="M1 -2c-10 0 -10 -10 -3 -18c7 5 12 9 10 14c-1 3 -4 4 -7 4z" fill="#FFE094"/></g>`;
 const golf = (x, y, h, kleur, o) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${h})" opacity="${o.toFixed(2)}"><path d="M-22 0q5.500 -8 11 0t11 0t11 0h6M10 -6L18 0L10 6" fill="none" stroke="${kleur}" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g>`;
@@ -1334,7 +1172,35 @@ const SIMS = {
     begin();
   },
 
-  // Onderdeel 2: geef de deeltjes energie en kijk of ze over de berg komen.
+  // Onderdeel 2: maak zelf een energiediagram met twee schuiven.
+  bouw(el) {
+    const O = [
+      ['Maak een exotherme reactie met **ΔE = −60 kJ** en **Ea = 100 kJ**.', 60, 0, (a, d) => a === 100 && d === -60, 'De producten liggen 60 kJ lager. De top ligt 100 kJ boven de beginstoffen.'],
+      ['Maak een endotherme reactie met **ΔE = +40 kJ** en **Ea = 120 kJ**.', 60, 0, (a, d) => a === 120 && d === 40, 'De producten liggen 40 kJ hoger. Van de producten naar de top is het nog 80 kJ.'],
+      ['Dit diagram heeft Ea = 110 kJ en ΔE = −30 kJ. Maak het diagram van de **omgekeerde reactie**.', 110, -30, (a, d) => a === 140 && d === 30, 'Het verschil is even groot, dus ΔE is nu +30 kJ. Van het nieuwe begin naar dezelfde top is het 110 + 30 = 140 kJ.'],
+      ['Maak een endotherme reactie met **ΔE = +70 kJ** en **Ea = 40 kJ**.', 90, 0, () => false, '']
+    ];
+    el.innerHTML = `<h3>Bouw een energiediagram</h3><p>Zet de schuiven zo dat het diagram bij de opdracht past.</p><p class="opdr vraag"></p><svg class="breedbeeld" viewBox="0 0 560 286" role="img" aria-label="Energiediagram dat je zelf instelt"></svg>
+      <label class="schuif"><span></span><input type="range" min="10" max="150" step="10"></label><label class="schuif"><span></span><input type="range" min="-80" max="80" step="10"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const [a, d] = el.querySelectorAll('input'), zeg = zegIn(el), span = el.querySelectorAll('.schuif span'); let nr = 0;
+    const teken = () => { const A = Number(a.value), D = Number(d.value); $('svg', el).innerHTML = energielijnen({ begin: ['beginstoffen', 90], top: 90 + A, eind: ['producten', 90 + D], y: 260, bij: ['Ea', 'ΔE'] }); span[0].textContent = `activeringsenergie Ea: ${A} kJ`; span[1].textContent = `reactie-energie ΔE: ${metTeken(D)} kJ`; };
+    // De top ligt altijd boven de producten. De andere schuif gaat zo nodig mee.
+    const schuif = welke => () => { const A = Number(a.value), D = Number(d.value); if (A < D + 10) { if (welke) a.value = D + 10; else d.value = A - 10; zeg('De top kan niet lager liggen dan de producten. Daarom schuift de andere schuif mee.'); } teken(); };
+    a.oninput = schuif(0); d.oninput = schuif(1);
+    const opdr = () => { $('.opdr', el).innerHTML = `Opdracht ${nr + 1}: ${tekst(O[nr][0])}`; a.value = O[nr][1]; d.value = O[nr][2]; zeg(''); teken(); acties(el, [['Controleer', kijk], ...(nr === 3 ? [['Dat kan niet', kan]] : [])]); };
+    const klaar = () => acties(el, [[nr < O.length - 1 ? 'Volgende opdracht' : 'Begin opnieuw', () => { nr = (nr + 1) % O.length; opdr(); }]]);
+    const kan = () => { zeg('**Goed gezien!** De producten zouden 70 kJ hoger liggen en de top maar 40 kJ. Dan is de top geen top meer. Bij een endotherme reactie is Ea altijd groter dan ΔE.'); klaar(); };
+    const kijk = () => {
+      const A = Number(a.value), D = Number(d.value), o = O[nr];
+      if (o[3](A, D)) { zeg(`**Goed!** ${o[4]}`); klaar(); return; }
+      if (nr === 3) return zeg('Lukt het om de schuiven allebei goed te zetten? Zo niet, wat betekent dat?');
+      if (nr === 2) return zeg(D !== 30 ? 'Bij de omgekeerde reactie ruilen begin en eind. Wat gebeurt er dan met het teken van ΔE?' : 'ΔE klopt. Hoe hoog ligt de top boven de producten van de oude reactie? Dat is nu het begin.');
+      zeg((nr ? D !== 40 : D !== -60) ? 'Kijk eerst naar ΔE. Moeten de producten hoger of lager liggen, en hoeveel?' : 'ΔE klopt. Kijk nu naar de hoogte van de top.');
+    };
+    opdr();
+  },
+
+  // Onderdeel 3: geef de deeltjes energie en kijk of ze over de berg komen.
   heuvel(el) {
     const G = [{ begin: ['begin', 100], top: 220, kat: 170, eind: ['eind', 40], y: 260 }, { begin: ['begin', 80], top: 215, kat: 165, eind: ['eind', 130], y: 260 }];
     el.innerHTML = `<h3>Over de berg</h3><p>De bal stelt de deeltjes voor die gaan reageren. Geef ze energie. Hoeveel is er minstens nodig om over de top te komen?</p>${knoppen(['exotherme reactie', 'endotherme reactie'], 0)}<svg class="breedbeeld" viewBox="0 0 560 286" role="img" aria-label="Energiediagram met een bal die over de berg moet"></svg>
@@ -1368,168 +1234,64 @@ const SIMS = {
     terug(); zeg('Verschuif de energie en klik op de knop.');
   },
 
-  // Onderdeel 2: maak zelf een energiediagram met twee schuiven.
-  bouw(el) {
-    const O = [
-      ['Maak een exotherme reactie met **ΔE = −60 kJ** en **Ea = 100 kJ**.', 60, 0, (a, d) => a === 100 && d === -60, 'De producten liggen 60 kJ lager. De top ligt 100 kJ boven de beginstoffen.'],
-      ['Maak een endotherme reactie met **ΔE = +40 kJ** en **Ea = 120 kJ**.', 60, 0, (a, d) => a === 120 && d === 40, 'De producten liggen 40 kJ hoger. Van de producten naar de top is het nog 80 kJ.'],
-      ['Een katalysator maakt de activeringsenergie van deze reactie **50 kJ kleiner**. Pas het diagram aan.', 110, -30, (a, d) => a === 60 && d === -30, 'Alleen de top is verschoven. ΔE is nog steeds −30 kJ.'],
-      ['Maak een endotherme reactie met **ΔE = +70 kJ** en **Ea = 40 kJ**.', 90, 0, () => false, '']
-    ];
-    el.innerHTML = `<h3>Bouw een energiediagram</h3><p>Zet de schuiven zo dat het diagram bij de opdracht past.</p><p class="opdr vraag"></p><svg class="breedbeeld" viewBox="0 0 560 286" role="img" aria-label="Energiediagram dat je zelf instelt"></svg>
-      <label class="schuif"><span></span><input type="range" min="10" max="150" step="10"></label><label class="schuif"><span></span><input type="range" min="-80" max="80" step="10"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const [a, d] = el.querySelectorAll('input'), zeg = zegIn(el), span = el.querySelectorAll('.schuif span'); let nr = 0;
-    const teken = () => { const A = Number(a.value), D = Number(d.value); $('svg', el).innerHTML = energielijnen({ begin: ['beginstoffen', 90], top: 90 + A, eind: ['producten', 90 + D], y: 260, bij: ['Ea', 'ΔE'] }); span[0].textContent = `activeringsenergie Ea: ${A} kJ`; span[1].textContent = `reactie-energie ΔE: ${metTeken(D)} kJ`; };
-    // De top ligt altijd boven de producten. De andere schuif gaat zo nodig mee.
-    const schuif = welke => () => { const A = Number(a.value), D = Number(d.value); if (A < D + 10) { if (welke) a.value = D + 10; else d.value = A - 10; zeg('De top kan niet lager liggen dan de producten. Daarom schuift de andere schuif mee.'); } teken(); };
-    a.oninput = schuif(0); d.oninput = schuif(1);
-    const opdr = () => { $('.opdr', el).innerHTML = `Opdracht ${nr + 1}: ${tekst(O[nr][0])}`; a.value = O[nr][1]; d.value = O[nr][2]; zeg(''); teken(); acties(el, [['Controleer', kijk], ...(nr === 3 ? [['Dat kan niet', kan]] : [])]); };
-    const klaar = () => acties(el, [[nr < O.length - 1 ? 'Volgende opdracht' : 'Begin opnieuw', () => { nr = (nr + 1) % O.length; opdr(); }]]);
-    const kan = () => { zeg('**Goed gezien!** De producten zouden 70 kJ hoger liggen en de top maar 40 kJ. Dan is de top geen top meer. Bij een endotherme reactie is Ea altijd groter dan ΔE.'); klaar(); };
-    const kijk = () => {
-      const A = Number(a.value), D = Number(d.value), o = O[nr];
-      if (o[3](A, D)) { zeg(`**Goed!** ${o[4]}`); klaar(); return; }
-      if (nr === 3) return zeg('Lukt het om de schuiven allebei goed te zetten? Zo niet, wat betekent dat?');
-      if (nr === 2) return zeg(D !== -30 ? 'Een katalysator verandert ΔE niet. Zet ΔE terug op −30 kJ.' : 'Ea was 110 kJ. Hoeveel is 50 kJ minder?');
-      zeg((nr ? D !== 40 : D !== -60) ? 'Kijk eerst naar ΔE. Moeten de producten hoger of lager liggen, en hoeveel?' : 'ΔE klopt. Kijk nu naar de hoogte van de top.');
-    };
-    opdr();
-  },
-
-  // Onderdeel 3: vorm 1 mol van een stof uit niet-ontleedbare stoffen en ontleed hem weer.
-  vorming(el) {
-    const S = [['CO2', 'C + O2', -3.935], ['H2O', 'H2 + ½ O2', -2.86, ' (l)'], ['NH3', '½ N2 + 1½ H2', -.459], ['NO', '½ N2 + ½ O2', .913], ['C2H4', '2 C + 2 H2', .52]];
-    el.innerHTML = `<h3>Vormen en ontleden</h3><p>De niet-ontleedbare stoffen liggen op de nullijn. Vorm 1 mol van een stof en kijk waar die terechtkomt.</p>${knoppen(S.map(s => `{${s[0]}}${s[3] || ''}`), 0)}<svg class="breedbeeld" viewBox="0 0 600 330" role="img" aria-label="Energieschaal met de niet-ontleedbare stoffen op nul"></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const zeg = zegIn(el), Y = v => 104 - v * 45; let nr = 0, p = 0, doel = 0, t = 0;
+  // Onderdeel 3: deeltjes botsen. Alleen een botsing met genoeg energie geeft een reactie.
+  botsen(el) {
+    const N = 32, r = 10, V = [6, 6, 594, 254], KL = ['#5B8DEF', '#F2C063', '#12A08F'], TIJD = 10000, EA = [.04, .016];
+    el.innerHTML = `<h3>Welke botsing is hard genoeg?</h3><p>Blauwe en gele deeltjes kunnen samen reageren. Een groene flits is een effectieve botsing, een grijs kringetje is een botsing die niets oplevert. Groene deeltjes zijn producten. Die gaan het vat uit en er komen nieuwe beginstoffen voor terug. Meet steeds 10 seconden lang en vergelijk.</p><svg class="breedbeeld" viewBox="0 0 600 260" role="img" aria-label="Vat met botsende deeltjes"></svg>
+      <label class="schuif"><span></span><input type="range" min="0" max="100" step="20" value="20"></label><label class="schuif" style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" style="width:24px;height:24px;margin:0"> katalysator toevoegen</label><p class="tel"></p><div class="uitk"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const [sch, kat] = el.querySelectorAll('input'), zeg = zegIn(el); let D, flits, meet = 0, n = 0, eff = 0, rijen = [];
+    const gang = () => .06 + Number(sch.value) * .0009;
+    // Elk deeltje krijgt een eigen snelheid: sommige gaan veel sneller dan andere.
+    const duw = d => { const h = Math.random() * 6.283, v = gang() * Math.sqrt(-Math.log(1 - Math.random() * .97)); d.vx = Math.cos(h) * v; d.vy = Math.sin(h) * v; };
+    const vul = () => { D = []; flits = []; for (let k = 0; D.length < N && k < 9000; k++) { const x = V[0] + r + 2 + Math.random() * (V[2] - V[0] - 2 * r - 4), y = V[1] + r + 2 + Math.random() * (V[3] - V[1] - 2 * r - 4); if (D.every(d => Math.hypot(d.x - x, d.y - y) > 2 * r + 6)) { const d = { x, y, s: D.length % 2 }; duw(d); D.push(d); } } };
+    const tabelBij = () => { $('.uitk', el).innerHTML = rijen.length ? tabel([['temperatuur', 'katalysator', 'botsingen', 'effectief'], ...rijen]) : ''; };
     const klaar = () => {
-      const [f, e, v, st = ''] = S[nr], E = `${getal3(Math.abs(v))}·{10^5} J`;
-      if (doel) { zeg(v < 0 ? `Bij het vormen van 1 mol {${f}}${st} komt ${E} vrij. De vormingswarmte is **${getal3(v)}·{10^5} J per mol**.` : `Voor het vormen van 1 mol {${f}}${st} is ${E} nodig. De vormingswarmte is **+${getal3(v)}·{10^5} J per mol**. Deze stof ligt boven de nullijn.`); acties(el, [['Ontleed 1 mol', () => ga(0)]]); }
-      else { zeg(`Bij het ontleden ${v < 0 ? `is juist ${E} nodig` : `komt juist ${E} vrij`}. De ontledingswarmte is **${metPlus(-v)}·{10^5} J per mol**: hetzelfde getal met het omgekeerde teken.`); acties(el, [['Vorm 1 mol', () => ga(1)]]); }
+      meet = 0; sch.disabled = kat.disabled = false; rijen.push([`${sch.value} °C`, kat.checked ? 'ja' : 'nee', String(n), String(eff)]); if (rijen.length > 5) rijen.shift(); tabelBij();
+      zeg(rijen.length < 2 ? 'Verander nu één ding: de temperatuur of de katalysator. Meet daarna opnieuw.' : kat.checked ? 'Met een katalysator is Ea lager. Ook botsingen die eerst niet hard genoeg waren, geven nu een reactie.' : 'Hoe hoger de temperatuur, hoe vaker en harder de deeltjes botsen. Niet elke botsing is effectief. Door het toeval is elke meting een beetje anders.');
+      acties(el, [['Meet opnieuw', begin], ['Wis de metingen', () => { rijen = []; tabelBij(); zeg('De tabel is leeg.'); }]]);
     };
-    const ga = d => { doel = d; zeg(d ? 'De stof wordt gevormd…' : 'De stof wordt ontleed…'); acties(el, []); };
-    const begin = () => { p = doel = 0; zeg('Denk eerst na: komt er warmte vrij of is er warmte nodig?'); acties(el, [['Vorm 1 mol', () => ga(1)]]); };
-    lus(el, dt => {
-      t += dt; const [f, e, v, st = ''] = S[nr], loopt = p !== doel;
-      if (loopt) { p = naarToe(p, doel, dt / (900 + 450 * Math.abs(v))); if (p === doel) klaar(); }
-      const s = p * p * (3 - 2 * p), y = Y(v * s), eruit = (v < 0) === (doel === 1), as = [1, 0, -1, -2, -3, -4];
-      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="324" rx="10"/>${as.map(a => `<path class="ruit" d="M74 ${Y(a)}H585"${a ? '' : ' style="stroke:#001343;stroke-width:2.500"'}/><text class="as rechts" x="64" y="${Y(a) + 5}">${metTeken(a)}</text>`).join('')}<path class="asl" d="M74 312V22M68 32L74 20L80 32"/><text class="as links" x="86" y="30">energie (·10⁵ J per mol)</text>
-        ${svgF('niet-ontleedbare stoffen', 485, Y(0) + (v > 0 ? 21 : -9), 14)}
-        ${p > 0 && Math.abs(v * s) > .25 ? `<path d="M180 ${Y(0)}V${(y + (v < 0 ? -26 : 26)).toFixed(1)}" stroke="#8A3FA0" stroke-width="3" stroke-dasharray="6 5"/>` : ''}
-        <rect x="200" y="${(y - 22).toFixed(1)}" width="170" height="44" rx="8" fill="${mengKleur('#FFFFFF', '#CFE9EA', s)}" stroke="#001343" stroke-width="2.500"/>${svgF(s < .5 ? e : f + st, 285, (y + 6).toFixed(1), 18)}
-        ${loopt ? [0, 1, 2].map(i => { const q = (t / 800 + i / 3) % 1, u = eruit ? q : 1 - q; return golf(395 + u * 60, y - 12 + i * 12, eruit ? 0 : 180, eruit ? '#D3302A' : '#2F6FDE', Math.sin(q * Math.PI)); }).join('') + `<text class="links" x="470" y="${(y + (Math.abs(y - Y(0)) < 30 ? 40 : 6)).toFixed(1)}" style="fill:${eruit ? '#A32A1E' : '#1F55B5'}">${eruit ? 'warmte vrij' : 'warmte nodig'}</text>` : ''}`;
-    });
-    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); begin(); }; });
-    begin();
-  },
-
-  // Onderdeel 4: de omweg via de niet-ontleedbare stoffen, stap voor stap.
-  omweg(el) {
-    const R = [
-      { eq: 'CaCO3 (s) -> CaO (s) + CO2 (g)', begin: 'CaCO3', st: [['ontleed 1 mol {CaCO3}', 12.07, 'Ca + C + 1½ O2'], ['vorm 1 mol {CaO}', -6.35, 'CaO + C + O2'], ['vorm 1 mol {CO2}', -3.935, 'CaO + CO2']] },
-      { eq: 'C2H4 (g) + H2O (l) -> C2H5OH (l)', begin: 'C2H4 + H2O', st: [['ontleed 1 mol {C2H4}', -.52, '2 C + 2 H2 + H2O'], ['ontleed 1 mol {H2O} (l)', 2.86, '2 C + 3 H2 + ½ O2'], ['vorm 1 mol {C2H5OH}', -2.78, 'C2H5OH']] },
-      { eq: '4 NH3 (g) + 3 O2 (g) -> 2 N2 (g) + 6 H2O (g)', begin: '4 NH3 + 3 O2', st: [['ontleed 4 mol {NH3}', 1.84, '2 N2 + 6 H2 + 3 O2'], ['vorm 6 mol {H2O} (g)', -14.52, '2 N2 + 6 H2O']] }
-    ];
-    el.innerHTML = `<h3>De omweg</h3><p>Neem de omweg via de niet-ontleedbare stoffen. Elke stap gaat omhoog (warmte nodig) of omlaag (warmte vrij).</p>${knoppen(['kalk branden', 'ethanol maken', 'ammoniak verbranden'], 0)}<div class="vg"></div><svg class="breedbeeld" viewBox="0 0 600 330" role="img" aria-label="Trap van energieniveaus, van beginstoffen via niet-ontleedbare stoffen naar producten"></svg><p class="tel"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const zeg = zegIn(el); let nr = 0, k = 0, p = 1, af = false;
-    const R0 = () => R[nr], hoogte = n => rond(R0().st.slice(0, n).reduce((s, x) => s + x[1], 0));
-    const knop = () => { const st = R0().st; if (k < st.length) acties(el, [[st[k][0][0].toUpperCase() + st[k][0].slice(1), stap]]); else if (!af) { zeg('Je bent bij de producten. Is de hele reactie exotherm of endotherm?'); acties(el, [['exotherm', () => raad(true)], ['endotherm', () => raad(false)]]); $('.acties button', el).classList.add('licht'); } };
-    const stap = () => { k++; p = 0; acties(el, []); };
-    const raad = exo => {
-      const e = hoogte(9), som = R0().st.map((s, i) => (i ? (s[1] < 0 ? ' − ' : ' + ') : s[1] < 0 ? '−' : '') + getal3(Math.abs(s[1]))).join('');
-      if (exo !== e < 0) return zeg('Vergelijk het niveau van de producten met dat van de beginstoffen. Ligt het hoger of lager?');
-      af = true; zeg(`**Goed!** ΔE = ${som} = **${metPlus(e)}·{10^5} J**. De producten liggen ${e < 0 ? 'lager: exotherm' : 'hoger: endotherm'}. De paarse pijl is de rechtstreekse weg.`); acties(el, [['Opnieuw', begin]]);
-    };
-    const begin = () => { k = 0; p = 1; af = false; $('.vg', el).innerHTML = vergelijking(R0().eq); zeg('Je staat bij de beginstoffen. Begin met ontleden.'); knop(); };
-    lus(el, dt => {
-      if (p < 1) { p = Math.min(1, p + dt / 1300); if (p === 1) { const [tk, v] = R0().st[k - 1]; zeg(`${tk[0].toUpperCase() + tk.slice(1)}: **${metPlus(v)}·{10^5} J**. ${v > 0 ? 'Er is warmte nodig, je gaat omhoog.' : 'Er komt warmte vrij, je gaat omlaag.'}`); if (k < R0().st.length) knop(); else setTimeout(() => { if (el.isConnected && k === R0().st.length && p === 1 && !af) knop(); }, 1400); } }
-      const st = R0().st, n = st.length, H = Array.from({ length: n + 1 }, (_, i) => hoogte(i)), hi = Math.max(...H), lo = Math.min(...H), Y = v => 62 + (hi - v) / (hi - lo) * 214, B = 500 / (n + 1), X = i => 74 + i * B, s = p * p * (3 - 2 * p);
-      let g = `<rect class="doos" x="3" y="3" width="594" height="324" rx="10"/><path class="asl" d="M40 312V34M34 44L40 32L46 44"/><text class="as links" x="14" y="24">energie</text><path d="M${X(0)} ${Y(0).toFixed(1)}H585" stroke="#4A5678" stroke-width="1.500" stroke-dasharray="5 5"/>`;
-      const naam = i => i ? st[i - 1][2] : R0().begin, nietOntl = i => i === n - (nr === 2 ? 1 : nr === 1 ? 1 : 2);
-      for (let i = 0; i <= k; i++) {
-        const bezig = i === k && p < 1, h = bezig ? H[i - 1] + (H[i] - H[i - 1]) * s : H[i], y = Y(h), kleur = i === 0 ? '#0A6468' : i === n ? '#8A3FA0' : '#001343';
-        if (i) g += `<path d="M${X(i) - 11} ${Y(H[i - 1]).toFixed(1)}V${y.toFixed(1)}" stroke="${st[i - 1][1] > 0 ? '#2F6FDE' : '#D3302A'}" stroke-width="4"/>${bezig ? '' : `<text class="as ${i === n && nr === 2 ? 'rechts' : 'links'}" x="${X(i) + (i === n && nr === 2 ? -18 : -4)}" y="${(Math.abs(Y(H[i]) - Y(H[i - 1])) < 45 ? Math.max(Y(H[i]), Y(H[i - 1])) + 19 : Y((H[i - 1] + H[i]) / 2) + 5).toFixed(1)}" style="fill:${st[i - 1][1] > 0 ? '#1F55B5' : '#A32A1E'}">${metPlus(st[i - 1][1])}</text>`}`;
-        g += `<path d="M${X(i) - 12} ${y.toFixed(1)}h${B}" stroke="${kleur}" stroke-width="5"/>${bezig ? '' : svgF(naam(i), X(i) + B / 2 - 12, (y - 11).toFixed(1), 15)}${bezig || !nietOntl(i) ? '' : `<text class="as" x="${X(i) + B / 2 - 12}" y="${(y - 31).toFixed(1)}" style="font-size:13px;fill:#4A5678">niet-ontleedbaar</text>`}`;
+    const begin = () => { vul(); n = eff = 0; meet = TIJD; sch.disabled = kat.disabled = true; zeg('De meting loopt…'); acties(el, []); };
+    const stap = dt => {
+      for (const d of D) { if (d.weg > 0 && (d.weg -= dt) <= 0) d.s = d.oud; d.x += d.vx * dt; d.y += d.vy * dt; if (d.x < V[0] + r) { d.x = V[0] + r; d.vx = Math.abs(d.vx); } if (d.x > V[2] - r) { d.x = V[2] - r; d.vx = -Math.abs(d.vx); } if (d.y < V[1] + r) { d.y = V[1] + r; d.vy = Math.abs(d.vy); } if (d.y > V[3] - r) { d.y = V[3] - r; d.vy = -Math.abs(d.vy); } }
+      for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) {
+        const a = D[i], b = D[j], dx = b.x - a.x, dy = b.y - a.y, q = Math.hypot(dx, dy) || 1; if (q > 2 * r + 1) continue;
+        const ux = dx / q, uy = dy / q, hard = (a.vx - b.vx) * ux + (a.vy - b.vy) * uy, over = (2 * r + 1 - q) / 2;
+        a.x -= ux * over; a.y -= uy * over; b.x += ux * over; b.y += uy * over; if (hard <= 0) continue;
+        a.vx -= hard * ux; a.vy -= hard * uy; b.vx += hard * ux; b.vy += hard * uy;
+        if (a.s < 2 && b.s < 2 && a.s !== b.s) { const raak = hard * hard > EA[Number(kat.checked)]; if (meet) { n++; if (raak) eff++; } if (raak && meet) for (const d of [a, b]) { d.oud = d.s; d.s = 2; d.weg = 900; } flits.push([(a.x + b.x) / 2, (a.y + b.y) / 2, 450, raak]); }
       }
-      if (af) { const e = H[n], x = X(n) + B - 20, r = e > 0 ? 1 : -1; g += `<path d="M${x} ${Y(0).toFixed(1)}V${(Y(e) + 6 * r).toFixed(1)}M${x - 7} ${(Y(e) + 14 * r).toFixed(1)}L${x} ${(Y(e) + 4 * r).toFixed(1)}L${x + 7} ${(Y(e) + 14 * r).toFixed(1)}" fill="none" stroke="#8A3FA0" stroke-width="4"/>`; }
-      $('.breedbeeld', el).innerHTML = g;
-      $('.tel', el).innerHTML = `samen tot nu toe: <b>${metPlus(hoogte(p < 1 ? k - 1 : k))}·10<sup>5</sup> J</b>`;
-    });
-    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); begin(); }; });
-    begin();
-  },
-
-  // Onderdeel 4: oefenmachine voor de reactiewarmte.
-  rekenmachine(el) {
-    const L = [['C2H4 (g) + H2 (g) -> C2H6 (g)', 'CaO (s) + CO2 (g) -> CaCO3 (s)', 'CO (g) + H2O (g) -> CO2 (g) + H2 (g)', 'C2H6 (g) -> C2H4 (g) + H2 (g)', 'CO2 (g) + H2 (g) -> CO (g) + H2O (g)'],
-      ['2 NO (g) + O2 (g) -> 2 NO2 (g)', 'Fe2O3 (s) + 3 CO (g) -> 2 Fe (s) + 3 CO2 (g)', 'CO2 (g) + C (s) -> 2 CO (g)', 'CH4 (g) + H2O (g) -> CO (g) + 3 H2 (g)', '4 Al (s) + 3 O2 (g) -> 2 Al2O3 (s)', 'C2H5OH (l) + 3 O2 (g) -> 2 CO2 (g) + 3 H2O (l)', '2 NO2 (g) -> N2 (g) + 2 O2 (g)']];
-    trainer(el, 'Oefenmachine: reactiewarmte', 'Bereken ΔE met de vormingswarmten. Klaar? Neem een nieuwe som.', ['alleen coëfficiënt 1', 'met andere coëfficiënten'], nr => {
-      const eq = kiesUit(L[nr]), [a, b] = bijdragen(eq), d = rond(a + b), stoffen = [...new Set(leesVergelijking(eq).flat().map(x => `${x.f} (${x.t})`))].filter(x => VORMING[x]);
-      const stap = (label, antwoord, uitwerking, fouten = []) => ({ type: 'getal', label, eenheid: JE5, macht: 5, antwoord, marge: .011, fouten: fouten.filter(f => Math.abs(f[0] - antwoord) > .02 && Math.abs(f[0] + antwoord) > .02), uitwerking });
-      const niets = 'Er zijn alleen niet-ontleedbare stoffen, dus **0**.';
-      return { vraag: 'Bereken de reactiewarmte van deze vergelijking.', eq, tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ...stoffen.map(s => [`{${s.split(' ')[0]}} ${s.split(' ')[1]}`, metPlus(VORMING[s])])], stappen: [
-        stap('ontleden van alle beginstoffen samen:', a, somtekst(eq, 0) ? `${somtekst(eq, 0)}, samen **${metPlus(a)}·{10^5} J**` : niets),
-        stap('vormen van alle producten samen:', b, somtekst(eq, 1) ? `${somtekst(eq, 1)}, samen **${metPlus(b)}·{10^5} J**` : niets),
-        stap('ΔE =', d, `${metPlus(a)} en ${metPlus(b)} is samen **${metPlus(d)}·{10^5} J**. De reactie is ${d < 0 ? 'exotherm' : 'endotherm'}.`, [[rond(b - a), 'Je hebt het teken van de beginstoffen niet omgedraaid.']])] };
-    });
-  },
-
-  // Onderdeel 5: breng 1,0 liter water aan de kook met zo weinig mogelijk brandstof.
-  brander(el) {
-    const F = [['waterstof', 2.86 / 2.016], ['methaan', 8.905 / 16.04], ['butaan', 28.78 / 58.12], ['houtskool', 3.935 / 12.01], ['ethanol', 13.67 / 46.07]], NODIG = 4.18 * 1000 * 80 / 1e5, m = F.map(f => Math.ceil(NODIG / f[1] * 2) / 2);
-    el.innerHTML = `<h3>Water aan de kook</h3><p>Je verwarmt 1,0 liter water van 20 °C. Zoek bij elke brandstof de kleinste hoeveelheid waarmee het water kookt. In deze animatie gaat er geen warmte verloren.</p>${knoppen(F.map(f => f[0]), 0)}<svg class="breedbeeld" viewBox="0 0 600 310" role="img" aria-label="Pan met water op een brander en een lijst met gevonden hoeveelheden"></svg>
-      <label class="schuif"><span></span><input type="range" min="0.5" max="15" step="0.5" value="4"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const sch = $('input', el), zeg = zegIn(el), gevonden = {}; let nr = 0, T = 20, doel = 20, brand = false, over = 0, t = 0;
-    const steek = () => { T = 20; doel = Math.min(100, 20 + Number(sch.value) * F[nr][1] / NODIG * 80); over = Number(sch.value); brand = true; sch.disabled = true; zeg('De brandstof verbrandt…'); acties(el, []); };
-    const klaar = () => {
-      brand = false; sch.disabled = false; const g = Number(sch.value), naam = F[nr][0];
-      if (doel < 100) zeg(`Het water is ${cijf(Math.floor(doel))} °C. Er is meer ${naam} nodig.`);
-      else if (g > m[nr]) zeg('Het water kookt, maar het kan met minder.');
-      else { gevonden[nr] = g; const n = Object.keys(gevonden).length; zeg(`**Gevonden!** Met ${cijf(g, 1)} g ${naam} kookt het water net. ` + (n === F.length ? 'Van waterstof heb je het minst nodig: die stof levert per gram de meeste energie. Per mol levert waterstof juist weinig, maar 1 mol weegt maar 2 g.' : 'Probeer een andere brandstof.')); }
-      acties(el, [['Opnieuw aansteken', steek]]);
     };
-    const begin = () => { T = doel = 20; brand = false; sch.disabled = false; zeg('Kies een hoeveelheid en steek de brandstof aan.'); acties(el, [['Steek aan', steek]]); };
     lus(el, dt => {
-      t += dt; if (brand) { const g = Number(sch.value); over = Math.max(0, over - g * dt / 3200); T = 20 + (doel - 20) * (1 - over / g); if (!over) { T = doel; klaar(); } }
-      const kook = T >= 99.9, fl = brand ? 1 + .08 * Math.sin(t / 70) : 0;
-      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="304" rx="10"/><path d="M96 118H264V196a12 12 0 0 1 -12 12H108a12 12 0 0 1 -12 -12z" fill="${mengKleur('#BFE0F5', '#F9C9B0', (T - 20) / 80)}"/>${kook ? Array.from({ length: 9 }, (_, i) => { const h = (t / 800 + i * .37) % 1; return `<circle cx="${108 + i * 18}" cy="${(202 - h * 78).toFixed(1)}" r="${3 + i % 3}" fill="#fff" stroke="#4A5678"/>`; }).join('') + [130, 180, 230].map((x, i) => `<path d="M${x} ${(84 - (t / 60 + i * 9) % 20).toFixed(1)}q-8 -10 0 -20t0 -20" fill="none" stroke="#9AA5BF" stroke-width="3.500" stroke-linecap="round"/>`).join('') : ''}
-        ${thermometer(222, 178, 104, T, 0, 110)}<path d="M88 96H96V196a12 12 0 0 0 12 12H252a12 12 0 0 0 12 -12V96H272M272 128H330" fill="none" stroke="#001343" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text class="rechts" x="204" y="166" style="font-size:22px">${cijf(Math.floor(T + .001))} °C</text>
-        <path d="M64 214H296M80 214V292M280 214V292" stroke="#001343" stroke-width="4" stroke-linecap="round"/><path d="M150 292V276H210V292z" fill="#8790A8" stroke="#001343" stroke-width="2.500"/>${fl ? [160, 180, 200].map((x, i) => vlam(x, 274, (.72 + .1 * (i === 1)) * fl)).join('') : ''}<path d="M20 294H340" stroke="#001343" stroke-width="3"/>
-        <text class="links" x="376" y="42">nodig voor 1,0 L water</text>${F.map(([n], i) => { const v = gevonden[i], y = 62 + i * 47; return `<text class="as links" x="376" y="${y + 14}"${i === nr ? ' style="fill:#0A6468;font-weight:800"' : ''}>${n}</text><rect x="376" y="${y + 20}" width="150" height="14" rx="4" fill="#fff" stroke="#8790A8" stroke-width="1.500"/>${v ? `<rect x="376" y="${y + 20}" width="${v * 12.5}" height="14" rx="4" fill="#F2A33A" stroke="#001343" stroke-width="1.500"/>` : ''}<text class="as links" x="534" y="${y + 32}">${v ? cijf(v, 1) + ' g' : '?'}</text>`; }).join('')}`;
-      $('.schuif span', el).textContent = `${F[nr][0]}: ${cijf(Number(sch.value), 1)} g`;
+      stap(dt / 2); stap(dt / 2); flits.forEach(f => { f[2] -= dt; }); flits = flits.filter(f => f[2] > 0);
+      if (meet) { meet = Math.max(0, meet - dt); if (!meet) klaar(); }
+      $('svg', el).innerHTML = `<rect x="3" y="3" width="594" height="254" rx="10" fill="${mengKleur('#EEF4FC', '#FDE6D6', sch.value / 100)}" stroke="#001343" stroke-width="3"/>${flits.map(f => f[3] ? `<circle cx="${f[0].toFixed(1)}" cy="${f[1].toFixed(1)}" r="${(38 - f[2] / 25).toFixed(1)}" fill="#2BBF6A" opacity="${(f[2] / 600).toFixed(2)}"/>` : `<circle cx="${f[0].toFixed(1)}" cy="${f[1].toFixed(1)}" r="${(26 - f[2] / 45).toFixed(1)}" fill="none" stroke="#6B7590" stroke-width="2" opacity="${(f[2] / 500).toFixed(2)}"/>`).join('')}${D.map(d => `<circle class="dl" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${r}" fill="${KL[d.s]}"/>`).join('')}`;
+      $('.schuif span', el).textContent = `temperatuur: ${sch.value} °C`;
+      $('.tel', el).innerHTML = `nog <b>${Math.ceil(meet / 1000)} s</b> &emsp; botsingen tussen blauw en geel: <b>${n}</b> &emsp; effectief: <b>${eff}</b>`;
+    });
+    sch.oninput = () => D.forEach(duw);
+    vul(); zeg('Stel de temperatuur in en begin met meten.'); acties(el, [['Meet 10 seconden', begin]]);
+  },
+
+  // Onderdeel 4: schat het rendement van een apparaat en bekijk waar de energie blijft.
+  omzetting(el) {
+    const A = [['benzineauto', 'chemische energie', 'beweging', 25, 'De motor en de uitlaat worden heet. Dat merk je aan de koeling en de verwarming.'], ['elektrische auto', 'elektrische energie', 'beweging', 85, 'Een elektromotor wordt nauwelijks warm. Bij het opwekken van de stroom kan wel energie verloren zijn gegaan.'], ['gascentrale', 'chemische energie', 'elektrische energie', 55, 'De rest is warmte. Die kun je soms gebruiken om huizen te verwarmen.'], ['hr-ketel', 'chemische energie', 'warmte in huis', 95, 'Warmte is hier juist wat je wilt. Daarom is het rendement zo hoog.'], ['gloeilamp', 'elektrische energie', 'licht', 5, 'Een gloeilamp is eigenlijk een kacheltje dat een beetje licht geeft. Daarom is hij vervangen door de ledlamp.']];
+    el.innerHTML = `<h3>Waar blijft de energie?</h3><p>Elk apparaat krijgt 100 MJ. Schat hoeveel daarvan nuttig wordt gebruikt.</p>${knoppen(A.map(a => a[0]), 0)}<svg class="breedbeeld" viewBox="0 0 600 280" role="img" aria-label="Pijl met de energie die een apparaat in gaat, gesplitst in nuttige energie en verlies"></svg>
+      <label class="schuif"><span></span><input type="range" min="0" max="100" step="5" value="50"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const sch = $('input', el), zeg = zegIn(el); let nr = 0, w = 50, open = false, t = 0;
+    const kijk = () => { const a = A[nr], v = Math.abs(a[3] - sch.value); open = true; sch.disabled = true; zeg(`${v < 6 ? '**Goed geschat!**' : v < 16 ? '**Bijna.**' : `**Dat is ${a[3] > sch.value ? 'meer' : 'minder'} dan je dacht.**`} Het rendement is ongeveer ${a[3]}%. ${a[4]}`); acties(el, [['Volgende apparaat', () => { nr = (nr + 1) % A.length; drukIn(el, nr); begin(); }]]); };
+    const begin = () => { open = false; sch.disabled = false; sch.value = 50; zeg('Verschuif de pijl en controleer je schatting.'); acties(el, [['Controleer', kijk]]); };
+    lus(el, dt => {
+      t += dt; const a = A[nr]; w = naarToe(w, open ? a[3] : Number(sch.value), dt * .12);
+      const H = 100, h = H * w / 100, y0 = 60, v = H - h, kleur = open ? '#3E9E63' : '#7DB89A', x1 = 300, pad = 330 + v / 2;
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="274" rx="10"/><path d="M22 ${y0}H200V${y0 + H}H22l18 ${-H / 2}z" fill="#8A4FB0"/><text x="118" y="${y0 + 46}" style="fill:#fff">100 MJ</text><text class="as" x="112" y="${y0 - 14}">${a[1]}</text>
+        ${h > .5 ? `<path d="M200 ${y0}H480V${(y0 + h).toFixed(1)}H200z" fill="${kleur}"/><path d="M480 ${(y0 - 12).toFixed(1)}L${(486 + 14 + h * .25).toFixed(1)} ${(y0 + h / 2).toFixed(1)}L480 ${(y0 + h + 12).toFixed(1)}z" fill="${kleur}"/>` : ''}
+        ${v > .5 ? `<path d="M200 ${(y0 + h).toFixed(1)}H${x1}Q${(x1 + v).toFixed(1)} ${(y0 + h).toFixed(1)} ${(x1 + v).toFixed(1)} ${(y0 + H + 12).toFixed(1)}V212H${x1}V${y0 + H + 12}Q${x1} ${y0 + H} ${x1 - 12} ${y0 + H}H200z" fill="#F2A33A"/><path d="M${x1 - 12} 211H${(x1 + v + 12).toFixed(1)}L${(x1 + v / 2).toFixed(1)} ${(218 + 6 + v * .2).toFixed(1)}z" fill="#F2A33A"/>` : ''}
+        <rect x="150" y="${y0 - 6}" width="96" height="${H + 12}" rx="8" fill="#fff" stroke="#001343" stroke-width="3"/>${a[0].split(' ').map((z, i, L) => `<text class="as" x="198" y="${y0 + H / 2 + 5 + (i - (L.length - 1) / 2) * 18}" style="font-size:13px">${z}</text>`).join('')}
+        <text class="rechts as" x="586" y="${y0 - 26}">nuttig: ${a[2]}, ${Math.round(w)} MJ</text><text class="as" x="${(x1 + v / 2).toFixed(1)}" y="${Math.min(268, 246 + v * .2).toFixed(1)}">${v > .5 ? `niet nuttig: warmte, ${100 - Math.round(w)} MJ` : ''}</text>`;
+      $('.schuif span', el).textContent = open ? `jouw schatting: ${sch.value}%` : `ik schat dat ${sch.value}% nuttig is`;
     });
     el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); begin(); }; });
     begin();
-  },
-
-  // Onderdeel 5: oefenmachine voor per mol en per gram.
-  permol(el) {
-    const L = [['C2H6', '2 C2H6 (g) + 7 O2 (g) -> 4 CO2 (g) + 6 H2O (l)', 30.07], ['C4H10', '2 C4H10 (g) + 13 O2 (g) -> 8 CO2 (g) + 10 H2O (g)', 58.12], ['NH3', '4 NH3 (g) + 3 O2 (g) -> 2 N2 (g) + 6 H2O (g)', 17.03], ['Al', '4 Al (s) + 3 O2 (g) -> 2 Al2O3 (s)', 26.98], ['CO', '2 CO (g) + O2 (g) -> 2 CO2 (g)', 28.01], ['H2', '2 H2 (g) + O2 (g) -> 2 H2O (l)', 2.016]];
-    trainer(el, 'Oefenmachine: per mol en per gram', 'De reactiewarmte van de vergelijking is gegeven. Reken om.', ['per mol', 'van gram naar kJ'], nr => {
-      const [f, eq, M] = kiesUit(L), d = rond(bijdragen(eq).reduce((a, b) => a + b)), zijden = leesVergelijking(eq), n = zijden[0][0].n, per = rond(d / n, 4), g = kiesUit([1.5, 2.5, 5, 8, 12, 20, 25]), mol = g / M;
-      const vraag = `Bij deze vergelijking is ΔE = ${metPlus(d)}·{10^5} J.`, fout = 'Deel door de coëfficiënt van de stof uit de vraag.';
-      const permol = (s, k, w) => ({ type: 'getal', label: `reactiewarmte per mol {${s}}:`, eenheid: JE5, macht: 5, antwoord: w, marge: Math.abs(w) * .003 + .006, fouten: k === 1 ? [] : [[d, fout], [rond(d * k), 'Je hebt vermenigvuldigd. Je moet delen.']], uitwerking: `${metPlus(d)} : ${k} = **${cijf(rond(w, 2), 2)}·{10^5} J** per mol {${s}}` });
-      if (!nr) { const p = kiesUit(zijden[1]); return { vraag, eq, stappen: [permol(f, n, per), permol(p.f, p.n, rond(d / p.n, 4))] }; }
-      return { vraag: `${vraag} Je verbrandt ${cijf(g)} g {${f}}. De molaire massa is ${cijf(M)} g per mol.`, eq, stappen: [permol(f, n, per),
-        { type: 'getal', label: `aantal mol {${f}}:`, eenheid: 'mol', antwoord: mol, marge: mol * .012, fouten: [[g * M, 'Deel het aantal gram door de molaire massa.']], uitwerking: `${cijf(g)} : ${cijf(M)} = **${cijf(Number(mol.toPrecision(3)))} mol**` },
-        { type: 'getal', label: 'vrijgekomen warmte (zonder minteken):', eenheid: 'kJ', antwoord: mol * -per * 100, marge: mol * -per * 1.5, fouten: [[mol * -per, 'Dit is in ·{10^5} J. Reken om naar kJ.'], [mol * -d * 100, 'Gebruik de reactiewarmte per mol.']], uitwerking: `${cijf(Number(mol.toPrecision(3)))} × ${cijf(rond(-per, 2), 2)}·{10^5} J = **${cijf(Number((mol * -per * 100).toPrecision(3)))} kJ**` }] };
-    });
-  },
-
-  // Onderdeel 6: oefenmachine voor water verwarmen en terugrekenen.
-  verwarmen(el) {
-    const L = [['methaan', 'CH4 (g) + 2 O2 (g) -> CO2 (g) + 2 H2O (l)'], ['ethaan', 'C2H6 (g) + 3½ O2 (g) -> 2 CO2 (g) + 3 H2O (l)'], ['etheen', 'C2H4 (g) + 3 O2 (g) -> 2 CO2 (g) + 2 H2O (l)'], ['ethanol', 'C2H5OH (l) + 3 O2 (g) -> 2 CO2 (g) + 3 H2O (l)'], ['butaan', 'C4H10 (g) + 6½ O2 (g) -> 4 CO2 (g) + 5 H2O (l)']];
-    trainer(el, 'Oefenmachine: water verwarmen en terugrekenen', 'Kies een soort som en reken hem op papier uit.', ['water verwarmen', 'terugrekenen'], nr => {
-      if (!nr) {
-        const m = kiesUit([150, 200, 250, 400, 500, 800, 1200]), a = kiesUit([12, 15, 18, 20, 22]), dT = kiesUit([15, 25, 30, 45, 60]), Q = 4.18 * m * dT / 1000;
-        return { vraag: `Je verwarmt ${m} g water van ${a} °C naar ${a + dT} °C.`, stappen: [
-          { type: 'getal', label: 'temperatuurstijging:', eenheid: 'graden', antwoord: dT, fouten: [[a + dT, 'Dit is de eindtemperatuur.']], uitwerking: `${a + dT} − ${a} = **${dT} graden**` },
-          { type: 'getal', label: 'warmte die het water opneemt:', eenheid: 'kJ', antwoord: Q, marge: Q * .012, fouten: [[Q * 1000, 'Dit is het aantal joule. Reken om naar kJ.'], [4.18 * m * (a + dT) / 1000, 'Gebruik de temperatuurstijging.']], uitwerking: `4,18 × ${m} × ${dT} = ${cijf(Math.round(Q * 1000))} J = **${cijf(Number(Q.toPrecision(3)))} kJ**` }] };
-      }
-      const [naam, eq] = kiesUit(L), eerste = eq.split(' + ')[0], x = warmteVan(eerste), pr = rond(leesVergelijking(eq)[1].reduce((s, y) => s + y.n * warmteVan(`${y.f} (${y.t})`), 0)), d = rond(pr - x);
-      return { vraag: `Bij de verbranding van 1 mol ${naam} is ΔE = ${metPlus(d)}·{10^5} J. Bereken de vormingswarmte van ${naam}.`, eq, tabel: [['stof', 'vormingswarmte (·{10^5} J/mol)'], ['{CO2} (g)', '−3,935'], ['{H2O} (l)', '−2,86']], stappen: [
-        { type: 'getal', label: 'vormen van alle producten samen:', eenheid: JE5, macht: 5, antwoord: pr, marge: .011, fouten: [[-6.795, 'Let op de coëfficiënten.']], uitwerking: `${somtekst(eq, 1)}, samen **${metPlus(pr)}·{10^5} J**` },
-        { type: 'getal', label: `vormingswarmte van ${naam}:`, eenheid: JE5 + '/mol', macht: 5, antwoord: x, marge: .011, fouten: [], uitwerking: `−x ${pr < 0 ? '−' : '+'} ${getal3(Math.abs(pr))} = ${metPlus(d)}, dus −x = ${metPlus(rond(d - pr))} en x = **${metPlus(x)}·{10^5} J per mol**` }] };
-    });
   }
 };
 

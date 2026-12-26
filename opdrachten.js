@@ -53,7 +53,15 @@ const OPDRACHTEN = [
     bestand: 'reactie-energie.html',
     onderwerp: 'Reacties en energie',
     klas: '5 havo',
-    omschrijving: 'Herken exotherme en endotherme reacties, lees energiediagrammen en bereken de reactiewarmte met vormingswarmten, per mol en per gram. Met verdieping en exitticket.'
+    omschrijving: 'Herken exotherme en endotherme reacties, lees en maak energiediagrammen, onderzoek wat een katalysator doet en bereken het rendement. Met exitticket.'
+  },
+
+  {
+    titel: 'Reactiewarmte',
+    bestand: 'reactiewarmte.html',
+    onderwerp: 'Reacties en energie',
+    klas: '5 havo',
+    omschrijving: 'Bereken de reactiewarmte met vormingswarmten, reken om naar per mol en per gram en bepaal hoeveel brandstof je nodig hebt om water te verwarmen. Met verdieping en exitticket.'
   },
 
   {
