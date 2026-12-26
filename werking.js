@@ -37,7 +37,7 @@ function kaart(o) {
 function toon() {
   const woorden = zoekbaar($('#zoek').value).split(/\s+/).filter(Boolean);
   const over = lijst.filter(o => {
-    const alles = zoekbaar([o.titel, o.onderwerp, o.omschrijving, ...klassenVan(o)].join(' '));
+    const alles = zoekbaar([o.titel, o.onderwerp, o.omschrijving, ...klassenVan(o)].flatMap(s => window.VERTAAL ? [s, VERTAAL(s || '')] : [s]).join(' '));
     return (!klas || klassenVan(o).includes(klas)) && woorden.every(w => alles.includes(w));
   });
   const kopjes = [...new Set(over.map(o => o.onderwerp || 'Overig'))];
