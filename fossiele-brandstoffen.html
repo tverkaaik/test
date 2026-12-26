@@ -144,7 +144,7 @@ const ONDERDELEN = [
     uitleg: [
       'Ruwe aardolie is een **mengsel** van honderden stoffen. De meeste zijn **koolwaterstoffen**. De moleculen daarvan bestaan alleen uit koolstofatomen (C) en waterstofatomen (H).',
       'De stoffen hebben verschillende **kookpunten**. Daarom kun je aardolie scheiden door te destilleren. Dat gebeurt in een hoge **destillatietoren**. Je krijgt dan geen zuivere stoffen, maar groepen stoffen met kookpunten die dicht bij elkaar liggen. Zo’n groep heet een **fractie**. Deze manier van scheiden heet **gefractioneerde destillatie**.',
-      'Een oven maakt de olie heel heet. Bijna alles verdampt. De damp stijgt op in de toren. Onderin is het ongeveer 350 °C, bovenin ongeveer 30 °C. Onderweg koelt de damp af. Elke stof **condenseert** op de hoogte waar het koel genoeg is.',
+      'Een oven maakt de olie heel heet. Bijna alles verdampt. De damp stijgt op in de toren. Onderin is het ongeveer 360 °C, bovenin ongeveer 20 °C. Onderweg koelt de damp af. Elke stof **condenseert** op de hoogte waar het koel genoeg is.',
       'Stoffen met een hoog kookpunt condenseren al onderin. Stoffen met een laag kookpunt komen veel hoger. De gassen verlaten de toren aan de bovenkant.',
       'Een zuivere stof heeft een **kookpunt**: tijdens het koken blijft de temperatuur gelijk. Een fractie is nog steeds een mengsel. Tijdens het koken stijgt de temperatuur langzaam door. Een fractie heeft daarom een **kooktraject**, bijvoorbeeld van 180 tot 250 °C.'
     ],
@@ -182,10 +182,10 @@ const ONDERDELEN = [
           ['Hier is het het heetst.', 'onderin', 'De hete olie komt hier de toren binnen.'],
           ['Hier komen de stoffen met de laagste kookpunten.', 'bovenin', 'Deze stoffen blijven het langst een gas.'],
           ['Hier condenseren stoffen met een hoog kookpunt.', 'onderin', 'Voor deze stoffen is 300 °C al koel genoeg.'],
-          ['Hier is het ongeveer 30 °C.', 'bovenin', 'De damp koelt af als hij opstijgt.']
+          ['Hier is het ongeveer 20 °C.', 'bovenin', 'De damp koelt af als hij opstijgt.']
         ],
         hint: 'De damp koelt af op weg naar boven.',
-        uitwerking: 'Onderin is het heet en condenseren stoffen met een hoog kookpunt. Bovenin is het ongeveer 30 °C en komen stoffen met een laag kookpunt.'
+        uitwerking: 'Onderin is het heet en condenseren stoffen met een hoog kookpunt. Bovenin is het ongeveer 20 °C en komen stoffen met een laag kookpunt.'
       },
       {
         id: '2.4', type: 'stappen', vraag: 'In de tabel staan de kookpunten van drie koolwaterstoffen. Ze gaan samen als damp een destillatietoren in.',
@@ -280,7 +280,7 @@ const ONDERDELEN = [
       },
       {
         id: '3.5', type: 'keuze', vraag: 'Bitumen komt onder uit de toren. Welke uitleg klopt?',
-        opties: [['Bitumen heeft kleine moleculen en een laag kookpunt.', 'Dan zou het juist bovenin zitten.'], ['Bitumen lost niet op in de rest van de olie.', 'In een destillatietoren gaat het om het kookpunt.'], ['Bitumen heeft grote moleculen en een heel hoog kookpunt.', 'Daardoor verdampt het niet bij 350 °C.']], antwoord: 'C',
+        opties: [['Bitumen heeft kleine moleculen en een laag kookpunt.', 'Dan zou het juist bovenin zitten.'], ['Bitumen lost niet op in de rest van de olie.', 'In een destillatietoren gaat het om het kookpunt.'], ['Bitumen heeft grote moleculen en een heel hoog kookpunt.', 'Daardoor verdampt het niet bij 360 °C.']], antwoord: 'C',
         hint: 'Kijk in de tabel naar het aantal C-atomen van bitumen.',
         uitwerking: 'C: door de grote moleculen is het kookpunt heel hoog. Bitumen verdampt niet.'
       }
@@ -690,16 +690,16 @@ function bodem(t, soort, namen = true) {
 // Destillatietoren, 620 bij 570. De zeven uitgangen staan van boven naar onder.
 const FRACTIES = [
   ['gassen', '#FFF6D0', 4.5, 30], ['benzine', '#FFE094', 5.5, 120], ['nafta', '#F6C04B', 6.5, 180], ['kerosine', '#E9962E', 7.5, 250],
-  ['diesel', '#C96A2B', 8.5, 320], ['stookolie', '#8A4A2B', 9.5, 350], ['bitumen', '#3A2A28', 11, 9999]];
+  ['diesel', '#C96A2B', 8.5, 320], ['stookolie', '#8A4A2B', 9.5, 360], ['bitumen', '#3A2A28', 11, 9999]];
 const RIJ = i => 56 + 72 * i, BAK = { x: 384, b: 104 };
-function toren({ namen = true, kies = -1, oven = 350, bakken = true } = {}) {
+function toren({ namen = true, kies = -1, oven = 360, bakken = true } = {}) {
   return `<defs><linearGradient id="hitte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEBF3"/><stop offset=".5" stop-color="#FBE3B5"/><stop offset="1" stop-color="#F2A27E"/></linearGradient></defs>
     <rect x="150" y="22" width="180" height="500" rx="44" fill="url(#hitte)"/>
     <path class="wand" d="M150 438V66Q150 22 194 22H286Q316 22 326 41H${BAK.x}M330 71V113M${BAK.x} 71H330M150 466V478Q150 522 194 522H286Q318 522 327 503H${BAK.x}M330 473V431M330 473H${BAK.x}"/>
     ${[1, 2, 3, 4, 5].map(i => `<path class="schot" d="M208 ${RIJ(i) + 15}H${BAK.x}M330 ${RIJ(i) - 15}H${BAK.x}${i > 1 ? `M330 ${RIJ(i) - 15}V${RIJ(i - 1) + 15}` : ''}"/>`).join('')}
     <path class="wand" d="M100 438H150M100 466H150"/><rect class="wand" x="14" y="412" width="86" height="80" rx="8" style="fill:#F6CFC0"/>${vlam(57, 548)}
     <text x="57" y="${444}">oven</text><text x="57" y="470">${oven} °C</text>
-    <text x="80" y="62">30 °C</text><path class="hulp" d="M112 56H148"/>
+    <text x="80" y="62">20 °C</text><path class="hulp" d="M112 56H148"/>
     ${FRACTIES.map(([naam, kleur], i) => `<path class="bakje${i === kies ? ' kies' : ''}" d="M${BAK.x} ${RIJ(i) - 15}H${BAK.x + BAK.b}V${RIJ(i) + (i === 6 && bakken ? 66 : 15)}H${BAK.x}z"/>${bakken ? '' : `<rect x="${BAK.x + 5}" y="${RIJ(i) - 4}" width="${BAK.b - 10}" height="14" fill="${kleur}"/>`}${namen ? `<text class="links" x="${BAK.x + BAK.b + 10}" y="${RIJ(i) + 7}">${naam}</text>` : ''}`).join('')}`;
 }
 
@@ -1181,10 +1181,10 @@ const SIMS = {
 
   // Onderdeel 2: verwarm aardolie en stuur de moleculen de toren in. Elk molecuul condenseert op zijn eigen hoogte.
   toren(el) {
-    const TEMP = [180, 250, 350], N = 3, V = .125, TUSSEN = 380;
+    const TEMP = [180, 250, 360], N = 3, V = .125, TUSSEN = 380;
     el.innerHTML = `<h3>Scheid zelf aardolie</h3><p>Hoe groter de bol, hoe groter het molecuul. Kies hoe heet de oven wordt. Voorspel eerst: wat komt er onder uit de toren?</p>${knoppen(TEMP.map(t => `oven ${t} °C`), 2)}
       <svg class="breedbeeld hoog" viewBox="0 0 620 570" role="img" aria-label="Een destillatietoren waarin moleculen opstijgen en op verschillende hoogten condenseren"><g class="vast"></g><g class="los"></g></svg>${onderkant}`;
-    let heet = 350, bollen = [], t = 0, loopt = false;
+    let heet = 360, bollen = [], t = 0, loopt = false;
     const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, FEED = 452, LANE = 179;
     const kies = i => { heet = TEMP[i]; drukIn(el, i); loopt = false; t = 0; bollen = []; $('.los', el).innerHTML = ''; $('.vast', el).innerHTML = toren({ oven: heet }); zeg(`De oven is ${heet} °C. De aardolie staat klaar.`); acties(el, [['Pomp de olie in de toren', start]]); };
     const start = () => {
@@ -1207,7 +1207,7 @@ const SIMS = {
       if (!loopt) return; t += dt;
       if (teken()) {
         loopt = false;
-        zeg(heet === 350 ? 'Gelukt! De kleinste moleculen hebben het **laagste kookpunt** en komen het hoogst. Alleen **bitumen** verdampt niet en blijft onderin.'
+        zeg(heet === 360 ? 'Gelukt! De kleinste moleculen hebben het **laagste kookpunt** en komen het hoogst. Alleen **bitumen** verdampt niet en blijft onderin.'
           : `De oven is niet heet genoeg. Alleen stoffen die koken onder ${heet} °C zijn verdampt. ${heet === 180 ? 'Kerosine, diesel, stookolie en bitumen' : 'Diesel, stookolie en bitumen'} blijven **vloeibaar** en zitten onderin nog door elkaar.`);
         acties(el, [['Nog een keer', start]]);
       }
