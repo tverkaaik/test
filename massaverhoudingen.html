@@ -739,8 +739,8 @@ function kijkNaamNa(v, waarde) {
 
 // Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
 const LETTERS = 'ABCDEFGH';
-// Een koppelvraag met hoogstens 4 opties krijgt vanzelf keuzerondjes. Met meer opties wordt het een keuzelijst.
-const metRondjes = v => v.type === 'koppel' && !v.slepen && !v.kleuren && !v.glaswerk && v.opties.length <= 4;
+// Een koppelvraag met hoogstens 5 opties krijgt vanzelf keuzerondjes. Met meer opties wordt het een keuzelijst.
+const metRondjes = v => v.type === 'koppel' && !v.slepen && !v.kleuren && !v.glaswerk && v.opties.length <= 5;
 const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
 function kijkKoppelNa(v, waarde) {
   const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
