@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuren en pH</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<!--
+  Oefenpagina zuren en pH voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {H2SO4}         wordt een formule met kleine cijfers (H₂SO₄)
+     {SO4^2-}        wat achter ^ staat, komt rechtsboven (SO₄²⁻)
+     10{^-3}         een macht van 10 (10⁻³)
+
+   Plaatjes bij een vraag, voorbeeld of uitleg:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]     een tabel, de eerste rij is de kop
+     eq: 'HCl (g) -> H^+ (aq) + Cl^- (aq)'              een vergelijking
+     breuk: ['links', 'teller', 'noemer', 'uitkomst']   een berekening met een breuk; de uitkomst mag weg
+     struct: ['azijnzuur']                              structuurformules met de naam eronder
+                                                        de namen die je kunt kiezen, staan in deel 2 bij MOL
+
+   Soorten vragen (type):
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+                  De leerling kiest bij elke rij uit een lijstje. De feedback mag weg.
+     getal        antwoord: 0.25, eenheid: 'mol/L', signif: 2
+                  Met signif krijgt de leerling een opmerking als het aantal significante cijfers niet klopt.
+                  Voor een pH gebruik je decimalen: 2. Dan kijkt de pagina naar het aantal cijfers achter de komma.
+                  marge: 0.03 betekent dat het antwoord 3% mag afwijken (mag weg).
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Zuren en pH',
+  ondertitel: 'Havo 4 · Zuren en basen',
+  intro: 'Waarom prikt cola op je tong en waarom mag je gootsteenontstopper niet aanraken? Dat heeft te maken met de zuurgraad. Op deze pagina meet je de pH, laat je zuren uit elkaar vallen in water en reken je aan zure oplossingen. Houd vanaf onderdeel 5 een rekenmachine met een log-toets bij de hand.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 8 weg om dat onderdeel te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zuren-h4-v2'.
+  versie: 'zuren-h4-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Zuur, neutraal, basisch',
+    titel: 'Zuur, neutraal of basisch',
+    leerdoel: 'Je kunt aan de pH zien of een oplossing zuur, neutraal of basisch is en voorspellen wat verdunnen met de pH doet.',
+    uitleg: [
+      'Met de **pH** geef je aan hoe zuur een oplossing is. Dat heet ook wel de **zuurgraad**. De pH is een getal zonder eenheid en ligt meestal tussen 0 en 14.',
+      'Is de pH lager dan 7, dan is de oplossing **zuur**. Is de pH hoger dan 7, dan is de oplossing **basisch**. Bij een pH van precies 7 is de oplossing **neutraal**. Zuiver water is neutraal.',
+      'Let op de richting: hoe zuurder de oplossing, hoe **lager** de pH.',
+      'Als je een oplossing met water verdunt, komt de pH steeds dichter bij 7. De pH van een zure oplossing stijgt dan en de pH van een basische oplossing daalt. Voorbij de 7 kom je nooit, want water is zelf neutraal.'
+    ],
+    regel: ['**pH < 7: zuur. pH = 7: neutraal. pH > 7: basisch.**', 'Meer zuur in dezelfde hoeveelheid oplossing → lagere pH. Verdunnen → de pH schuift op naar 7.'],
+    sim: ['schaal', 'verdunnen'],
+    voorbeeld: [
+      { naam: 'twee dranken', vraag: 'IJsthee heeft een pH van 3,1 en appelsap een pH van 3,6. Welke drank is het zuurst?', regels: ['Beide waarden zijn lager dan 7, dus beide dranken zijn zuur.', 'De pH van ijsthee is het laagst. **IJsthee is dus het zuurst.**'] },
+      { naam: 'water erbij', vraag: 'Je verdunt een basische oplossing met pH 11 met veel water. Wat gebeurt er met de pH?', regels: ['Verdunnen brengt de pH dichter bij 7.', 'De oplossing begint boven de 7. **De pH daalt dus, maar komt niet onder de 7.**'] }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'koppel', vraag: 'Is de oplossing zuur, neutraal of basisch?',
+        opties: ['zuur', 'neutraal', 'basisch'],
+        rijen: [['vaatwasmiddel, pH = 10,5', 'basisch', 'De pH is hoger dan 7.'], ['yoghurt, pH = 4,4', 'zuur', 'De pH is lager dan 7.'], ['een suikeroplossing, pH = 7,0', 'neutraal', 'De pH is precies 7.'], ['regenwater, pH = 5,6', 'zuur', 'Ook een pH vlak onder de 7 betekent zuur.']],
+        hint: 'Vergelijk de pH steeds met 7.',
+        uitwerking: 'Vaatwasmiddel is basisch (hoger dan 7), yoghurt en regenwater zijn zuur (lager dan 7) en de suikeroplossing is neutraal.'
+      },
+      {
+        id: '1.2', type: 'koppel', vraag: 'Zet de dranken op volgorde van zuurgraad.',
+        tabel: [['drank', 'pH'], ['tomatensap', '4,3'], ['energiedrank', '3,3'], ['bronwater', '7,2'], ['grapefruitsap', '3,0']],
+        opties: ['zuurst', 'op één na zuurst', 'op twee na zuurst', 'niet zuur'],
+        rijen: [['tomatensap', 'op twee na zuurst'], ['energiedrank', 'op één na zuurst'], ['bronwater', 'niet zuur', 'De pH is iets hoger dan 7.'], ['grapefruitsap', 'zuurst', 'Hoe lager de pH, hoe zuurder.']],
+        hint: 'De laagste pH hoort bij de zuurste drank.',
+        uitwerking: 'Van zuur naar minder zuur: grapefruitsap (3,0), energiedrank (3,3), tomatensap (4,3). Bronwater (7,2) is niet zuur.'
+      },
+      {
+        id: '1.3', type: 'koppel', vraag: 'Je verdunt drie oplossingen met zuiver water. Wat doet de pH?',
+        opties: ['stijgt', 'daalt', 'blijft gelijk'],
+        rijen: [['een ontkalker met pH 1,5', 'stijgt', 'De oplossing wordt minder zuur.'], ['een sopje met pH 9,8', 'daalt', 'De oplossing wordt minder basisch.'], ['een suikeroplossing met pH 7,0', 'blijft gelijk', 'De oplossing en het water zijn allebei neutraal.']],
+        hint: 'Verdunnen brengt de pH dichter bij 7.',
+        uitwerking: 'De ontkalker wordt minder zuur: de pH stijgt. Het sopje wordt minder basisch: de pH daalt. De suikeroplossing blijft neutraal.'
+      },
+      {
+        id: '1.4', type: 'keuze', vraag: 'Siem heeft een zure oplossing met pH 5. Siem wil een basische oplossing maken door er heel veel zuiver water bij te doen. Lukt dat?',
+        opties: [['Ja, want de pH stijgt door het verdunnen.', 'De pH stijgt wel, maar er is een grens.'], ['Ja, want water is een beetje basisch.', 'Zuiver water is neutraal.'], ['Nee, want de pH daalt door het verdunnen.', 'De pH van een zure oplossing stijgt juist bij verdunnen.'], ['Nee, want de pH komt niet hoger dan 7.', 'De pH komt steeds dichter bij die van zuiver water.']], antwoord: 'D',
+        hint: 'Kijk in de tweede animatie wat er gebeurt als je steeds meer water toevoegt.',
+        uitwerking: 'D: door water toe te voegen, komt de pH steeds dichter bij 7. Voorbij de 7 kom je niet.'
+      },
+      {
+        id: '1.5', type: 'koppel', vraag: 'Op tafel staan drie kleurloze vloeistoffen zonder etiket: suikerwater, een oplossing van citroenzuur en gootsteenontstopper. Je meet de pH. Welke vloeistof zit in welk glas?',
+        tabel: [['glas', 'pH'], ['1', '13,6'], ['2', '2,2'], ['3', '7,0']],
+        opties: ['suikerwater', 'citroenzuuroplossing', 'gootsteenontstopper'],
+        rijen: [['glas 1', 'gootsteenontstopper', 'Deze oplossing is sterk basisch.'], ['glas 2', 'citroenzuuroplossing', 'Deze oplossing is zuur.'], ['glas 3', 'suikerwater', 'Deze oplossing is neutraal.']],
+        hint: 'De naam citroenzuur verraadt al iets over de pH.',
+        uitwerking: 'Glas 1 is sterk basisch: gootsteenontstopper. Glas 2 is zuur: citroenzuuroplossing. Glas 3 is neutraal: suikerwater.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'De pH meten',
+    titel: 'De pH meten',
+    leerdoel: 'Je kunt met indicatoren bepalen tussen welke waarden de pH van een oplossing ligt.',
+    uitleg: [
+      'Een **zuur-base-indicator** is een stof waarvan de kleur afhangt van de pH. Doe je een paar druppels in een oplossing, dan vertelt de kleur je iets over de pH.',
+      'Elke indicator heeft een **omslagtraject**: het pH-gebied waarin de kleur verandert. Onder dat gebied zie je de ene kleur, erboven de andere. In het gebied zelf zie je een **mengkleur**.',
+      'Eén indicator geeft alleen een grove aanwijzing. Met meer indicatoren maak je het pH-gebied steeds kleiner.',
+      'Op **pH-papier** zit een mengsel van indicatoren. De kleur van het natte papiertje vergelijk je met een kleurenkaart. Een **pH-meter** is het nauwkeurigst. Die geeft de pH als getal op een schermpje.'
+    ],
+    tabellen: [{ kop: 'Vier indicatoren', rijen: [['indicator', 'kleur bij lage pH', 'omslagtraject', 'kleur bij hoge pH'], ['methyloranje', 'rood', '3,2 – 4,4', 'oranjegeel'], ['broomkresolgroen', 'geel', '3,8 – 5,4', 'blauw'], ['broomthymolblauw', 'geel', '6,0 – 7,6', 'blauw'], ['fenolftaleïen', 'kleurloos', '8,2 – 10,0', 'paarsrood']] }],
+    regel: ['**Zoek bij elke indicator het pH-gebied dat bij de kleur hoort. De pH ligt waar alle gebieden overlappen.**'],
+    sim: ['kleuren', 'speurder'],
+    voorbeeld: [
+      { naam: 'twee indicatoren', vraag: 'In een oplossing kleurt broomkresolgroen blauw en broomthymolblauw geel. Tussen welke waarden ligt de pH?', regels: ['Broomkresolgroen is blauw: de pH is hoger dan 5,4.', 'Broomthymolblauw is geel: de pH is lager dan 6,0.', '**De pH ligt dus tussen 5,4 en 6,0.** De oplossing is een beetje zuur.'] }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Gebruik de tabel bij de uitleg.',
+        opties: ['rood', 'geel', 'groen', 'blauw', 'kleurloos', 'paarsrood'],
+        rijen: [['broomthymolblauw bij pH 9,0', 'blauw', '9,0 is hoger dan 7,6.'], ['methyloranje bij pH 1,8', 'rood', '1,8 is lager dan 3,2.'], ['fenolftaleïen bij pH 6,5', 'kleurloos', '6,5 is lager dan 8,2.'], ['broomkresolgroen bij pH 4,6', 'groen', '4,6 ligt in het omslagtraject. Je ziet een mengkleur van geel en blauw.']],
+        hint: 'Kijk of de pH onder, in of boven het omslagtraject ligt.',
+        uitwerking: 'Blauw (boven 7,6), rood (onder 3,2), kleurloos (onder 8,2) en groen: 4,6 ligt in het omslagtraject, dus je ziet een mengkleur van geel en blauw.'
+      },
+      {
+        id: '2.2', type: 'stappen', vraag: 'In een monster slootwater kleurt broomthymolblauw blauw. Fenolftaleïen blijft in het slootwater kleurloos.',
+        stappen: [
+          { type: 'getal', label: 'a. Boven welke waarde ligt de pH?', eenheid: '', antwoord: 7.6, marge: 0.001, fouten: [[6, 'Bij pH 6,0 is broomthymolblauw nog geel.'], [8.2, 'Dit hoort bij fenolftaleïen.'], [10, 'Dit hoort bij fenolftaleïen.']], uitwerking: 'Broomthymolblauw is blauw boven pH 7,6.' },
+          { type: 'getal', label: 'b. Onder welke waarde ligt de pH?', eenheid: '', antwoord: 8.2, marge: 0.001, fouten: [[10, 'Boven 8,2 begint fenolftaleïen al te kleuren.'], [7.6, 'Dit is de ondergrens die je net hebt gevonden.']], uitwerking: 'Fenolftaleïen is kleurloos onder pH 8,2. De pH ligt dus tussen 7,6 en 8,2.' }
+        ],
+        hint: 'Zoek in de tabel het pH-gebied dat bij de kleur hoort.'
+      },
+      {
+        id: '2.3', type: 'keuze', vraag: 'Bij een oplossing met pH 4,1 zie je bij methyloranje een oranje kleur. Hoe kan dat?',
+        opties: [['De pH ligt in het omslagtraject, dus je ziet een mengkleur.', 'Tussen 3,2 en 4,4 zie je iets tussen rood en oranjegeel in.'], ['Methyloranje is altijd oranje.', 'Onder pH 3,2 is methyloranje rood.'], ['De oplossing is neutraal.', 'Neutraal is pH 7.'], ['De indicator is bedorven.', 'Dit is precies wat je bij deze pH verwacht.']], antwoord: 'A',
+        hint: 'Waar ligt 4,1 ten opzichte van het omslagtraject?',
+        uitwerking: 'A: 4,1 ligt tussen 3,2 en 4,4. Je ziet een mengkleur van rood en oranjegeel.'
+      },
+      {
+        id: '2.4', type: 'keuze', vraag: 'Een tuinder wil weten of het gietwater zuur is. Welke indicator is daar het meest geschikt voor?',
+        opties: [['methyloranje', 'Deze is al oranjegeel vanaf pH 4,4. Je ziet geen verschil tussen pH 5 en pH 9.'], ['broomkresolgroen', 'Deze is al blauw vanaf pH 5,4. Water met pH 6 lijkt dan niet zuur.'], ['broomthymolblauw', 'Het omslagtraject ligt rond pH 7, de grens tussen zuur en basisch.'], ['fenolftaleïen', 'Deze is kleurloos bij alle waarden onder 8,2. Je ziet geen verschil tussen zuur en neutraal.']], antwoord: 'C',
+        hint: 'Zoek een indicator waarvan de kleur rond pH 7 verandert.',
+        uitwerking: 'C: het omslagtraject van broomthymolblauw (6,0 – 7,6) ligt rond pH 7.'
+      },
+      {
+        id: '2.5', type: 'koppel', vraag: 'Een laborant heeft twee buisjes met verschillende kleurloze oplossingen. In elk buisje doet de laborant een druppel methyloranje. Welke conclusies zijn juist?',
+        tabel: [['buisje', 'kleur met methyloranje'], ['P', 'rood'], ['Q', 'oranjegeel']],
+        opties: ['juist', 'onjuist'],
+        rijen: [['P is een zure oplossing.', 'juist', 'Rood betekent een pH lager dan 3,2.'], ['Q is een basische oplossing.', 'onjuist', 'Boven 4,4 is methyloranje altijd oranjegeel. Een pH van 5 is nog zuur.'], ['Q kan zuiver water zijn.', 'juist', 'Zuiver water heeft pH 7. Dat is hoger dan 4,4.'], ['De pH van P is lager dan de pH van Q.', 'juist', 'P ligt onder 3,2 en Q boven 4,4.']],
+        hint: 'Schrijf eerst op welk pH-gebied bij elke kleur hoort.',
+        uitwerking: 'P heeft een pH lager dan 3,2 en is dus zuur. Q heeft een pH hoger dan 4,4. Dat kan zuur, neutraal of basisch zijn.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Zuren in water',
+    titel: 'Wat doet een zuur in water?',
+    leerdoel: 'Je kent de namen en formules van zes zuren en kunt uitleggen welke deeltjes een zure oplossing zuur en geleidend maken.',
+    uitleg: [
+      'Zuren zijn **moleculaire stoffen**. Ze bestaan uit moleculen zonder lading en geleiden als zuivere stof vrijwel geen stroom. Hun oplossingen in water geleiden wel stroom. Er moeten in het water dus ionen zijn ontstaan.',
+      'Dat gebeurt zo: een molecuul van het zuur laat een **{H^+}-ion** los. De atoombinding met dat H-atoom breekt en het elektronenpaar blijft achter bij de rest van het molecuul. Die rest krijgt daardoor een negatieve lading en heet de **zuurrest**.',
+      'Een **zuur** is dus een deeltje dat één of meer {H^+}-ionen kan afstaan. In elke zure oplossing zitten {H^+}-ionen. Zij zorgen voor de zure smaak en de lage pH. Samen met de zuurresten zorgen ze voor de stroomgeleiding.',
+      'Hoe meer {H^+}-ionen per liter, hoe zuurder de oplossing en hoe lager de pH.',
+      'In tabellen zie je soms {H3O^+} staan in plaats van {H^+}. Dat is een {H^+}-ion dat aan een watermolecuul vastzit. Op deze pagina schrijven we {H^+}.'
+    ],
+    tabellen: [{ kop: 'Deze zes zuren moet je kennen', rijen: [['naam', 'formule'], ['waterstofchloride', '{HCl}'], ['salpeterzuur', '{HNO3}'], ['zwavelzuur', '{H2SO4}'], ['fosforzuur', '{H3PO4}'], ['azijnzuur (ethaanzuur)', '{CH3COOH}'], ['koolzuur', '{H2CO3} (uit {CO2} en {H2O})']] }],
+    regel: ['**Zuur in water → {H^+}-ionen + zuurresten.**', 'Een oplossing van waterstofchloride in water heet **zoutzuur**. Je noteert zoutzuur als {H^+} (aq) + {Cl^-} (aq), want er zijn geen moleculen HCl meer over.'],
+    sim: 'stroom',
+    voorbeeld: [
+      { naam: 'zoutzuur', vraag: 'Waterstofchloride is een gas dat goed oplost in water. Wat gebeurt er met de moleculen?', eq: 'HCl (g) -> H^+ (aq) + Cl^- (aq)', regels: ['Elk molecuul HCl valt uiteen in een {H^+}-ion en een {Cl^-}-ion. De zuurrest is hier dus het **chloride-ion**.', 'De ionen kunnen vrij bewegen. **Daarom geleidt zoutzuur stroom, en waterstofchloride-gas niet.**'] },
+      { naam: 'geen zuur', vraag: 'Glucose, {C6H12O6}, lost goed op in water. Er zitten 12 H-atomen in elk molecuul. Is de oplossing zuur?', regels: ['Alleen H-atomen hebben is niet genoeg. Het molecuul moet ook een {H^+}-ion **afstaan**. Glucosemoleculen blijven in water heel.', 'Er ontstaan geen ionen. **De oplossing is niet zuur en geleidt geen stroom.**'] }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'koppel', vraag: 'Welke naam hoort bij welke formule?',
+        opties: ['azijnzuur', 'fosforzuur', 'koolzuur', 'salpeterzuur', 'waterstofchloride', 'zwavelzuur'],
+        rijen: [['{H2SO4}', 'zwavelzuur', 'De S is het symbool van zwavel.'], ['{CH3COOH}', 'azijnzuur', 'Dit is een carbonzuur, met een COOH-groep.'], ['{H2CO3}', 'koolzuur', 'De C is het symbool van koolstof.'], ['{HNO3}', 'salpeterzuur'], ['{H3PO4}', 'fosforzuur', 'De P is het symbool van fosfor.'], ['{HCl}', 'waterstofchloride', 'Dit zuur bestaat uit alleen waterstof en chloor.']],
+        hint: 'Kijk naar het symbool tussen de H en de O.',
+        uitwerking: '{H2SO4} zwavelzuur, {CH3COOH} azijnzuur, {H2CO3} koolzuur, {HNO3} salpeterzuur, {H3PO4} fosforzuur, {HCl} waterstofchloride.'
+      },
+      {
+        id: '3.2', type: 'keuze', vraag: 'Je lost een zuur op in water. Welk deeltje zit er in élke zure oplossing?',
+        opties: [['{Cl^-}', 'Dit zit alleen in zoutzuur en in oplossingen van chloridezouten.'], ['{O2}', 'Zuren hebben geen zuurstof nodig. In HCl zit geen O-atoom.'], ['{HCl}', 'Dit molecuul valt in water uiteen.'], ['{H^+}', 'Dit ion maakt een oplossing zuur.']], antwoord: 'D',
+        hint: 'Welk deeltje staan alle zuren af?',
+        uitwerking: 'D: alle zuren staan in water {H^+}-ionen af.'
+      },
+      {
+        id: '3.3', type: 'koppel', vraag: 'Geleidt deze stof of dit mengsel stroom?',
+        opties: ['wel', 'niet'],
+        rijen: [['zuiver, vloeibaar propaanzuur', 'niet', 'Een zuivere moleculaire stof bestaat uit moleculen zonder lading.'], ['propaanzuur opgelost in water', 'wel', 'In water staat een deel van de moleculen een {H^+}-ion af. Er ontstaan dus ionen.'], ['waterstofchloride-gas', 'niet', 'Dit gas bestaat uit moleculen HCl.'], ['suiker opgelost in water', 'niet', 'Suikermoleculen blijven heel.']],
+        hint: 'Zijn er ionen die vrij kunnen bewegen?',
+        uitwerking: 'Alleen propaanzuur in water bevat vrij bewegende ionen. Zuiver propaanzuur, waterstofchloride-gas en suikerwater bevatten alleen moleculen.'
+      },
+      {
+        id: '3.4', type: 'keuze', vraag: 'Waterstofbromide, HBr, reageert met water op dezelfde manier als waterstofchloride. Welke binding wordt daarbij verbroken?',
+        opties: [['de atoombinding tussen H en Br', 'Het elektronenpaar blijft bij Br. Zo ontstaan {H^+} en {Br^-}.'], ['de ionbinding tussen H en Br', 'HBr is een moleculaire stof. Er zijn nog geen ionen.'], ['alleen de vanderwaalsbinding tussen de moleculen', 'Dan zouden de moleculen HBr heel blijven en zou de oplossing geen stroom geleiden.'], ['de metaalbinding', 'H en Br zijn geen metalen.']], antwoord: 'A',
+        hint: 'HBr bestaat uit moleculen. Welke binding houdt de atomen in een molecuul bij elkaar?',
+        uitwerking: 'A: de atoombinding in het molecuul breekt. Er ontstaan {H^+}- en {Br^-}-ionen.'
+      },
+      {
+        id: '3.5', type: 'koppel', vraag: 'Bronwater met prik smaakt een beetje zuur, bronwater zonder prik niet. Zet de zinnen van de verklaring in de goede volgorde.',
+        opties: ['zin 1', 'zin 2', 'zin 3', 'zin 4'],
+        rijen: [['Daarbij ontstaan {H^+}-ionen.', 'zin 3', 'Eerst moet er een zuur zijn dat {H^+} kan afstaan.'], ['Het opgeloste {CO2} vormt met water een beetje koolzuur, {H2CO3}.', 'zin 2'], ['Dus proef je iets zuurs en is de pH lager dan 7.', 'zin 4', 'Dit is de conclusie.'], ['In de fabriek wordt {CO2} in het water opgelost.', 'zin 1', 'Begin met het verschil tussen de twee soorten water.']],
+        hint: 'Van buiten naar binnen: gas erin → zuur → ionen → smaak.',
+        uitwerking: '1 {CO2} in het water, 2 er ontstaat koolzuur, 3 koolzuur staat {H^+}-ionen af, 4 zure smaak en pH lager dan 7.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Zuurrest en vergelijking',
+    titel: 'De zuurrest en de vergelijking',
+    leerdoel: 'Je kunt de formule van een zuurrest afleiden en de vergelijking opstellen van een zuur dat met water in contact komt.',
+    uitleg: [
+      'De formule van de zuurrest vind je door één of meer keer {H^+} van het zuur af te halen. **Elke {H^+} die weggaat, laat één minlading achter.** Haal je twee keer {H^+} weg, dan is de lading van de zuurrest 2–.',
+      'In de vergelijking zet je het zuur voor de pijl, met de fase die het had voordat je het in water deed: (s), (l) of (g). Achter de pijl staan de ionen met (aq). Water is het oplosmiddel en schrijf je niet op.',
+      'Controleer daarna twee dingen: links en rechts evenveel atomen van elke soort, en links en rechts dezelfde totale lading. Links is dat 0.',
+      'Carbonzuren zijn bijzonder. Alleen het H-atoom van de **COOH-groep** komt los. De H-atomen aan een C-atoom blijven zitten. De zuurrest van azijnzuur is dus {CH3COO^-}, het **acetaat-ion**.',
+      'Niet elk zuur staat al zijn {H^+} even makkelijk af. Van azijnzuur valt in water maar een klein deel van de moleculen uiteen. Bij zoutzuur, salpeterzuur en zwavelzuur mag je op deze pagina aannemen dat alle H-atomen als {H^+} loskomen.'
+    ],
+    tabellen: [{ kop: 'Zuren en hun zuurrest', rijen: [['zuur', 'zuurrest', 'naam zuurrest'], ['{HCl}', '{Cl^-}', 'chloride-ion'], ['{HNO3}', '{NO3^-}', 'nitraat-ion'], ['{H2SO4}', '{SO4^2-}', 'sulfaat-ion'], ['{H3PO4}', '{PO4^3-}', 'fosfaat-ion'], ['{H2CO3}', '{CO3^2-}', 'carbonaat-ion'], ['{CH3COOH}', '{CH3COO^-}', 'acetaat-ion']] }],
+    regel: ['**Aantal {H^+} dat loskomt = grootte van de minlading van de zuurrest.**', 'Vergelijking: zuur (s, l of g) → {H^+} (aq) + zuurrest (aq). Maak daarna kloppend.'],
+    sim: ['losmaken', 'welkeH'],
+    voorbeeld: [
+      { naam: 'zwavelzuur', vraag: 'Zwavelzuur is een vloeistof. Geef de vergelijking als zwavelzuur met water wordt gemengd. Beide H-atomen komen los.', eq: 'H2SO4 (l) -> 2 H^+ (aq) + SO4^2- (aq)', regels: ['Haal twee keer {H^+} van {H2SO4} af. Over blijft {SO4} met lading 2–.', 'Controle van de lading: rechts 2 × 1+ en 1 × 2–, **samen 0**. Dat klopt met links.'] },
+      { naam: 'een carbonzuur', vraag: 'Boterzuur is een vloeistof met de formule {C3H7COOH}. Geef de vergelijking met water.', eq: 'C3H7COOH (l) -> H^+ (aq) + C3H7COO^- (aq)', regels: ['Er zijn 8 H-atomen, maar alleen het H-atoom van de COOH-groep komt los.', 'De zuurrest is dus **{C3H7COO^-}**.'] }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'koppel', vraag: 'Welke zuurrest blijft over?',
+        opties: ['I⁻', 'NO₃⁻', 'NO₂⁻', 'S²⁻', 'SO₃²⁻', 'SO₄²⁻'],
+        rijen: [['{HI} staat één {H^+} af.', 'I⁻'], ['{H2SO3} staat twee {H^+} af.', 'SO₃²⁻', 'Het aantal O-atomen verandert niet.'], ['{HNO2} staat één {H^+} af.', 'NO₂⁻', 'Het aantal O-atomen verandert niet.'], ['{H2S} staat twee {H^+} af.', 'S²⁻', 'Er zit geen O in dit zuur.']],
+        hint: 'Streep de H-atomen weg die loskomen. De rest van de formule verandert niet.',
+        uitwerking: '{HI} geeft {I^-}, {H2SO3} geeft {SO3^2-}, {HNO2} geeft {NO2^-} en {H2S} geeft {S^2-}.'
+      },
+      {
+        id: '4.2', type: 'keuze', vraag: 'Zuiver salpeterzuur is een vloeistof. Welke vergelijking hoort bij het mengen met water?',
+        opties: [['{HNO3} (l) → {HNO3} (aq)', 'Dan zou er geen {H^+} ontstaan. De moleculen vallen juist uiteen.'], ['{HNO3} (l) → {H^+} (aq) + {NO3^-} (aq)', 'Atomen en lading kloppen, en de fasen ook.'], ['{HNO3} (aq) → {H^+} (aq) + {NO3^-} (aq)', 'Voor de pijl staat het zuivere zuur. Dat is een vloeistof.'], ['{HNO3} (l) → {H^+} (aq) + {N^3-} (aq) + 3 {O^2-} (aq)', 'De zuurrest blijft heel.']], antwoord: 'B',
+        hint: 'Voor de pijl: het zuivere zuur met zijn fase. Achter de pijl: twee soorten ionen.',
+        uitwerking: 'B: {HNO3} (l) → {H^+} (aq) + {NO3^-} (aq).'
+      },
+      {
+        id: '4.3', type: 'stappen', vraag: 'Oxaalzuur, {H2C2O4}, is een vaste stof waarmee je hout kunt bleken. In water komen beide H-atomen los. Maak de vergelijking.', eq: 'H2C2O4 (…) -> … H^+ (aq) + C2O4^… (aq)',
+        stappen: [
+          { type: 'keuze', label: 'a. Welke fase zet je achter {H2C2O4}?', opties: [['(s)', 'Oxaalzuur is een vaste stof.'], ['(l)', 'Lees nog eens welke fase oxaalzuur heeft.'], ['(aq)', 'Voor de pijl staat de stof voordat die in het water komt.']], antwoord: 'A', uitwerking: 'Oxaalzuur is een vaste stof: (s).' },
+          { type: 'getal', label: 'b. Welke coëfficiënt komt voor {H^+}?', eenheid: '', antwoord: 2, fouten: [[1, 'Beide H-atomen komen los.'], [4, 'Dit is het aantal O-atomen.']], uitwerking: 'Er komen twee {H^+}-ionen los.' },
+          { type: 'keuze', label: 'c. Wat is de lading van de zuurrest?', opties: [['1–', 'Elke {H^+} die weggaat, laat één minlading achter. Het zijn er twee.'], ['2–', 'De totale lading rechts is dan 2+ en 2–, samen 0.'], ['2+', 'De {H^+}-ionen zijn positief, dus de rest wordt negatief.'], ['4–', 'De index 4 hoort bij O en zegt niets over de lading.']], antwoord: 'B', uitwerking: '{H2C2O4} (s) → 2 {H^+} (aq) + {C2O4^2-} (aq).' }
+        ],
+        hint: 'De totale lading is links 0, dus rechts ook.'
+      },
+      {
+        id: '4.4', type: 'keuze', vraag: 'Bekijk de structuurformule van glycolzuur, een stof uit huidcrème. Wat is de formule van de zuurrest?', struct: ['glycolzuur'],
+        opties: [['{HOCH2COO^-}', 'Alleen het H-atoom van de COOH-groep komt los.'], ['{OCH2COOH^-}', 'Dit H-atoom hoort bij een losse OH-groep, niet bij de COOH-groep.'], ['{HOCHCOOH^-}', 'Een H-atoom aan een C-atoom komt niet los.'], ['{OCH2COO^2-}', 'Er is maar één COOH-groep. De andere OH-groep staat geen {H^+} af.']], antwoord: 'A',
+        hint: 'Zoek de COOH-groep: een C-atoom met =O en OH.',
+        uitwerking: 'A: alleen het H-atoom van de COOH-groep komt los. De zuurrest is {HOCH2COO^-}.'
+      },
+      {
+        id: '4.5', type: 'koppel', vraag: 'Bij fosforzuur, {H3PO4}, komen soms niet alle H-atomen los. Welke lading heeft de zuurrest?',
+        opties: ['0', '1–', '2–', '3–'],
+        rijen: [['{PO4}', '3–', 'Alle drie de H-atomen zijn weg.'], ['{H2PO4}', '1–', 'Er is één H-atoom weg.'], ['{HPO4}', '2–', 'Er zijn twee H-atomen weg.']],
+        hint: 'Tel hoeveel H-atomen er weg zijn ten opzichte van {H3PO4}.',
+        uitwerking: '{H2PO4^-} mist één {H^+}, {HPO4^2-} mist er twee en {PO4^3-} mist er drie.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Molariteit',
+    titel: 'Molariteit van een zure oplossing',
+    leerdoel: 'Je kunt de molariteit van een zuur en de [H⁺] berekenen, ook na verdunnen.',
+    uitleg: [
+      'De **molariteit** is het aantal mol opgeloste stof per liter oplossing. De eenheid is mol/L, afgekort **M** (molair). Een 0,10 M oplossing bevat dus 0,10 mol per liter.',
+      'Met vierkante haken geef je de molariteit van één soort deeltje in de oplossing aan. {[H^+]} betekent: het aantal mol {H^+}-ionen per liter.',
+      'Hoe groot {[H^+]} is, lees je af uit de vergelijking. Uit 1 mol {HNO3} ontstaat 1 mol {H^+}. Uit 1 mol {H2SO4} ontstaat 2 mol {H^+}. In 0,10 M zwavelzuuroplossing is {[H^+]} dus 0,20 mol/L.',
+      '**Verdunnen:** je voegt alleen water toe. Het aantal mol zuur blijft gelijk, het volume wordt groter, dus de molariteit daalt. Giet je een deel van de oplossing weg, dan houd je minder mol over in minder liter. De molariteit blijft dan gelijk.'
+    ],
+    regel: ['**molariteit (mol/L) = aantal mol : aantal liter**', 'aantal mol = molariteit × aantal liter, en aantal gram = aantal mol × molaire massa.', 'Reken mL eerst om naar L: deel door 1000.'],
+    sim: 'mengbeker',
+    voorbeeld: [
+      { naam: 'van gram naar [H⁺]', vraag: 'Je verdunt 4,90 g zwavelzuur (98,08 g/mol) met water tot 250 mL. Bereken {[H^+]}. Alle H-atomen komen los.', breuk: ['molariteit', '0,0500 mol', '0,250 L', '= 0,200 mol/L'], regels: ['Van gram naar mol: 4,90 : 98,08 = 0,0500 mol {H2SO4}. Dit zit in 0,250 L.', '{H2SO4} (l) → 2 {H^+} (aq) + {SO4^2-} (aq). Uit 1 mol zuur komt 2 mol {H^+}.', '{[H^+]} = 2 × 0,200 = **0,400 mol/L**.'] },
+      { naam: 'verdunnen', vraag: 'Je giet 40 mL zoutzuur van 3,0 mol/L in een maatkolf en vult aan met water tot 600 mL. Bereken de nieuwe molariteit.', breuk: ['nieuwe molariteit', '0,12 mol', '0,600 L', '= 0,20 mol/L'], regels: ['Aantal mol voor het verdunnen: 3,0 mol/L × 0,040 L = 0,12 mol.', 'Dat blijft gelijk. Alleen het volume verandert, naar 0,600 L.'] }
+    ],
+    opgaven: [
+      {
+        id: '5.1', type: 'getal', vraag: 'In 400 mL oplossing zit 0,060 mol salpeterzuur. Bereken de molariteit.', eenheid: 'mol/L', antwoord: 0.15, signif: 2,
+        fouten: [[0.00015, 'Reken 400 mL eerst om naar liter.'], [0.024, 'Je hebt vermenigvuldigd. Deel het aantal mol door het aantal liter.'], [6.67, 'Je hebt de deling omgedraaid.']],
+        hint: '400 mL = 0,400 L.',
+        uitwerking: '0,060 mol : 0,400 L = 0,15 mol/L.'
+      },
+      {
+        id: '5.2', type: 'koppel', vraag: 'In elke fles zit een 0,30 M oplossing. Alle H-atomen komen los. Hoe groot is {[H^+]}?',
+        opties: ['0,15 mol/L', '0,30 mol/L', '0,60 mol/L', '0,90 mol/L'],
+        rijen: [['zoutzuur', '0,30 mol/L', 'Uit 1 mol {HCl} ontstaat 1 mol {H^+}.'], ['zwavelzuuroplossing', '0,60 mol/L', 'Uit 1 mol {H2SO4} ontstaat 2 mol {H^+}.'], ['salpeterzuuroplossing', '0,30 mol/L', 'Uit 1 mol {HNO3} ontstaat 1 mol {H^+}.']],
+        hint: 'Kijk in de formule hoeveel H-atomen het zuur heeft.',
+        uitwerking: '{HCl} en {HNO3} geven één {H^+}: 0,30 mol/L. {H2SO4} geeft er twee: 0,60 mol/L.'
+      },
+      {
+        id: '5.3', type: 'koppel', vraag: 'In een maatbeker zit 200 mL verdund zoutzuur. Wat verandert er?',
+        opties: ['wordt groter', 'wordt kleiner', 'blijft gelijk'],
+        rijen: [['Je voegt 100 mL water toe. Het aantal mol {H^+} …', 'blijft gelijk', 'Water voegt geen {H^+} toe en haalt niets weg.'], ['Je voegt 100 mL water toe. De {[H^+]} …', 'wordt kleiner', 'Evenveel mol zit nu in een groter volume.'], ['Je giet de helft van de oplossing weg. Het aantal mol {H^+} …', 'wordt kleiner', 'Met de oplossing gaan ook ionen weg.'], ['Je giet de helft van de oplossing weg. De {[H^+]} …', 'blijft gelijk', 'De helft van de ionen zit in de helft van het volume.']],
+        hint: 'Probeer het uit met de mengbeker.',
+        uitwerking: 'Water erbij: het aantal mol blijft gelijk en de molariteit daalt. Weggieten: het aantal mol daalt en de molariteit blijft gelijk.'
+      },
+      {
+        id: '5.4', type: 'stappen', vraag: 'Een schoonmaakmiddel voor tegels bevat 63,0 g fosforzuur ({H3PO4}, 98,00 g/mol) per 750 mL oplossing.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol fosforzuur is dat?', eenheid: 'mol', antwoord: 0.643, signif: 3, fouten: [[6174, 'Van gram naar mol deel je door de molaire massa.'], [1.56, 'Je hebt de deling omgedraaid.']], uitwerking: '63,0 : 98,00 = 0,643 mol.' },
+          { type: 'getal', label: 'b. Bereken de molariteit van het fosforzuur.', eenheid: 'mol/L', antwoord: 0.857, signif: 3, fouten: [[0.000857, 'Reken 750 mL om naar liter.'], [0.482, 'Je hebt vermenigvuldigd met het volume. Deel door het volume.'], [84, 'Dit is het aantal gram per liter.']], uitwerking: '0,643 mol : 0,750 L = 0,857 mol/L.' }
+        ],
+        hint: 'Van gram naar mol: delen door de molaire massa. 750 mL = 0,750 L.'
+      },
+      {
+        id: '5.5', type: 'stappen', vraag: 'Voor een proef is 500 mL salpeterzuuroplossing van 0,40 mol/L nodig. In de kast staat een fles van 8,0 mol/L.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol salpeterzuur is er nodig?', eenheid: 'mol', antwoord: 0.20, signif: 2, fouten: [[200, 'Reken 500 mL om naar liter.'], [4, 'Gebruik de molariteit van de oplossing die je wilt maken.'], [0.8, 'Aantal mol = molariteit × aantal liter.']], uitwerking: '0,40 mol/L × 0,500 L = 0,20 mol.' },
+          { type: 'getal', label: 'b. Hoeveel mL neem je uit de fles?', eenheid: 'mL', antwoord: 25, signif: 2, fouten: [[0.025, 'Dit is het aantal liter. Reken om naar mL.'], [1600, 'Deel het aantal mol door de molariteit van de fles.'], [40, 'Je hebt de deling omgedraaid.']], uitwerking: '0,20 mol : 8,0 mol/L = 0,025 L = 25 mL.' },
+          { type: 'getal', label: 'c. Met hoeveel mL water vul je dit aan? Neem aan dat je de volumes mag optellen.', eenheid: 'mL', antwoord: 475, marge: 0.002, fouten: [[500, 'Het totale volume wordt 500 mL. Een deel daarvan is al zuur.'], [525, 'Het totale volume wordt 500 mL.']], uitwerking: '500 − 25 = 475 mL.' }
+        ],
+        hint: 'Het aantal mol verandert niet door verdunnen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 6 ------------------------------ */
+  {
+    nr: 6,
+    kort: 'Van [H⁺] naar pH',
+    titel: 'De pH berekenen uit [H⁺]',
+    leerdoel: 'Je kunt de pH berekenen uit de [H⁺] en het antwoord in het juiste aantal decimalen geven.',
+    uitleg: [
+      'Verdun je een zure oplossing 10 keer, dan wordt {[H^+]} 10 keer zo klein en stijgt de pH met 1. Verdun je 100 keer, dan stijgt de pH met 2. De pH telt dus eigenlijk stappen van een factor 10.',
+      'Bij zo’n verband hoort de **logaritme**, de log-toets op je rekenmachine. De formule is: **pH = −log {[H^+]}**.',
+      'Let op het minteken. De log van een getal kleiner dan 1 is negatief. Door het minteken ervoor wordt de pH dan positief.',
+      'Heb je {[H^+]} nog niet? Kijk dan eerst hoeveel {H^+} er uit het zuur ontstaat. Bij zwavelzuur is {[H^+]} twee keer zo groot als de molariteit van het zuur.',
+      'Voor afronden geldt een aparte regel. **Het aantal decimalen in de pH is gelijk aan het aantal significante cijfers in {[H^+]}.** Een {[H^+]} van 0,035 mol/L heeft 2 significante cijfers, dus de pH krijgt 2 cijfers achter de komma: 1,46.'
+    ],
+    tabellen: [{ kop: 'Steeds een factor 10', rijen: [['{[H^+]} in mol/L', 'als macht van 10', 'pH'], ['1,0', '1,0·10{^0}', '0,00'], ['0,10', '1,0·10{^-1}', '1,00'], ['0,010', '1,0·10{^-2}', '2,00'], ['0,0010', '1,0·10{^-3}', '3,00'], ['0,00010', '1,0·10{^-4}', '4,00']] }],
+    regel: ['**pH = −log {[H^+]}**', '{[H^+]} 10 keer zo klein → pH 1 hoger.', 'Aantal decimalen pH = aantal significante cijfers {[H^+]}.'],
+    sim: ['tienkeer', 'cijfers'],
+    voorbeeld: [
+      { naam: 'zoutzuur', vraag: 'In zoutzuur is {[H^+]} = 2,5·10{^-3} mol/L. Bereken de pH.', regels: ['pH = −log(2,5·10{^-3}) = 2,602…', '2,5·10{^-3} heeft 2 significante cijfers, dus 2 decimalen: **pH = 2,60**.'] },
+      { naam: 'zwavelzuur', vraag: 'Bereken de pH van een 0,0300 M zwavelzuuroplossing. Alle H-atomen komen los.', regels: ['{H2SO4} geeft 2 {H^+}, dus {[H^+]} = 2 × 0,0300 = 0,0600 mol/L.', 'pH = −log(0,0600) = 1,2218…', '0,0600 heeft 3 significante cijfers, dus 3 decimalen: **pH = 1,222**.'] }
+    ],
+    opgaven: [
+      {
+        id: '6.1', type: 'koppel', vraag: 'Welke pH hoort erbij? Dit kan zonder rekenmachine.',
+        opties: ['1,00', '2,00', '3,00', '5,00', '6,00'],
+        rijen: [['{[H^+]} = 1,0·10{^-5} mol/L', '5,00', 'De pH is de macht zonder het minteken.'], ['{[H^+]} = 0,10 mol/L', '1,00', '0,10 = 1,0·10{^-1}.'], ['{[H^+]} = 0,0010 mol/L', '3,00', '0,0010 = 1,0·10{^-3}.']],
+        hint: 'Schrijf het getal als macht van 10.',
+        uitwerking: '1,0·10{^-5} geeft pH 5,00. 0,10 = 1,0·10{^-1} geeft pH 1,00. 0,0010 = 1,0·10{^-3} geeft pH 3,00.'
+      },
+      {
+        id: '6.2', type: 'stappen', vraag: 'Bereken steeds de pH. Let op het aantal decimalen.',
+        stappen: [
+          { type: 'getal', label: 'a. Frisdrank met {[H^+]} = 1,8·10{^-3} mol/L.', eenheid: '', antwoord: 2.74, decimalen: 2, fouten: [[-2.74, 'Vergeet het minteken in de formule niet.'], [-0.255, 'De macht telt ook mee: voer 1,8·10{^-3} in.'], [6.32, 'Gebruik de log-toets, niet ln.']], uitwerking: 'pH = −log(1,8·10{^-3}) = 2,74.' },
+          { type: 'getal', label: 'b. Ontkalker met {[H^+]} = 0,4 mol/L.', eenheid: '', antwoord: 0.4, decimalen: 1, fouten: [[-0.4, 'Vergeet het minteken in de formule niet.'], [0.92, 'Gebruik de log-toets, niet ln.']], uitwerking: 'pH = −log(0,4) = 0,397… Eén significant cijfer, dus één decimaal: 0,4.' },
+          { type: 'getal', label: 'c. Regenwater met {[H^+]} = 3,16·10{^-6} mol/L.', eenheid: '', antwoord: 5.5, decimalen: 3, fouten: [[-5.5, 'Vergeet het minteken in de formule niet.'], [6.5, 'Let op: 3,16·10{^-6} is groter dan 1,00·10{^-6}, dus de pH is lager dan 6.']], uitwerking: 'pH = −log(3,16·10{^-6}) = 5,500. Drie significante cijfers, dus drie decimalen.' }
+        ],
+        hint: 'pH = −log {[H^+]}. Tel daarna de significante cijfers in {[H^+]}.'
+      },
+      {
+        id: '6.3', type: 'stappen', vraag: 'Een accu bevat een zwavelzuuroplossing. Na verdunnen is de molariteit van het zwavelzuur 0,025 mol/L. Alle H-atomen komen los.',
+        stappen: [
+          { type: 'getal', label: 'a. Bereken {[H^+]}.', eenheid: 'mol/L', antwoord: 0.050, signif: 2, fouten: [[0.025, 'Uit 1 mol {H2SO4} ontstaat 2 mol {H^+}.'], [0.0125, 'Er ontstaan méér {H^+}-ionen dan er moleculen zuur waren.']], uitwerking: '2 × 0,025 = 0,050 mol/L.' },
+          { type: 'getal', label: 'b. Bereken de pH.', eenheid: '', antwoord: 1.30, decimalen: 2, fouten: [[1.6, 'Je hebt met 0,025 gerekend. Gebruik {[H^+]}.'], [-1.3, 'Vergeet het minteken in de formule niet.']], uitwerking: 'pH = −log(0,050) = 1,30.' }
+        ],
+        hint: 'Kijk eerst hoeveel {H^+} uit één molecuul {H2SO4} ontstaat.'
+      },
+      {
+        id: '6.4', type: 'getal', vraag: 'Je pipetteert 10 mL zoutzuur met pH 1,30 in een maatkolf en vult aan met water tot 1000 mL. Wat wordt de pH?', eenheid: '', antwoord: 3.30, decimalen: 2,
+        fouten: [[2.3, 'Dit klopt bij 10 keer verdunnen. Hoeveel keer zo groot is het volume?'], [130, 'Verdun je 100 keer, dan deel je {[H^+]} door 100, niet de pH.'], [4.3, 'Dit klopt bij 1000 keer verdunnen.'], [0.013, 'Verdun je 100 keer, dan deel je {[H^+]} door 100, niet de pH.']],
+        hint: 'Van 10 mL naar 1000 mL is 100 keer verdunnen. Hoeveel stappen van een factor 10 zijn dat?',
+        uitwerking: '100 keer verdunnen is 2 stappen van een factor 10. De pH stijgt met 2: 1,30 + 2 = 3,30.'
+      },
+      {
+        id: '6.5', type: 'keuze', vraag: 'Twee leerlingen berekenen de pH van een salpeterzuuroplossing met {[H^+]} = 0,0070 mol/L. Op de rekenmachine staat 2,15490196. Wat schrijven ze op?',
+        opties: [['pH = 2,2', 'De nullen vooraan tellen niet mee, de laatste nul wel: 0,0070 heeft 2 significante cijfers.'], ['pH = 2,15', '2 significante cijfers in {[H^+]} geven 2 decimalen in de pH.'], ['pH = 2,155', 'Dit hoort bij 3 significante cijfers.'], ['pH = 2,1549', 'Hiervoor zou {[H^+]} 4 significante cijfers moeten hebben.']], antwoord: 'B',
+        hint: 'Hoeveel significante cijfers heeft 0,0070?',
+        uitwerking: 'B: 0,0070 heeft 2 significante cijfers, dus de pH krijgt 2 decimalen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 7 ------------------------------ */
+  {
+    nr: 7,
+    kort: 'Van pH naar [H⁺]',
+    titel: '[H⁺] berekenen uit de pH',
+    leerdoel: 'Je kunt de [H⁺] berekenen uit de pH en oplossingen met een verschillende pH vergelijken.',
+    uitleg: [
+      'Meestal meet je de pH en wil je weten hoeveel {H^+}-ionen er in de oplossing zitten. Dan reken je de andere kant op: **{[H^+]} = 10{^-pH}**.',
+      'Op je rekenmachine gebruik je daarvoor de toets 10{^x}. Je typt een minteken en dan de pH. Controleer je antwoord altijd: vul het in bij pH = −log {[H^+]} en kijk of je weer op de pH uitkomt.',
+      'De regel voor afronden blijft hetzelfde, maar dan andersom: het aantal decimalen in de pH is het aantal significante cijfers in {[H^+]}. Bij pH 4,3 krijgt {[H^+]} dus 1 significant cijfer.',
+      'Een klein verschil in pH is een groot verschil in {[H^+]}. Bij een pH die 1 lager is, is {[H^+]} 10 keer zo groot. Bij een verschil van 0,3 is het al ongeveer een factor 2.'
+    ],
+    regel: ['**{[H^+]} = 10{^-pH}**', 'Aantal significante cijfers {[H^+]} = aantal decimalen pH.', 'Zo typ je een macht van 10 in op deze pagina: 5,0*10^-4 of 5,0E-4. Het gewone getal 0,00050 mag ook.'],
+    sim: 'vergelijk',
+    voorbeeld: [
+      { naam: 'cola', vraag: 'De pH van een glas cola is 2,52. Bereken {[H^+]}.', regels: ['{[H^+]} = 10{^-2,52} = 0,003019…', 'De pH heeft 2 decimalen, dus 2 significante cijfers: **{[H^+]} = 3,0·10{^-3} mol/L**.', 'Controle: −log(3,0·10{^-3}) = 2,52. Klopt.'] },
+      { naam: 'hoeveel keer zo zuur?', vraag: 'Oplossing A heeft pH 2,0 en oplossing B heeft pH 5,0. Hoeveel keer zo groot is {[H^+]} in A?', regels: ['Het verschil is 3,0. Dat zijn 3 stappen van een factor 10.', '10 × 10 × 10 = **1000 keer zo groot**.'] }
+    ],
+    opgaven: [
+      {
+        id: '7.1', type: 'stappen', vraag: 'Bereken steeds {[H^+]} in het juiste aantal significante cijfers.',
+        stappen: [
+          { type: 'getal', label: 'a. Kombucha met pH 2,85.', eenheid: 'mol/L', antwoord: 0.0014, signif: 2, marge: 0.03, fouten: [[708, 'Vergeet het minteken niet: 10{^-2,85}.'], [0.455, 'Je hebt log gebruikt. Hier heb je 10{^x} nodig.'], [-0.455, 'Je hebt log gebruikt. Hier heb je 10{^x} nodig.'], [0.0578, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-2,85} = 1,4·10{^-3} mol/L.' },
+          { type: 'getal', label: 'b. Speeksel met pH 6,4.', eenheid: 'mol/L', antwoord: 4e-7, signif: 1, marge: 0.03, fouten: [[2511886, 'Vergeet het minteken niet: 10{^-6,4}.'], [0.00166, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-6,4} = 4·10{^-7} mol/L. Eén decimaal, dus één significant cijfer.' },
+          { type: 'getal', label: 'c. Zoutzuur met pH 0,70.', eenheid: 'mol/L', antwoord: 0.20, signif: 2, fouten: [[5.01, 'Vergeet het minteken niet: 10{^-0,70}.'], [0.497, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-0,70} = 0,20 mol/L.' }
+        ],
+        hint: '{[H^+]} = 10{^-pH}. Tel de decimalen van de pH.'
+      },
+      {
+        id: '7.2', type: 'koppel', vraag: 'Vergelijk {[H^+]} in twee oplossingen. Hoeveel keer zo groot is die in de eerste?',
+        opties: ['2 keer', '10 keer', '100 keer', '1000 keer'],
+        rijen: [['pH 3,0 en pH 4,0', '10 keer', 'Eén stap in pH is een factor 10.'], ['pH 1,5 en pH 4,5', '1000 keer', 'Dit zijn 3 stappen van een factor 10.'], ['pH 4,0 en pH 6,0', '100 keer', 'Dit zijn 2 stappen van een factor 10.'], ['pH 2,7 en pH 3,0', '2 keer', '10{^0,3} is ongeveer 2.']],
+        hint: 'Bepaal het verschil in pH. Elke stap van 1 is een factor 10.',
+        uitwerking: 'Verschil 1: 10 keer. Verschil 3: 1000 keer. Verschil 2: 100 keer. Verschil 0,3: ongeveer 2 keer.'
+      },
+      {
+        id: '7.3', type: 'stappen', vraag: 'Een aquarium bevat 120 L water met een pH van 6,20.',
+        stappen: [
+          { type: 'getal', label: 'a. Bereken {[H^+]}.', eenheid: 'mol/L', antwoord: 6.3e-7, signif: 2, fouten: [[1584893, 'Vergeet het minteken niet: 10{^-6,20}.'], [0.00203, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-6,20} = 6,3·10{^-7} mol/L.' },
+          { type: 'getal', label: 'b. Hoeveel mol {H^+} zit er in het hele aquarium?', eenheid: 'mol', antwoord: 7.6e-5, signif: 2, fouten: [[5.26e-9, 'Vermenigvuldig de molariteit met het aantal liter.'], [0.076, 'Het volume staat al in liter.']], uitwerking: '6,3·10{^-7} mol/L × 120 L = 7,6·10{^-5} mol.' }
+        ],
+        hint: 'aantal mol = molariteit × aantal liter.'
+      },
+      {
+        id: '7.4', type: 'keuze', vraag: 'Noor mengt 1 L zoutzuur met pH 2,0 met 1 L zuiver water met pH 7,0. Noor denkt: de pH wordt het gemiddelde, dus 4,5. Wat klopt er niet?',
+        opties: [['Je mag de pH-waarden niet middelen. {[H^+]} wordt 2 keer zo klein, dus de pH wordt ongeveer 2,3.', 'Halveren van {[H^+]} geeft een pH die 0,3 hoger is.'], ['De pH blijft 2,0, want het aantal {H^+}-ionen verandert niet.', 'Het aantal ionen blijft gelijk, maar ze zitten in een groter volume.'], ['De pH wordt 7,0, want water is neutraal.', 'Dan zouden alle {H^+}-ionen uit het zoutzuur verdwenen moeten zijn.'], ['De pH wordt 1,0, want de oplossing is 2 keer zo groot.', 'Verdunnen maakt een zure oplossing minder zuur. De pH stijgt.']], antwoord: 'A',
+        hint: 'Reken met {[H^+]}, niet met de pH. Wat gebeurt er met {[H^+]} als het volume verdubbelt?',
+        uitwerking: 'A: {[H^+]} daalt van 0,010 naar 0,0050 mol/L. De pH is dan −log(0,0050) = 2,30.'
+      },
+      {
+        id: '7.5', type: 'stappen', vraag: 'Je doet ontkalker in een waterkoker. De pH is eerst 1,40. Als de kalk verdwenen is, meet je een pH van 2,10.',
+        stappen: [
+          { type: 'getal', label: 'a. Bereken {[H^+]} aan het begin.', eenheid: 'mol/L', antwoord: 0.040, signif: 2, fouten: [[25.1, 'Vergeet het minteken niet: 10{^-1,40}.'], [0.247, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '10{^-1,40} = 0,040 mol/L.' },
+          { type: 'getal', label: 'b. Bereken {[H^+]} aan het eind.', eenheid: 'mol/L', antwoord: 0.0079, signif: 2, fouten: [[126, 'Vergeet het minteken niet: 10{^-2,10}.'], [0.122, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '10{^-2,10} = 0,0079 mol/L.' },
+          { type: 'getal', label: 'c. Hoeveel keer zo klein is {[H^+]} geworden? Rond af op een heel getal.', eenheid: 'keer', antwoord: 5, marge: 0.04, fouten: [[0.2, 'Deel de grootste waarde door de kleinste.'], [0.7, 'Dit is het verschil in pH. Deel de twee waarden van {[H^+]}.'], [7, 'Een verschil van 0,70 in pH is geen factor 7. Deel de twee waarden van {[H^+]}.']], uitwerking: '0,040 : 0,0079 = 5,0. De {[H^+]} is 5 keer zo klein.' }
+        ],
+        hint: 'Reken eerst twee keer {[H^+]} uit.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 8 ------------------------------ */
+  {
+    nr: 8,
+    kort: 'Van gram zuur naar pH',
+    titel: 'Van gram zuur naar pH en terug',
+    leerdoel: 'Je kunt de pH berekenen als je weet hoeveel gram zuur er is opgelost, en berekenen hoeveel gram je nodig hebt voor een bepaalde pH.',
+    uitleg: [
+      'In dit onderdeel komt alles samen. Tussen het aantal gram zuur en de pH zitten vier stappen. Je kunt de route in beide richtingen lopen.',
+      '**Van gram naar pH.** Deel het aantal gram door de molaire massa: je hebt het aantal mol zuur. Kijk in de vergelijking hoeveel mol {H^+} daaruit ontstaat. Deel door het volume in liter: je hebt {[H^+]}. Neem dan −log.',
+      '**Van pH naar gram.** Bereken {[H^+]} met 10{^-pH}. Vermenigvuldig met het volume: je hebt het aantal mol {H^+}. Ga met de vergelijking terug naar het aantal mol zuur. Vermenigvuldig met de molaire massa.',
+      'Rond pas aan het einde af. Reken tussendoor door met het getal op je rekenmachine.'
+    ],
+    schema: { vakken: ['gram zuur', 'mol zuur', 'mol {H^+}', '{[H^+]}', 'pH'], heen: [': molaire massa', '× aantal {H^+} per molecuul', ': volume (L)', '−log'], terug: ['× molaire massa', ': aantal {H^+} per molecuul', '× volume (L)', '10{^-pH}'] },
+    tabellen: [{ kop: 'Molaire massa’s', rijen: [['zuur', 'molaire massa', '{H^+} per molecuul'], ['{HCl}', '36,46 g/mol', '1'], ['{HNO3}', '63,01 g/mol', '1'], ['{H2SO4}', '98,08 g/mol', '2']] }],
+    regel: ['**Schrijf bij elke stap de eenheid op.** Dan zie je of je moet delen of vermenigvuldigen.', 'Bij zwavelzuur verdubbel je van zuur naar {H^+} en halveer je op de terugweg.'],
+    sim: 'bereiden',
+    voorbeeld: [
+      { naam: 'van gram naar pH', vraag: 'Je lost 1,26 g salpeterzuur (63,01 g/mol) op tot 800 mL oplossing. Bereken de pH.', eq: 'HNO3 (l) -> H^+ (aq) + NO3^- (aq)', regels: ['1,26 : 63,01 = 0,0200 mol {HNO3}. Dat geeft 0,0200 mol {H^+}.', '{[H^+]} = 0,0200 : 0,800 = 0,0250 mol/L.', 'pH = −log(0,0250) = **1,602**. (3 significante cijfers, dus 3 decimalen.)'] },
+      { naam: 'van pH naar gram', vraag: 'Hoeveel gram zwavelzuur (98,08 g/mol) heb je nodig voor 5,0 L oplossing met pH 1,70? Alle H-atomen komen los.', eq: 'H2SO4 (l) -> 2 H^+ (aq) + SO4^2- (aq)', regels: ['{[H^+]} = 10{^-1,70} = 0,01995… mol/L.', '0,01995… × 5,0 = 0,0998 mol {H^+}.', 'Uit 1 mol {H2SO4} komt 2 mol {H^+}, dus 0,0998 : 2 = 0,0499 mol {H2SO4}.', '0,0499 × 98,08 = **4,9 g**.'] }
+    ],
+    opgaven: [
+      {
+        id: '8.1', type: 'koppel', vraag: 'Je wilt uit de pH van een zwavelzuuroplossing berekenen hoeveel gram zwavelzuur erin zit. Zet de stappen in de goede volgorde.',
+        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4'],
+        rijen: [['delen door 2', 'stap 3', 'Dit is de stap van mol {H^+} naar mol {H2SO4}.'], ['vermenigvuldigen met het volume in liter', 'stap 2', 'Dit is de stap van {[H^+]} naar mol {H^+}.'], ['vermenigvuldigen met de molaire massa', 'stap 4', 'Dit is de stap van mol naar gram.'], ['10{^-pH} berekenen', 'stap 1', 'Begin met wat je weet: de pH.']],
+        hint: 'Loop in het schema van rechts naar links.',
+        uitwerking: '1: 10{^-pH} geeft {[H^+]}. 2: × volume geeft mol {H^+}. 3: delen door 2 geeft mol {H2SO4}. 4: × molaire massa geeft gram.'
+      },
+      {
+        id: '8.2', type: 'stappen', vraag: 'Je leidt 0,73 g waterstofchloride (36,46 g/mol) in water en vult aan tot 250 mL.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol HCl is dat?', eenheid: 'mol', antwoord: 0.020, signif: 2, fouten: [[26.6, 'Van gram naar mol deel je door de molaire massa.'], [49.9, 'Je hebt de deling omgedraaid.']], uitwerking: '0,73 : 36,46 = 0,020 mol.' },
+          { type: 'getal', label: 'b. Bereken {[H^+]}.', eenheid: 'mol/L', antwoord: 0.080, signif: 2, fouten: [[0.00008, 'Reken 250 mL om naar liter.'], [0.005, 'Je hebt vermenigvuldigd met het volume. Deel door het volume.'], [0.16, 'Uit 1 mol HCl ontstaat 1 mol {H^+}.']], uitwerking: '0,020 mol : 0,250 L = 0,080 mol/L.' },
+          { type: 'getal', label: 'c. Bereken de pH.', eenheid: '', antwoord: 1.10, decimalen: 2, fouten: [[-1.1, 'Vergeet het minteken in de formule niet.'], [2.53, 'Gebruik de log-toets, niet ln.']], uitwerking: 'pH = −log(0,080) = 1,10.' }
+        ],
+        hint: 'gram → mol → mol/L → pH.'
+      },
+      {
+        id: '8.3', type: 'stappen', vraag: 'Een voedingsoplossing voor planten moet pH 2,40 krijgen voordat er meststoffen bij gaan. De kweker maakt 50 L met salpeterzuur ({HNO3}, 63,01 g/mol).',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol {H^+} is er nodig?', eenheid: 'mol', antwoord: 0.199, signif: 2, marge: 0.03, fouten: [[0.00398, 'Dit is {[H^+]} in mol/L. Hoeveel mol zit er in 50 L?'], [12559, 'Vergeet het minteken niet: 10{^-2,40}.'], [0.0000796, 'Vermenigvuldig met het aantal liter.']], uitwerking: '{[H^+]} = 10{^-2,40} = 0,00398 mol/L. Keer 50 L is 0,20 mol.' },
+          { type: 'getal', label: 'b. Hoeveel gram salpeterzuur is dat?', eenheid: 'g', antwoord: 12.54, signif: 2, marge: 0.04, fouten: [[0.00316, 'Van mol naar gram vermenigvuldig je met de molaire massa.'], [25.1, 'Uit 1 mol {HNO3} ontstaat 1 mol {H^+}, niet 2.'], [6.27, 'Uit 1 mol {HNO3} ontstaat 1 mol {H^+}. Je hoeft niet te halveren.']], uitwerking: '0,199 mol × 63,01 g/mol = 13 g. (Niet tussendoor afronden: 12,54 g.)' }
+        ],
+        hint: 'pH → mol/L → mol → gram.'
+      },
+      {
+        id: '8.4', type: 'getal', vraag: 'Je lost 0,245 g zwavelzuur (98,08 g/mol) op tot 100 mL oplossing. Alle H-atomen komen los. Bereken de pH.', eenheid: '', antwoord: 1.301, decimalen: 3,
+        fouten: [[1.602, 'Uit 1 mol {H2SO4} ontstaat 2 mol {H^+}.'], [1.903, 'Uit 1 mol {H2SO4} ontstaan méér mol {H^+}. Vermenigvuldig met 2.'], [4.301, 'Reken 100 mL om naar liter.'], [2.301, 'Je hebt het aantal mol {H^+} gebruikt. Deel eerst door het volume.'], [-1.301, 'Vergeet het minteken in de formule niet.']],
+        hint: 'Reken eerst uit: mol {H2SO4}, dan mol {H^+}, dan {[H^+]}.',
+        uitwerking: '0,245 : 98,08 = 0,00250 mol {H2SO4}. Dat geeft 0,00500 mol {H^+}. {[H^+]} = 0,00500 : 0,100 = 0,0500 mol/L. pH = −log(0,0500) = 1,301.'
+      },
+      {
+        id: '8.5', type: 'keuze', vraag: 'Je lost van elk zuur 1,0 g op tot 1,0 L oplossing. Alle H-atomen komen los. Welke oplossing heeft de laagste pH?',
+        opties: [['de oplossing van {HCl} (36,46 g/mol)', '1,0 : 36,46 = 0,027 mol {H^+}. Dat is het meeste.'], ['de oplossing van {HNO3} (63,01 g/mol)', '1,0 : 63,01 = 0,016 mol {H^+}. Een van de andere zuren geeft meer.'], ['de oplossing van {H2SO4} (98,08 g/mol)', '1,0 : 98,08 × 2 = 0,020 mol {H^+}. Een van de andere zuren geeft meer.'], ['Ze zijn alle drie gelijk, want het is steeds 1,0 g.', 'Gelijke massa’s zijn niet gelijke aantallen mol.']], antwoord: 'A',
+        hint: 'Bereken voor elk zuur het aantal mol {H^+}. De meeste {H^+} geeft de laagste pH.',
+        uitwerking: 'A: HCl geeft 0,027 mol {H^+}, {H2SO4} 0,020 mol en {HNO3} 0,016 mol.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'koppel', vraag: 'Is de oplossing zuur, neutraal of basisch?', opties: ['zuur', 'neutraal', 'basisch'], rijen: [['zweet, pH = 6,1'], ['tandpasta met water, pH = 8,6'], ['jam, pH = 3,4']] },
+  { id: 'E2', bij: 2, type: 'keuze', vraag: 'In een oplossing kleurt methyloranje oranjegeel en broomthymolblauw geel. Wat weet je over de pH?', tabel: [['indicator', 'kleur bij lage pH', 'omslagtraject', 'kleur bij hoge pH'], ['methyloranje', 'rood', '3,2 – 4,4', 'oranjegeel'], ['broomthymolblauw', 'geel', '6,0 – 7,6', 'blauw']], opties: [['De pH is lager dan 3,2.'], ['De pH ligt tussen 3,2 en 7,6.'], ['De pH ligt tussen 4,4 en 6,0.'], ['De pH is hoger dan 7,6.']] },
+  { id: 'E3', bij: 3, type: 'keuze', vraag: 'Waardoor geleidt een oplossing van zwavelzuur in water stroom?', opties: [['Zwavelzuur is een zout.'], ['De moleculen zwavelzuur hebben een lading.'], ['Er zijn {H^+}-ionen en {SO4^2-}-ionen ontstaan.'], ['De atomen S en O geleiden stroom.']] },
+  { id: 'E4', bij: 4, type: 'keuze', vraag: 'Mierenzuur, HCOOH, is een vloeistof. Welke vergelijking hoort bij het mengen met water?', opties: [['HCOOH (l) → {H^+} (aq) + {HCOO^-} (aq)'], ['HCOOH (l) → 2 {H^+} (aq) + {COO^2-} (aq)'], ['HCOOH (aq) → {H^+} (aq) + {COOH^-} (aq)'], ['HCOOH (l) → HCOOH (aq)']] },
+  { id: 'E5', bij: 5, type: 'getal', vraag: 'In 500 mL oplossing zit 0,015 mol zwavelzuur. Alle H-atomen komen los. Bereken {[H^+]}.', eenheid: 'mol/L' },
+  { id: 'E6', bij: 5, type: 'getal', vraag: 'Je verdunt 50 mL zoutzuur van 0,60 mol/L met water tot 300 mL. Bereken de nieuwe molariteit.', eenheid: 'mol/L' },
+  { id: 'E7', bij: 6, type: 'getal', vraag: 'In een salpeterzuuroplossing is {[H^+]} = 4,5·10{^-3} mol/L. Bereken de pH in het juiste aantal decimalen.', eenheid: '' },
+  { id: 'E8', bij: 7, type: 'getal', vraag: 'Een schoonmaakmiddel heeft pH 1,85. Bereken {[H^+]}.', eenheid: 'mol/L' },
+  { id: 'E9', bij: 7, type: 'keuze', vraag: 'Oplossing P heeft pH 2,5 en oplossing Q heeft pH 4,5. Welke uitspraak klopt?', opties: [['In P is {[H^+]} 2 keer zo groot als in Q.'], ['In P is {[H^+]} 100 keer zo groot als in Q.'], ['In Q is {[H^+]} 2 keer zo groot als in P.'], ['In Q is {[H^+]} 100 keer zo groot als in P.']] },
+  { id: 'E10', bij: 8, type: 'getal', vraag: 'Hoeveel gram waterstofchloride (36,46 g/mol) heb je nodig voor 2,0 L zoutzuur met pH 1,00?', eenheid: 'g' }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+svg text{font-size:16px;font-weight:700;fill:var(--inkt);text-anchor:middle}svg text.links{text-anchor:start}svg text.rechts{text-anchor:end}svg text.wit{fill:#fff}
+svg text.el{font-size:18px}.ruim text.el{font-size:24px}svg text.groot{font-size:30px}
+.num{fill:var(--inkt)}svg text.numt{fill:#fff;font-size:17px;font-weight:800}
+.bd{stroke:var(--inkt);stroke-width:2.2;stroke-linecap:round}.dl{stroke:var(--inkt);stroke-width:1.5}
+.structs{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:flex-end;margin:14px 0}.structs figure{max-width:100%}.structs svg{max-width:100%;height:auto;margin:0 auto}
+figure{margin:0}figure svg{display:block}figcaption{font-size:.93rem;color:var(--zacht);text-align:center;margin-top:4px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.15rem;font-weight:600}.term{white-space:nowrap}.co{background:var(--geel);border-radius:5px;padding:1px 7px;margin-right:5px}.cg{margin-right:5px}
+.breuk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.1rem;font-weight:600}
+.br{display:inline-flex;flex-direction:column;text-align:center}.br span{padding:2px 8px}.br span+span{border-top:2px solid var(--inkt)}
+.schema{display:grid;gap:5px;margin:18px 0;max-width:430px}
+.vakje{border:2px solid var(--inkt);border-radius:9px;background:var(--geel);padding:7px 14px;font-weight:700;text-align:center}
+.pijlen{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:.95rem}.pijlen span:first-child{text-align:right}.heen::before{content:'↓'}.terug::before{content:'↑'}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem;max-width:none}.kleuren span{display:inline-flex;align-items:center;gap:7px}.kleuren b{font-weight:inherit}.kleuren span span{display:inline}.kleuren i{flex:none;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--inkt)}
+.breedbeeld{display:block;width:100%;max-width:620px;height:auto;margin:14px 0}.breedbeeld.smal{max-width:460px}
+.breedbeeld text.tk{font-size:17px}.breedbeeld .kleinl{font-size:14px;font-weight:600}
+.knop.licht[aria-pressed=true]:hover{background:var(--geel)}
+.bekzeg{min-height:3.3em}.acties{margin-top:4px}.tel{margin:.4em 0;font-variant-numeric:tabular-nums}
+.schuif{display:block;font-weight:600;max-width:600px;margin:10px 0;font-variant-numeric:tabular-nums}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
+.blok+.blok{margin-top:20px}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label>span{flex:1 1 13em}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.meter{display:inline-block;background:#23303F;color:#C9F2D0;border-radius:7px;padding:2px 11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0 5px}.meter small{opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:6px 18px;max-width:none;font-size:.95rem;margin:0}.chip b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--inkt);color:#fff;font-size:.85em;margin-right:3px}
+.buizen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0;text-align:center}.buizen.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.buizen>*{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;font-size:.93rem;line-height:1.3}.buizen svg{width:62px;height:auto}.buizen b,.buizen span{max-width:100%;overflow-wrap:break-word}
+.buizen button{padding:10px 6px;border:2.5px solid var(--lijn);border-radius:12px;background:#fff;cursor:pointer}.buizen button:hover{border-color:var(--inkt)}.buizen button:disabled{cursor:default;border-color:var(--inkt);background:var(--geel-licht)}
+.tik{cursor:pointer}.tik .raak{fill:transparent}.tik:hover .raak{fill:#FFE094}.tik:focus-visible{outline:none}.tik:focus-visible .raak{fill:#FFE094;stroke:var(--inkt);stroke-width:2.5}
+.welkh .raak{fill:#FFF6DF;stroke:#E5C15A;stroke-width:1.5}
+.weg{animation:weg .9s ease-out both}.weg.li{animation-name:wegli}@keyframes weg{from{transform:translate(-24px,-14px)}}@keyframes wegli{from{transform:translate(24px,-14px)}}
+.ladingen{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;min-height:32px}.ladingen span{display:inline-flex;align-items:center;gap:5px}.ladingen i{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;color:#fff;font-style:normal;font-weight:800}.ladingen .p{background:#D9473B}.ladingen .m{background:var(--inkt)}
+.vgl{min-height:58px}
+.meetw .pl{color:var(--zacht);font-weight:600;min-width:7em}
+.reeks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0;text-align:center}.reeks>div{display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;font-size:.93rem}.reeks svg{width:100%;height:auto}
+.cijf{display:grid;gap:6px;margin:14px 0;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.cijf mark{background:var(--geel);color:inherit;border-radius:5px;padding:1px 5px}.cijf div:nth-child(2){font-size:1rem;color:var(--zacht)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0}.duo svg{width:100%;height:auto}.duo h4{margin:0 0 6px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.route>div{display:grid;border:2px solid var(--lijn);border-radius:9px;padding:6px 11px;background:#fff;font-variant-numeric:tabular-nums}.route small{color:var(--zacht)}.route .eind{border-width:4px}.route .pijl{font-weight:600;font-size:.93rem;color:var(--teal-donker);white-space:nowrap}.route .pijl::after{content:' →'}
+.fijn{margin:-4px 0 6px}
+.tweetab>div{max-width:100%}
+@media(prefers-reduced-motion:reduce){.weg{animation:none}}
+@media(max-width:560px){.sch td,.sch th{white-space:normal;padding-right:12px}.breedbeeld text.tk{font-size:25px}.breedbeeld .kleinl{font-size:20px}.koppel label>span{flex:1 1 auto}.koppel select{flex:0 1 11.5em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.buizen{grid-template-columns:repeat(3,minmax(0,1fr))}.buizen.vier{grid-template-columns:1fr 1fr}.reeks{grid-template-columns:repeat(3,minmax(0,1fr))}.duo{grid-template-columns:1fr}.structs{gap:14px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="havo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en plaatjes, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en plaatjes ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Cijfers achter een letter of haakje worden klein en laag. Wat achter ^ staat (lading of macht) wordt klein en hoog.
+const formule = s => '<span class="f">' + veilig(s).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>').replace(/\^(-?pH|[-+\d,x…]+)/g, (_, l) => `<sup>${l.replace('-', '–')}</sup>`) + '</span>';
+const tekst = s => veilig(s).replace(/(\d) (?=°C|g\b|u\b|mL\b|L\b|M\b|mol\b)/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b[CHON]-ato(om|men)/g, '<span class="f">$&</span>').replace(/((?:\d+,)?\d+·)?10(<span class="f"><sup>)/g, '<span class="f">$1</span>10$2');
+const kaal = s => String(s).replace(/[{}*^]/g, '');
+// Dezelfde formules, maar dan in een tekening. Een lading komt hoog te staan, een cijfer laag.
+const svgFormule = s => { let uit = '', dy = 0; for (const [, t, laag, hoog] of s.matchAll(/([A-Za-z]+)|(\d+)|\^([-+\d]+)/g)) { const naar = laag ? .25 : hoog ? -.4 : 0; uit += `<tspan dy="${((naar - dy) / (naar ? .7 : 1)).toFixed(2)}em"${naar ? ' font-size=".7em"' : ''}>${(t || laag || hoog).replace('-', '–')}</tspan>`; dy = naar; } return uit; };
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+// Kleuren in de tekeningen en animaties.
+const K = { Hplus: '#D9473B', OHmin: '#2F6FDE', rest: '#BFE3B4', water: '#E3F3F7', geel: '#FFE094' };
+const nummer = (n, x, y) => `<circle class="num" cx="${x}" cy="${y}" r="13"/><text class="numt" x="${x}" y="${y + 6}">${n}</text>`;
+
+/* Structuurformules. Elk molecuul is een lijst atomen { el, x, y } en bindingen [van, naar, aantal].
+   Alle bindingen zijn even lang (1). Zo bouw je een molecuul:
+     keten(links, atomen, rechts, extra)
+       links, rechts   wat er aan het begin en einde zit: 'H', 'OH', 'NH2', 'Cl' of 'F'
+       atomen          de keten, bijvoorbeeld 'CCC' of 'COC'
+       extra           zijgroepen, bijvoorbeeld { 1: ['OH'] } onder het tweede atoom. Een tweede zijgroep komt erboven. */
+function keten(links, atomen, rechts, extra = {}) {
+  // Met een CH₃-zijgroep zijn alle C-C-bindingen iets langer, zodat de letters elkaar niet raken.
+  const S = JSON.stringify(extra).includes('CH3') ? 1.32 : 1;
+  const at = [], bind = [], zet = (el, x, y, van, n = 1) => { at.push({ el, x, y }); if (van !== undefined) bind.push([van, at.length - 1, n]); return at.length - 1; };
+  const groep = (g, van, dx, dy) => {
+    const a = at[van], x = a.x + dx, y = a.y + dy;
+    if (g === '=O') return zet('O', x, y, van, 2);
+    if (g === 'CH3') return zet('CH3', x, a.y + dy * S, van);
+    if (!/^(OH|NH2)$/.test(g)) return zet(g, x, y, van);
+    const k = zet(g[0], x, y, van);
+    if (dy) return zet('H', x, y + dy, k);                         // OH onder of boven de keten
+    zet('H', x + dx * .72, y + .7, k); if (g === 'NH2') zet('H', x + dx * .72, y - .7, k);
+  };
+  const lijf = [...atomen].map((el, i) => { const nr = zet(el, i * S, 0, i ? i - 1 : undefined); return nr; });
+  groep(links, 0, -1, 0); groep(rechts, lijf.length - 1, 1, 0);
+  lijf.forEach((nr, i) => {
+    const x = extra[i] || [], el = atomen[i];
+    if (x[0] === '=O') { groep('=O', nr, 0, -1); return; }
+    if (el === 'O') return;
+    groep(x[0] || 'H', nr, 0, 1); if (el === 'C') groep(x[1] || 'H', nr, 0, -1);
+  });
+  return { at, bind };
+}
+// De carbonzuren op deze pagina. '=O' komt boven het C-atoom te staan.
+const MOL = {
+  azijnzuur: keten('H', 'CC', 'OH', { 1: ['=O'] }), propaanzuur: keten('H', 'CCC', 'OH', { 2: ['=O'] }),
+  glycolzuur: keten('OH', 'CC', 'OH', { 1: ['=O'] }), oxaalzuur: keten('OH', 'CC', 'OH', { 0: ['=O'], 1: ['=O'] })
+};
+
+// Geeft elk atoom van een molecuul zijn plek in de tekening. draai in graden.
+function plaats(naam, x, y, { U = 38, draai = 0 } = {}) {
+  const c = Math.cos(draai * Math.PI / 180), s = Math.sin(draai * Math.PI / 180), { at, bind } = MOL[naam];
+  return { naam, bind, at: at.map(a => ({ el: a.el, x: x + U * (a.x * c - a.y * s), y: y + U * (a.x * s + a.y * c) })) };
+}
+// Tekent een molecuul dat al een plek heeft.
+function tekenMolecuul(m, klas = '') {
+  const lijn = (a, b, n) => {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, ra = 11, rb = 11;
+    return (n === 2 ? [-3, 3] : [0]).map(o => `<line class="bd" x1="${(a.x + ux * ra - uy * o).toFixed(1)}" y1="${(a.y + uy * ra + ux * o).toFixed(1)}" x2="${(b.x - ux * rb - uy * o).toFixed(1)}" y2="${(b.y - uy * rb + ux * o).toFixed(1)}"/>`).join('');
+  };
+  return `<g class="mol ${klas}">${m.bind.map(([i, j, n]) => lijn(m.at[i], m.at[j], n)).join('')}${m.at.map(a => a.el === 'CH3'
+    ? `<text class="el links" x="${(a.x - 6).toFixed(1)}" y="${(a.y + 6).toFixed(1)}">CH<tspan font-size="12" dy="4">3</tspan></text>` : `<text class="el" x="${a.x.toFixed(1)}" y="${(a.y + 6).toFixed(1)}">${a.el}</text>`).join('')}</g>`;
+}
+function structuur(naam, U = 38) {
+  const m = plaats(naam, 0, 0, { U }), X = m.at.map(a => a.x), Y = m.at.map(a => a.y), x0 = Math.min(...X) - 14, y0 = Math.min(...Y) - 14, b = Math.max(...m.at.map(a => a.x + (a.el === 'CH3' ? 26 : 0))) + 14 - x0, h = Math.max(...Y) + 14 - y0;
+  return `<svg class="tek" width="${b.toFixed(0)}" height="${h.toFixed(0)}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${b.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Structuurformule van ${veilig(naam)}">${tekenMolecuul(m)}</svg>`;
+}
+// accent = coëfficiënten geel markeren. Dat gebeurt alleen in voorbeelden, zodat opgaven niets verklappen.
+function vergelijking(eq, accent) {
+  const zijden = eq.split('->').map(z => z.split(' + ').map(term => {
+    const m = term.trim().match(/^(\d+|…)\s+(.+)$/);
+    return '<span class="term">' + (m ? `<span class="${accent ? 'co' : 'cg'}">${m[1]}</span>${formule(m[2])}` : formule(term.trim())) + '</span>';
+  }).join('<span class="op">+</span>'));
+  return `<div class="eq">${zijden.join('<span class="op">→</span>')}</div>`;
+}
+// Een berekening met een breuk, en een rij vakken met bewerkingen ertussen (heen en terug).
+const breuk = (links, teller, noemer, uitkomst) => `<div class="breuk"><span>${tekst(links)} =</span><span class="br"><span>${tekst(teller)}</span><span>${tekst(noemer)}</span></span>${uitkomst ? `<span>${tekst(uitkomst)}</span>` : ''}</div>`;
+const schema = s => `<div class="schema">${s.vakken.map((v, i) => (i ? `<div class="pijlen"><span>${tekst(s.heen[i - 1])} <b class="heen"></b></span><span><b class="terug"></b> ${tekst(s.terug[i - 1])}</span></div>` : '') + `<div class="vakje">${tekst(v)}</div>`).join('')}</div>`;
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = (v, accent) => (v.tabel ? tabel(v.tabel) : '') + (v.eq ? vergelijking(v.eq, accent) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.struct ? `<div class="structs">${v.struct.map(n => `<figure>${structuur(n)}<figcaption>${veilig(n)}</figcaption></figure>`).join('')}</div>` : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "0,25", "2,5·10^-4", "2,5*10^-4", "2,5E-4" en "pH = 3,1". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  let s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^ph=/, '');
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]);
+  s = s.replace(/(mol\/l|moll\^?-1|mol|ml|gram|keer|g|l|m|x)$/, '').replace(/^10\^/, '1*10^').replace(/[·•.*x×]10\^?\(?([-+]?\d+)\)?$/, (h, e) => /\^|-|[·•*x×]/.test(h) ? 'e' + e : h).replace(',', '.');
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s)) return null;
+  const m = s.replace(/e.*$/, '');
+  return { waarde: Number(s), cijfers: m.replace(/[-+.]/g, '').replace(/^0+/, '').length, decimalen: (m.split('.')[1] || '').length };
+}
+const ongeveer = (a, b, marge = .005) => Math.abs(a - b) <= Math.abs(b) * marge + 1e-12;
+// Bij een pH telt het verschil zelf, niet het percentage.
+const klopt = (v, a, b) => v.decimalen ? Math.abs(a - b) <= [0, .05, .006, .0015][v.decimalen] + 1e-9 : ongeveer(a, b, v.marge || (v.signif ? .02 : .005));
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${r[0].replace(/ ?[.…]$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'koppel') return kijkKoppelNa(v, waarde);
+  const g = leesGetal(waarde);
+  if (!g) return { goed: false, uitleg: '' };
+  if (klopt(v, g.waarde, v.antwoord)) return { goed: true, uitleg: v.signif && g.cijfers !== v.signif ? `Je getal klopt. Noteer het in ${v.signif} significant${v.signif > 1 ? 'e cijfers' : ' cijfer'}.` : v.decimalen && g.decimalen !== v.decimalen ? `Je getal klopt. Noteer de pH met ${v.decimalen} decima${v.decimalen > 1 ? 'len' : 'al'}.` : '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w, .015));
+  if (f) return { goed: false, uitleg: f[1] };
+  if (v.decimalen) return { goed: false, uitleg: Math.abs(g.waarde - v.antwoord) <= .06 ? 'Je zit er heel dichtbij. Je hebt waarschijnlijk te vroeg of te grof afgerond.' : '' };
+  const tien = v.signif && [10, 100, 1000].find(k => ongeveer(g.waarde * k, v.antwoord, .02) || ongeveer(g.waarde / k, v.antwoord, .02));
+  return { goed: false, uitleg: tien ? `Je zit er precies een factor ${tien} naast. Controleer de komma en het omrekenen van eenheden.` : '' };
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+// Een macht van 10 wordt netjes opgemaakt, ook als de leerling 2,5E-4 typt.
+const toonGetal = w => tekst(komma(String(w).replace(/[−–]/g, '-').replace(/[{}]/g, '')).replace(/(\d)(mol|gram|g$|ml|keer)/i, '$1 $2').replace(/^(.*?\d)(?:[·*x×]10\^?\(?|e)([-+]?\d+)\)?/i, '$1·10{^$2}'));
+const toonWaarde = (v, w) => v.type === 'getal' ? toonGetal(w) + (v.eenheid && !/[a-z]$/i.test(w) ? ' ' + veilig(v.eenheid) : '')
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${veilig(keuzeVan(v, w, i))}`).join('; ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' && s.rijen.every(r => r[1]) ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  const w = $('input', el).value.trim();
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 0,25 of 2,5*10^-4.' };
+}
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste) { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${d.schema ? schema(d.schema) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${[].concat(d.sim || []).map((_, k) => `<div class="blok" id="spelen${k}"></div>`).join('')}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v, true)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  [].concat(d.sim || []).forEach((naam, k) => SIMS[naam]($('#spelen' + k)));
+}
+
+/* ---------- G. Animaties ---------- */
+
+const knoppen = (namen, kies) => `<div class="keer keuze">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${tekst(x)}</button>`).join('')}</div>`;
+const drukIn = (el, i) => el.querySelectorAll('.keuze button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const kiezer = (el, fn) => el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { drukIn(el, i); fn(i); }; });
+const legenda = (el, lijst) => { $('.kleuren', el).innerHTML = lijst.map(([k, n]) => `<span><i style="background:${k}"></i><b>${tekst(n)}</b></span>`).join(''); };
+const rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const klem = (x, a, b) => Math.min(b, Math.max(a, x));
+const getal = (x, d) => komma(x.toFixed(d));
+// Een getal in de wetenschappelijke notatie, bijvoorbeeld 3,2·10⁻⁴. s = aantal significante cijfers.
+const macht = (x, s = 2) => { const [m, e] = x.toExponential(s - 1).split('e'); return `${komma(m)}·10{^${Number(e)}}`; };
+const zegIn = el => { let vorig = ''; return s => { if (s !== vorig) { vorig = s; $('.bekzeg', el).innerHTML = tekst(s); } }; };
+// Het schermpje van een pH-meter.
+const meter = pH => `<span class="meter"><small>pH</small> ${pH === null ? '–,–' : getal(pH, 2)}</span>`;
+
+// Roept fn steeds aan met de verstreken tijd in ms, zolang el op de pagina staat.
+function lus(el, fn) {
+  let vorig = 0;
+  requestAnimationFrame(function beurt(nu) {
+    if (!el.isConnected) return;
+    const dt = Math.min(nu - (vorig || nu), 40); vorig = nu;
+    if (dt) fn(dt);
+    requestAnimationFrame(beurt);
+  });
+}
+// Zet de knoppen onder de animatie. Elke knop: [tekst, wat er gebeurt, uit].
+function acties(el, lijst) {
+  const vak = $('.acties', el);
+  vak.innerHTML = lijst.map(([t, , uit], i) => `<button class="knop${i ? ' licht' : ''}"${uit ? ' disabled' : ''}><span>${tekst(t)}</span></button>`).join('');
+  vak.querySelectorAll('button').forEach((b, i) => { b.onclick = lijst[i][1]; });
+}
+
+/* Deeltjes in een oplossing. Elk deeltje is een groepje bolletjes [dx, dy, straal, kleur, label] dat rustig rondzwerft.
+   Deeltjes beginnen op een willekeurige plek en raken elkaar nooit: er blijft altijd ruimte tussen. */
+const RUIMTE = 5;
+function maakBad(vak) {
+  let D = [];
+  const plek = d => { const c = Math.cos(d.h), s = Math.sin(d.h); d.p = d.b.map(([x, y, r]) => [d.x + x * c - y * s, d.y + x * s + y * c, r]); return d; };
+  const bad = {
+    vak, get d() { return D; },
+    leeg() { D = []; },
+    weg(d) { D = D.filter(x => x !== d); },
+    zet(b, x, y, extra = {}) { const a = Math.random() * 6.28, d = plek({ b, x, y, h: Math.random() * 6.28, vx: Math.cos(a) * .03, vy: Math.sin(a) * .03, draai: 0, t: 0, ...extra }); D.push(d); return d; },
+    vrij: (d, [x0, y0, x1, y1] = bad.vak) => d.p.every(([x, y, r]) => x > x0 + r + 2 && x < x1 - r - 2 && y > y0 + r + 2 && y < y1 - r - 2) && !D.some(q => q !== d && q.p.some(([a, b, s]) => d.p.some(([x, y, r]) => Math.hypot(a - x, b - y) < r + s + RUIMTE))),
+    // Zet n deeltjes op willekeurige vrije plekken in een gebied.
+    strooi(n, b, extra = {}, gebied = bad.vak) {
+      for (let i = 0; i < n; i++) for (let k = 0; k < 900; k++) {
+        const d = bad.zet(b, gebied[0] + Math.random() * (gebied[2] - gebied[0]), gebied[1] + Math.random() * (gebied[3] - gebied[1]), extra);
+        if (bad.vrij(d, k < 600 ? gebied : bad.vak)) break;
+        if (k < 899) D.pop();                              // geen plek vrij: de laatste blijft staan en wordt opzij geduwd
+      }
+    },
+    stap(dt) {
+      const [x0, y0, x1, y1] = bad.vak, rust = rustig ? .3 : 1;
+      for (const d of D) {
+        d.t += dt; const h = (Math.random() - .5) * .25, c = Math.cos(h), s = Math.sin(h), v = Math.hypot(d.vx, d.vy) || 1, snel = (d.snel || .035) * rust;
+        [d.vx, d.vy] = [(d.vx * c - d.vy * s) / v * snel, (d.vx * s + d.vy * c) / v * snel];
+        d.draai = klem(d.draai + (Math.random() - .5) * .0001 * dt, -.0008, .0008); if (d.b.length > 1) d.h += d.draai * dt * rust;
+        d.x += d.vx * dt; d.y += d.vy * dt; plek(d);
+      }
+      for (let k = 0; k < 12; k++) {
+        for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) {
+          const p = D[i], q = D[j]; if (Math.abs(p.x - q.x) > 95 || Math.abs(p.y - q.y) > 95) continue;
+          // Ionen die net van elkaar los zijn, schuiven rustig uit elkaar.
+          const los = p.uit && p.uit === q.uit ? klem(Math.min(p.t, q.t) / 500, 0, 1) : 1;
+          for (const a of p.p) for (const b of q.p) {
+            const Z = (a[2] + b[2]) * (.85 + .15 * los) + RUIMTE * los, dx = a[0] - b[0], dy = a[1] - b[1], n = Math.hypot(dx, dy) || .01; if (n >= Z) continue;
+            const u = (Z - n) / 2 / n; p.x += dx * u; p.y += dy * u; q.x -= dx * u; q.y -= dy * u; plek(p); plek(q);
+            if (!k) { p.vx += dx / n * .02; p.vy += dy / n * .02; q.vx -= dx / n * .02; q.vy -= dy / n * .02; }
+          }
+        }
+        for (const d of D) for (const [x, y, r] of d.p.map(z => [...z])) {
+          const l = x0 + r + 3 - x, re = x - (x1 - r - 3), o = y0 + r + 3 - y, b = y - (y1 - r - 3);
+          if (l > 0) { d.x += l; d.vx = Math.abs(d.vx); } if (re > 0) { d.x -= re; d.vx = -Math.abs(d.vx); }
+          if (o > 0) { d.y += o; d.vy = Math.abs(d.vy); } if (b > 0) { d.y -= b; d.vy = -Math.abs(d.vy); }
+          if (l > 0 || re > 0 || o > 0 || b > 0) plek(d);
+        }
+      }
+    },
+    teken: () => D.map(d => d.b.map(([, , r, kleur, label], i) => balletje(d.p[i][0], d.p[i][1], r, kleur, label)).join('')).join('')
+  };
+  return bad;
+}
+// Een bolletje met een formule erin. Op rode en blauwe bolletjes is de tekst wit.
+const balletje = (x, y, r, kleur, label) => `<circle class="dl" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${kleur}"/>${label ? `<text class="lab${kleur === K.Hplus ? ' wit' : ''}" x="${x.toFixed(1)}" y="${(y + r * .3).toFixed(1)}" style="font-size:${label.length > 5 ? (r * (/^[a-z]/.test(label) ? .5 : .62)).toFixed(1) : (r * .82).toFixed(1)}px">${svgFormule(label)}</text>` : ''}`;
+// Willekeurige plekken in een vak of cirkel, waarbij geen twee stippen elkaar raken.
+function plekken(n, past, b, h, D) {
+  const uit = [];
+  for (let k = 0; k < 60000 && uit.length < n; k++) { const x = Math.random() * b, y = Math.random() * h; if (past(x, y) && !uit.some(([p, q]) => Math.hypot(p - x, q - y) < D)) uit.push([x, y]); }
+  return uit;
+}
+// Een bekerglas met vloeistof tot hoogte y.
+const beker = (x0, x1, top, bodem, y, kleur, binnen = '') => `<path d="M${x0} ${y}H${x1}V${bodem - 12}a12 12 0 0 1 -12 12H${x0 + 12}a12 12 0 0 1 -12 -12z" fill="${kleur}"/>${binnen}<path d="M${x0 - 12} ${top}L${x0} ${top + 12}V${bodem - 12}a12 12 0 0 0 12 12H${x1 - 12}a12 12 0 0 0 12 -12V${top + 12}L${x1 + 12} ${top}" fill="none" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// De kleur die bij een pH hoort, zoals op een kleurenkaart.
+const meng = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const langs = (punten, x) => { let i = 0; while (i < punten.length - 2 && x > punten[i + 1][0]) i++; const [a, k] = punten[i], [b, m] = punten[i + 1]; return meng(k, m, klem((x - a) / (b - a), 0, 1)); };
+const PHKLEUR = [[0, '#D3302A'], [2, '#EE6A2C'], [4, '#F7B236'], [6, '#DDDB43'], [7, '#7DC24B'], [8, '#3FA868'], [10, '#1F8E93'], [12, '#2C5FB3'], [14, '#4C3089']];
+const phKleur = pH => langs(PHKLEUR, pH);
+// Een balk van 0 tot 14. Geeft de tekening en een functie die een pH omzet naar een plek.
+const BX = pH => 30 + pH * 40;
+const phBalk = (y, h, id) => `<defs><linearGradient id="${id}">${PHKLEUR.map(([p, k]) => `<stop offset="${(p / 14 * 100).toFixed(1)}%" stop-color="${k}"/>`).join('')}</linearGradient></defs><rect x="30" y="${y}" width="560" height="${h}" rx="5" fill="url(#${id})" stroke="var(--inkt)" stroke-width="2"/>${Array.from({ length: 15 }, (_, i) => `<path d="M${BX(i)} ${y}v${h}" stroke="#00134355"/><text class="tk" x="${BX(i)}" y="${y - 9}">${i}</text>`).join('')}`;
+
+/* De vier indicatoren: naam, begin en einde van het omslagtraject, kleur en naam onder, in en boven dat gebied. */
+const INDICATOR = [
+  ['methyloranje', 3.2, 4.4, ['#D3302A', 'rood'], ['#E9682F', 'oranje'], ['#F4A93C', 'oranjegeel']],
+  ['broomkresol\u00ADgroen', 3.8, 5.4, ['#F3D63C', 'geel'], ['#58A65C', 'groen'], ['#2F6FDE', 'blauw']],
+  ['broomthymol\u00ADblauw', 6.0, 7.6, ['#F3D63C', 'geel'], ['#58A65C', 'groen'], ['#2F6FDE', 'blauw']],
+  ['fenol\u00ADftaleïen', 8.2, 10.0, ['#F2F8FA', 'kleurloos'], ['#EDA6CB', 'lichtroze'], ['#C4237F', 'paarsrood']]
+];
+const indKleur = ([, a, b, laag, mid, hoog], pH) => langs([[a, laag[0]], [(a + b) / 2, mid[0]], [b, hoog[0]]], pH);
+const indNaam = ([, a, b, laag, mid, hoog], pH) => (pH <= a ? laag : pH >= b ? hoog : mid)[1];
+const buis = kleur => `<svg viewBox="0 0 60 120" aria-hidden="true"><path d="M16 40H44V94a14 14 0 0 1 -28 0z" fill="${kleur}"/><path d="M12 10H48M16 10V94a14 14 0 0 0 28 0V10" fill="none" stroke="var(--inkt)" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+// De zuren in de animaties: aantal H, formule van de zuurrest, kortere naam op het bolletje.
+const ZUUR = {
+  HCl: { naam: 'waterstofchloride', H: 1, rest: 'Cl', M: 36.46, fase: 'g' },
+  HNO3: { naam: 'salpeterzuur', H: 1, rest: 'NO3', M: 63.01, fase: 'l' },
+  H2SO4: { naam: 'zwavelzuur', H: 2, rest: 'SO4', M: 98.08, fase: 'l' },
+  H3PO4: { naam: 'fosforzuur', H: 3, rest: 'PO4', M: 98.00, fase: 's' }
+};
+const min = n => n === 1 ? '^-' : `^${n}-`;                      // lading van een zuurrest: 1 wordt ^-, 2 wordt ^2-
+
+const SIMS = {
+  // Onderdeel 1: voorspel of een product zuur is en meet daarna de pH.
+  schaal(el) {
+    const P = [['cola', 2.5], ['bleekwater', 12.5], ['tomatensap', 4.3], ['zuiver water', 7], ['opgeloste baksoda', 8.3], ['sinaasappelsap', 3.7], ['gootsteenontstopper', 14], ['regenwater', 5.6]], SOORT = ['zuur', 'neutraal', 'basisch'];
+    el.innerHTML = `<h3>Voorspel en meet</h3><p>Bedenk eerst of het product zuur, neutraal of basisch is. De pH-meter laat daarna zien of het klopt.</p>
+      <svg class="breedbeeld" viewBox="0 0 620 176" role="img" aria-label="pH-schaal van 0 tot 14">
+        <text class="tk" x="150" y="22">zuur</text><text class="tk" x="310" y="22">neutraal</text><text class="tk" x="470" y="22">basisch</text>${phBalk(66, 34, 'phb1')}<g class="mk"></g></svg>
+      <p class="proef"></p><div class="keer acties"></div><p class="bekzeg" aria-live="polite"></p><p class="chips"></p>`;
+    const zeg = zegIn(el); let nr = 0, stand = 7, doel = 7, gemeten = [], goed = 0;
+    const teken = () => { $('.mk', el).innerHTML = gemeten.map(([, p], i) => `<path d="M${BX(p)} 100V${i % 2 ? 148 : 118}" stroke="var(--inkt)" stroke-width="2"/>${nummer(i + 1, BX(p), i % 2 ? 156 : 126)}`).join('') + `<rect x="${BX(stand) - 5}" y="61" width="10" height="44" rx="4" fill="#fff" stroke="var(--inkt)" stroke-width="3"/>`; };
+    const vraag = () => {
+      if (nr >= P.length) { $('.proef', el).innerHTML = `<b>Klaar.</b> Je had er ${goed} van de ${P.length} goed.`; acties(el, [['Nog een keer', () => { nr = goed = 0; gemeten = []; doel = 7; $('.chips', el).innerHTML = ''; zeg(''); vraag(); }]]); return; }
+      $('.proef', el).innerHTML = `Product ${nr + 1} van ${P.length}: <b>${P[nr][0]}</b> ${meter(null)}`;
+      acties(el, SOORT.map((s, i) => [s, () => meet(i)])); $('.acties', el).firstChild.classList.add('licht');
+    };
+    const meet = keuze => {
+      const [naam, p] = P[nr], echt = p < 7 ? 0 : p > 7 ? 2 : 1; doel = p; if (keuze === echt) goed++;
+      gemeten.push(P[nr]); nr++;
+      $('.proef', el).innerHTML = `<b>${naam}</b> ${meter(p)}`;
+      zeg(`${keuze === echt ? 'Goed voorspeld.' : 'Dat is anders dan je dacht.'} De pH is ${getal(p, 1)}, dus ${naam} is **${SOORT[echt]}**.${p === 14 ? ' Heel sterk basisch zelfs. Deze stof bijt en is gevaarlijk voor je huid en ogen.' : ''}`);
+      $('.chips', el).innerHTML = gemeten.map(([n, q], i) => `<span class="chip"><b>${i + 1}</b> ${n} ${getal(q, 1)}</span>`).join('');
+      acties(el, [[nr < P.length ? 'Volgende product' : 'Bekijk je score', vraag]]);
+    };
+    vraag(); lus(el, dt => { stand += (doel - stand) * Math.min(1, dt * .006); teken(); });
+  },
+
+  // Onderdeel 1: water toevoegen aan een zure of basische oplossing.
+  verdunnen(el) {
+    el.innerHTML = `<h3>Voeg water toe</h3><p>In het bekerglas zit 100 mL oplossing. Doe er water bij en volg de pH.</p>${knoppen(['zure oplossing', 'basische oplossing'], 0)}
+      <svg class="breedbeeld" viewBox="0 0 620 330" role="img" aria-label="Bekerglas waarin je water toevoegt"><g class="vk"></g></svg>
+      <p class="kleuren"></p><p>${meter(2)} <span class="tel"></span></p><label class="schuif"><span></span><input type="range" min="100" max="1000" step="20" value="100"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const bad = maakBad([62, 270, 558, 306]), schuif = $('input', el), zeg = zegIn(el); let basisch = 0, V = 100, y = 280, zee = false, pH = 2;
+    const kleur = () => basisch ? K.OHmin : K.Hplus;
+    const begin = () => { zee = false; V = 100; schuif.value = 100; schuif.disabled = false; bad.leeg(); y = 270; bad.vak = [62, y, 558, 306]; bad.strooi(12, [[0, 0, 7, kleur()]]); legenda(el, [[kleur(), basisch ? 'deeltje dat de oplossing basisch maakt' : 'deeltje dat de oplossing zuur maakt']]); zeg('Schuif water erbij. Er komen geen gekleurde deeltjes bij en er gaan er geen weg.'); knop(); };
+    const knop = () => acties(el, [zee ? ['Begin opnieuw', begin] : ['Voeg een heel zwembad water toe', () => { zee = true; schuif.disabled = true; bad.leeg(); knop(); zeg(`De deeltjes zijn zo ver verspreid dat je er in dit glas geen meer ziet. De pH is bijna 7,00. **Voorbij de 7 kom je nooit door te verdunnen.**`); }]]);
+    schuif.oninput = () => { V = Number(schuif.value); if (V > 100) zeg(`Hetzelfde aantal deeltjes zit nu in ${V} mL. De oplossing wordt **minder ${basisch ? 'basisch' : 'zuur'}** en de pH ${basisch ? 'daalt' : 'stijgt'}.`); };
+    kiezer(el, i => { basisch = i; pH = i ? 12 : 2; begin(); });
+    lus(el, dt => {
+      const doel = zee ? 40 : 306 - 36 * V / 100 * .74 - 9.4; y += klem(doel - y, -.18 * dt, .18 * dt);
+      bad.vak = [62, Math.min(y, 268), 558, 306]; bad.stap(dt);
+      const naar = zee ? (basisch ? 7.01 : 6.99) : basisch ? 12 - Math.log10(V / 100) : 2 + Math.log10(V / 100); pH += (naar - pH) * Math.min(1, dt * .008);
+      $('.vk', el).innerHTML = beker(60, 560, 16, 310, Math.min(y, 268), '#DDF1F6', bad.teken());
+      $('.meter', el).outerHTML = meter(pH); $('.tel', el).textContent = zee ? 'in het zwembad' : `bij ${V} mL oplossing`;
+      $('.schuif span', el).textContent = zee ? 'volume: een zwembad' : `volume: ${V} mL`;
+    });
+    begin();
+  },
+
+  // Onderdeel 2: verander de pH en bekijk de kleuren.
+  kleuren(el) {
+    el.innerHTML = `<h3>Verander de pH en kijk naar de kleuren</h3><p>In elk buisje zit dezelfde oplossing met een andere indicator.</p>
+      <label class="schuif"><span></span><input type="range" min="0" max="14" step="0.1" value="5"></label><div class="buizen"></div><p class="bekzeg" aria-live="polite"></p>`;
+    const zeg = zegIn(el), schuif = $('.schuif input', el);
+    schuif.oninput = () => {
+      const p = Number(schuif.value); $('.schuif span', el).textContent = `pH = ${getal(p, 1)}`;
+      $('.buizen', el).innerHTML = INDICATOR.map(d => `<div>${buis(indKleur(d, p))}<b>${d[0]}</b><span>${indNaam(d, p)}</span></div>`).join('') + `<div><svg viewBox="0 0 60 120" aria-hidden="true"><rect x="20" y="10" width="20" height="100" fill="#F6E9B8" stroke="var(--inkt)" stroke-width="2"/><rect x="21" y="58" width="18" height="51" fill="${phKleur(p)}"/></svg><b>pH-papier</b><span>${p < 7 ? 'zuur' : p > 7 ? 'basisch' : 'neutraal'}</span></div>`;
+      const om = INDICATOR.filter(([, a, b]) => p > a && p < b).map(d => d[0]);
+      zeg(om.length ? `Bij deze pH zit ${om.join(' en ')} in het omslagtraject. Je ziet een **mengkleur**.` : 'Bij deze pH zit geen enkele indicator in het omslagtraject. Schuif verder en kijk welke kleur het eerst verandert.');
+    };
+    schuif.oninput();
+  },
+
+  // Onderdeel 2: zoek met indicatoren uit wat de pH van een onbekende oplossing is.
+  speurder(el) {
+    el.innerHTML = `<h3>Speur de pH op</h3><p>Je hebt een onbekende, kleurloze oplossing. Klik op een buisje om de indicator toe te voegen. De balk laat zien welke pH-waarden nog mogelijk zijn.</p>
+      <div class="buizen vier"></div><svg class="breedbeeld" viewBox="0 0 620 92" role="img" aria-label="De pH-waarden die nog mogelijk zijn">${phBalk(36, 34, 'phb2')}<g class="mk"></g></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const GRENS = INDICATOR.flatMap(d => [d[1], d[2]]), zeg = zegIn(el); let pH, aan, gemeten, vorige = 0;
+    const begin = () => { do pH = Math.round((1 + Math.random() * 12) * 10) / 10; while (GRENS.some(g => Math.abs(g - pH) < .25) || Math.abs(pH - vorige) < 1.5); vorige = pH; aan = [0, 0, 0, 0]; gemeten = false; teken(); };
+    const teken = focus => {
+      let a = 0, b = 14; INDICATOR.forEach(([, x, y], i) => { if (!aan[i]) return; if (pH < x) b = Math.min(b, x); else if (pH > y) a = Math.max(a, y); else { a = Math.max(a, x); b = Math.min(b, y); } });
+      $('.buizen', el).innerHTML = INDICATOR.map((d, i) => `<button${aan[i] ? ' disabled' : ''}>${buis(aan[i] ? indKleur(d, pH) : '#F2F8FA')}<b>${d[0]}</b><span>${aan[i] ? indNaam(d, pH) : 'klik om toe te voegen'}</span></button>`).join('');
+      el.querySelectorAll('.buizen button').forEach((k, i) => { k.onclick = () => { aan[i] = 1; teken(true); }; });
+      if (focus) { const k = $('.buizen button:not(:disabled)', el) || $('.acties button', el); if (k) k.focus({ preventScroll: true }); }
+      $('.mk', el).innerHTML = `${a > 0 ? `<rect x="30" y="37" width="${BX(a) - 30}" height="32" fill="#fff" opacity=".88"/>` : ''}${b < 14 ? `<rect x="${BX(b)}" y="37" width="${590 - BX(b)}" height="32" fill="#fff" opacity=".88"/>` : ''}<rect x="${BX(a)}" y="33" width="${BX(b) - BX(a)}" height="40" rx="4" fill="none" stroke="var(--inkt)" stroke-width="4"/>${gemeten ? `<path d="M${BX(pH)} 74l-9 15h18z" fill="var(--inkt)"/>` : ''}`;
+      const n = aan.filter(Boolean).length, waar = a === 0 && b === 14 ? 'Nog alle waarden zijn mogelijk.' : a === 0 ? `De pH is lager dan ${getal(b, 1)}.` : b === 14 ? `De pH is hoger dan ${getal(a, 1)}.` : `De pH ligt tussen ${getal(a, 1)} en ${getal(b, 1)}.`;
+      zeg(gemeten ? `${waar} De pH-meter geeft **${getal(pH, 1)}**. De oplossing is dus ${pH < 7 ? 'zuur' : pH > 7 ? 'basisch' : 'neutraal'}.` : `**${waar}** ${!n ? 'Kies je eerste indicator.' : n < 4 ? 'Welke indicator maakt het gebied het kleinst?' : 'Je hebt alle indicatoren gebruikt. Controleer met de pH-meter.'}`);
+      acties(el, [['Meet met de pH-meter', () => { gemeten = true; teken(); }, !n || gemeten], ['Nieuwe oplossing', begin]]);
+    };
+    begin();
+  },
+
+  // Onderdeel 3: los een stof op en kijk of de lamp gaat branden.
+  stroom(el) {
+    const S = ['HCl', 'HNO3', 'H2SO4', 'glucose'], NAAM = ['waterstofchloride', 'salpeterzuur', 'zwavelzuur', 'glucose'];
+    el.innerHTML = `<h3>Laat de lamp branden</h3><p>In het bekerglas zit zuiver water. De twee staafjes zijn verbonden met een batterij en een lamp. Voeg een stof toe en kijk wat er met de moleculen gebeurt.</p>${knoppen(NAAM, 0)}
+      <svg class="breedbeeld" viewBox="0 0 620 400" role="img" aria-label="Bekerglas met twee staafjes, een batterij en een lamp"><g class="vk"></g></svg>
+      <p class="kleuren"></p><p class="tel"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const bad = maakBad([74, 128, 546, 386]), zeg = zegIn(el); let nr = 0, n = 0, licht = 0, groep = 0, telt = '';
+    const z = () => ZUUR[S[nr]], RH = 12, RR = 20, MAX = () => nr === 2 ? 8 : 12;
+    const vorm = () => nr === 3 ? [[0, 0, 24, '#F2DDB5', 'glucose']] : [[0, 0, RR, K.rest, z().rest], ...[0, Math.PI].slice(0, z().H).map(h => [Math.cos(h) * 27, Math.sin(h) * 27, RH, '#fff', 'H'])];
+    const begin = () => { bad.leeg(); n = 0; legenda(el, nr === 3 ? [['#F2DDB5', 'molecuul glucose, {C6H12O6}']] : [['#fff', 'H-atoom in een molecuul'], [K.Hplus, '{H^+}-ion'], [K.rest, `zuurrest, {${z().rest}${min(z().H)}}`]]); zeg('In zuiver water zitten bijna geen ionen. De lamp brandt niet.'); knop(); };
+    const knop = () => acties(el, [[`Voeg 4 moleculen ${nr === 3 ? 'glucose' : '{' + S[nr] + '}'} toe`, () => { n += 4; bad.strooi(4, vorm(), { heel: nr !== 3, snel: .05 }, [80, 132, 540, 215]); knop(); zeg(nr === 3 ? 'De moleculen glucose verspreiden zich, maar blijven heel. **Zonder ionen brandt de lamp niet.**' : 'De moleculen komen in het water …'); }, n >= MAX()], ['Begin opnieuw', begin]]);
+    kiezer(el, i => { nr = i; begin(); });
+    lus(el, dt => {
+      for (const d of [...bad.d]) if (d.heel && d.t > 1100 + 60 * (bad.d.indexOf(d) % 7)) {
+        bad.weg(d); const uit = ++groep;
+        d.p.forEach(([x, y], i) => bad.zet(i ? [[0, 0, RH, K.Hplus, 'H^+']] : [[0, 0, RR, K.rest, z().rest + min(z().H)]], x, y, { uit, ion: i ? 'H' : 'R' }));
+        zeg(`Elk molecuul valt uiteen: ${z().H === 1 ? 'één {H^+}-ion' : 'twee {H^+}-ionen'} en één zuurrest. **De ionen bewegen vrij rond, dus de lamp brandt.**`);
+      }
+      bad.stap(dt);
+      const H = bad.d.filter(d => d.ion === 'H').length, R = bad.d.filter(d => d.ion === 'R').length, M = bad.d.length - H - R; licht += (Math.min(1, (H + R) / 22) - licht) * Math.min(1, dt * .004);
+      const staaf = x => `<rect x="${x}" y="70" width="12" height="230" rx="3" fill="#8A93A8" stroke="var(--inkt)" stroke-width="2"/>`;
+      $('.vk', el).innerHTML = `<path d="M46 74V32H270M350 32H440M500 32H574V74" fill="none" stroke="var(--inkt)" stroke-width="3"/>
+        <circle cx="310" cy="32" r="${(26 + licht * 22).toFixed(1)}" fill="#FFD24A" opacity="${(licht * .45).toFixed(2)}"/><circle cx="310" cy="32" r="21" fill="${meng('#E9ECF2', '#FFD84D', licht)}" stroke="var(--inkt)" stroke-width="3"/><path d="M296 18l28 28M324 18l-28 28" stroke="var(--inkt)" stroke-width="2"/><path d="M270 32h19M331 32h19" stroke="var(--inkt)" stroke-width="3"/>
+        <rect x="440" y="18" width="60" height="28" rx="4" fill="${K.geel}" stroke="var(--inkt)" stroke-width="3"/><text x="455" y="38">–</text><text x="486" y="38">+</text>
+        ${beker(28, 592, 84, 390, 124, K.water, staaf(40) + staaf(568) + bad.teken())}`;
+      const nieuwT = nr === 3 ? `moleculen glucose: <b>${M}</b>` : `hele moleculen: <b>${M}</b> &emsp; ${formule('H^+')}-ionen: <b>${H}</b> &emsp; zuurresten: <b>${R}</b>`;
+      if (nieuwT !== telt) { telt = nieuwT; $('.tel', el).innerHTML = nieuwT; }
+    });
+    begin();
+  },
+
+  // Onderdeel 4: haal de H⁺-ionen een voor een van een zuur af.
+  losmaken(el) {
+    const S = ['HNO3', 'H2SO4', 'H3PO4'];
+    el.innerHTML = `<h3>Haal de H⁺-ionen eraf</h3><p>Klik op een H om die als {H^+} los te maken. Let op de lading van wat er overblijft.</p>`.replace('{H^+}', formule('H^+')) + `${knoppen(['salpeterzuur', 'zwavelzuur', 'fosforzuur'], 0)}
+      <svg class="breedbeeld" viewBox="0 0 620 250" role="img" aria-label="Molecuul van het zuur met H-atomen"><g class="vk"></g></svg><div class="vgl"></div><div class="ladingen" aria-live="polite"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    let nr = 0, H = []; const zeg = zegIn(el), z = () => ZUUR[S[nr]], af = () => H.filter(h => h.los).length;
+    const HOEK = { 1: [0], 2: [-28, 208], 3: [-35, 90, 215] };
+    const restNaam = n => { const over = z().H - n; return (over ? 'H' + (over > 1 ? over : '') : '') + z().rest + (n ? min(n) : ''); };
+    const begin = () => { H = HOEK[z().H].map((g, i) => ({ x: 200 + Math.cos(g * Math.PI / 180) * 78, y: 125 + Math.sin(g * Math.PI / 180) * 78, dx: 470, dy: z().H === 1 ? 125 : z().H === 2 ? 75 + i * 100 : 48 + i * 77, los: false })); H.forEach(h => { h.nx = h.x; h.ny = h.y; }); bij(); };
+    const pak = i => { H[i].los = true; bij(); };
+    function bij() {
+      const n = af(), alles = n === z().H;
+      $('.vgl', el).innerHTML = n ? vergelijking(`${S[nr]} (${z().fase}) -> ${n > 1 ? n + ' ' : ''}H^+ (aq) + ${restNaam(n)} (aq)`) : `<div class="eq">${formule(S[nr])}</div>`;
+      $('.ladingen', el).innerHTML = n ? `<span>${`<i class="p">+</i>`.repeat(n)} ${n}+</span><span>${`<i class="m">–</i>`.repeat(n)} ${n}–</span><span>samen <b>0</b></span>` : '';
+      zeg(!n ? `Dit is een molecuul ${z().naam}. De lading is 0. Klik op een H.` : alles ? `Alle H-atomen zijn los. De zuurrest heeft lading **${n}–**, precies zo groot als het aantal {H^+} dat wegging.` : `Er ${n > 1 ? `zijn ${n}` : 'is één'} {H^+} weg. De elektronen bleven achter, dus de rest heeft lading **${n}–**. Klik op nog een H.`);
+      acties(el, [['Begin opnieuw', begin, !n]]);
+      $('.vk', el).innerHTML = `<g class="st"></g><circle class="dl" cx="200" cy="125" r="52" fill="${K.rest}"/><text class="groot" x="200" y="134">${svgFormule(z().rest)}</text><g class="lad">${n ? `<circle cx="240" cy="82" r="19" fill="var(--inkt)"/><text class="wit" x="240" y="89" style="font-size:19px">${n > 1 ? n : ''}–</text>` : ''}</g>${H.map((h, i) => `<g class="${h.los ? '' : 'tik'}" data-i="${i}"${h.los ? '' : ' tabindex="0" role="button" aria-label="Maak deze H los"'}>${h.los ? '' : '<circle class="raak" r="36"/>'}<circle class="dl" r="25" fill="${h.los ? K.Hplus : '#fff'}"/><text class="${h.los ? 'wit' : ''}" y="8" style="font-size:23px">${svgFormule(h.los ? 'H^+' : 'H')}</text></g>`).join('')}`;
+      el.querySelectorAll('.tik').forEach(g => { const i = Number(g.dataset.i); g.onclick = () => pak(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pak(i); const v = $('.tik', el); if (v) v.focus(); } }; });
+      plaats();
+    }
+    const plaats = () => { el.querySelectorAll('.vk g[data-i]').forEach((g, i) => g.setAttribute('transform', `translate(${H[i].nx.toFixed(1)} ${H[i].ny.toFixed(1)})`)); $('.st', el).innerHTML = H.filter(h => !h.los).map(h => `<path d="M200 125L${h.x} ${h.y}" stroke="var(--inkt)" stroke-width="5"/>`).join(''); };
+    kiezer(el, i => { nr = i; begin(); });
+    lus(el, dt => { let weg = false; for (const h of H) if (h.los && Math.hypot(h.dx - h.nx, h.dy - h.ny) > .5) { const s = Math.min(1, dt * (rustig ? 1 : .005)); h.nx += (h.dx - h.nx) * s; h.ny += (h.dy - h.ny) * s; weg = true; } if (weg) plaats(); });
+    begin();
+  },
+
+  // Onderdeel 4: welk H-atoom van een carbonzuur komt los?
+  welkeH(el) {
+    const S = [['azijnzuur', 'CH3COOH', 'CH3COO^-', 'l'], ['propaanzuur', 'C2H5COOH', 'C2H5COO^-', 'l'], ['oxaalzuur', 'HOOCCOOH', '^-OOCCOO^-', 's']];
+    el.innerHTML = `<h3>Welk H-atoom komt los?</h3><p>Dit zijn carbonzuren. Klik op het <span class="f">H-atoom</span> dat in water als ${formule('H^+')} loskomt.</p>${knoppen(S.map(s => s[0]), 0)}
+      <svg class="breedbeeld smal" viewBox="0 0 460 210" role="img" aria-label="Structuurformule waarin je op een H-atoom klikt"><g class="vk"></g></svg><div class="vgl"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    let nr = 0, M, los, mis; const zeg = zegIn(el);
+    const begin = () => { M = plaats(S[nr][0], 0, 0, { U: 58 }); const X = M.at.map(a => a.x), Y = M.at.map(a => a.y), mx = (Math.min(...X) + Math.max(...X)) / 2, my = (Math.min(...Y) + Math.max(...Y)) / 2; M.at.forEach(a => { a.x += 215 - mx; a.y += 105 - my; }); los = []; mis = -1; zeg('Zoek de COOH-groep: een C-atoom met een dubbel gebonden O en een OH-groep.'); teken(); };
+    const buur = i => { const b = M.bind.find(([x, y]) => x === i || y === i); return b[0] === i ? b[1] : b[0]; };
+    const zuur = M => M.at.map((a, i) => i).filter(i => M.at[i].el === 'H' && M.at[buur(i)].el === 'O');
+    const klik = i => {
+      if (!zuur(M).includes(i)) { mis = i; zeg('Dit H-atoom zit aan een C-atoom. Die binding breekt niet in water. Zoek de H van de **COOH-groep**.'); return teken(); }
+      los.push(i); mis = -1; const klaar = los.length === zuur(M).length;
+      zeg(klaar ? `Goed. De elektronen van de binding blijven bij O achter. Daarom krijgt ${los.length > 1 ? 'elk O-atoom' : 'dat O-atoom'} een minlading.${los.length > 1 ? ' De lading van de zuurrest is samen 2–.' : ' **De andere H-atomen blijven zitten.**'}` : 'Goed. Dit zuur heeft twee COOH-groepen. Er kan dus nog een H-atoom los.');
+      teken();
+    };
+    function teken() {
+      const klaar = los.length === zuur(M).length, bind = M.bind.filter(([a, b]) => !los.includes(a) && !los.includes(b)), at = M.at.filter((_, i) => !los.includes(i));
+      const nieuwNr = i => at.indexOf(M.at[i]);
+      $('.vk', el).innerHTML = (klaar || mis < 0 ? '' : `<circle cx="${M.at[mis].x}" cy="${M.at[mis].y}" r="19" fill="#F6CFC9"/>`)
+        + M.at.map((a, i) => a.el !== 'H' || los.includes(i) || klaar ? '' : `<g class="tik welkh" data-i="${i}" tabindex="0" role="button" aria-label="H-atoom ${i}"><circle class="raak" cx="${a.x}" cy="${a.y}" r="19"/></g>`).join('')
+        + `<g pointer-events="none">${tekenMolecuul({ at, bind: bind.map(([a, b, n]) => [nieuwNr(a), nieuwNr(b), n]) }, 'ruim')}</g>`
+        + los.map(i => { const h = M.at[i], o = M.at[buur(i)], links = o.x < 215 ? -1 : 1; return `<text x="${o.x + links * 17}" y="${o.y - 9}" style="font-size:22px">–</text><g class="weg${links < 0 ? ' li' : ''}">${balletje(h.x + links * 24, h.y + 14, 17, K.Hplus, 'H^+')}</g>`; }).join('');
+      $('.vgl', el).innerHTML = klaar ? vergelijking(`${S[nr][1]} (${S[nr][3]}) -> ${los.length > 1 ? '2 ' : ''}H^+ (aq) + ${S[nr][2]} (aq)`) : '';
+      el.querySelectorAll('.tik').forEach(g => { const i = Number(g.dataset.i); g.onclick = () => klik(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klik(i); const v = $('.tik', el); if (v) v.focus(); } }; });
+      acties(el, [['Begin opnieuw', begin, !los.length]]);
+    }
+    kiezer(el, i => { nr = i; begin(); });
+    begin();
+  },
+
+  // Onderdeel 5: zuur en water toevoegen, of een deel weggieten.
+  mengbeker(el) {
+    const S = ['HCl', 'H2SO4'];
+    el.innerHTML = `<h3>De mengbeker</h3><p>Voeg zuur of water toe, of giet de helft weg. Voorspel elke keer eerst wat er met de molariteit gebeurt.</p>${knoppen(['zoutzuur', 'zwavelzuuroplossing'], 0)}
+      <svg class="breedbeeld" viewBox="0 0 620 340" role="img" aria-label="Bekerglas met ionen"><g class="vk"></g></svg><p class="kleuren"></p><div class="keer acties"></div>
+      <div class="tw"><table class="sch meetw"></table></div><p class="bekzeg" aria-live="polite"></p>`;
+    const zeg = zegIn(el), bad = maakBad([76, 246, 594, 316]); let nr = 0, n, V, y, oud;
+    const z = () => ZUUR[S[nr]], hoogte = v => 320 - 37 * v / 100, waarden = () => [n * .02, V / 1000, n * 20 / V, z().H * n * 20 / V];
+    const ionen = k => { bad.strooi(k, [[0, 0, 14, K.rest, z().rest + min(z().H)]], { ion: 'R' }); bad.strooi(k * z().H, [[0, 0, 11, K.Hplus, 'H^+']], { ion: 'H' }); };
+    const begin = () => { n = 4; V = 200; y = hoogte(V); bad.vak = [76, y, 594, 316]; bad.leeg(); ionen(n); oud = null; legenda(el, [[K.Hplus, '{H^+}, elk bolletje is 0,02 mol'], [K.rest, `{${z().rest}${min(z().H)}}, elk bolletje is 0,02 mol`]]); zeg(nr ? 'Uit elk molecuul {H2SO4} ontstaan twee {H^+}-ionen. {[H^+]} is dus twee keer zo groot als de molariteit van het zuur.' : 'Uit elk molecuul HCl ontstaat één {H^+}-ion. {[H^+]} is dus even groot als de molariteit van het zuur.'); toon(); };
+    const doe = (fn, wat) => () => { oud = waarden(); fn(); toon(); zeg(wat); };
+    function toon() {
+      const w = waarden(), pijl = i => !oud ? '' : Math.abs(w[i] - oud[i]) < 1e-9 ? '= gelijk' : w[i] > oud[i] ? '↑ groter' : '↓ kleiner';
+      $('.meetw', el).innerHTML = [['aantal mol zuur', getal(w[0], 2) + ' mol'], ['volume', getal(w[1], 3) + ' L'], ['molariteit van het zuur', getal(w[2], 2) + ' mol/L'], ['{[H^+]}', getal(w[3], 2) + ' mol/L']].map(([a, b], i) => `<tr><td>${tekst(a)}</td><td><b>${b}</b></td><td class="pl">${pijl(i)}</td></tr>`).join('');
+      acties(el, [
+        ['+ 0,04 mol zuur', doe(() => { n += 2; ionen(2); }, 'Meer mol in hetzelfde volume. **De molariteit stijgt.**'), n + 2 > (nr ? 10 : 16) || (n + 2) * 20 / V > 1],
+        ['+ 100 mL water', doe(() => { V += 100; }, 'Evenveel mol in een groter volume. **De molariteit daalt.**'), V >= 800],
+        ['Giet de helft weg', doe(() => { n /= 2; V /= 2; for (const s of ['H', 'R']) bad.d.filter(d => d.ion === s).slice(0, s === 'H' ? n * z().H : n).forEach(bad.weg); }, 'De helft van het zuur zit in de helft van het volume. **De molariteit blijft gelijk.**'), n % 2 || V < 200],
+        ['Begin opnieuw', begin]]);
+      $('.acties', el).querySelectorAll('button').forEach(b => b.classList.add('licht'));
+    }
+    kiezer(el, i => { nr = i; begin(); });
+    lus(el, dt => { y += klem(hoogte(V) - y, -.15 * dt, .15 * dt); bad.vak = [76, y, 594, 317]; bad.stap(dt); $('.vk', el).innerHTML = beker(74, 596, 12, 320, y, K.water, bad.teken()) + [200, 400, 600, 800].map(v => `<path d="M74 ${hoogte(v)}h13" stroke="var(--inkt)" stroke-width="2.5"/><text class="kleinl rechts" x="66" y="${hoogte(v) + 6}">${v}</text>`).join('') + '<text class="kleinl rechts" x="66" y="318">mL</text>'; });
+    begin();
+  },
+
+  // Onderdeel 6: een verdunningsreeks, steeds 10 keer zo klein.
+  tienkeer(el) {
+    el.innerHTML = `<h3>Steeds 10 keer verdunnen</h3><p>Glas 1 bevat zoutzuur met {[H^+]} = 0,10 mol/L. Pipetteer 10 mL uit het laatste glas in een nieuw glas en vul dat aan tot 100 mL. Door de loep zie je de {H^+}-ionen in een heel klein druppeltje.</p>`.replace(/\{([^}]+)\}/g, (_, f) => formule(f)) + `<div class="reeks"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const zeg = zegIn(el); let n = 1, P;
+    const loep = i => { const k = [100, 10, 1, 0, 0][i]; return `<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" fill="${K.water}" stroke="var(--inkt)" stroke-width="4"/>${P[i].map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k === 100 ? 3 : 3.4}" fill="${K.Hplus}" stroke="var(--inkt)" stroke-width=".7"/>`).join('')}</svg>`; };
+    const begin = () => { n = 1; P = [100, 10, 1, 0, 0].map(k => plekken(k, (x, y) => Math.hypot(x - 70, y - 70) < 57, 140, 140, 8.3)); toon(); };
+    const toon = () => {
+      $('.reeks', el).innerHTML = Array.from({ length: 5 }, (_, i) => i < n ? `<div>${loep(i)}<b>glas ${i + 1}</b><span>${tekst(`1,0·10{^-${i + 1}} mol/L`)}</span>${meter(i + 1)}</div>` : `<div class="nog"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" fill="none" stroke="var(--lijn)" stroke-width="4" stroke-dasharray="8 8"/></svg></div>`).join('');
+      zeg(['In dit druppeltje zitten 100 {H^+}-ionen.', 'Nog 10 ionen in hetzelfde druppeltje. {[H^+]} is 10 keer zo klein en **de pH is 1 hoger**.', 'Nog 1 ion over. Weer 10 keer zo klein en weer 1 pH hoger. Ten opzichte van glas 1 is dit 100 keer verdund.', 'Nu zit er in 1 op de 10 druppeltjes nog een {H^+}-ion. In dit druppeltje toevallig niet.', '**Vier keer 10 keer verdunnen is 10 × 10 × 10 × 10 = 10.000 keer verdunnen.** De pH is daardoor 4 gestegen.'][n - 1]);
+      acties(el, [['Verdun 10 keer', () => { n++; toon(); }, n >= 5], ['Begin opnieuw', begin, n === 1]]);
+    };
+    begin();
+  },
+
+  // Onderdeel 6: significante cijfers in [H⁺] worden decimalen in de pH.
+  cijfers(el) {
+    el.innerHTML = `<h3>Hoeveel cijfers achter de komma?</h3><p>Kies het aantal significante cijfers en verschuif ${formule('[H^+]')}. De gemarkeerde cijfers horen bij elkaar.</p>${knoppen(['1 significant cijfer', '2 significante cijfers', '3 significante cijfers'], 1)}
+      <label class="schuif"><span>getal voor de macht</span><input type="range" min="1" max="9.99" step="0.01" value="3.5"></label><label class="schuif"><span>macht van 10</span><input type="range" min="-6" max="-1" step="1" value="-3"></label>
+      <div class="cijf" aria-live="polite"></div><p class="bekzeg"></p>`;
+    const [a, b] = el.querySelectorAll('input'), zeg = zegIn(el); let s = 2;
+    const toon = () => {
+      const e = Number(b.value), m = Math.min(Number(a.value), 10 - 10 ** (1 - s)).toFixed(s - 1), pH = -Math.log10(Number(m) * 10 ** e), [heel, dec] = pH.toFixed(s).split('.');
+      $('.cijf', el).innerHTML = `<div>${formule('[H^+]')} = <mark>${komma(m)}</mark>${tekst(`·10{^${e}}`)} mol/L</div><div>rekenmachine: ${getal(pH, 6)}…</div><div>pH = ${heel},<mark>${dec}</mark></div>`;
+      zeg(`${s === 1 ? 'Eén significant cijfer' : s + ' significante cijfers'} in {[H^+]} → ${s === 1 ? 'één cijfer' : s + ' cijfers'} achter de komma in de pH. Het getal vóór de komma komt van de macht van 10 en telt niet mee.`);
+    };
+    a.oninput = b.oninput = toon; kiezer(el, i => { s = i + 1; toon(); }); toon();
+  },
+
+  // Onderdeel 7: vergelijk twee oplossingen met een eigen pH.
+  vergelijk(el) {
+    el.innerHTML = `<h3>Vergelijk twee oplossingen</h3><p>Stel van elke oplossing de pH in. In beide vakjes zie je de {H^+}-ionen in evenveel vloeistof.</p>`.replace('{H^+}', formule('H^+')) + `<div class="duo">${['A', 'B'].map((n, i) => `<div><h4>Oplossing ${n}</h4><svg viewBox="0 0 280 200" role="img" aria-label="Oplossing ${n} met H-plus-ionen"></svg><label class="schuif"><span></span><input type="range" min="2" max="5" step="0.1" value="${i ? 4 : 3}"></label><p class="tel"></p></div>`).join('')}</div><p class="bekzeg" aria-live="polite"></p>`;
+    const zeg = zegIn(el), P = [0, 1].map(() => plekken(200, (x, y) => x > 9 && x < 271 && y > 9 && y < 191, 280, 200, 11)), I = el.querySelectorAll('input');
+    const toon = () => {
+      const p = [...I].map(i => Number(i.value));
+      p.forEach((q, i) => { const vak = I[i].closest('div'), k = Math.round(200 * 10 ** (2 - q)); $('svg', vak).innerHTML = `<rect x="2" y="2" width="276" height="196" rx="10" fill="${K.water}" stroke="var(--inkt)" stroke-width="3"/>${P[i].slice(0, k).map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${K.Hplus}" stroke="var(--inkt)" stroke-width=".8"/>`).join('')}`; $('.schuif span', vak).textContent = `pH = ${getal(q, 1)}`; $('.tel', vak).innerHTML = tekst(`{[H^+]} = 10{^-${getal(q, 1)}} = **${macht(10 ** -q, 1)} mol/L**${k ? '' : ' (te weinig om hier te zien)'}`); });
+      const v = Math.round((p[1] - p[0]) * 10) / 10, f = 10 ** Math.abs(v), rond = f < 9.5 ? getal(Math.round(f * 10) / 10, f % 1 < .05 ? 0 : 1) : String(Number(f.toPrecision(2)));
+      zeg(!v ? 'De pH is gelijk, dus {[H^+]} is ook gelijk.' : `Het verschil in pH is ${getal(Math.abs(v), 1)}. In oplossing ${v > 0 ? 'A' : 'B'} is {[H^+]} **${v % 1 ? 'ongeveer ' : ''}${rond} keer zo groot** (10{^${getal(Math.abs(v), 1)}}).`);
+    };
+    I.forEach(i => { i.oninput = toon; }); toon();
+  },
+
+  // Onderdeel 8: weeg zuur af en maak een oplossing met een bepaalde pH.
+  bereiden(el) {
+    const S = ['HCl', 'HNO3', 'H2SO4'], OPDR = [[0, 500, 1.00], [2, 1000, 1.30], [1, 250, .70], [2, 500, .90], [0, 2000, 1.60], [1, 1000, 1.10]];
+    el.innerHTML = `<h3>Maak een oplossing met de juiste pH</h3><div class="fb let opdr"></div>
+      <label class="schuif"><span></span><input type="range" min="0.1" max="12" step="0.02" value="6"></label><div class="keer fijn"><button class="knop licht klein" aria-label="0,02 gram minder">– 0,02 g</button><button class="knop licht klein" aria-label="0,02 gram meer">+ 0,02 g</button></div>
+      <div class="route" aria-live="off"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const zeg = zegIn(el), schuif = $('input', el); let nr = 0, zie = false;
+    const antw = () => { const [s, V, p] = OPDR[nr], z = ZUUR[S[s]]; return 10 ** -p * V / 1000 / z.H * z.M; };
+    const toon = () => {
+      const [s, V, doel] = OPDR[nr], z = ZUUR[S[s]], g = Number(schuif.value), mol = g / z.M, h = mol * z.H, c = h / (V / 1000), pH = -Math.log10(c), raak = Math.abs(pH - doel) < .005;
+      $('.opdr', el).innerHTML = `<p><b>Opdracht ${nr + 1}</b> ${tekst(`Maak ${V} mL oplossing van ${z.naam === 'waterstofchloride' ? 'waterstofchloride (zoutzuur)' : z.naam}, {${S[s]}}, met **pH ${getal(doel, 2)}**. De molaire massa is ${komma(z.M.toFixed(2))} g/mol.`)}</p>`;
+      $('.schuif span', el).textContent = `afgewogen: ${getal(g, 2)} g`;
+      const v = [['gram zuur', getal(g, 2) + ' g'], [`: ${komma(z.M.toFixed(2))}`], ['mol zuur', getal(mol, 4) + ' mol'], [`× ${z.H}`], ['mol {H^+}', getal(h, 4) + ' mol'], [`: ${getal(V / 1000, 3)}`], ['{[H^+]}', getal(c, 3) + ' mol/L'], ['−log'], ['pH', getal(pH, 2)]];
+      $('.route', el).innerHTML = v.map(([a, b], i) => i % 2 ? `<span class="pijl">${a}</span>` : `<div class="${i === 8 ? 'eind' : ''}" ${i === 8 ? `style="border-color:${phKleur(pH)}"` : ''}><small>${tekst(a)}</small><b>${i > 0 && i < 8 && !zie && !raak ? '?' : b}</b></div>`).join('');
+      zeg(raak ? `**Gelukt!** Met ${getal(g, 2)} g krijg je pH ${getal(doel, 2)}. In de route zie je alle tussenstappen.` : `De pH is ${getal(pH, 2)}, maar moet ${getal(doel, 2)} zijn. ${pH < doel ? 'De oplossing is te zuur: je hebt te veel zuur.' : 'De oplossing is niet zuur genoeg: je hebt te weinig zuur.'} Bereken eerst hoeveel gram je nodig hebt.`);
+      acties(el, [[raak ? 'Volgende opdracht' : 'Sla over', () => { nr = (nr + 1) % OPDR.length; zie = false; schuif.value = antw() > 6 ? 2 : 9; toon(); }], [zie ? 'Verberg de tussenstappen' : 'Toon de tussenstappen', () => { zie = !zie; toon(); }]]);
+    };
+    el.querySelectorAll('.fijn button').forEach((b, i) => { b.onclick = () => { schuif.value = Number(schuif.value) + (i ? .02 : -.02); toon(); }; });
+    schuif.oninput = toon; toon();
+  }
+};
+
+/* ---------- Exitticket en inleveren ---------- */
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>

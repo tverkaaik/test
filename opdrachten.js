@@ -64,6 +64,14 @@ const OPDRACHTEN = [
     omschrijving: 'Bereken de molariteit van een zoutoplossing en van de ionen daarin, vanuit mol of gram. Met exitticket.'
   },
 
+  {
+    titel: 'Zuren en pH',
+    bestand: 'zuren.html',
+    onderwerp: 'Zuren en basen',
+    klas: '4 havo',
+    omschrijving: 'Meet de pH met indicatoren, bekijk wat zuren in water doen, stel vergelijkingen op en reken met molariteit, [H⁺] en pH. Met exitticket.'
+  },
+
   /* ----- mavo ----- */
 
   {
