@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naamgeving koolwaterstoffen</title>
+<title>Naamgeving koolwaterstoffen 2</title>
 <link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icoon-180.png?v=2">
 <script src="taal.js?v=2"></script>
 <!--
-  Oefenpagina naamgeving koolwaterstoffen voor leerlingen. Dit bestand mag online.
+  Oefenpagina naamgeving koolwaterstoffen 2 (havo 4) voor leerlingen. Dit bestand mag online.
     DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
     DEEL 2   de motor                   nakijken, bewaren, resultaatcode
   De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
@@ -56,18 +56,21 @@
    ===================================================================== */
 
 const INSTELLINGEN = {
-  titel: 'Naamgeving koolwaterstoffen',
+  titel: 'Naamgeving koolwaterstoffen 2',
   ondertitel: 'Havo 4 · Koolstofchemie',
-  intro: 'Je leert structuurformules schrijven en koolstofverbindingen een systematische naam geven. Elk onderdeel heeft uitleg, voorbeelden en opgaven. Houd pen en papier bij de hand, want natekenen helpt.',
+  intro: 'Je leert structuurformules schrijven en geeft carbonzuren, aminen en esters een naam. Elk onderdeel heeft uitleg, voorbeelden en opgaven. Houd pen en papier bij de hand, want natekenen helpt.',
+
+  // Een regel met een link op de startpagina, naar de stof die leerlingen al moeten kennen.
+  voorkennis: { tekst: 'Je gebruikt hier ook de namen van alkanen, alkenen, halogeenalkanen en alcoholen. Wil je die eerst herhalen?', link: 'Ga naar Naamgeving koolwaterstoffen 1', bestand: 'naamgeving-koolwaterstoffen-havo3.html' },
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 7 weg om esters te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6, 7],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 3 weg om esters te verbergen.
+  onderdelen: [1, 2, 3],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kws-h4-v3'.
-  versie: 'kws-h4-v2'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kws-h4-v4'.
+  versie: 'kws-h4-v3'
 };
 
 const ONDERDELEN = [
@@ -195,590 +198,12 @@ const ONDERDELEN = [
   /* ------------------------------ 2 ------------------------------ */
   {
     nr: 2,
-    kort: 'Alkanen en alkenen',
-    titel: 'Alkanen en alkenen',
-    leerdoel: 'Je kunt de systematische naam geven van onvertakte alkanen en alkenen.',
+    kort: 'Zuren en aminen',
+    titel: 'Carbonzuren en aminen',
+    leerdoel: 'Je kunt alkaanzuren en alkaanaminen herkennen en een systematische naam geven.',
     uitleg: [
-      'Een **alkaan** heeft tussen de C-atomen alleen enkele bindingen. De naam eindigt op **-aan**. Een **alkeen** heeft één dubbele binding tussen twee C-atomen. De naam eindigt op **-een**.',
-      'Het begin van de naam vertelt hoeveel C-atomen de keten heeft. Deze zes moet je kennen:'
-    ],
-    tabel: [
-      ['aantal C-atomen', '1', '2', '3', '4', '5', '6'],
-      ['alkaan', 'methaan', 'ethaan', 'propaan', 'butaan', 'pentaan', 'hexaan'],
-      ['alkeen', '–', 'etheen', 'propeen', 'buteen', 'penteen', 'hexeen']
-    ],
-    uitlegNa: [
-      'Vanaf 4 C-atomen is een naam als buteen niet genoeg. De dubbele binding kan dan aan het uiteinde van de keten zitten of meer naar het midden, en dat zijn verschillende stoffen. Daarom zet je een **plaatsnummer** in de naam, ook wel **plaatsaanduiding** genoemd. Dat getal vertelt bij welk C-atoom de dubbele binding begint.',
-      '**Stap 1** Nummer de C-atomen van de keten. Begin aan de kant waar je **het eerst de dubbele binding** tegenkomt.',
-      '**Stap 2** Kijk tussen welke twee C-atomen de dubbele binding zit. Het laagste van die twee nummers is het plaatsnummer.',
-      '**Stap 3** Zet het plaatsnummer tussen streepjes, vlak voor de uitgang -een: but-**1**-een.',
-      'Bij etheen en propeen is er maar één mogelijkheid. Daar laat je het plaatsnummer weg. Een onvertakt alkaan heeft ook geen plaatsnummer, want er is geen dubbele binding.',
-      'Je kunt ook de oude schrijfwijze tegenkomen, met het plaatsnummer vooraan: **1**-buteen. Die is op het examen ook goed.'
-    ],
-    regel: [
-      '**Het plaatsnummer vertelt waar de dubbele binding zit.**'
-    ],
-    regelVoorbeeld: {
-      naam: 'but-2-een',
-      structuur: 'CC=CC', nummers: [1, 2, 3, 4],
-      regels: [
-        '**but** betekent: een keten van 4 C-atomen.',
-        '**2** is het plaatsnummer: de dubbele binding begint bij C-atoom 2.',
-        '**een** betekent: er is een dubbele binding.',
-        'In but-**1**-een begint de dubbele binding bij C-atoom 1. Dat is een andere stof.'
-      ]
-    },
-    verken: {
-      alleH: true,
-      tekst: 'Verplaats de dubbele binding in een keten van 6 C-atomen. Hoeveel verschillende stoffen zijn er?',
-      keuzes: [
-        ['1e binding', 'C=CCCCC', 'hex-1-een', [1, 2, 3, 4, 5, 6], 'Je telt vanaf links.'],
-        ['2e binding', 'CC=CCCC', 'hex-2-een', [1, 2, 3, 4, 5, 6], 'De dubbele binding zit tussen C-atoom 2 en 3. Het laagste van die twee is het plaatsnummer: **2**.'],
-        ['3e binding', 'CCC=CCC', 'hex-3-een', [1, 2, 3, 4, 5, 6], 'De dubbele binding zit in het midden. Het maakt niet uit vanaf welke kant je telt.'],
-        ['4e binding', 'CCCC=CC', 'hex-2-een', [6, 5, 4, 3, 2, 1], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij de 2e binding.'],
-        ['5e binding', 'CCCCC=C', 'hex-1-een', [6, 5, 4, 3, 2, 1], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij de 1e binding.']
-      ]
-    },
-    voorbeeld: [
-      {
-        naam: 'butaan',
-        vraag: 'Hoe kom je aan de systematische naam van deze stof?',
-        structuur: 'CCCC', alleH: true,
-        regels: [
-          'Er zijn alleen enkele bindingen, dus het is een alkaan.',
-          'De keten heeft 4 C-atomen. De naam is **butaan**.'
-        ]
-      },
-      {
-        naam: 'hex-2-een',
-        vraag: 'Hoe kom je aan de systematische naam van deze stof?',
-        structuur: 'CCCC=CC', nummers: [6, 5, 4, 3, 2, 1],
-        regels: [
-          'De keten heeft 6 C-atomen en een dubbele binding: hexeen.',
-          'Vanaf rechts kom je het eerst de dubbele binding tegen. Die begint bij C-atoom 2, dus het plaatsnummer is **2**.',
-          'De naam is **hex-2-een**.'
-        ]
-      }
-    ],
-    opgaven: [
-      {
-        id: '2.1', type: 'naam',
-        structuur: 'CCC', alleH: true,
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: 'propaan',
-        hint: 'Tel de C-atomen en kijk in de tabel.',
-        uitwerking: '3 C-atomen en alleen enkele bindingen: propaan.',
-        fouten: [
-          ['propeen', 'Het aantal C-atomen klopt. De uitgang -een hoort bij een dubbele binding, en die zit hier niet in.'],
-          ['ethaan', 'Ethaan heeft 2 C-atomen. Tel nog eens.'],
-          ['butaan', 'Butaan heeft 4 C-atomen. Tel nog eens.']
-        ]
-      },
-      {
-        id: '2.2', type: 'naam',
-        structuur: 'CCCCC',
-        vraag: 'Hier zijn de H-atomen per C-atoom samengenomen. Geef de systematische naam van deze stof.',
-        antwoord: 'pentaan',
-        hint: 'Elke C in de tekening is één C-atoom. Tel ook de twee uiteinden mee.',
-        uitwerking: '5 C-atomen en alleen enkele bindingen: pentaan.',
-        fouten: [
-          ['penteen', 'Het aantal C-atomen klopt. De uitgang -een hoort bij een dubbele binding, en die zit hier niet in.'],
-          ['butaan', 'Butaan heeft 4 C-atomen. Tel ook de uiteinden mee.'],
-          ['hexaan', 'Hexaan heeft 6 C-atomen. Tel nog eens.'],
-          ['propaan', 'Propaan heeft 3 C-atomen. Tel ook de twee uiteinden mee.']
-        ]
-      },
-      {
-        id: '2.3', type: 'naam',
-        structuur: 'C=C', alleH: true,
-        vraag: 'Rijpende bananen maken deze stof. Geef de systematische naam.',
-        antwoord: 'etheen',
-        ook: [['eth-1-een', 'Het nummer is hier niet nodig, want er is maar één mogelijkheid. Schrijf etheen.'], ['1-etheen', 'Het nummer is hier niet nodig, want er is maar één mogelijkheid. Schrijf etheen.']],
-        hint: 'Tel de C-atomen en kijk naar het soort binding.',
-        uitwerking: '2 C-atomen en een dubbele binding: etheen. Er is maar één plaats voor de dubbele binding, dus een nummer is niet nodig.',
-        fouten: [
-          ['ethaan', 'Het aantal C-atomen klopt. Kijk nog eens naar de binding tussen de C-atomen.'],
-          ['ethyleen', 'Dat is een oude gebruiksnaam. Geef de systematische naam.'],
-          ['eteen', 'Bijna. Let op de spelling: eth met een h.']
-        ]
-      },
-      {
-        id: '2.4', type: 'naam',
-        structuur: 'CCC=C', nummers: [4, 3, 2, 1],
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: 'but-1-een',
-        ook: [['1-buteen', 'Dit is de oude schrijfwijze. De nieuwe is but-1-een.']],
-        hint: 'Begin te tellen aan de kant waar je het eerst de dubbele binding tegenkomt.',
-        uitwerking: '4 C-atomen en een dubbele binding: buteen. Vanaf rechts begint de dubbele binding bij C-atoom 1: but-1-een.',
-        fouten: [
-          ['but-3-een', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst de dubbele binding tegenkomt.'],
-          ['3-buteen', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst de dubbele binding tegenkomt.'],
-          ['buteen', 'Er mist een plaatsnummer. De dubbele binding kan ook in het midden zitten, en dat is een andere stof.'],
-          ['but-2-een', 'De dubbele binding zit tussen C-atoom 1 en 2. Gebruik het laagste van die twee nummers.'],
-          ['butaan', 'Kijk nog eens naar de bindingen. Er zit een dubbele binding in.']
-        ]
-      },
-      {
-        id: '2.5', type: 'keuze', structuren: true,
-        vraag: 'Welke structuurformule hoort bij pent-2-een?',
-        opties: [
-          ['CCC=CC', 'Klopt. Vanaf rechts begint de dubbele binding bij C-atoom 2.'],
-          ['CCCC=C', 'Vanaf rechts begint de dubbele binding hier bij C-atoom 1. Dit is pent-1-een.'],
-          ['CC=CC', 'De keten heeft hier 4 C-atomen. Pent betekent 5.'],
-          ['CCCCC', 'Hier zit geen dubbele binding in. Dit is pentaan.']
-        ],
-        antwoord: 'A',
-        hint: 'Pent betekent 5 C-atomen en -een betekent een dubbele binding. Tel daarna vanaf beide kanten.',
-        uitwerking: 'Een keten van 5 C-atomen met de dubbele binding tussen C-atoom 2 en 3, vanaf rechts geteld: structuur A.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 3 ------------------------------ */
-  {
-    nr: 3,
-    kort: 'Langste keten',
-    titel: 'De langste keten vinden',
-    leerdoel: 'Je kunt de langste onvertakte keten van C-atomen vinden en zien of een molecuul vertakt is.',
-    uitleg: [
-      'In een **onvertakt** molecuul zit elk C-atoom aan hoogstens twee andere C-atomen vast. In een **vertakt** molecuul zit minstens één C-atoom aan drie of vier andere C-atomen vast.',
-      'Voor de naam zoek je altijd eerst de **langste onvertakte keten** van C-atomen. Die bepaalt de **stamnaam**, bijvoorbeeld pentaan.',
-      'De tekening kan je misleiden. De langste keten hoeft niet recht te lopen, hij mag een bocht maken. Zet je vinger op een uiteinde en volg de C-atomen zonder terug te gaan. Probeer dat vanaf elk uiteinde.'
-    ],
-    // De animatie. route = de volgorde waarin het kaboutertje over de atomen springt (het eerste atoom is 0).
-    kabouter: {
-      tekst: 'Het kaboutertje springt over de langste keten, van C-atoom naar C-atoom. Let op of hij ergens moet kiezen.',
-      moleculen: [
-        {
-          naam: 'Onvertakt', structuur: 'CCCCCC', route: [0, 1, 2, 3, 4, 5],
-          start: 'Het kaboutertje begint bij het eerste C-atoom.',
-          eind: 'Hij kon in één keer door, want er was steeds maar één volgend C-atoom. Deze keten is **onvertakt**.'
-        },
-        {
-          naam: 'Vertakt', structuur: 'CCC(C)CC', route: [0, 1, 2, 4, 5],
-          start: 'Nu het tweede molecuul.',
-          splitsing: '**Een splitsing!** Dit C-atoom zit aan drie andere C-atomen vast. Het kaboutertje moet kiezen: rechtdoor of naar beneden?',
-          eind: 'Hij koos de langste keten. De {CH3} waar hij niet is geweest, is de vertakking. Dit molecuul is **vertakt**.'
-        }
-      ]
-    },
-    verken: {
-      alleH: true,
-      tekst: 'Zoek eerst zelf de langste keten. De pagina maakt hem geel.',
-      keuzes: [
-        ['Molecuul 1', 'CCC(C)CC', 'Vertakt, langste keten 5 C-atomen', [1, 2, 3, 0, 4, 5], 'C-atoom 3 zit aan drie andere C-atomen vast.'],
-        ['Molecuul 2', 'C(C)CCC(C)', 'Onvertakt, langste keten 6 C-atomen', [2, 1, 3, 4, 5, 6], 'De keten maakt twee bochten, maar geen enkel C-atoom zit aan meer dan twee andere C-atomen vast.'],
-        ['Molecuul 3', 'CC(CC)CC', 'Vertakt, langste keten 5 C-atomen', [0, 3, 2, 1, 4, 5], 'De langste keten maakt een bocht. Dit is dezelfde stof als molecuul 1, alleen anders getekend.']
-      ]
-    },
-    voorbeeld: {
-      naam: '3-ethylhexaan',
-      vraag: 'Hoe lang is de langste keten, en is dit molecuul vertakt?',
-      structuur: 'CCC(CCC)CC', nummers: [0, 0, 3, 4, 5, 6, 2, 1],
-      regels: [
-        'De rechte rij van links naar rechts heeft 5 C-atomen.',
-        'Begin je rechts en ga je daarna naar beneden, dan kom je op 6 C-atomen. Dat is langer.',
-        'De langste keten heeft dus **6 C-atomen**: de stamnaam is hexaan.',
-        'C-atoom 3 zit aan drie andere C-atomen vast, dus het molecuul is **vertakt**.'
-      ]
-    },
-    opgaven: [
-      {
-        id: '3.1', type: 'getal',
-        structuur: 'CCC(C)CCC', nummers: [1, 2, 3, 0, 4, 5, 6],
-        vraag: 'Hoeveel C-atomen heeft de langste keten?',
-        antwoord: 6, eenheid: 'C-atomen',
-        hint: 'Volg de C-atomen van uiteinde naar uiteinde, zonder terug te gaan.',
-        uitwerking: 'De rechte rij is hier de langste keten: 6 C-atomen. De stamnaam is hexaan.',
-        fouten: [
-          [7, 'Dit zijn alle C-atomen van het molecuul. Tel alleen de keten die je zonder terug te gaan kunt volgen.'],
-          [5, 'Er is een langere keten. Tel ook de uiteinden mee.']
-        ]
-      },
-      {
-        id: '3.2', type: 'getal',
-        structuur: 'CC(CCC)C', nummers: [1, 2, 3, 4, 5, 0],
-        vraag: 'Hoeveel C-atomen heeft de langste keten?',
-        antwoord: 5, eenheid: 'C-atomen',
-        hint: 'De langste keten hoeft niet recht te lopen. Begin eens onderaan.',
-        uitwerking: 'De langste keten maakt een bocht en heeft 5 C-atomen. De stamnaam is pentaan.',
-        fouten: [
-          [3, 'Dit is de rechte rij. Er is een langere keten, met een bocht.'],
-          [6, 'Dit zijn alle C-atomen van het molecuul. Tel alleen de keten die je zonder terug te gaan kunt volgen.'],
-          [4, 'Je bent er bijna. Tel ook het uiteinde links of rechts mee.']
-        ]
-      },
-      {
-        id: '3.3', type: 'keuze',
-        structuur: 'C(C)CCC', nummers: [2, 1, 3, 4, 5],
-        vraag: 'Is dit molecuul vertakt?',
-        opties: [
-          ['Ja, want er steekt een {CH3} naar beneden.', 'Kijk aan hoeveel andere C-atomen elk C-atoom vastzit. De {CH3} is hier gewoon het begin van de keten.'],
-          ['Ja, want de keten maakt een bocht.', 'Een bocht in de tekening is nog geen vertakking. De keten loopt gewoon door.'],
-          ['Nee, want elk C-atoom zit aan hoogstens twee andere C-atomen vast.', 'Klopt. Dit is gewoon pentaan, met een bocht getekend.'],
-          ['Nee, want er zijn alleen enkele bindingen.', 'Het klopt dat het niet vertakt is, maar de reden niet. Vertakte moleculen kunnen ook alleen enkele bindingen hebben.']
-        ],
-        antwoord: 'C',
-        hint: 'Tel bij elk C-atoom aan hoeveel andere C-atomen het vastzit.',
-        uitwerking: 'Elk C-atoom zit aan een of twee andere C-atomen vast. Het molecuul is dus onvertakt. Het is pentaan.'
-      },
-      {
-        id: '3.4', type: 'keuze', structuren: true,
-        vraag: 'Welk molecuul is vertakt?',
-        opties: [
-          ['C(C)CC(C)', 'De keten maakt bochten, maar elk C-atoom zit aan hoogstens twee andere C-atomen vast.'],
-          ['CC=CC', 'Een dubbele binding is geen vertakking.'],
-          ['CCCC(C)', 'De {CH3} onderaan is hier het einde van de keten. Dit is pentaan.'],
-          ['CC(C)C', 'Klopt. Het middelste C-atoom zit aan drie andere C-atomen vast.']
-        ],
-        antwoord: 'D',
-        hint: 'Zoek een C-atoom dat aan drie of vier andere C-atomen vastzit.',
-        uitwerking: 'Alleen bij D zit een C-atoom aan drie andere C-atomen vast.'
-      },
-      {
-        id: '3.5', type: 'getal',
-        structuur: 'CC(C)C(CCC)C', nummers: [1, 2, 0, 3, 4, 5, 6, 0],
-        vraag: 'Nu een lastige. Hoeveel C-atomen heeft de langste keten?',
-        antwoord: 6, eenheid: 'C-atomen',
-        hint: 'Begin onderaan bij de lange tak en ga daarna naar links.',
-        uitwerking: 'De langste keten loopt van links via het midden naar beneden: 6 C-atomen. De stamnaam is hexaan.',
-        fouten: [
-          [4, 'Dit is de rechte rij. Er is een langere keten, met een bocht.'],
-          [5, 'Je hebt al een bocht gevonden. Kijk of de keten aan een van de uiteinden nog verder kan.'],
-          [8, 'Dit zijn alle C-atomen van het molecuul. Tel alleen de keten die je zonder terug te gaan kunt volgen.']
-        ]
-      }
-    ]
-  },
-
-  /* ------------------------------ 4 ------------------------------ */
-  {
-    nr: 4,
-    kort: 'Vertakt',
-    titel: 'Vertakte alkanen en alkenen',
-    leerdoel: 'Je kunt de systematische naam geven van vertakte alkanen en alkenen.',
-    uitleg: [
-      '**Stap 1** Zoek de langste onvertakte keten van C-atomen. Dit geeft de stamnaam.',
-      '**Stap 2** Nummer de C-atomen van die keten. Bij een alkaan begin je aan de kant waar je het eerst een vertakking tegenkomt. Bij een alkeen begin je aan de kant waar je het eerst de dubbele binding tegenkomt.',
-      '**Stap 3** Zet de naam van de vertakking voor de stamnaam, met het plaatsnummer ervoor. {CH3} heet **methyl** en {CH2}–{CH3} heet **ethyl**.',
-      'Komt dezelfde vertakking vaker voor, dan zet je er **di** (2), **tri** (3) of **tetra** (4) voor. Elke vertakking krijgt een eigen plaatsnummer: 2,3-dimethylbutaan. Verschillende vertakkingen zet je op alfabetische volgorde.',
-      'Tussen twee getallen staat een komma. Tussen een getal en een letter staat een streepje.'
-    ],
-    regel: [
-      '**Wat achteraan in de naam staat, heeft voorrang.**',
-      'Een uitgang met een plaatsnummer, zoals -1-een, krijgt het laagste nummer dat kan. Daarmee ligt vast vanaf welke kant je telt. Groepen voor de stamnaam, zoals methyl, volgen die nummering, ook als ze daardoor een hoger nummer krijgen.',
-      'Eindigt de naam op -aan, dan heeft de uitgang geen nummer. Dan bepalen de groepen voor de stamnaam samen de nummering.'
-    ],
-    regelVoorbeeld: {
-      naam: '5-methylhex-2-een',
-      structuur: 'CC(C)CC=CC', nummers: [6, 5, 0, 4, 3, 2, 1],
-      regels: [
-        'Vanaf links geteld zou methyl nummer 2 krijgen en de dubbele binding nummer 4. Vanaf rechts krijgt de dubbele binding nummer 2.',
-        'De uitgang -een staat achteraan en heeft voorrang. Je telt dus vanaf rechts: **5-methylhex-2-een**.'
-      ]
-    },
-    verken: {
-      alleH: true,
-      tekst: 'De keten van 5 C-atomen blijft staan. Kies aan welk C-atoom, van links geteld, de extra {CH3} komt. Welke namen komen twee keer voor?',
-      keuzes: [
-        ['1e C', 'C(C)CCCC', 'hexaan', [2, 1, 3, 4, 5, 6], 'Aan het uiteinde wordt de keten gewoon langer. Dit is geen vertakking, en 1-methylpentaan bestaat dus niet.'],
-        ['2e C', 'CC(C)CCC', '2-methylpentaan', [1, 2, 0, 3, 4, 5], 'Je telt vanaf links, want daar kom je het eerst de vertakking tegen.'],
-        ['3e C', 'CCC(C)CC', '3-methylpentaan', [1, 2, 3, 0, 4, 5], 'De vertakking zit in het midden. Het maakt niet uit vanaf welke kant je telt.'],
-        ['4e C', 'CCCC(C)C', '2-methylpentaan', [5, 4, 3, 2, 0, 1], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij het 2e C-atoom, alleen andersom getekend.'],
-        ['5e C', 'CCCCC(C)', 'hexaan', [6, 5, 4, 3, 2, 1], 'Ook aan dit uiteinde wordt de keten langer.']
-      ]
-    },
-    voorbeeld: [
-      {
-        naam: '3-methylhexaan',
-        vraag: 'Hoe kom je aan de systematische naam van dit vertakte alkaan?',
-        structuur: 'CCCC(C)CC', nummers: [6, 5, 4, 3, 0, 2, 1],
-        regels: [
-          '**Stap 1** De langste keten heeft 6 C-atomen: hexaan.',
-          '**Stap 2** Vanaf rechts kom je het eerst de vertakking tegen, bij C-atoom 3.',
-          '**Stap 3** De vertakking is {CH3}: methyl. De naam is **3-methylhexaan**.'
-        ]
-      },
-      {
-        naam: '4-methylpent-2-een',
-        vraag: 'Hoe kom je aan de systematische naam van dit vertakte alkeen?',
-        structuur: 'CC(C)C=CC', nummers: [5, 4, 0, 3, 2, 1],
-        regels: [
-          '**Stap 1** De langste keten heeft 5 C-atomen en een dubbele binding: penteen.',
-          '**Stap 2** Vanaf links begint de dubbele binding bij C-atoom 3, vanaf rechts bij C-atoom 2. De uitgang -een staat achteraan en heeft voorrang. Je telt dus vanaf rechts: pent-2-een.',
-          '**Stap 3** De methylgroep volgt die nummering en zit aan C-atoom 4. Dat methyl vanaf links nummer 2 zou krijgen, telt niet. De naam is **4-methylpent-2-een**.'
-        ]
-      }
-    ],
-    opgaven: [
-      {
-        id: '4.1', type: 'stappen',
-        structuur: 'CC(C)CCC', nummers: [1, 2, 0, 3, 4, 5],
-        vraag: 'Geef deze stof stap voor stap een naam.',
-        hint: 'Volg de stappen uit de uitleg. Tel vanaf links en vanaf rechts, en kijk aan welke kant je het eerst de vertakking tegenkomt.',
-        stappen: [
-          { label: 'Stap 1: wat is de stamnaam?', type: 'naam', antwoord: 'pentaan',
-            uitwerking: 'De langste keten heeft 5 C-atomen: pentaan.',
-            fouten: [['hexaan', 'Er zijn 6 C-atomen, maar ze zitten niet allemaal in één keten.'], ['butaan', 'Er is een langere keten. Tel ook de uiteinden mee.'], ['penteen', 'De lengte klopt, maar er zit geen dubbele binding in.'], ['2-methylpentaan', 'Dit is al de volledige naam. Geef hier alleen de stamnaam.']] },
-          { label: 'Stap 2: aan welk C-atoom zit de vertakking? Geef het plaatsnummer.', type: 'getal', antwoord: 2, eenheid: '',
-            uitwerking: 'Vanaf links zit de vertakking aan C-atoom 2.',
-            fouten: [[4, 'Je hebt vanaf rechts geteld. Begin aan de kant waar je het eerst de vertakking tegenkomt.'], [3, 'Tel nog eens. Het uiteinde van de keten is C-atoom 1.']] },
-          { label: 'Stap 3: geef de volledige naam', type: 'naam', antwoord: '2-methylpentaan',
-            uitwerking: 'Aan C-atoom 2 zit een methylgroep: 2-methylpentaan.',
-            fouten: [['4-methylpentaan', 'Gebruik het plaatsnummer uit stap 2.'], ['methylpentaan', 'Er mist een plaatsnummer. De methylgroep kan ook aan C-atoom 3 zitten, en dat is een andere stof.'], ['2-ethylpentaan', 'Een ethylgroep heeft 2 C-atomen. Deze vertakking heeft er 1.'], ['2-methylhexaan', 'Het C-atoom van de vertakking telt niet mee voor de stamnaam.'], ['pentaan', 'Dit is alleen de stamnaam. Noem ook de vertakking en de plaats.']] }
-        ]
-      },
-      {
-        id: '4.2', type: 'naam',
-        structuur: 'CC(CC)CC', nummers: [0, 3, 2, 1, 4, 5],
-        vraag: 'Geef de systematische naam van deze stof. Let goed op wat de langste keten is.',
-        antwoord: '3-methylpentaan',
-        hint: 'De langste keten maakt hier een bocht. Volg de C-atomen met je vinger.',
-        uitwerking: 'De langste keten maakt een bocht en heeft 5 C-atomen: pentaan. De {H3C} links is de vertakking, aan C-atoom 3: 3-methylpentaan.',
-        fouten: [
-          ['2-ethylbutaan', 'Je hebt de rechte keten van 4 C-atomen gekozen. Er is een langere keten, met een bocht.'],
-          ['3-ethylbutaan', 'Je hebt de rechte keten van 4 C-atomen gekozen. Er is een langere keten, met een bocht.'],
-          ['methylpentaan', 'Er mist een plaatsnummer. De methylgroep kan ook aan C-atoom 2 zitten, en dat is een andere stof.'],
-          ['2-methylpentaan', 'De stamnaam klopt. Tel nog eens aan welk C-atoom de methylgroep zit.'],
-          ['hexaan', 'Er zijn 6 C-atomen, maar ze zitten niet allemaal in één keten.']
-        ]
-      },
-      {
-        id: '4.3', type: 'naam',
-        structuur: 'CC(C)C(C)C', nummers: [1, 2, 0, 3, 0, 4],
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: '2,3-dimethylbutaan',
-        hint: 'Er zijn twee dezelfde vertakkingen. Gebruik di en geef elke vertakking een eigen plaatsnummer.',
-        uitwerking: 'De langste keten heeft 4 C-atomen: butaan. Aan C-atoom 2 en 3 zit een methylgroep: 2,3-dimethylbutaan.',
-        fouten: [
-          ['2-methyl-3-methylbutaan', 'De plaatsen kloppen. Twee dezelfde vertakkingen voeg je samen met di.'],
-          ['2,3-methylbutaan', 'De plaatsen kloppen, maar je bent di vergeten.'],
-          ['dimethylbutaan', 'De plaatsnummers missen. Er bestaat ook 2,2-dimethylbutaan.'],
-          ['2-dimethylbutaan', 'Elke methylgroep krijgt een eigen plaatsnummer. Er moeten dus twee nummers staan.'],
-          ['2,3-dimethylhexaan', 'De C-atomen van de vertakkingen tellen niet mee voor de stamnaam.'],
-          ['2,2-dimethylbutaan', 'Dan zouden beide methylgroepen aan hetzelfde C-atoom zitten.'],
-          ['hexaan', 'Er zijn 6 C-atomen, maar ze zitten niet allemaal in één keten.']
-        ]
-      },
-      {
-        id: '4.4', type: 'naam',
-        structuur: 'CCC(C)(C)C', nummers: [4, 3, 2, 0, 0, 1],
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: '2,2-dimethylbutaan',
-        hint: 'Beide vertakkingen zitten aan hetzelfde C-atoom. Toch krijgt elke vertakking een plaatsnummer.',
-        uitwerking: 'De langste keten heeft 4 C-atomen: butaan. Vanaf rechts zitten beide methylgroepen aan C-atoom 2: 2,2-dimethylbutaan.',
-        fouten: [
-          ['3,3-dimethylbutaan', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst een vertakking tegenkomt.'],
-          ['2-dimethylbutaan', 'Elke methylgroep krijgt een eigen plaatsnummer, ook als het hetzelfde nummer is.'],
-          ['3-dimethylbutaan', 'Elke methylgroep krijgt een eigen plaatsnummer. Tel ook nog eens vanaf de andere kant.'],
-          ['2,2-methylbutaan', 'De plaatsen kloppen, maar je bent di vergeten.'],
-          ['dimethylbutaan', 'De plaatsnummers missen. Er bestaat ook 2,3-dimethylbutaan.'],
-          ['2,3-dimethylbutaan', 'Kijk nog eens goed: beide methylgroepen zitten aan hetzelfde C-atoom.']
-        ]
-      },
-      {
-        id: '4.5', type: 'naam',
-        structuur: 'CC(C)C=C', nummers: [4, 3, 0, 2, 1],
-        vraag: 'Deze stof heeft een vertakking en een dubbele binding. Geef de systematische naam.',
-        antwoord: '3-methylbut-1-een',
-        ook: [['3-methyl-1-buteen', 'Dit is de oude schrijfwijze. De nieuwe is 3-methylbut-1-een.']],
-        hint: 'De uitgang -een staat achteraan in de naam en heeft voorrang. Tel dus vanaf de kant van de dubbele binding.',
-        uitwerking: 'De uitgang -een staat achteraan en heeft voorrang. Vanaf rechts begint de dubbele binding bij C-atoom 1: but-1-een. De methylgroep volgt die nummering en zit aan C-atoom 3: 3-methylbut-1-een.',
-        fouten: [
-          ['2-methylbut-3-een', 'Je hebt vanaf links geteld. De uitgang -een staat achteraan en heeft voorrang: de dubbele binding krijgt het laagste nummer.'],
-          ['2-methyl-3-buteen', 'Je hebt vanaf links geteld. De dubbele binding heeft voorrang en krijgt het laagste nummer.'],
-          ['2-methylbut-1-een', 'De dubbele binding klopt. Tel vanaf dezelfde kant ook de plaats van de methylgroep.'],
-          ['2-methyl-1-buteen', 'De dubbele binding klopt. Tel vanaf dezelfde kant ook de plaats van de methylgroep.'],
-          ['3-methylbutaan', 'Kijk nog eens naar de bindingen. Er zit een dubbele binding in.'],
-          ['2-methylbutaan', 'Kijk nog eens naar de bindingen. Er zit een dubbele binding in.'],
-          ['3-methylbuteen', 'Het plaatsnummer van de dubbele binding mist nog.'],
-          ['but-1-een', 'Noem ook de vertakking en de plaats daarvan.']
-        ]
-      },
-      {
-        id: '4.6', type: 'keuze', structuren: true,
-        vraag: 'Welke structuurformule hoort bij 2-methylbutaan?',
-        opties: [
-          ['CC(C)C', 'De langste keten heeft hier 3 C-atomen. Butaan heeft er 4.'],
-          ['CC(C)(C)C', 'Hier zitten twee methylgroepen aan een keten van 3 C-atomen.'],
-          ['CCC(C)C', 'Klopt. Vanaf rechts zit de methylgroep aan C-atoom 2.'],
-          ['CC(C)CCC', 'De langste keten heeft hier 5 C-atomen. Butaan heeft er 4.']
-        ],
-        antwoord: 'C',
-        hint: 'Zoek eerst een keten van 4 C-atomen. Je mag vanaf beide kanten tellen.',
-        uitwerking: 'Butaan heeft een keten van 4 C-atomen. Alleen bij C zit daar één methylgroep aan, op plaats 2 vanaf rechts.'
-      },
-      {
-        id: '4.7', type: 'naam',
-        structuur: 'CC(C)C(CC)CC', nummers: [1, 2, 0, 3, 0, 0, 4, 5],
-        vraag: 'Extra uitdaging: deze stof heeft twee verschillende vertakkingen. Geef de systematische naam.',
-        antwoord: '3-ethyl-2-methylpentaan',
-        hint: 'Zoek eerst de keten van 5 C-atomen. Zet de vertakkingen daarna op alfabetische volgorde.',
-        uitwerking: 'De langste keten heeft 5 C-atomen: pentaan. Aan C-atoom 2 zit methyl, aan C-atoom 3 ethyl. De e komt voor de m: 3-ethyl-2-methylpentaan.',
-        fouten: [
-          ['2-methyl-3-ethylpentaan', 'De nummers kloppen. Zet de vertakkingen nog op alfabetische volgorde.'],
-          ['3-ethyl-4-methylpentaan', 'Je hebt vanaf de verkeerde kant geteld. Begin aan de kant waar je het eerst een vertakking tegenkomt.'],
-          ['4-methyl-3-ethylpentaan', 'Tel vanaf de andere kant, en zet de vertakkingen op alfabetische volgorde.'],
-          ['2-ethyl-3-methylpentaan', 'Kijk nog eens welke vertakking aan welk C-atoom zit.'],
-          ['2,3-dimethylpentaan', 'Kijk nog eens naar de vertakking aan C-atoom 3. Die heeft 2 C-atomen.']
-        ]
-      }
-    ]
-  },
-
-  /* ------------------------------ 5 ------------------------------ */
-  {
-    nr: 5,
-    kort: 'Halogeenalkanen',
-    titel: 'Halogeenalkanen',
-    leerdoel: 'Je kunt de systematische naam geven van halogeenalkanen.',
-    uitleg: [
-      'In een **halogeenalkaan** zijn een of meer H-atomen van een alkaan vervangen door een halogeenatoom. Zo’n halogeenatoom is een **karakteristieke groep**. De naam ervan komt **voor** de stamnaam.'
-    ],
-    tabel: [
-      ['groep', '–F', '–Cl', '–Br', '–I'],
-      ['in de naam', 'fluor', 'chloor', 'broom', 'jood']
-    ],
-    uitlegNa: [
-      '**Stap 1** Zoek de langste onvertakte keten van C-atomen. Dit geeft de stamnaam.',
-      '**Stap 2** Nummer de C-atomen. Begin aan de kant waar je het eerst een halogeen of een vertakking tegenkomt.',
-      '**Stap 3** Zet de halogenen met hun plaatsnummer voor de stamnaam. Gebruik di, tri of tetra als hetzelfde halogeen vaker voorkomt: 1,2-dichloorpropaan.',
-      'Verschillende halogenen zet je op alfabetische volgorde: broom, chloor, fluor, jood. De letters van di en tri tellen daarbij niet mee.',
-      'Is er maar één plaats mogelijk, dan laat je het nummer weg: chloormethaan.'
-    ],
-    regel: [
-      '**Ook hier: wat achteraan in de naam staat, heeft voorrang.**',
-      'Bij een halogeenalkaan staat achteraan -aan, zonder nummer. Halogenen en vertakkingen staan allebei voor de stamnaam en zijn even belangrijk. Samen bepalen ze de nummering.',
-      'Zit er ook een dubbele binding in de keten, dan heeft -een voorrang. Het halogeen volgt dan die nummering.'
-    ],
-    regelVoorbeeld: {
-      naam: '4-chloorbut-1-een',
-      structuur: 'C=CCCCl', nummers: [1, 2, 3, 4, 0],
-      regels: [
-        'Vanaf rechts geteld zou chloor nummer 1 krijgen. Vanaf links krijgt de dubbele binding nummer 1.',
-        'De uitgang -een staat achteraan en heeft voorrang. Je telt dus vanaf links: **4-chloorbut-1-een**.'
-      ]
-    },
-    verken: {
-      alleH: true,
-      tekst: 'Verplaats het chlooratoom langs een keten van 4 C-atomen. Hoeveel verschillende stoffen zijn er?',
-      keuzes: [
-        ['1e C', 'C(Cl)CCC', '1-chloorbutaan', [1, 0, 2, 3, 4], 'Je telt vanaf links. Anders dan bij een {CH3} wordt de keten van C-atomen niet langer.'],
-        ['2e C', 'CC(Cl)CC', '2-chloorbutaan', [1, 2, 0, 3, 4], 'Je telt vanaf links.'],
-        ['3e C', 'CCC(Cl)C', '2-chloorbutaan', [4, 3, 2, 0, 1], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij het 2e C-atoom.'],
-        ['4e C', 'CCCC(Cl)', '1-chloorbutaan', [4, 3, 2, 1, 0], 'Je telt nu vanaf rechts. Het is dezelfde stof als bij het 1e C-atoom.']
-      ]
-    },
-    voorbeeld: {
-      naam: '1-chloor-3-fluorbutaan',
-      vraag: 'Hoe kom je aan de systematische naam van dit halogeenalkaan?',
-      structuur: 'CC(F)CCCl', nummers: [4, 3, 0, 2, 1, 0],
-      regels: [
-        '**Stap 1** De langste keten heeft 4 C-atomen: butaan.',
-        '**Stap 2** Vanaf rechts kom je het eerst een karakteristieke groep tegen, bij C-atoom 1.',
-        '**Stap 3** Aan C-atoom 1 zit chloor en aan C-atoom 3 fluor. De c komt voor de f: **1-chloor-3-fluorbutaan**.'
-      ]
-    },
-    opgaven: [
-      {
-        id: '5.1', type: 'naam',
-        structuur: 'CCCl', nummers: [2, 1, 0],
-        vraag: 'Sportverzorgers koelen een gekneusde plek met deze stof. Geef de systematische naam.',
-        antwoord: 'chloorethaan',
-        ook: [['1-chloorethaan', 'Het nummer is hier niet nodig, want er is maar één mogelijkheid. Schrijf chloorethaan.']],
-        hint: 'Tel de C-atomen voor de stamnaam. De naam van het halogeen komt ervoor.',
-        uitwerking: '2 C-atomen: ethaan. Er zit een chlooratoom aan: chloorethaan. Een nummer is niet nodig, want beide C-atomen zijn gelijkwaardig.',
-        fouten: [
-          ['2-chloorethaan', 'Beide C-atomen zijn gelijkwaardig. Welk nummer zou het laagste zijn, en is een nummer hier wel nodig?'],
-          ['ethaanchloor', 'De onderdelen kloppen. De naam van het halogeen komt voor de stamnaam.'],
-          ['chlooretheen', 'Er zit geen dubbele binding in.'],
-          ['chloorpropaan', 'Het chlooratoom telt niet mee als C-atoom. Tel alleen de C-atomen.'],
-          ['chloormethaan', 'Tel de C-atomen nog eens. Methaan heeft er maar 1.']
-        ]
-      },
-      {
-        id: '5.2', type: 'naam',
-        structuur: 'CCC(Br)C', nummers: [4, 3, 2, 0, 1],
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: '2-broombutaan',
-        hint: 'Begin te tellen aan de kant waar je het eerst het broomatoom tegenkomt.',
-        uitwerking: 'De keten heeft 4 C-atomen: butaan. Vanaf rechts zit het broomatoom aan C-atoom 2: 2-broombutaan.',
-        fouten: [
-          ['3-broombutaan', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst het broomatoom tegenkomt.'],
-          ['broombutaan', 'Er mist een plaatsnummer. Het broomatoom kan ook aan C-atoom 1 zitten.'],
-          ['2-broompentaan', 'Het broomatoom telt niet mee als C-atoom.'],
-          ['2-broompropaan', 'Tel de C-atomen van de keten nog eens.'],
-          ['2-chloorbutaan', 'Br is het symbool van broom.']
-        ]
-      },
-      {
-        id: '5.3', type: 'naam',
-        structuur: 'CC(F)(F)C', nummers: [1, 2, 0, 0, 3],
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: '2,2-difluorpropaan',
-        hint: 'Er zijn twee dezelfde halogeenatomen. Gebruik di en geef elk atoom een eigen plaatsnummer.',
-        uitwerking: 'De keten heeft 3 C-atomen: propaan. Aan C-atoom 2 zitten twee fluoratomen: 2,2-difluorpropaan.',
-        fouten: [
-          ['2-difluorpropaan', 'Elk fluoratoom krijgt een eigen plaatsnummer, ook als het hetzelfde nummer is.'],
-          ['difluorpropaan', 'De plaatsnummers missen. De fluoratomen kunnen ook aan andere C-atomen zitten.'],
-          ['2,2-fluorpropaan', 'De plaatsen kloppen, maar je bent di vergeten.'],
-          ['2-fluorpropaan', 'Er zitten twee fluoratomen in dit molecuul.']
-        ]
-      },
-      {
-        id: '5.4', type: 'naam',
-        structuur: 'CCC(Cl)CBr', nummers: [4, 3, 2, 0, 1, 0],
-        vraag: 'Geef de systematische naam van deze stof met twee verschillende halogenen.',
-        antwoord: '1-broom-2-chloorbutaan',
-        hint: 'Tel vanaf rechts. Zet de halogenen daarna op alfabetische volgorde.',
-        uitwerking: 'De keten heeft 4 C-atomen: butaan. Vanaf rechts zit broom aan C-atoom 1 en chloor aan C-atoom 2. De b komt voor de c: 1-broom-2-chloorbutaan.',
-        fouten: [
-          ['2-chloor-1-broombutaan', 'De nummers kloppen. Zet de halogenen nog op alfabetische volgorde.'],
-          ['4-broom-3-chloorbutaan', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst een karakteristieke groep tegenkomt.'],
-          ['3-chloor-4-broombutaan', 'Tel vanaf de andere kant, en zet de halogenen op alfabetische volgorde.'],
-          ['2-broom-1-chloorbutaan', 'Kijk nog eens welk halogeen aan welk C-atoom zit.'],
-          ['1-broom-2-chloorpentaan', 'Het broomatoom telt niet mee als C-atoom.']
-        ]
-      },
-      {
-        id: '5.5', type: 'keuze', structuren: true,
-        vraag: 'Welke structuurformule hoort bij 1,2-dibroompropaan?',
-        opties: [
-          ['C(Br)CC(Br)', 'Hier zitten de broomatomen aan C-atoom 1 en 3. Dit is 1,3-dibroompropaan.'],
-          ['CC(Br)CBr', 'Klopt. Vanaf rechts zitten de broomatomen aan C-atoom 1 en 2.'],
-          ['CC(Br)(Br)C', 'Hier zitten beide broomatomen aan C-atoom 2. Dit is 2,2-dibroompropaan.'],
-          ['C(Br)C(Br)', 'Deze keten heeft 2 C-atomen. Dit is 1,2-dibroomethaan.']
-        ],
-        antwoord: 'B',
-        hint: 'Zoek eerst een keten van 3 C-atomen. Kijk daarna aan welke C-atomen de broomatomen zitten.',
-        uitwerking: 'Propaan heeft 3 C-atomen. Bij B zitten de broomatomen aan C-atoom 1 en 2, vanaf rechts geteld.'
-      },
-      {
-        id: '5.6', type: 'naam',
-        structuur: 'CC(C)CCl', nummers: [3, 2, 0, 1, 0],
-        vraag: 'Extra uitdaging: deze stof heeft ook een vertakking. Geef de systematische naam.',
-        antwoord: '1-chloor-2-methylpropaan',
-        hint: 'Zoek eerst de langste keten van C-atomen. Zet chloor en methyl op alfabetische volgorde.',
-        uitwerking: 'De langste keten heeft 3 C-atomen: propaan. Vanaf rechts zit chloor aan C-atoom 1 en methyl aan C-atoom 2: 1-chloor-2-methylpropaan.',
-        fouten: [
-          ['2-methyl-1-chloorpropaan', 'De nummers kloppen. Zet chloor en methyl nog op alfabetische volgorde.'],
-          ['3-chloor-2-methylpropaan', 'Begin te tellen aan de kant waar je het eerst een karakteristieke groep tegenkomt.'],
-          ['1-chloorbutaan', 'Er zijn 4 C-atomen, maar ze zitten niet allemaal in één keten.'],
-          ['1-chloor-2-methylbutaan', 'De stamnaam klopt niet. Het chlooratoom en de vertakking tellen niet mee in de keten.'],
-          ['1-chloorpropaan', 'Noem ook de vertakking.']
-        ]
-      }
-    ]
-  },
-
-  /* ------------------------------ 6 ------------------------------ */
-  {
-    nr: 6,
-    kort: 'Alcoholen, zuren, aminen',
-    titel: 'Alcoholen, carbonzuren en aminen',
-    leerdoel: 'Je kunt alkanolen, alkaanzuren en alkaanaminen herkennen en een systematische naam geven.',
-    uitleg: [
-      'Alcoholen, carbonzuren en aminen herken je aan hun karakteristieke groep. Bij deze groepen komt er een achtervoegsel **achter** de stamnaam.'
+      'Alcoholen, carbonzuren en aminen herken je aan hun karakteristieke groep. Bij deze groepen komt er een achtervoegsel **achter** de stamnaam.',
+      'De alkanolen ken je al. Carbonzuren en aminen krijgen op dezelfde manier een naam.'
     ],
     tabel: [
       ['karakteristieke groep', 'formule', 'soort stof', 'achtervoegsel', 'voorbeeld'],
@@ -789,9 +214,9 @@ const ONDERDELEN = [
     uitlegNa: [
       '**Stap 1** Zoek de langste onvertakte keten van C-atomen. Dit geeft de stamnaam. Het C-atoom van een carboxylgroep telt mee.',
       '**Stap 2** Kijk welke karakteristieke groep er is. Zet het juiste achtervoegsel achter de stamnaam.',
-      '**Stap 3** Nummer de C-atomen. Begin aan de kant waar je het eerst de karakteristieke groep tegenkomt. Zet het plaatsnummer voor het achtervoegsel: pentaan-2-ol.',
+      '**Stap 3** Nummer de C-atomen. Begin aan de kant waar je het eerst de karakteristieke groep tegenkomt. Zet het plaatsnummer voor het achtervoegsel: butaan-2-amine.',
       'Bij een **alkaanzuur** krijgt het C-atoom van de carboxylgroep altijd nummer 1. Een plaatsnummer is daarom niet nodig.',
-      'Met 1 of 2 C-atomen is er ook geen nummer nodig: methanol, ethanol, methaanamine en ethaanamine.',
+      'Met 1 of 2 C-atomen is er ook geen nummer nodig: methaanamine en ethaanamine.',
       'Sommige stoffen hebben ook een triviale naam, zoals alcohol voor ethanol en azijnzuur voor ethaanzuur. Dat zijn geen systematische namen. Je vindt ze in een tabellenboek.'
     ],
     regel: [
@@ -811,23 +236,12 @@ const ONDERDELEN = [
       alleH: true,
       tekst: 'De keten heeft steeds 3 C-atomen. Verander de karakteristieke groep en kijk wat er met de naam gebeurt.',
       keuzes: [
-        ['–OH', 'CCCO', 'propaan-1-ol', [3, 2, 1, 0], 'De hydroxylgroep geeft het achtervoegsel -ol.'],
         ['–COOH', 'CCC(=O)O', 'propaanzuur', [3, 2, 1, 0, 0], 'Het C-atoom van de carboxylgroep telt mee. Er is geen plaatsnummer nodig.'],
-        ['–NH₂', 'CCCN', 'propaan-1-amine', [3, 2, 1, 0], 'De aminogroep geeft het achtervoegsel -amine.'],
-        ['–Cl', 'CCCCl', '1-chloorpropaan', [3, 2, 1, 0], 'Ter vergelijking: een halogeen komt voor de stamnaam.']
+        ['–NH₂ aan het uiteinde', 'CCCN', 'propaan-1-amine', [3, 2, 1, 0], 'De aminogroep geeft het achtervoegsel -amine.'],
+        ['–NH₂ in het midden', 'CC(N)C', 'propaan-2-amine', [1, 2, 0, 3], 'De aminogroep zit nu aan C-atoom 2. Dit is een andere stof, dus het plaatsnummer is nodig.']
       ]
     },
     voorbeeld: [
-      {
-        naam: 'pentaan-2-ol',
-        vraag: 'Hoe kom je aan de systematische naam van deze alkanol?',
-        structuur: 'CCCC(O)C', nummers: [5, 4, 3, 2, 0, 1],
-        regels: [
-          '**Stap 1** De langste keten heeft 5 C-atomen: pentaan.',
-          '**Stap 2** Er is een hydroxylgroep: het achtervoegsel is -ol.',
-          '**Stap 3** Vanaf rechts zit de hydroxylgroep aan C-atoom 2. De naam is **pentaan-2-ol**.'
-        ]
-      },
       {
         naam: 'butaanzuur',
         vraag: 'Hoe kom je aan de systematische naam van dit alkaanzuur?',
@@ -839,52 +253,20 @@ const ONDERDELEN = [
         ]
       },
       {
-        naam: '4-methylpentaan-2-ol',
-        vraag: 'Deze alkanol heeft ook een vertakking. Hoe kom je aan de systematische naam?',
-        structuur: 'CC(C)CC(O)C', nummers: [5, 4, 0, 3, 2, 0, 1],
+        naam: '4-methylpentaan-2-amine',
+        vraag: 'Dit alkaanamine heeft ook een vertakking. Hoe kom je aan de systematische naam?',
+        structuur: 'CC(C)CC(N)C', nummers: [5, 4, 0, 3, 2, 0, 1],
         regels: [
           '**Stap 1** De langste keten heeft 5 C-atomen: pentaan.',
-          '**Stap 2** Er is een hydroxylgroep: het achtervoegsel is -ol.',
-          '**Stap 3** Vanaf links zit de hydroxylgroep aan C-atoom 4, vanaf rechts aan C-atoom 2. Het achtervoegsel -ol staat achteraan en heeft voorrang. Je telt dus vanaf rechts: pentaan-2-ol.',
-          'De methylgroep volgt die nummering en zit aan C-atoom 4. De naam is **4-methylpentaan-2-ol**.'
+          '**Stap 2** Er is een aminogroep: het achtervoegsel is -amine.',
+          '**Stap 3** Vanaf links zit de aminogroep aan C-atoom 4, vanaf rechts aan C-atoom 2. Het achtervoegsel -amine staat achteraan en heeft voorrang. Je telt dus vanaf rechts: pentaan-2-amine.',
+          'De methylgroep volgt die nummering en zit aan C-atoom 4. De naam is **4-methylpentaan-2-amine**.'
         ]
       }
     ],
     opgaven: [
       {
-        id: '6.1', type: 'naam',
-        structuur: 'CCO', nummers: [2, 1, 0],
-        vraag: 'Deze stof zit in bier en in handgel. Geef de systematische naam.',
-        antwoord: 'ethanol',
-        ook: [['ethaan-1-ol', 'Het nummer is hier niet nodig, want er is maar één mogelijkheid. Schrijf ethanol.'], ['1-ethanol', 'Het nummer is hier niet nodig, want er is maar één mogelijkheid. Schrijf ethanol.'], ['ethaanol', 'Je bedoelt het goede. Zonder nummer schrijf je ethanol.']],
-        hint: 'Tel de C-atomen en kijk in de tabel welk achtervoegsel bij {–OH} hoort.',
-        uitwerking: '2 C-atomen en een hydroxylgroep: ethanol.',
-        fouten: [
-          ['alcohol', 'Dit is de triviale naam. Geef de systematische naam.'],
-          ['methanol', 'Methanol heeft 1 C-atoom. Tel nog eens.'],
-          ['propaan-1-ol', 'Het O-atoom telt niet mee als C-atoom.'],
-          ['ethaanzuur', 'Een zuur heeft een carboxylgroep, met een extra O-atoom aan een dubbele binding.']
-        ]
-      },
-      {
-        id: '6.2', type: 'naam',
-        structuur: 'CCC(O)C', nummers: [4, 3, 2, 0, 1],
-        vraag: 'Geef de systematische naam van deze stof.',
-        antwoord: 'butaan-2-ol',
-        ook: [['2-butanol', 'Dit is de oude schrijfwijze. De nieuwe is butaan-2-ol.'], ['butan-2-ol', 'Bijna: in het Nederlands schrijf je butaan-2-ol.'], ['2-butaanol', 'Schrijf het nummer voor het achtervoegsel: butaan-2-ol.']],
-        hint: 'Begin te tellen aan de kant waar je het eerst de {OH}-groep tegenkomt.',
-        uitwerking: '4 C-atomen: butaan. Vanaf rechts zit de hydroxylgroep aan C-atoom 2: butaan-2-ol.',
-        fouten: [
-          ['butaan-3-ol', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst de {OH}-groep tegenkomt.'],
-          ['3-butanol', 'Je hebt vanaf links geteld. Begin aan de kant waar je het eerst de {OH}-groep tegenkomt.'],
-          ['butanol', 'Er mist een plaatsnummer. De {OH}-groep kan ook aan C-atoom 1 zitten.'],
-          ['butaanol', 'Er mist een plaatsnummer. De {OH}-groep kan ook aan C-atoom 1 zitten.'],
-          ['butaan-1-ol', 'Tel nog eens. Het uiteinde van de keten is C-atoom 1.'],
-          ['propaan-2-ol', 'Tel de C-atomen van de keten nog eens.']
-        ]
-      },
-      {
-        id: '6.3', type: 'naam',
+        id: '2.1', type: 'naam',
         structuur: 'CC(=O)O', nummers: [2, 1, 0, 0],
         vraag: 'Deze stof maakt azijn zuur. Geef de systematische naam.',
         antwoord: 'ethaanzuur',
@@ -898,7 +280,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '6.4', type: 'naam',
+        id: '2.2', type: 'naam',
         structuur: 'CCCCC(=O)O', nummers: [5, 4, 3, 2, 1, 0, 0],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: 'pentaanzuur',
@@ -913,7 +295,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '6.5', type: 'naam',
+        id: '2.3', type: 'naam',
         structuur: 'CC(N)CCC', nummers: [1, 2, 0, 3, 4, 5],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: 'pentaan-2-amine',
@@ -929,40 +311,39 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '6.6', type: 'keuze', structuren: true,
-        vraag: 'Welke structuurformule hoort bij propaan-2-ol?',
+        id: '2.4', type: 'keuze', structuren: true,
+        vraag: 'Welke structuurformule hoort bij butaan-1-amine?',
         opties: [
-          ['CCCO', 'Hier zit de {OH}-groep aan C-atoom 1. Dit is propaan-1-ol.'],
-          ['CC(N)C', 'Dit is een aminogroep. Deze stof is propaan-2-amine.'],
-          ['CCC(=O)O', 'Dit is een carboxylgroep. Deze stof is propaanzuur.'],
-          ['CC(O)C', 'Klopt. De {OH}-groep zit aan het middelste C-atoom.']
+          ['CCC(N)C', 'Hier zit de aminogroep aan C-atoom 2. Dit is butaan-2-amine.'],
+          ['CCCCO', 'Dit is een hydroxylgroep. Deze stof is butaan-1-ol.'],
+          ['CCCCN', 'Klopt. De aminogroep zit aan het uiteinde van een keten van 4 C-atomen.'],
+          ['CCCN', 'De keten heeft hier 3 C-atomen. Dit is propaan-1-amine.']
         ],
-        antwoord: 'D',
-        hint: 'Welke karakteristieke groep hoort bij -ol? En aan welk C-atoom zit die?',
-        uitwerking: 'Het achtervoegsel -ol hoort bij een hydroxylgroep. Die zit bij D aan C-atoom 2.'
+        antwoord: 'C',
+        hint: 'Welke karakteristieke groep hoort bij -amine? En aan welk C-atoom zit die?',
+        uitwerking: 'Het achtervoegsel -amine hoort bij een aminogroep. Die zit bij C aan C-atoom 1 van een keten van 4 C-atomen.'
       },
       {
-        id: '6.7', type: 'naam',
-        structuur: 'CC(C)CO', nummers: [3, 2, 0, 1, 0],
-        vraag: 'Extra uitdaging: deze alkanol heeft ook een vertakking. Geef de systematische naam.',
-        antwoord: '2-methylpropaan-1-ol',
-        ook: [['2-methyl-1-propanol', 'Dit is de oude schrijfwijze. De nieuwe is 2-methylpropaan-1-ol.'], ['2-methylpropan-1-ol', 'Bijna: in het Nederlands schrijf je 2-methylpropaan-1-ol.']],
-        hint: 'Het achtervoegsel -ol staat achteraan in de naam en heeft voorrang. Tel dus vanaf de kant van de {OH}-groep. De vertakking komt voor de stamnaam.',
-        uitwerking: 'De langste keten heeft 3 C-atomen: propaan. Het achtervoegsel -ol heeft voorrang. Je telt dus vanaf rechts: de {OH}-groep zit aan C-atoom 1 en de methylgroep aan C-atoom 2. De naam is 2-methylpropaan-1-ol.',
+        id: '2.5', type: 'naam',
+        structuur: 'CC(C)CC(=O)O', nummers: [4, 3, 0, 2, 1, 0, 0],
+        vraag: 'Extra uitdaging: dit alkaanzuur heeft ook een vertakking. Geef de systematische naam.',
+        antwoord: '3-methylbutaanzuur',
+        hint: 'Het C-atoom van de carboxylgroep is altijd nummer 1. De vertakking komt voor de stamnaam.',
+        uitwerking: 'De langste keten heeft 4 C-atomen, want dat van de carboxylgroep telt mee: butaanzuur. Vanaf de carboxylgroep geteld zit de methylgroep aan C-atoom 3: 3-methylbutaanzuur.',
         fouten: [
-          ['2-methylpropaan-3-ol', 'Het achtervoegsel -ol staat achteraan en heeft voorrang. Tel vanaf de kant van de {OH}-groep.'],
-          ['butaan-1-ol', 'Er zijn 4 C-atomen, maar ze zitten niet allemaal in één keten.'],
-          ['propaan-1-ol', 'Noem ook de vertakking.'],
-          ['2-methylpropanol', 'Het plaatsnummer van de {OH}-groep mist nog.'],
-          ['2-methylbutaan-1-ol', 'De langste keten heeft 3 C-atomen. Het O-atoom en de vertakking tellen niet mee.']
+          ['2-methylbutaanzuur', 'Tel vanaf de kant van de carboxylgroep. Dat C-atoom is nummer 1.'],
+          ['pentaanzuur', 'Er zijn 5 C-atomen, maar ze zitten niet allemaal in één keten.'],
+          ['butaanzuur', 'Noem ook de vertakking.'],
+          ['2-methylpropaanzuur', 'Het C-atoom van de carboxylgroep telt ook mee.'],
+          ['methylbutaanzuur', 'Het plaatsnummer van de methylgroep mist nog.']
         ]
       }
     ]
   },
 
-  /* ------------------------------ 7 ------------------------------ */
+  /* ------------------------------ 3 ------------------------------ */
   {
-    nr: 7,
+    nr: 3,
     kort: 'Esters',
     titel: 'Esters',
     leerdoel: 'Je kunt een ester herkennen en de namen geven van het alkaanzuur en de alkanol waaruit hij is gemaakt.',
@@ -1007,7 +388,7 @@ const ONDERDELEN = [
     },
     opgaven: [
       {
-        id: '7.1', type: 'stappen',
+        id: '3.1', type: 'stappen',
         structuur: 'CCCC(=O)OCC', nummers: [4, 3, 2, 1, 0, 0, 1, 2],
         vraag: 'Deze ester ruikt naar ananas. Van welke twee stoffen is hij gemaakt?',
         hint: 'Zet een knip tussen de C=O en het O-atoom ernaast. Het deel met de C=O komt van het zuur.',
@@ -1024,7 +405,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '7.2', type: 'stappen',
+        id: '3.2', type: 'stappen',
         structuur: 'CCCOC(=O)C', nummers: [3, 2, 1, 0, 1, 0, 2],
         vraag: 'Van welke twee stoffen is deze ester gemaakt? Let op waar de C=O staat.',
         hint: 'De C=O staat nu rechts van het O-atoom. Rechts is dus het deel van het zuur.',
@@ -1038,7 +419,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '7.3', type: 'stappen',
+        id: '3.3', type: 'stappen',
         structuur: 'CC(=O)OC(C)C', nummers: [2, 1, 0, 0, 2, 1, 3],
         vraag: 'Van welke twee stoffen is deze ester gemaakt? Kijk goed aan welk C-atoom het O-atoom vastzit.',
         hint: 'Teken het deel rechts van het O-atoom apart, met een {OH}-groep op de plaats van het O-atoom.',
@@ -1052,7 +433,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '7.4', type: 'keuze', structuren: true,
+        id: '3.4', type: 'keuze', structuren: true,
         vraag: 'Welke structuurformule hoort bij de ester van methaanzuur en butaan-1-ol?',
         opties: [
           ['CCCC(=O)OC', 'Hier is het net andersom: dit is de ester van butaanzuur en methanol.'],
@@ -1079,37 +460,16 @@ const EXITTICKET = [
   },
   {
     id: 'E2', bij: 2, type: 'naam',
-    structuur: 'CCCC=C',
-    vraag: 'Geef de systematische naam van deze stof.'
-  },
-  {
-    id: 'E3', bij: 3, type: 'getal',
-    structuur: 'CC(CCC)CC',
-    vraag: 'Hoeveel C-atomen heeft de langste keten?',
-    eenheid: 'C-atomen'
-  },
-  {
-    id: 'E4', bij: 4, type: 'naam',
-    structuur: 'CC(C)CC(C)C',
-    vraag: 'Geef de systematische naam van deze stof.'
-  },
-  {
-    id: 'E5', bij: 5, type: 'naam',
-    structuur: 'CC(Br)CCCl',
-    vraag: 'Geef de systematische naam van deze stof.'
-  },
-  {
-    id: 'E6', bij: 6, type: 'naam',
-    structuur: 'CCCC(O)CC',
-    vraag: 'Geef de systematische naam van deze stof.'
-  },
-  {
-    id: 'E7', bij: 6, type: 'naam',
     structuur: 'OC(=O)CC',
     vraag: 'Geef de systematische naam van deze stof.'
   },
   {
-    id: 'E8', bij: 7, type: 'keuze', structuren: true,
+    id: 'E3', bij: 2, type: 'naam',
+    structuur: 'CCCC(N)CC',
+    vraag: 'Geef de systematische naam van deze stof.'
+  },
+  {
+    id: 'E4', bij: 3, type: 'keuze', structuren: true,
     vraag: 'Welke structuurformule hoort bij de ester van propaanzuur en ethanol?',
     opties: [['CC(=O)OCCC'], ['CCOC(=O)CC'], ['CCOC(=O)C'], ['CCC(=O)OC']]
   }
@@ -1620,6 +980,7 @@ function koppelOpgave(o, el) {
 function paginaStart(m) {
   m.innerHTML = `<h2>Wat ga je doen?</h2>
     <p>${tekst(INSTELLINGEN.intro)}</p>
+    ${INSTELLINGEN.voorkennis ? `<p><span>${tekst(INSTELLINGEN.voorkennis.tekst)}</span> <a href="${INSTELLINGEN.voorkennis.bestand}">${tekst(INSTELLINGEN.voorkennis.link)}</a></p>` : ''}
     <div class="blok"><ol class="stp" style="margin:0">
       ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
       <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
