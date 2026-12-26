@@ -55,16 +55,19 @@
 const INSTELLINGEN = {
   titel: 'De pH-schaal',
   ondertitel: 'Havo 4 · Zuren en basen',
-  intro: 'Waarom prikt cola op je tong en waarom mag je gootsteenontstopper niet aanraken? Dat heeft te maken met de zuurgraad. Op deze pagina ontdek je wat de pH betekent, meet je de pH met indicatoren en reken je de pH uit. Houd vanaf onderdeel 3 een rekenmachine met een log-toets bij de hand.',
+  intro: 'Op deze pagina meet je de pH met indicatoren en reken je om tussen {[H^+]} en pH. Houd vanaf onderdeel 2 een rekenmachine met een log-toets bij de hand.',
+
+  // Een regel met een link op de startpagina, naar de stof die leerlingen al moeten kennen.
+  voorkennis: { tekst: 'Weet je niet meer wat zuur, neutraal en basisch betekenen of wat verdunnen met de pH doet? Herhaal dan eerst de basis.', link: 'Ga naar Zuurgraad en pH', bestand: 'ph-schaal-havo3.html' },
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 4 weg om dat onderdeel te verbergen.
-  onderdelen: [1, 2, 3, 4],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 3 weg om dat onderdeel te verbergen.
+  onderdelen: [1, 2, 3],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'ph-schaal-h4-v2'.
-  versie: 'ph-schaal-h4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'ph-schaal-h4-v3'.
+  versie: 'ph-schaal-h4-v2'
 };
 
 const ONDERDELEN = [
@@ -72,64 +75,6 @@ const ONDERDELEN = [
   /* ------------------------------ 1 ------------------------------ */
   {
     nr: 1,
-    kort: 'Zuur, neutraal, basisch',
-    titel: 'Zuur, neutraal of basisch',
-    leerdoel: 'Je kunt aan de pH zien of een oplossing zuur, neutraal of basisch is en voorspellen wat verdunnen met de pH doet.',
-    uitleg: [
-      'Met de **pH** geef je aan hoe zuur een oplossing is. Dat heet ook wel de **zuurgraad**. De pH is een getal zonder eenheid en ligt meestal tussen 0 en 14.',
-      'Is de pH lager dan 7, dan is de oplossing **zuur**. Is de pH hoger dan 7, dan is de oplossing **basisch**. Bij een pH van precies 7 is de oplossing **neutraal**. Zuiver water is neutraal.',
-      'Let op de richting: hoe zuurder de oplossing, hoe **lager** de pH.',
-      'Als je een oplossing met water verdunt, komt de pH steeds dichter bij 7. De pH van een zure oplossing stijgt dan en de pH van een basische oplossing daalt. Voorbij de 7 kom je nooit, want water is zelf neutraal.'
-    ],
-    regel: ['**pH < 7: zuur. pH = 7: neutraal. pH > 7: basisch.**', 'Meer zuur in dezelfde hoeveelheid oplossing → lagere pH. Verdunnen → de pH schuift op naar 7.'],
-    sim: ['schaal', 'verdunnen'],
-    voorbeeld: [
-      { naam: 'twee dranken', vraag: 'IJsthee heeft een pH van 3,1 en appelsap een pH van 3,6. Welke drank is het zuurst?', regels: ['Beide waarden zijn lager dan 7, dus beide dranken zijn zuur.', 'De pH van ijsthee is het laagst. **IJsthee is dus het zuurst.**'] },
-      { naam: 'water erbij', vraag: 'Je verdunt een basische oplossing met pH 11 met veel water. Wat gebeurt er met de pH?', regels: ['Verdunnen brengt de pH dichter bij 7.', 'De oplossing begint boven de 7. **De pH daalt dus, maar komt niet onder de 7.**'] }
-    ],
-    opgaven: [
-      {
-        id: '1.1', type: 'koppel', vraag: 'Is de oplossing zuur, neutraal of basisch?',
-        opties: ['zuur', 'neutraal', 'basisch'],
-        rijen: [['vaatwasmiddel, pH = 10,5', 'basisch', 'De pH is hoger dan 7.'], ['yoghurt, pH = 4,4', 'zuur', 'De pH is lager dan 7.'], ['een suikeroplossing, pH = 7,0', 'neutraal', 'De pH is precies 7.'], ['regenwater, pH = 5,6', 'zuur', 'Ook een pH vlak onder de 7 betekent zuur.']],
-        hint: 'Vergelijk de pH steeds met 7.',
-        uitwerking: 'Vaatwasmiddel is basisch (hoger dan 7), yoghurt en regenwater zijn zuur (lager dan 7) en de suikeroplossing is neutraal.'
-      },
-      {
-        id: '1.2', type: 'koppel', slepen: true, vraag: 'Zet de dranken op volgorde van zuurgraad.',
-        tabel: [['drank', 'pH'], ['tomatensap', '4,3'], ['energiedrank', '3,3'], ['bronwater', '7,2'], ['grapefruitsap', '3,0']],
-        opties: ['zuurst', 'op één na zuurst', 'op twee na zuurst', 'niet zuur'],
-        rijen: [['tomatensap', 'op twee na zuurst'], ['energiedrank', 'op één na zuurst'], ['bronwater', 'niet zuur', 'De pH is iets hoger dan 7.'], ['grapefruitsap', 'zuurst', 'Hoe lager de pH, hoe zuurder.']],
-        hint: 'De laagste pH hoort bij de zuurste drank.',
-        uitwerking: 'Van zuur naar minder zuur: grapefruitsap (3,0), energiedrank (3,3), tomatensap (4,3). Bronwater (7,2) is niet zuur.'
-      },
-      {
-        id: '1.3', type: 'koppel', vraag: 'Je verdunt drie oplossingen met zuiver water. Wat doet de pH?',
-        opties: ['stijgt', 'daalt', 'blijft gelijk'],
-        rijen: [['een ontkalker met pH 1,5', 'stijgt', 'De oplossing wordt minder zuur.'], ['een sopje met pH 9,8', 'daalt', 'De oplossing wordt minder basisch.'], ['een suikeroplossing met pH 7,0', 'blijft gelijk', 'De oplossing en het water zijn allebei neutraal.']],
-        hint: 'Verdunnen brengt de pH dichter bij 7.',
-        uitwerking: 'De ontkalker wordt minder zuur: de pH stijgt. Het sopje wordt minder basisch: de pH daalt. De suikeroplossing blijft neutraal.'
-      },
-      {
-        id: '1.4', type: 'keuze', vraag: 'Siem heeft een zure oplossing met pH 5. Siem wil een basische oplossing maken door er heel veel zuiver water bij te doen. Lukt dat?',
-        opties: [['Ja, want de pH stijgt door het verdunnen.', 'De pH stijgt wel, maar er is een grens.'], ['Ja, want water is een beetje basisch.', 'Zuiver water is neutraal.'], ['Nee, want de pH daalt door het verdunnen.', 'De pH van een zure oplossing stijgt juist bij verdunnen.'], ['Nee, want de pH komt niet hoger dan 7.', 'De pH komt steeds dichter bij die van zuiver water.']], antwoord: 'D',
-        hint: 'Kijk in de tweede animatie wat er gebeurt als je steeds meer water toevoegt.',
-        uitwerking: 'D: door water toe te voegen, komt de pH steeds dichter bij 7. Voorbij de 7 kom je niet.'
-      },
-      {
-        id: '1.5', type: 'koppel', vraag: 'Op tafel staan drie kleurloze vloeistoffen zonder etiket: suikerwater, een oplossing van citroenzuur en gootsteenontstopper. Je meet de pH. Welke vloeistof zit in welk glas?',
-        tabel: [['glas', 'pH'], ['1', '13,6'], ['2', '2,2'], ['3', '7,0']],
-        opties: ['suikerwater', 'citroenzuuroplossing', 'gootsteenontstopper'],
-        rijen: [['glas 1', 'gootsteenontstopper', 'Deze oplossing is sterk basisch.'], ['glas 2', 'citroenzuuroplossing', 'Deze oplossing is zuur.'], ['glas 3', 'suikerwater', 'Deze oplossing is neutraal.']],
-        hint: 'De naam citroenzuur verraadt al iets over de pH.',
-        uitwerking: 'Glas 1 is sterk basisch: gootsteenontstopper. Glas 2 is zuur: citroenzuuroplossing. Glas 3 is neutraal: suikerwater.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 2 ------------------------------ */
-  {
-    nr: 2,
     kort: 'De pH meten',
     titel: 'De pH meten',
     leerdoel: 'Je kunt met indicatoren bepalen tussen welke waarden de pH van een oplossing ligt.',
@@ -147,7 +92,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '2.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Klap de tabel open en klik de kleur aan.',
+        id: '1.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Klap de tabel open en klik de kleur aan.',
         indicator: ['methyloranje', 'broomkresolgroen', 'broomthymolblauw', 'fenolftaleïen'],
         kleuren: ['#D3302A', '#F3D63C', '#58A65C', '#2F6FDE', '#F2F8FA', '#C4237F'],
         opties: ['rood', 'geel', 'groen', 'blauw', 'kleurloos', 'paarsrood'],
@@ -156,7 +101,7 @@ const ONDERDELEN = [
         uitwerking: 'Blauw (boven 7,6), rood (onder 3,2), kleurloos (onder 8,2) en groen: 4,6 ligt in het omslagtraject, dus je ziet een mengkleur van geel en blauw.'
       },
       {
-        id: '2.2', type: 'stappen', vraag: 'In een monster slootwater kleurt broomthymolblauw blauw. Fenolftaleïen blijft in het slootwater kleurloos.',
+        id: '1.2', type: 'stappen', vraag: 'In een monster slootwater kleurt broomthymolblauw blauw. Fenolftaleïen blijft in het slootwater kleurloos.',
         indicator: ['broomthymolblauw', 'fenolftaleïen'],
         stappen: [
           { type: 'getal', label: 'a. Boven welke waarde ligt de pH?', eenheid: '', antwoord: 7.6, marge: 0.001, fouten: [[6, 'Bij pH 6,0 is broomthymolblauw nog geel.'], [8.2, 'Dit hoort bij fenolftaleïen.'], [10, 'Dit hoort bij fenolftaleïen.']], uitwerking: 'Broomthymolblauw is blauw boven pH 7,6.' },
@@ -165,21 +110,21 @@ const ONDERDELEN = [
         hint: 'Zoek in de tabel het pH-gebied dat bij de kleur hoort.'
       },
       {
-        id: '2.3', type: 'keuze', vraag: 'Bij een oplossing met pH 4,1 zie je bij methyloranje een oranje kleur. Hoe kan dat?',
+        id: '1.3', type: 'keuze', vraag: 'Bij een oplossing met pH 4,1 zie je bij methyloranje een oranje kleur. Hoe kan dat?',
         indicator: ['methyloranje'],
         opties: [['De pH ligt in het omslagtraject, dus je ziet een mengkleur.', 'Tussen 3,2 en 4,4 zie je iets tussen rood en oranjegeel in.'], ['Methyloranje is altijd oranje.', 'Onder pH 3,2 is methyloranje rood.'], ['De oplossing is neutraal.', 'Neutraal is pH 7.'], ['De indicator is bedorven.', 'Dit is precies wat je bij deze pH verwacht.']], antwoord: 'A',
         hint: 'Waar ligt 4,1 ten opzichte van het omslagtraject?',
         uitwerking: 'A: 4,1 ligt tussen 3,2 en 4,4. Je ziet een mengkleur van rood en oranjegeel.'
       },
       {
-        id: '2.4', type: 'keuze', vraag: 'Een tuinder wil weten of het gietwater zuur is. Welke indicator is daar het meest geschikt voor?',
+        id: '1.4', type: 'keuze', vraag: 'Een tuinder wil weten of het gietwater zuur is. Welke indicator is daar het meest geschikt voor?',
         indicator: ['methyloranje', 'broomkresolgroen', 'broomthymolblauw', 'fenolftaleïen'],
         opties: [['methyloranje', 'Deze is al oranjegeel vanaf pH 4,4. Je ziet geen verschil tussen pH 5 en pH 9.'], ['broomkresolgroen', 'Deze is al blauw vanaf pH 5,4. Water met pH 6 lijkt dan niet zuur.'], ['broomthymolblauw', 'Het omslagtraject ligt rond pH 7, de grens tussen zuur en basisch.'], ['fenolftaleïen', 'Deze is kleurloos bij alle waarden onder 8,2. Je ziet geen verschil tussen zuur en neutraal.']], antwoord: 'C',
         hint: 'Zoek een indicator waarvan de kleur rond pH 7 verandert.',
         uitwerking: 'C: het omslagtraject van broomthymolblauw (6,0 – 7,6) ligt rond pH 7.'
       },
       {
-        id: '2.5', type: 'koppel', vraag: 'Een laborant heeft twee buisjes met verschillende kleurloze oplossingen. In elk buisje doet de laborant een druppel methyloranje. Welke conclusies zijn juist?',
+        id: '1.5', type: 'koppel', vraag: 'Een laborant heeft twee buisjes met verschillende kleurloze oplossingen. In elk buisje doet de laborant een druppel methyloranje. Welke conclusies zijn juist?',
         indicator: ['methyloranje'],
         tabel: [['buisje', 'kleur met methyloranje'], ['P', 'rood'], ['Q', 'oranjegeel']],
         opties: ['juist', 'onjuist'],
@@ -190,9 +135,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 3 ------------------------------ */
+  /* ------------------------------ 2 ------------------------------ */
   {
-    nr: 3,
+    nr: 2,
     kort: 'Van [H⁺] naar pH',
     titel: 'De pH berekenen uit [H⁺]',
     leerdoel: 'Je kunt de pH berekenen uit de [H⁺] en het antwoord in het juiste aantal decimalen geven.',
@@ -211,14 +156,14 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '3.1', type: 'koppel', vraag: 'Welke pH hoort erbij? Dit kan zonder rekenmachine.',
+        id: '2.1', type: 'koppel', vraag: 'Welke pH hoort erbij? Dit kan zonder rekenmachine.',
         opties: ['1,00', '2,00', '3,00', '5,00', '6,00'],
         rijen: [['{[H^+]} = 1,0·10{^-5} mol/L', '5,00', 'De pH is de macht zonder het minteken.'], ['{[H^+]} = 0,10 mol/L', '1,00', '0,10 = 1,0·10{^-1}.'], ['{[H^+]} = 0,0010 mol/L', '3,00', '0,0010 = 1,0·10{^-3}.']],
         hint: 'Schrijf het getal als macht van 10.',
         uitwerking: '1,0·10{^-5} geeft pH 5,00. 0,10 = 1,0·10{^-1} geeft pH 1,00. 0,0010 = 1,0·10{^-3} geeft pH 3,00.'
       },
       {
-        id: '3.2', type: 'stappen', vraag: 'Bereken steeds de pH. Let op het aantal decimalen.',
+        id: '2.2', type: 'stappen', vraag: 'Bereken steeds de pH. Let op het aantal decimalen.',
         stappen: [
           { type: 'getal', label: 'a. Frisdrank met {[H^+]} = 1,8·10{^-3} mol/L.', eenheid: '', antwoord: 2.74, decimalen: 2, fouten: [[-2.74, 'Vergeet het minteken in de formule niet.'], [-0.255, 'De macht telt ook mee: voer 1,8·10{^-3} in.'], [6.32, 'Gebruik de log-toets, niet ln.']], uitwerking: 'pH = −log(1,8·10{^-3}) = 2,74.' },
           { type: 'getal', label: 'b. Ontkalker met {[H^+]} = 0,4 mol/L.', eenheid: '', antwoord: 0.4, decimalen: 1, fouten: [[-0.4, 'Vergeet het minteken in de formule niet.'], [0.92, 'Gebruik de log-toets, niet ln.']], uitwerking: 'pH = −log(0,4) = 0,397… Eén significant cijfer, dus één decimaal: 0,4.' },
@@ -227,13 +172,13 @@ const ONDERDELEN = [
         hint: 'pH = −log {[H^+]}. Tel daarna de significante cijfers in {[H^+]}.'
       },
       {
-        id: '3.3', type: 'getal', vraag: 'Je pipetteert 10 mL zoutzuur met pH 1,30 in een maatkolf en vult aan met water tot 1000 mL. Wat wordt de pH?', eenheid: '', antwoord: 3.30, decimalen: 2,
+        id: '2.3', type: 'getal', vraag: 'Je pipetteert 10 mL zoutzuur met pH 1,30 in een maatkolf en vult aan met water tot 1000 mL. Wat wordt de pH?', eenheid: '', antwoord: 3.30, decimalen: 2,
         fouten: [[2.3, 'Dit klopt bij 10 keer verdunnen. Hoeveel keer zo groot is het volume?'], [130, 'Verdun je 100 keer, dan deel je {[H^+]} door 100, niet de pH.'], [4.3, 'Dit klopt bij 1000 keer verdunnen.'], [0.013, 'Verdun je 100 keer, dan deel je {[H^+]} door 100, niet de pH.']],
         hint: 'Van 10 mL naar 1000 mL is 100 keer verdunnen. Hoeveel stappen van een factor 10 zijn dat?',
         uitwerking: '100 keer verdunnen is 2 stappen van een factor 10. De pH stijgt met 2: 1,30 + 2 = 3,30.'
       },
       {
-        id: '3.4', type: 'keuze', vraag: 'Twee leerlingen berekenen de pH van een salpeterzuuroplossing met {[H^+]} = 0,0070 mol/L. Op de rekenmachine staat 2,15490196. Wat schrijven ze op?',
+        id: '2.4', type: 'keuze', vraag: 'Twee leerlingen berekenen de pH van een salpeterzuuroplossing met {[H^+]} = 0,0070 mol/L. Op de rekenmachine staat 2,15490196. Wat schrijven ze op?',
         opties: [['pH = 2,2', 'De nullen vooraan tellen niet mee, de laatste nul wel: 0,0070 heeft 2 significante cijfers.'], ['pH = 2,15', '2 significante cijfers in {[H^+]} geven 2 decimalen in de pH.'], ['pH = 2,155', 'Dit hoort bij 3 significante cijfers.'], ['pH = 2,1549', 'Hiervoor zou {[H^+]} 4 significante cijfers moeten hebben.']], antwoord: 'B',
         hint: 'Hoeveel significante cijfers heeft 0,0070?',
         uitwerking: 'B: 0,0070 heeft 2 significante cijfers, dus de pH krijgt 2 decimalen.'
@@ -241,9 +186,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 4 ------------------------------ */
+  /* ------------------------------ 3 ------------------------------ */
   {
-    nr: 4,
+    nr: 3,
     kort: 'Van pH naar [H⁺]',
     titel: '[H⁺] berekenen uit de pH',
     leerdoel: 'Je kunt de [H⁺] berekenen uit de pH en oplossingen met een verschillende pH vergelijken.',
@@ -261,7 +206,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '4.1', type: 'stappen', vraag: 'Bereken steeds {[H^+]} in het juiste aantal significante cijfers.',
+        id: '3.1', type: 'stappen', vraag: 'Bereken steeds {[H^+]} in het juiste aantal significante cijfers.',
         stappen: [
           { type: 'getal', label: 'a. Kombucha met pH 2,85.', eenheid: 'mol/L', antwoord: 0.0014, signif: 2, marge: 0.03, fouten: [[708, 'Vergeet het minteken niet: 10{^-2,85}.'], [0.455, 'Je hebt log gebruikt. Hier heb je 10{^x} nodig.'], [-0.455, 'Je hebt log gebruikt. Hier heb je 10{^x} nodig.'], [0.0578, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-2,85} = 1,4·10{^-3} mol/L.' },
           { type: 'getal', label: 'b. Speeksel met pH 6,4.', eenheid: 'mol/L', antwoord: 4e-7, signif: 1, marge: 0.03, fouten: [[2511886, 'Vergeet het minteken niet: 10{^-6,4}.'], [0.00166, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-6,4} = 4·10{^-7} mol/L. Eén decimaal, dus één significant cijfer.' },
@@ -270,14 +215,14 @@ const ONDERDELEN = [
         hint: '{[H^+]} = 10{^-pH}. Tel de decimalen van de pH.'
       },
       {
-        id: '4.2', type: 'koppel', vraag: 'Vergelijk {[H^+]} in twee oplossingen. Hoeveel keer zo groot is die in de eerste?',
+        id: '3.2', type: 'koppel', vraag: 'Vergelijk {[H^+]} in twee oplossingen. Hoeveel keer zo groot is die in de eerste?',
         opties: ['2 keer', '10 keer', '100 keer', '1000 keer'],
         rijen: [['pH 3,0 en pH 4,0', '10 keer', 'Eén stap in pH is een factor 10.'], ['pH 1,5 en pH 4,5', '1000 keer', 'Dit zijn 3 stappen van een factor 10.'], ['pH 4,0 en pH 6,0', '100 keer', 'Dit zijn 2 stappen van een factor 10.'], ['pH 2,7 en pH 3,0', '2 keer', '10{^0,3} is ongeveer 2.']],
         hint: 'Bepaal het verschil in pH. Elke stap van 1 is een factor 10.',
         uitwerking: 'Verschil 1: 10 keer. Verschil 3: 1000 keer. Verschil 2: 100 keer. Verschil 0,3: ongeveer 2 keer.'
       },
       {
-        id: '4.3', type: 'stappen', vraag: 'Een aquarium bevat 120 L water met een pH van 6,20.',
+        id: '3.3', type: 'stappen', vraag: 'Een aquarium bevat 120 L water met een pH van 6,20.',
         stappen: [
           { type: 'getal', label: 'a. Bereken {[H^+]}.', eenheid: 'mol/L', antwoord: 6.3e-7, signif: 2, fouten: [[1584893, 'Vergeet het minteken niet: 10{^-6,20}.'], [0.00203, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '{[H^+]} = 10{^-6,20} = 6,3·10{^-7} mol/L.' },
           { type: 'getal', label: 'b. Hoeveel mol {H^+} zit er in het hele aquarium?', eenheid: 'mol', antwoord: 7.6e-5, signif: 2, fouten: [[5.26e-9, 'Vermenigvuldig de molariteit met het aantal liter.'], [0.076, 'Het volume staat al in liter.']], uitwerking: '6,3·10{^-7} mol/L × 120 L = 7,6·10{^-5} mol.' }
@@ -285,13 +230,13 @@ const ONDERDELEN = [
         hint: 'aantal mol = molariteit × aantal liter.'
       },
       {
-        id: '4.4', type: 'keuze', vraag: 'Noor mengt 1 L zoutzuur met pH 2,0 met 1 L zuiver water met pH 7,0. Noor denkt: de pH wordt het gemiddelde, dus 4,5. Wat klopt er niet?',
+        id: '3.4', type: 'keuze', vraag: 'Noor mengt 1 L zoutzuur met pH 2,0 met 1 L zuiver water met pH 7,0. Noor denkt: de pH wordt het gemiddelde, dus 4,5. Wat klopt er niet?',
         opties: [['Je mag de pH-waarden niet middelen. {[H^+]} wordt 2 keer zo klein, dus de pH wordt ongeveer 2,3.', 'Halveren van {[H^+]} geeft een pH die 0,3 hoger is.'], ['De pH blijft 2,0, want het aantal {H^+}-ionen verandert niet.', 'Het aantal ionen blijft gelijk, maar ze zitten in een groter volume.'], ['De pH wordt 7,0, want water is neutraal.', 'Dan zouden alle {H^+}-ionen uit het zoutzuur verdwenen moeten zijn.'], ['De pH wordt 1,0, want de oplossing is 2 keer zo groot.', 'Verdunnen maakt een zure oplossing minder zuur. De pH stijgt.']], antwoord: 'A',
         hint: 'Reken met {[H^+]}, niet met de pH. Wat gebeurt er met {[H^+]} als het volume verdubbelt?',
         uitwerking: 'A: {[H^+]} daalt van 0,010 naar 0,0050 mol/L. De pH is dan −log(0,0050) = 2,30.'
       },
       {
-        id: '4.5', type: 'stappen', vraag: 'Je doet ontkalker in een waterkoker. De pH is eerst 1,40. Als de kalk verdwenen is, meet je een pH van 2,10.',
+        id: '3.5', type: 'stappen', vraag: 'Je doet ontkalker in een waterkoker. De pH is eerst 1,40. Als de kalk verdwenen is, meet je een pH van 2,10.',
         stappen: [
           { type: 'getal', label: 'a. Bereken {[H^+]} aan het begin.', eenheid: 'mol/L', antwoord: 0.040, signif: 2, fouten: [[25.1, 'Vergeet het minteken niet: 10{^-1,40}.'], [0.247, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '10{^-1,40} = 0,040 mol/L.' },
           { type: 'getal', label: 'b. Bereken {[H^+]} aan het eind.', eenheid: 'mol/L', antwoord: 0.0079, signif: 2, fouten: [[126, 'Vergeet het minteken niet: 10{^-2,10}.'], [0.122, 'Gebruik de toets 10{^x}, niet e{^x}.']], uitwerking: '10{^-2,10} = 0,0079 mol/L.' },
@@ -304,11 +249,10 @@ const ONDERDELEN = [
 ];
 
 const EXITTICKET = [
-  { id: 'E1', bij: 1, type: 'koppel', vraag: 'Is de oplossing zuur, neutraal of basisch?', opties: ['zuur', 'neutraal', 'basisch'], rijen: [['zweet, pH = 6,1'], ['tandpasta met water, pH = 8,6'], ['jam, pH = 3,4']] },
-  { id: 'E2', bij: 2, type: 'keuze', vraag: 'In een oplossing kleurt methyloranje oranjegeel en broomthymolblauw geel. Wat weet je over de pH?', indicator: ['methyloranje', 'broomthymolblauw'], opties: [['De pH is lager dan 3,2.'], ['De pH ligt tussen 3,2 en 7,6.'], ['De pH ligt tussen 4,4 en 6,0.'], ['De pH is hoger dan 7,6.']] },
-  { id: 'E3', bij: 3, type: 'getal', vraag: 'In een salpeterzuuroplossing is {[H^+]} = 4,5·10{^-3} mol/L. Bereken de pH in het juiste aantal decimalen.', eenheid: '' },
-  { id: 'E4', bij: 4, type: 'getal', vraag: 'Een schoonmaakmiddel heeft pH 1,85. Bereken {[H^+]}.', eenheid: 'mol/L' },
-  { id: 'E5', bij: 4, type: 'keuze', vraag: 'Oplossing P heeft pH 2,5 en oplossing Q heeft pH 4,5. Welke uitspraak klopt?', opties: [['In P is {[H^+]} 2 keer zo groot als in Q.'], ['In P is {[H^+]} 100 keer zo groot als in Q.'], ['In Q is {[H^+]} 2 keer zo groot als in P.'], ['In Q is {[H^+]} 100 keer zo groot als in P.']] }
+  { id: 'E1', bij: 1, type: 'keuze', vraag: 'In een oplossing kleurt methyloranje oranjegeel en broomthymolblauw geel. Wat weet je over de pH?', indicator: ['methyloranje', 'broomthymolblauw'], opties: [['De pH is lager dan 3,2.'], ['De pH ligt tussen 3,2 en 7,6.'], ['De pH ligt tussen 4,4 en 6,0.'], ['De pH is hoger dan 7,6.']] },
+  { id: 'E2', bij: 2, type: 'getal', vraag: 'In een salpeterzuuroplossing is {[H^+]} = 4,5·10{^-3} mol/L. Bereken de pH in het juiste aantal decimalen.', eenheid: '' },
+  { id: 'E3', bij: 3, type: 'getal', vraag: 'Een schoonmaakmiddel heeft pH 1,85. Bereken {[H^+]}.', eenheid: 'mol/L' },
+  { id: 'E4', bij: 3, type: 'keuze', vraag: 'Oplossing P heeft pH 2,5 en oplossing Q heeft pH 4,5. Welke uitspraak klopt?', opties: [['In P is {[H^+]} 2 keer zo groot als in Q.'], ['In P is {[H^+]} 100 keer zo groot als in Q.'], ['In Q is {[H^+]} 2 keer zo groot als in P.'], ['In Q is {[H^+]} 100 keer zo groot als in P.']] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -935,6 +879,7 @@ function koppelOpgave(o, el) {
 function paginaStart(m) {
   m.innerHTML = `<h2>Wat ga je doen?</h2>
     <p>${tekst(INSTELLINGEN.intro)}</p>
+    ${INSTELLINGEN.voorkennis ? `<p><span>${tekst(INSTELLINGEN.voorkennis.tekst)}</span> <a href="${INSTELLINGEN.voorkennis.bestand}">${tekst(INSTELLINGEN.voorkennis.link)}</a></p>` : ''}
     <div class="blok"><ol class="stp" style="margin:0">
       ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
       <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
@@ -1092,54 +1037,7 @@ const ZUUR = {
 const min = n => n === 1 ? '^-' : `^${n}-`;                      // lading van een zuurrest: 1 wordt ^-, 2 wordt ^2-
 
 const SIMS = {
-  // Onderdeel 1: voorspel of een product zuur is en meet daarna de pH.
-  schaal(el) {
-    const P = [['cola', 2.5], ['bleekwater', 12.5], ['tomatensap', 4.3], ['zuiver water', 7], ['opgeloste baksoda', 8.3], ['sinaasappelsap', 3.7], ['gootsteenontstopper', 14], ['regenwater', 5.6]], SOORT = ['zuur', 'neutraal', 'basisch'];
-    el.innerHTML = `<h3>Voorspel en meet</h3><p>Bedenk eerst of het product zuur, neutraal of basisch is. De pH-meter laat daarna zien of het klopt.</p>
-      <svg class="breedbeeld" viewBox="0 0 620 176" role="img" aria-label="pH-schaal van 0 tot 14">
-        <text class="tk" x="150" y="22">zuur</text><text class="tk" x="310" y="22">neutraal</text><text class="tk" x="470" y="22">basisch</text>${phBalk(66, 34, 'phb1')}<g class="mk"></g></svg>
-      <p class="proef"></p><div class="keer acties"></div><p class="bekzeg" aria-live="polite"></p><p class="chips"></p>`;
-    const zeg = zegIn(el); let nr = 0, stand = 7, doel = 7, gemeten = [], goed = 0;
-    const teken = () => { $('.mk', el).innerHTML = gemeten.map(([, p], i) => `<path d="M${BX(p)} 100V${i % 2 ? 148 : 118}" stroke="var(--inkt)" stroke-width="2"/>${nummer(i + 1, BX(p), i % 2 ? 156 : 126)}`).join('') + `<rect x="${BX(stand) - 5}" y="61" width="10" height="44" rx="4" fill="#fff" stroke="var(--inkt)" stroke-width="3"/>`; };
-    const vraag = () => {
-      if (nr >= P.length) { $('.proef', el).innerHTML = `<b>Klaar.</b> Je had er ${goed} van de ${P.length} goed.`; acties(el, [['Nog een keer', () => { nr = goed = 0; gemeten = []; doel = 7; $('.chips', el).innerHTML = ''; zeg(''); vraag(); }]]); return; }
-      $('.proef', el).innerHTML = `Product ${nr + 1} van ${P.length}: <b>${P[nr][0]}</b> ${meter(null)}`;
-      acties(el, SOORT.map((s, i) => [s, () => meet(i)])); $('.acties', el).firstChild.classList.add('licht');
-    };
-    const meet = keuze => {
-      const [naam, p] = P[nr], echt = p < 7 ? 0 : p > 7 ? 2 : 1; doel = p; if (keuze === echt) goed++;
-      gemeten.push(P[nr]); nr++;
-      $('.proef', el).innerHTML = `<b>${naam}</b> ${meter(p)}`;
-      zeg(`${keuze === echt ? 'Goed voorspeld.' : 'Dat is anders dan je dacht.'} De pH is ${getal(p, 1)}, dus ${naam} is **${SOORT[echt]}**.${p === 14 ? ' Heel sterk basisch zelfs. Deze stof bijt en is gevaarlijk voor je huid en ogen.' : ''}`);
-      $('.chips', el).innerHTML = gemeten.map(([n, q], i) => `<span class="chip"><b>${i + 1}</b> ${n} ${getal(q, 1)}</span>`).join('');
-      acties(el, [[nr < P.length ? 'Volgende product' : 'Bekijk je score', vraag]]);
-    };
-    vraag(); lus(el, dt => { stand += (doel - stand) * Math.min(1, dt * .006); teken(); });
-  },
-
-  // Onderdeel 1: water toevoegen aan een zure of basische oplossing.
-  verdunnen(el) {
-    el.innerHTML = `<h3>Voeg water toe</h3><p>In het bekerglas zit 100 mL oplossing. Doe er water bij en volg de pH.</p>${knoppen(['zure oplossing', 'basische oplossing'], 0)}
-      <svg class="breedbeeld" viewBox="0 0 620 330" role="img" aria-label="Bekerglas waarin je water toevoegt"><g class="vk"></g></svg>
-      <p class="kleuren"></p><p>${meter(2)} <span class="tel"></span></p><label class="schuif"><span></span><input type="range" min="100" max="1000" step="20" value="100"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const bad = maakBad([62, 270, 558, 306]), schuif = $('input', el), zeg = zegIn(el); let basisch = 0, V = 100, y = 280, zee = false, pH = 2;
-    const kleur = () => basisch ? K.OHmin : K.Hplus;
-    const begin = () => { zee = false; V = 100; schuif.value = 100; schuif.disabled = false; bad.leeg(); y = 270; bad.vak = [62, y, 558, 306]; bad.strooi(12, [[0, 0, 7, kleur()]]); legenda(el, [[kleur(), basisch ? 'deeltje dat de oplossing basisch maakt' : 'deeltje dat de oplossing zuur maakt']]); zeg('Schuif water erbij. Er komen geen gekleurde deeltjes bij en er gaan er geen weg.'); knop(); };
-    const knop = () => acties(el, [zee ? ['Begin opnieuw', begin] : ['Voeg een heel zwembad water toe', () => { zee = true; schuif.disabled = true; bad.leeg(); knop(); zeg(`De deeltjes zijn zo ver verspreid dat je er in dit glas geen meer ziet. De pH is bijna 7,00. **Voorbij de 7 kom je nooit door te verdunnen.**`); }]]);
-    schuif.oninput = () => { V = Number(schuif.value); if (V > 100) zeg(`Hetzelfde aantal deeltjes zit nu in ${V} mL. De oplossing wordt **minder ${basisch ? 'basisch' : 'zuur'}** en de pH ${basisch ? 'daalt' : 'stijgt'}.`); };
-    kiezer(el, i => { basisch = i; pH = i ? 12 : 2; begin(); });
-    lus(el, dt => {
-      const doel = zee ? 40 : 306 - 36 * V / 100 * .74 - 9.4; y += klem(doel - y, -.18 * dt, .18 * dt);
-      bad.vak = [62, Math.min(y, 268), 558, 306]; bad.stap(dt);
-      const naar = zee ? (basisch ? 7.01 : 6.99) : basisch ? 12 - Math.log10(V / 100) : 2 + Math.log10(V / 100); pH += (naar - pH) * Math.min(1, dt * .008);
-      $('.vk', el).innerHTML = beker(60, 560, 16, 310, Math.min(y, 268), '#DDF1F6', bad.teken());
-      $('.meter', el).outerHTML = meter(pH); $('.tel', el).textContent = zee ? 'in het zwembad' : `bij ${V} mL oplossing`;
-      $('.schuif span', el).textContent = zee ? 'volume: een zwembad' : `volume: ${V} mL`;
-    });
-    begin();
-  },
-
-  // Onderdeel 2: verander de pH en bekijk de kleuren.
+  // Onderdeel 1: verander de pH en bekijk de kleuren.
   kleuren(el) {
     el.innerHTML = `<h3>Verander de pH en kijk naar de kleuren</h3><p>In elk buisje zit dezelfde oplossing met een andere indicator.</p>
       <label class="schuif"><span></span><input type="range" min="0" max="14" step="0.1" value="5"></label><div class="buizen"></div><p class="bekzeg" aria-live="polite"></p>`;
@@ -1153,7 +1051,7 @@ const SIMS = {
     schuif.oninput();
   },
 
-  // Onderdeel 2: zoek met indicatoren uit wat de pH van een onbekende oplossing is.
+  // Onderdeel 1: zoek met indicatoren uit wat de pH van een onbekende oplossing is.
   speurder(el) {
     el.innerHTML = `<h3>Speur de pH op</h3><p>Je hebt een onbekende, kleurloze oplossing. Klik op een buisje om de indicator toe te voegen. De balk laat zien welke pH-waarden nog mogelijk zijn.</p>
       <div class="buizen vier"></div><svg class="breedbeeld" viewBox="0 0 620 92" role="img" aria-label="De pH-waarden die nog mogelijk zijn">${phBalk(36, 34, 'phb2')}<g class="mk"></g></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
@@ -1172,7 +1070,7 @@ const SIMS = {
     begin();
   },
 
-  // Onderdeel 3: een verdunningsreeks, steeds 10 keer zo klein.
+  // Onderdeel 2: een verdunningsreeks, steeds 10 keer zo klein.
   tienkeer(el) {
     el.innerHTML = `<h3>Steeds 10 keer verdunnen</h3><p>Glas 1 bevat zoutzuur met {[H^+]} = 0,10 mol/L. Pipetteer 10 mL uit het laatste glas in een nieuw glas en vul dat aan tot 100 mL. Door de loep zie je de {H^+}-ionen in een heel klein druppeltje.</p>`.replace(/\{([^}]+)\}/g, (_, f) => formule(f)) + `<div class="reeks"></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
     const zeg = zegIn(el); let n = 1, P;
@@ -1186,7 +1084,7 @@ const SIMS = {
     begin();
   },
 
-  // Onderdeel 3: significante cijfers in [H⁺] worden decimalen in de pH.
+  // Onderdeel 2: significante cijfers in [H⁺] worden decimalen in de pH.
   cijfers(el) {
     el.innerHTML = `<h3>Hoeveel cijfers achter de komma?</h3><p>Kies het aantal significante cijfers en verschuif ${formule('[H^+]')}. De gemarkeerde cijfers horen bij elkaar.</p>${knoppen(['1 significant cijfer', '2 significante cijfers', '3 significante cijfers'], 1)}
       <label class="schuif"><span>getal voor de macht</span><input type="range" min="1" max="9.99" step="0.01" value="3.5"></label><label class="schuif"><span>macht van 10</span><input type="range" min="-6" max="-1" step="1" value="-3"></label>
@@ -1200,7 +1098,7 @@ const SIMS = {
     a.oninput = b.oninput = toon; kiezer(el, i => { s = i + 1; toon(); }); toon();
   },
 
-  // Onderdeel 4: vergelijk twee oplossingen met een eigen pH.
+  // Onderdeel 3: vergelijk twee oplossingen met een eigen pH.
   vergelijk(el) {
     el.innerHTML = `<h3>Vergelijk twee oplossingen</h3><p>Stel van elke oplossing de pH in. In beide vakjes zie je de {H^+}-ionen in evenveel vloeistof.</p>`.replace('{H^+}', formule('H^+')) + `<div class="duo">${['A', 'B'].map((n, i) => `<div><h4>Oplossing ${n}</h4><svg viewBox="0 0 280 200" role="img" aria-label="Oplossing ${n} met H-plus-ionen"></svg><label class="schuif"><span></span><input type="range" min="2" max="5" step="0.1" value="${i ? 4 : 3}"></label><p class="tel"></p></div>`).join('')}</div><p class="bekzeg" aria-live="polite"></p>`;
     const zeg = zegIn(el), P = [0, 1].map(() => plekken(200, (x, y) => x > 9 && x < 271 && y > 9 && y < 191, 280, 200, 11)), I = el.querySelectorAll('input');
