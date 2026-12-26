@@ -17,6 +17,7 @@
 'use strict';
 const VERTAALD = {
   'atomen': 'en de fr es ar zh',
+  'periodiek-systeem': 'zh',
   'mol': 'zh',
   'molverhouding': 'zh',
   'ph-schaal': 'zh',
@@ -34,7 +35,7 @@ const VERTAALD = {
   'molariteit-zoutoplossingen': 'zh',
 };
 const TALEN = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', ar: 'العربية', zh: '中文' };
-const VERSIE = '3';
+const VERSIE = '4';
 const START = ['index', 'mavo', 'havo', 'vwo'];
 
 const script = document.currentScript, map = script.src.replace(/taal\.js.*$/, 'taal/');
