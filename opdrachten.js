@@ -33,6 +33,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Bindingen en oplosbaarheid',
+    bestand: 'bindingen.html',
+    onderwerp: 'Moleculaire stoffen',
+    klas: '4 havo',
+    omschrijving: 'Verklaar kookpunten met vanderwaalsbindingen en waterstofbruggen, herken polaire atoombindingen en voorspel of stoffen mengen of oplossen. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen',
     bestand: 'naamgeving-koolwaterstoffen.html',
     onderwerp: 'Koolstofchemie',
