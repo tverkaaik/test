@@ -1,6 +1,5 @@
 /* De werking van de pagina's mavo, havo en vwo. Hier hoef je niets aan te veranderen.
-   De klasknoppen verschijnen vanzelf bij twee of meer klassen,
-   het zoekveld staat er altijd. */
+   De klasknoppen verschijnen bij twee of meer klassen, het zoekveld staat er altijd. */
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -23,8 +22,14 @@ const heeft = (k, n) => zoekbaar(k).includes(n);
 // Een opdracht zonder herkenbaar niveau komt op alle pagina's, zodat hij niet ongemerkt verdwijnt.
 const hoortHier = o => klassenVan(o).some(k => heeft(k, niveau)) || !klassenVan(o).some(k => NIVEAUS.some(n => heeft(k, n)));
 
+// Deze klassen krijgen altijd een knop, ook als er nog geen opdrachten voor zijn.
+const VASTEKLASSEN = ['3 mavo', '4 mavo', '3 havo', '4 havo', '5 havo'];
+// Bij deze klassen staat ook de stof van eerdere klassen, als voorkennis.
+const VOORKENNIS = { '4 mavo': ['3 mavo'], '5 havo': ['4 havo'] };
+const inKlas = (o, k) => klassenVan(o).some(x => x === k || (VOORKENNIS[k] || []).includes(x));
+
 const lijst = OPDRACHTEN.filter(Boolean).filter(hoortHier);
-const klassen = [...new Set(lijst.flatMap(klassenVan).filter(k => heeft(k, niveau)))].sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }));
+const klassen = [...new Set([...VASTEKLASSEN, ...lijst.flatMap(klassenVan)].filter(k => heeft(k, niveau)))].sort((a, b) => a.localeCompare(b, 'nl', { numeric: true }));
 let klas = '';
 
 // Een opdracht zonder bestand is nog niet klaar: die krijgt 'Binnenkort' en geen link.
@@ -38,13 +43,13 @@ function toon() {
   const woorden = zoekbaar($('#zoek').value).split(/\s+/).filter(Boolean);
   const over = lijst.filter(o => {
     const alles = zoekbaar([o.titel, o.onderwerp, o.omschrijving, ...klassenVan(o)].flatMap(s => window.VERTAAL ? [s, VERTAAL(s || '')] : [s]).join(' '));
-    return (!klas || klassenVan(o).includes(klas)) && woorden.every(w => alles.includes(w));
+    return (!klas || inKlas(o, klas)) && woorden.every(w => alles.includes(w));
   });
   const kopjes = [...new Set(over.map(o => o.onderwerp || 'Overig'))];
   $('#lijst').innerHTML = kopjes.map(k => `<section><h2>${tekst(k)}</h2><ul>${
     over.filter(o => (o.onderwerp || 'Overig') === k).map(o => `<li>${kaart(o)}</li>`).join('')
   }</ul></section>`).join('');
-  meld(over.length ? '' : lijst.length ? `Geen opdracht gevonden. ${klassen.length > 1 ? 'Kies een andere klas of zoek' : 'Zoek'} op een ander woord.` : 'Hier staan nog geen opdrachten.');
+  meld(over.length ? '' : lijst.some(o => !klas || inKlas(o, klas)) ? `Geen opdracht gevonden. ${klassen.length > 1 ? 'Kies een andere klas of zoek' : 'Zoek'} op een ander woord.` : 'Hier staan nog geen opdrachten.');
 }
 
 if (klassen.length > 1) {

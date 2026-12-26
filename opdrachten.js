@@ -13,6 +13,8 @@
    klas          '4 havo', of voor meer klassen: ['4 havo', '4 vwo']
                  Hiermee kiest de site de pagina: mavo, havo of vwo.
                  Staat er geen niveau bij, dan komt de opdracht op alle drie.
+                 Vul alleen de klas in waar de stof bij hoort. Wat bij 4 havo staat, verschijnt
+                 vanzelf ook onder de knop 5 havo, en 3 mavo ook onder 4 mavo (als voorkennis).
    omschrijving  een of twee zinnen
 
    Let op:
