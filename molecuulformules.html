@@ -678,7 +678,7 @@ input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);bor
 .jo{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:4px 14px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
 .jo>span{flex:1 1 16em;padding:6px 0}
 .jo>div{display:flex;gap:4px;margin:0 -8px}
-.jo label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
+.jo label{display:flex;min-width:64px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
 .jo label:hover{background:var(--geel-licht)}
 .jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
 .opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
@@ -893,8 +893,8 @@ function kijkFormuleNa(v, waarde) {
 
 // Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
 const LETTERS = 'ABCDEFGH';
-// Een koppelvraag met de opties juist en onjuist krijgt vanzelf keuzerondjes in plaats van keuzelijsten.
-const juistOnjuist = v => v.type === 'koppel' && v.opties.join() === 'juist,onjuist';
+// Een koppelvraag met de opties juist en onjuist, of ja en nee, krijgt vanzelf keuzerondjes in plaats van keuzelijsten.
+const metRondjes = v => v.type === 'koppel' && ['juist,onjuist', 'ja,nee'].includes(v.opties.join());
 const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
 function kijkKoppelNa(v, waarde) {
   const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
@@ -1033,7 +1033,7 @@ const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellc
 function invoerveld(v, naam) {
   if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
     `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
-  if (juistOnjuist(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${o}</label>`).join('')}</div></div>`).join('');
+  if (metRondjes(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${o}</label>`).join('')}</div></div>`).join('');
   if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${kleinCijfer(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
   if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
   if (v.type === 'formule') return `<input type="text" class="form" ${RUSTIG} maxlength="24" aria-label="Formule"><span class="prev"></span>`;
@@ -1048,7 +1048,7 @@ addEventListener('input', e => { if (e.target.matches('input.form')) vooraf(e.ta
 // Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
 function leesInvoer(v, el) {
   if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
-  if (juistOnjuist(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: 'Klik eerst bij elke zin juist of onjuist aan.' }; }
+  if (metRondjes(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: `Klik eerst bij elke rij ${v.opties.join(' of ')} aan.` }; }
   if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
   const w = $('input', el).value.trim();
   if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };

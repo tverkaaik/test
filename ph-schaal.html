@@ -400,7 +400,7 @@ input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);bor
 .jo{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:4px 14px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
 .jo>span{flex:1 1 16em;padding:6px 0}
 .jo>div{display:flex;gap:4px;margin:0 -8px}
-.jo label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
+.jo label{display:flex;min-width:64px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
 .jo label:hover{background:var(--geel-licht)}
 .jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
 .opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
@@ -621,8 +621,8 @@ const klopt = (v, a, b) => v.decimalen ? Math.abs(a - b) <= [0, .05, .006, .0015
 
 // Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
 const LETTERS = 'ABCDEFGH';
-// Een koppelvraag met de opties juist en onjuist krijgt vanzelf keuzerondjes in plaats van keuzelijsten.
-const juistOnjuist = v => v.type === 'koppel' && v.opties.join() === 'juist,onjuist';
+// Een koppelvraag met de opties juist en onjuist, of ja en nee, krijgt vanzelf keuzerondjes in plaats van keuzelijsten.
+const metRondjes = v => v.type === 'koppel' && ['juist,onjuist', 'ja,nee'].includes(v.opties.join());
 const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
 function kijkKoppelNa(v, waarde) {
   const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
@@ -769,7 +769,7 @@ function invoerveld(v, naam) {
     return `${rand(0)}<ol class="sleep">${v.rijen.map((r, i) => `<li data-rij="${i}"><span>${tekst(r[0])}</span><button type="button" class="greep" aria-label="Verplaats met pijltje omhoog of omlaag: ${veilig(kaal(r[0]))}"><svg width="16" height="24" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true">${[4, 12, 20].map(y => `<circle cx="4" cy="${y}" r="2"/><circle cx="12" cy="${y}" r="2"/>`).join('')}</svg></button></li>`).join('')}</ol>${rand(-1)}<input type="hidden" class="volgorde"><p class="klein">Sleep met de muis, of met je vinger aan de stippen. Met het toetsenbord: Tab en de pijltjes.</p><div class="alleen-voorlezen" aria-live="polite"></div>`;
   }
   if (v.kleuren) return v.rijen.map((r, i) => `<div class="klikrij" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${buis(v.kleuren[n])}${veilig(o)}</label>`).join('')}</div></div>`).join('');
-  if (juistOnjuist(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${o}</label>`).join('')}</div></div>`).join('');
+  if (metRondjes(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${o}</label>`).join('')}</div></div>`).join('');
   if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
   return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
 }
@@ -784,7 +784,7 @@ function leesInvoer(v, el) {
     return { melding: 'Je hebt nog niets versleept. Staat alles volgens jou al goed? Klik dan nog een keer op de knop.' };
   }
   if (v.kleuren) { const w = [...el.querySelectorAll('.klikrij')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: 'Klik eerst bij elke rij een kleur aan.' }; }
-  if (juistOnjuist(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: 'Klik eerst bij elke zin juist of onjuist aan.' }; }
+  if (metRondjes(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: `Klik eerst bij elke rij ${v.opties.join(' of ')} aan.` }; }
   if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
   const w = $('input', el).value.trim();
   return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 0,25 of 2,5*10^-4.' };
