@@ -156,7 +156,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Fossiele brandstoffen',
-    bestand: '',
+    bestand: 'fossiele-brandstoffen.html',
     onderwerp: 'Brandstoffen en kunststoffen',
     klas: '3 mavo',
     omschrijving: 'Volg aardolie van bron tot product: scheiden in fracties, alkanen herkennen en grote moleculen kraken.'
