@@ -605,6 +605,12 @@ input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);bor
 .opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
 .opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
 .opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.jo{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:4px 14px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
+.jo>span{flex:1 1 16em;padding:6px 0}
+.jo>div{display:flex;gap:4px;margin:0 -8px}
+.jo label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
+.jo label:hover{background:var(--geel-licht)}
+.jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
 .opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
 .fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
 .fb p{margin:.3em 0}
@@ -768,6 +774,8 @@ function kijkNaamNa(v, waarde) {
 
 // Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
 const LETTERS = 'ABCDEFGH';
+// Een koppelvraag met de opties juist en onjuist krijgt vanzelf keuzerondjes in plaats van keuzelijsten.
+const juistOnjuist = v => v.type === 'koppel' && v.opties.join() === 'juist,onjuist';
 const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
 function kijkKoppelNa(v, waarde) {
   const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
@@ -911,6 +919,7 @@ function invoerveld(v, naam) {
     const rand = i => /^(\D+ )?\d+$/.test(v.opties[0]) ? '' : `<p class="rand">${i ? '↓' : '↑'} ${tekst(v.opties.at(i).replace(/^\d+ \((.*)\)$/, '$1'))}</p>`;
     return `${rand(0)}<ol class="sleep">${v.rijen.map((r, i) => `<li data-rij="${i}"><span>${tekst(r[0])}</span><button type="button" class="greep" aria-label="Verplaats met pijltje omhoog of omlaag: ${veilig(kaal(r[0]))}"><svg width="16" height="24" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true">${[4, 12, 20].map(y => `<circle cx="4" cy="${y}" r="2"/><circle cx="12" cy="${y}" r="2"/>`).join('')}</svg></button></li>`).join('')}</ol>${rand(-1)}<input type="hidden" class="volgorde"><p class="klein">Sleep met de muis, of met je vinger aan de stippen. Met het toetsenbord: Tab en de pijltjes.</p><div class="alleen-voorlezen" aria-live="polite"></div>`;
   }
+  if (juistOnjuist(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${o}</label>`).join('')}</div></div>`).join('');
   if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
   if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
   return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
@@ -925,6 +934,7 @@ function leesInvoer(v, el) {
     veld.value = v.rijen.map((_, i) => i).join('');         // wie nog een keer klikt, kiest bewust voor deze volgorde
     return { melding: 'Je hebt nog niets versleept. Staat alles volgens jou al goed? Klik dan nog een keer op de knop.' };
   }
+  if (juistOnjuist(v)) { const w = [...el.querySelectorAll('.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: 'Klik eerst bij elke zin juist of onjuist aan.' }; }
   if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
   const w = $('input', el).value.trim();
   if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
