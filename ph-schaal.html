@@ -35,6 +35,7 @@
                   De leerling kiest bij elke rij uit een lijstje. De feedback mag weg.
                   Met slepen: true sleept de leerling de rijen in de goede volgorde. De opties zijn dan de plekken:
                   ['stap 1', 'stap 2', ...], evenveel als er rijen zijn. Zet de rijen zelf niet al in de goede volgorde.
+                  Met kleuren: ['#F3D63C', ...] klikt de leerling een kleur aan. Geef bij elke optie één kleurcode.
      getal        antwoord: 0.25, eenheid: 'mol/L', signif: 2
                   Met signif krijgt de leerling een opmerking als het aantal significante cijfers niet klopt.
                   Voor een pH gebruik je decimalen: 2. Dan kijkt de pagina naar het aantal cijfers achter de komma.
@@ -143,7 +144,8 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '2.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Gebruik de tabel bij de uitleg.',
+        id: '2.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Gebruik de tabel bij de uitleg en klik de kleur aan.',
+        kleuren: ['#D3302A', '#F3D63C', '#58A65C', '#2F6FDE', '#F2F8FA', '#C4237F'],
         opties: ['rood', 'geel', 'groen', 'blauw', 'kleurloos', 'paarsrood'],
         rijen: [['broomthymolblauw bij pH 9,0', 'blauw', '9,0 is hoger dan 7,6.'], ['methyloranje bij pH 1,8', 'rood', '1,8 is lager dan 3,2.'], ['fenolftaleïen bij pH 6,5', 'kleurloos', '6,5 is lager dan 8,2.'], ['broomkresolgroen bij pH 4,6', 'groen', '4,6 ligt in het omslagtraject. Je ziet een mengkleur van geel en blauw.']],
         hint: 'Kijk of de pH onder, in of boven het omslagtraject ligt.',
@@ -451,6 +453,17 @@ figure{margin:0}figure svg{display:block}figcaption{font-size:.93rem;color:var(-
 .schuif{display:block;font-weight:600;max-width:600px;margin:10px 0;font-variant-numeric:tabular-nums}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
 .blok+.blok{margin-top:20px}
 .koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label>span{flex:1 1 13em}
+.klikrij{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.klikrij>span{flex:1 1 13em}
+.klikrij>div{display:flex;gap:4px}
+.klikrij label{position:relative;display:grid;justify-items:center;min-width:68px;padding:7px 4px 4px;border:2px solid transparent;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer}
+.klikrij label:hover{background:var(--geel-licht)}
+.klikrij label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.klikrij label:has(input:focus-visible){outline:3px solid var(--teal-donker);outline-offset:2px}
+.klikrij input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.klikrij svg{width:28px;height:56px}
+.fb p>svg{width:15px;height:30px;vertical-align:-9px;margin:0 5px 0 3px}
+@media(max-width:560px){.klikrij>div{display:grid;grid-template-columns:repeat(3,1fr);width:100%}}
 .alleen-voorlezen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sleep{list-style:none;counter-reset:plek;display:grid;gap:8px;margin:0;padding:0}
 .sleep li{counter-increment:plek;position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 6px 6px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -747,6 +760,7 @@ function invoerveld(v, naam) {
     const rand = i => /^(\D+ )?\d+$/.test(v.opties[0]) ? '' : `<p class="rand">${i ? '↓' : '↑'} ${tekst(v.opties.at(i).replace(/^\d+ \((.*)\)$/, '$1'))}</p>`;
     return `${rand(0)}<ol class="sleep">${v.rijen.map((r, i) => `<li data-rij="${i}"><span>${tekst(r[0])}</span><button type="button" class="greep" aria-label="Verplaats met pijltje omhoog of omlaag: ${veilig(kaal(r[0]))}"><svg width="16" height="24" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true">${[4, 12, 20].map(y => `<circle cx="4" cy="${y}" r="2"/><circle cx="12" cy="${y}" r="2"/>`).join('')}</svg></button></li>`).join('')}</ol>${rand(-1)}<input type="hidden" class="volgorde"><p class="klein">Sleep met de muis, of met je vinger aan de stippen. Met het toetsenbord: Tab en de pijltjes.</p><div class="alleen-voorlezen" aria-live="polite"></div>`;
   }
+  if (v.kleuren) return v.rijen.map((r, i) => `<div class="klikrij" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${buis(v.kleuren[n])}${veilig(o)}</label>`).join('')}</div></div>`).join('');
   if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
   return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
 }
@@ -760,6 +774,7 @@ function leesInvoer(v, el) {
     veld.value = v.rijen.map((_, i) => i).join('');         // wie nog een keer klikt, kiest bewust voor deze volgorde
     return { melding: 'Je hebt nog niets versleept. Staat alles volgens jou al goed? Klik dan nog een keer op de knop.' };
   }
+  if (v.kleuren) { const w = [...el.querySelectorAll('.klikrij')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: 'Klik eerst bij elke rij een kleur aan.' }; }
   if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
   const w = $('input', el).value.trim();
   return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 0,25 of 2,5*10^-4.' };
@@ -778,7 +793,7 @@ function tekenOpgave(o, el) {
       const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
       const r = juist ? kijkNa(s, juist[1]) : null;
       html += juist
-        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.slepen ? `<ol>${[...juist[1]].map((_, i) => `<li>${tekst(s.rijen[juist[1].indexOf(LETTERS[i])][0])}</li>`).join('')}</ol>` : s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.slepen ? `<ol>${[...juist[1]].map((_, i) => `<li>${tekst(s.rijen[juist[1].indexOf(LETTERS[i])][0])}</li>`).join('')}</ol>` : s.rijen.map((x, i) => `<p>${tekst(x[0])} ${s.kleuren ? buis(s.kleuren[LETTERS.indexOf(juist[1][i])]) : ''}<b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
         : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
     } else {
       html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
