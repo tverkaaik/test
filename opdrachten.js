@@ -140,7 +140,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Molecuulformules',
-    bestand: '',
+    bestand: 'molecuulformules.html',
     onderwerp: 'Reacties en formules',
     klas: '3 mavo',
     omschrijving: 'Tel atomen in formules zoals {H2O} en {CO2}, zet namen om in formules en geef moleculaire stoffen hun systematische naam.'
