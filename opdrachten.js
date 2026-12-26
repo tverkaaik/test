@@ -49,6 +49,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Chemisch evenwicht',
+    bestand: 'evenwichten.html',
+    onderwerp: 'Evenwichten',
+    klas: '4 havo',
+    omschrijving: 'Zie een evenwicht ontstaan, bepaal of het links of rechts ligt, reken eraan en maak het aflopend door een stof weg te halen. Met verdieping en exitticket.'
+  },
+
+  {
     titel: 'Formules en vergelijkingen van zouten',
     bestand: 'zouten.html',
     onderwerp: 'Zouten',
