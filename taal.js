@@ -37,8 +37,11 @@ if (taal === 'nl' && !start && !VERTAALD[pagina]) return;
 
 const html = document.documentElement;
 const stijl = document.createElement('style');
-stijl.textContent = `.taalbalk{background:var(--geel);padding:10px 20px 0}.taalbalk label{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:1224px;margin:0 auto}
-.taalbalk .nogniet{max-width:1224px;margin:0 auto 8px;padding:8px 14px;border-radius:8px;background:#fff;font-weight:600}.taalbalk svg{width:22px;height:22px;flex:none}.taalbalk select{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--inkt);border-radius:8px;background:#fff;cursor:pointer}
+stijl.textContent = `.taalbalk{display:flex;align-items:center;gap:8px;align-self:start;margin-top:24px}
+body header .wrap{grid-template-columns:auto 1fr auto}header .taalbalk{grid-column:3;grid-row:1/span 2}
+.taalbalk svg{width:22px;height:22px;flex:none}.taalbalk select{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--inkt);border-radius:8px;background:#fff;cursor:pointer}
+@media(max-width:560px){header h1{grid-column:2/-1}header .taalbalk{grid-row:2}.taalbalk{position:relative;width:44px;height:44px;margin-top:4px;justify-content:center;border:2px solid var(--inkt);border-radius:8px;background:#fff}.taalbalk select{position:absolute;inset:-2px;width:44px;height:44px;padding:0;opacity:0;font-size:16px}.taalbalk:focus-within{outline:3px solid var(--inkt);outline-offset:2px}}
+.nogniet{background:var(--geel);padding:0 20px 14px}.nogniet p{max-width:1184px;margin:0 auto;padding:8px 14px;border-radius:8px;background:#fff;font-weight:600}
 .vt{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}button .vt,a .vt,summary .vt{text-decoration:none;cursor:inherit}svg [data-nl]{cursor:help}
 .vtbel{position:fixed;z-index:99;max-width:min(320px,calc(100vw - 16px));padding:6px 12px;border-radius:8px;background:var(--inkt);color:#fff;font:600 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;direction:ltr;pointer-events:none}
 html[lang=ar] body,html[lang=zh] body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -50,25 +53,25 @@ html[lang=ar] body,html[lang=zh] body{font-family:"Plus Jakarta Sans",system-ui,
 [dir=rtl] .isltr{direction:ltr;text-align:right}`;
 document.head.append(stijl);
 
-/* ---------- De keuzelijst bovenaan ---------- */
+/* ---------- De keuzelijst rechts in de gele balk (op een telefoon alleen de wereldbol) ---------- */
 
 function balk() {
-  const div = document.createElement('div');
+  const div = document.createElement('label');
   div.className = 'taalbalk geenprint'; div.lang = 'en';
-  div.innerHTML = `<label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.500c-6 6-6 13 0 19M12 2.500c6 6 6 13 0 19"/></svg><select aria-label="Taal / Language">${
-    Object.entries(TALEN).filter(([k]) => talenHier.includes(k) || k === taal).map(([k, n]) => `<option value="${k}" lang="${k}"${k === taal ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  div.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.500c-6 6-6 13 0 19M12 2.500c6 6 6 13 0 19"/></svg><select aria-label="Taal / Language">${
+    Object.entries(TALEN).filter(([k]) => talenHier.includes(k) || k === taal).map(([k, n]) => `<option value="${k}" lang="${k}"${k === taal ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
   div.querySelector('select').onchange = e => {
     // De voortgang staat al in de browser, dus de pagina kan gewoon opnieuw laden.
     const u = new URL(location.href); u.searchParams.delete('taal');
     try { localStorage.setItem('taal', e.target.value); if (localStorage.getItem('taal') !== e.target.value) throw 0; } catch (x) { u.searchParams.set('taal', e.target.value); }
     if (u.href === location.href) location.reload(); else { history.replaceState(null, '', u); location.reload(); }
   };
+  document.querySelector('header .wrap').append(div);
   if (!vertaald) {
-    const p = document.createElement('p');
-    p.className = 'nogniet'; p.lang = taal; p.dir = taal === 'ar' ? 'rtl' : 'ltr'; p.textContent = NOGNIET[taal];
-    div.prepend(p);
+    const vak = document.createElement('div'), p = document.createElement('p');
+    vak.className = 'nogniet geenprint'; p.lang = taal; p.dir = taal === 'ar' ? 'rtl' : 'ltr'; p.textContent = NOGNIET[taal];
+    vak.append(p); document.querySelector('header').after(vak);
   }
-  document.body.prepend(div);
 }
 addEventListener('DOMContentLoaded', balk);
 if (taal === 'nl' || !vertaald) return;
