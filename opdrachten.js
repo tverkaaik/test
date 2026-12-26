@@ -27,6 +27,14 @@
 const OPDRACHTEN = [
 
   {
+    titel: 'Het periodiek systeem',
+    bestand: 'periodiek-systeem.html',
+    onderwerp: 'Bouw van stoffen',
+    klas: '3 havo',
+    omschrijving: 'Ontdek wat atomen, moleculen en symbolen zijn, zoek de weg in het periodiek systeem en voorspel eigenschappen van stoffen. Met exitticket.'
+  },
+
+  {
     titel: 'De mol',
     bestand: 'mol.html',
     onderwerp: 'Rekenen aan reacties',
