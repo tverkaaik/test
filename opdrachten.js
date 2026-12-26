@@ -27,6 +27,14 @@
 const OPDRACHTEN = [
 
   {
+    titel: 'De mol',
+    bestand: 'mol.html',
+    onderwerp: 'Rekenen aan reacties',
+    klas: '4 havo',
+    omschrijving: 'Reken om tussen mol, aantal deeltjes, gram en volume, en ontdek wat er met het aantal mol gebeurt in een reactie. Met verdieping en exitticket.'
+  },
+
+  {
     titel: 'Molverhouding',
     bestand: 'molverhouding.html',
     onderwerp: 'Rekenen aan reacties',
