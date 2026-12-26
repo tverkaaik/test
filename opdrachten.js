@@ -132,7 +132,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Chemische reacties',
-    bestand: '',
+    bestand: 'chemische-reacties.html',
     onderwerp: 'Reacties en formules',
     klas: '3 mavo',
     omschrijving: 'Bepaal of er een chemische reactie plaatsvindt, stel reactieschema’s op en herken ontledings-, verbrandings- en vormingsreacties.'
