@@ -25,6 +25,8 @@
 
    Plaatjes bij een vraag, voorbeeld of uitleg:
      tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]     een tabel, de eerste rij is de kop
+     indicator: ['fenolftaleïen']                       een uitklapmenu met de kleuren van deze indicatoren. Je kunt kiezen uit
+                                                        methyloranje, broomkresolgroen, broomthymolblauw en fenolftaleïen
      eq: 'HCl (g) -> H^+ (aq) + Cl^- (aq)'              een vergelijking
      breuk: ['links', 'teller', 'noemer', 'uitkomst']   een berekening met een breuk; de uitkomst mag weg
      struct: ['azijnzuur']                              structuurformules met de naam eronder
@@ -144,7 +146,8 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '2.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Gebruik de tabel bij de uitleg en klik de kleur aan.',
+        id: '2.1', type: 'koppel', vraag: 'Welke kleur heeft de indicator? Klap de tabel open en klik de kleur aan.',
+        indicator: ['methyloranje', 'broomkresolgroen', 'broomthymolblauw', 'fenolftaleïen'],
         kleuren: ['#D3302A', '#F3D63C', '#58A65C', '#2F6FDE', '#F2F8FA', '#C4237F'],
         opties: ['rood', 'geel', 'groen', 'blauw', 'kleurloos', 'paarsrood'],
         rijen: [['broomthymolblauw bij pH 9,0', 'blauw', '9,0 is hoger dan 7,6.'], ['methyloranje bij pH 1,8', 'rood', '1,8 is lager dan 3,2.'], ['fenolftaleïen bij pH 6,5', 'kleurloos', '6,5 is lager dan 8,2.'], ['broomkresolgroen bij pH 4,6', 'groen', '4,6 ligt in het omslagtraject. Je ziet een mengkleur van geel en blauw.']],
@@ -153,6 +156,7 @@ const ONDERDELEN = [
       },
       {
         id: '2.2', type: 'stappen', vraag: 'In een monster slootwater kleurt broomthymolblauw blauw. Fenolftaleïen blijft in het slootwater kleurloos.',
+        indicator: ['broomthymolblauw', 'fenolftaleïen'],
         stappen: [
           { type: 'getal', label: 'a. Boven welke waarde ligt de pH?', eenheid: '', antwoord: 7.6, marge: 0.001, fouten: [[6, 'Bij pH 6,0 is broomthymolblauw nog geel.'], [8.2, 'Dit hoort bij fenolftaleïen.'], [10, 'Dit hoort bij fenolftaleïen.']], uitwerking: 'Broomthymolblauw is blauw boven pH 7,6.' },
           { type: 'getal', label: 'b. Onder welke waarde ligt de pH?', eenheid: '', antwoord: 8.2, marge: 0.001, fouten: [[10, 'Boven 8,2 begint fenolftaleïen al te kleuren.'], [7.6, 'Dit is de ondergrens die je net hebt gevonden.']], uitwerking: 'Fenolftaleïen is kleurloos onder pH 8,2. De pH ligt dus tussen 7,6 en 8,2.' }
@@ -161,18 +165,21 @@ const ONDERDELEN = [
       },
       {
         id: '2.3', type: 'keuze', vraag: 'Bij een oplossing met pH 4,1 zie je bij methyloranje een oranje kleur. Hoe kan dat?',
+        indicator: ['methyloranje'],
         opties: [['De pH ligt in het omslagtraject, dus je ziet een mengkleur.', 'Tussen 3,2 en 4,4 zie je iets tussen rood en oranjegeel in.'], ['Methyloranje is altijd oranje.', 'Onder pH 3,2 is methyloranje rood.'], ['De oplossing is neutraal.', 'Neutraal is pH 7.'], ['De indicator is bedorven.', 'Dit is precies wat je bij deze pH verwacht.']], antwoord: 'A',
         hint: 'Waar ligt 4,1 ten opzichte van het omslagtraject?',
         uitwerking: 'A: 4,1 ligt tussen 3,2 en 4,4. Je ziet een mengkleur van rood en oranjegeel.'
       },
       {
         id: '2.4', type: 'keuze', vraag: 'Een tuinder wil weten of het gietwater zuur is. Welke indicator is daar het meest geschikt voor?',
+        indicator: ['methyloranje', 'broomkresolgroen', 'broomthymolblauw', 'fenolftaleïen'],
         opties: [['methyloranje', 'Deze is al oranjegeel vanaf pH 4,4. Je ziet geen verschil tussen pH 5 en pH 9.'], ['broomkresolgroen', 'Deze is al blauw vanaf pH 5,4. Water met pH 6 lijkt dan niet zuur.'], ['broomthymolblauw', 'Het omslagtraject ligt rond pH 7, de grens tussen zuur en basisch.'], ['fenolftaleïen', 'Deze is kleurloos bij alle waarden onder 8,2. Je ziet geen verschil tussen zuur en neutraal.']], antwoord: 'C',
         hint: 'Zoek een indicator waarvan de kleur rond pH 7 verandert.',
         uitwerking: 'C: het omslagtraject van broomthymolblauw (6,0 – 7,6) ligt rond pH 7.'
       },
       {
         id: '2.5', type: 'koppel', vraag: 'Een laborant heeft twee buisjes met verschillende kleurloze oplossingen. In elk buisje doet de laborant een druppel methyloranje. Welke conclusies zijn juist?',
+        indicator: ['methyloranje'],
         tabel: [['buisje', 'kleur met methyloranje'], ['P', 'rood'], ['Q', 'oranjegeel']],
         opties: ['juist', 'onjuist'],
         rijen: [['P is een zure oplossing.', 'juist', 'Rood betekent een pH lager dan 3,2.'], ['Q is een basische oplossing.', 'onjuist', 'Boven 4,4 is methyloranje altijd oranjegeel. Een pH van 5 is nog zuur.'], ['Q kan zuiver water zijn.', 'juist', 'Zuiver water heeft pH 7. Dat is hoger dan 4,4.'], ['De pH van P is lager dan de pH van Q.', 'juist', 'P ligt onder 3,2 en Q boven 4,4.']],
@@ -297,7 +304,7 @@ const ONDERDELEN = [
 
 const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'koppel', vraag: 'Is de oplossing zuur, neutraal of basisch?', opties: ['zuur', 'neutraal', 'basisch'], rijen: [['zweet, pH = 6,1'], ['tandpasta met water, pH = 8,6'], ['jam, pH = 3,4']] },
-  { id: 'E2', bij: 2, type: 'keuze', vraag: 'In een oplossing kleurt methyloranje oranjegeel en broomthymolblauw geel. Wat weet je over de pH?', tabel: [['indicator', 'kleur bij lage pH', 'omslagtraject', 'kleur bij hoge pH'], ['methyloranje', 'rood', '3,2 – 4,4', 'oranjegeel'], ['broomthymolblauw', 'geel', '6,0 – 7,6', 'blauw']], opties: [['De pH is lager dan 3,2.'], ['De pH ligt tussen 3,2 en 7,6.'], ['De pH ligt tussen 4,4 en 6,0.'], ['De pH is hoger dan 7,6.']] },
+  { id: 'E2', bij: 2, type: 'keuze', vraag: 'In een oplossing kleurt methyloranje oranjegeel en broomthymolblauw geel. Wat weet je over de pH?', indicator: ['methyloranje', 'broomthymolblauw'], opties: [['De pH is lager dan 3,2.'], ['De pH ligt tussen 3,2 en 7,6.'], ['De pH ligt tussen 4,4 en 6,0.'], ['De pH is hoger dan 7,6.']] },
   { id: 'E3', bij: 3, type: 'getal', vraag: 'In een salpeterzuuroplossing is {[H^+]} = 4,5·10{^-3} mol/L. Bereken de pH in het juiste aantal decimalen.', eenheid: '' },
   { id: 'E4', bij: 4, type: 'getal', vraag: 'Een schoonmaakmiddel heeft pH 1,85. Bereken {[H^+]}.', eenheid: 'mol/L' },
   { id: 'E5', bij: 4, type: 'keuze', vraag: 'Oplossing P heeft pH 2,5 en oplossing Q heeft pH 4,5. Welke uitspraak klopt?', opties: [['In P is {[H^+]} 2 keer zo groot als in Q.'], ['In P is {[H^+]} 100 keer zo groot als in Q.'], ['In Q is {[H^+]} 2 keer zo groot als in P.'], ['In Q is {[H^+]} 100 keer zo groot als in P.']] }
@@ -403,6 +410,9 @@ input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);bor
 .jo label{display:flex;min-width:64px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
 .jo label:hover{background:var(--geel-licht)}
 .jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
+.tabelknop{margin:10px 0 14px}.tabelknop summary{cursor:pointer;font-weight:600;color:var(--teal-donker);padding:8px 0}
+.stip{display:inline-block;width:16px;height:16px;margin-right:7px;border:2px solid var(--inkt);border-radius:50%;vertical-align:-3px}
+@media(max-width:560px){.tabelknop .sch{width:100%;font-size:.86rem}.tabelknop .sch td,.tabelknop .sch th{padding-right:7px}.tabelknop .sch :last-child{padding-right:0}.stip{display:block;margin:0 0 2px}}
 .opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
 .fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
 .fb p{margin:.3em 0}
@@ -602,7 +612,12 @@ const breuk = (links, teller, noemer, uitkomst) => `<div class="breuk"><span>${t
 const schema = s => `<div class="schema">${s.vakken.map((v, i) => (i ? `<div class="pijlen"><span>${tekst(s.heen[i - 1])} <b class="heen"></b></span><span><b class="terug"></b> ${tekst(s.terug[i - 1])}</span></div>` : '') + `<div class="vakje">${tekst(v)}</div>`).join('')}</div>`;
 
 // Het plaatje bij een vraag of voorbeeld.
-const beeld = (v, accent) => (v.tabel ? tabel(v.tabel) : '') + (v.eq ? vergelijking(v.eq, accent) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.struct ? `<div class="structs">${v.struct.map(n => `<figure>${structuur(n)}<figcaption>${veilig(n)}</figcaption></figure>`).join('')}</div>` : '');
+// Het uitklapmenu bij een vraag over een indicator. De mengkleur in het omslaggebied staat er bewust niet bij.
+const indicatorTabel = namen => {
+  const cel = ([kleur, naam]) => `<td><i class="stip" style="background:${kleur}"></i>${naam.replace(/^(paars|oranje)/, '$1\u00AD')}</td>`, ph = x => x.toFixed(1).replace('.', ',');
+  return `<details class="tabelknop"><summary>Kleuren van de ${namen.length > 1 ? 'indicatoren' : 'indicator'}</summary><div class="tw"><table class="sch"><tr><th>indicator</th><th>lage pH</th><th>omslag­traject</th><th>hoge pH</th></tr>${INDICATOR.filter(d => namen.includes(d[0].replace('\u00AD', ''))).map(d => `<tr><td>${d[0]}</td>${cel(d[3])}<td>${ph(d[1])} – ${ph(d[2])}</td>${cel(d.at(-1))}</tr>`).join('')}</table></div></details>`;
+};
+const beeld = (v, accent) => (v.tabel ? tabel(v.tabel) : '') + (v.eq ? vergelijking(v.eq, accent) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.struct ? `<div class="structs">${v.struct.map(n => `<figure>${structuur(n)}<figcaption>${veilig(n)}</figcaption></figure>`).join('')}</div>` : '') + (v.indicator ? indicatorTabel(v.indicator) : '');
 
 /* ---------- B. Nakijken ---------- */
 
@@ -816,7 +831,9 @@ function tekenOpgave(o, el) {
     html += '</div>';
   }
   if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  const tabelOpen = !!$('.tabelknop[open]', el);          // een geopend uitklapmenu blijft open
   el.innerHTML = html;
+  if (tabelOpen) $('.tabelknop', el).open = true;
 }
 
 /* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.
@@ -1215,13 +1232,14 @@ function paginaExit(m) {
       const inv = leesInvoer(v, el);
       if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
       // De andere, nog niet vastgelegde antwoorden blijven staan.
-      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked]), !!$('.tabelknop[open]', x)]);
       noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
       paginaExit(m); tekenMenu();
-      for (const [id, w] of rest) {
+      for (const [id, w, tabelOpen] of rest) {
         const ander = $(`[data-ex="${id}"]`, m);
         ander.querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
         herstelVolgorde(ander);
+        if (tabelOpen) $('.tabelknop', ander).open = true;
       }
       if (exitKlaar()) scrollTo(0, 0);
     };
