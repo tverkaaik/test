@@ -148,7 +148,7 @@ const OPDRACHTEN = [
 
   {
     titel: 'Reactievergelijkingen',
-    bestand: '',
+    bestand: 'reactievergelijkingen.html',
     onderwerp: 'Reacties en formules',
     klas: '3 mavo',
     omschrijving: 'Schrijf een reactie op in formules en maak de vergelijking stap voor stap kloppend.'

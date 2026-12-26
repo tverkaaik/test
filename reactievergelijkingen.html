@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactievergelijkingen</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<!--
+  Oefenpagina reactievergelijkingen voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {CO2}           wordt een formule met kleine cijfers (CO₂)
+
+   Plaatjes bij een vraag of voorbeeld:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]   een tabel, de eerste rij is de kop
+     tekening: [ ['CO', 'CO', 'O2'], ['CO2', 'CO2'] ]   moleculen voor en na de pijl
+     tekening: [ ['CO', 'CO', 'O2'] ]                   alleen een vak met moleculen
+                  Welke moleculen je kunt tekenen, staat in deel 2 bij MOL.
+
+   Soorten vragen (type):
+     vergelijking voor: ['CO (g)', 'O2 (g)'], na: ['CO2 (g)'], antwoord: '2,1,2'
+                  De leerling vult de getallen voor de formules in. Een leeg vakje telt als 1.
+                  De feedback over te veel of te weinig atomen maakt de pagina zelf.
+     formule      antwoord: 'CO2'    De leerling typt een formule. Hoofdletters tellen mee.
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+                  De leerling kiest bij elke rij uit een lijstje. De feedback mag weg.
+                  In een lijstje typ je kleine cijfers zelf: CO₂
+     naam         antwoord: 'coëfficiënt', ook: [ ['ander goed woord', 'opmerking'], ... ]
+     getal        antwoord: 6, eenheid: 'atomen'
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]     bij formule, naam en getal
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Reactievergelijkingen',
+  ondertitel: 'Mavo 3 · Reacties en formules',
+  intro: 'Je ontdekt wat er met moleculen en atomen gebeurt bij een reactie. Daarna leer je stap voor stap hoe je een reactie opschrijft in formules en hoe je de vergelijking kloppend maakt. Elk onderdeel heeft uitleg, een animatie, voorbeelden en opgaven. Houd een kladblaadje bij de hand.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om de verbrandingen te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'reactievergelijkingen-m3-v2'.
+  versie: 'reactievergelijkingen-m3-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Atomen herschikken',
+    titel: 'Wat gebeurt er met de atomen?',
+    leerdoel: 'Je kunt uitleggen wat er bij een reactie met de moleculen en de atomen gebeurt.',
+    uitleg: [
+      'Moleculen kun je vergelijken met bouwwerken van blokjes. Je haalt een bouwwerk uit elkaar en maakt van dezelfde blokjes iets nieuws. De blokjes zelf veranderen niet.',
+      'Zo gaat het ook bij een chemische reactie. De **moleculen** van de beginstoffen gaan kapot. De **atomen** blijven heel. Ze komen in een andere combinatie weer bij elkaar. Zo ontstaan de moleculen van de reactieproducten.',
+      'Er verdwijnen dus geen atomen en er komen geen atomen bij. Het aantal **moleculen** kan wel veranderen.'
+    ],
+    regel: ['**Voor en na een reactie heb je van elke atoomsoort evenveel atomen.**'],
+    sim: 'herschik',
+    voorbeeld: [
+      {
+        naam: 'klopt de tekening?', vraag: 'Bekijk de tekening. Kan deze reactie zo gebeuren?', tekening: [['CO', 'O2'], ['CO2']],
+        regels: ['Tel de C-atomen: links 1 en rechts 1. Dat klopt.', 'Tel de O-atomen: links 1 + 2 = 3 en rechts 2. Er is dus een O-atoom verdwenen.', 'Atomen kunnen niet verdwijnen. De tekening is **fout**.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Bij een reactie gaan moleculen kapot.', 'juist', 'De moleculen van de beginstoffen vallen uit elkaar.'],
+          ['Bij een reactie ontstaan nieuwe atoomsoorten.', 'onjuist', 'De atomen blijven zoals ze zijn. Alleen de combinatie verandert.'],
+          ['Na een reactie kunnen er minder moleculen zijn dan ervoor.', 'juist', 'Een nieuw molecuul kan bijvoorbeeld meer atomen bevatten.'],
+          ['Bij een reactie die warmte geeft, verdwijnen er een paar atomen.', 'onjuist', 'Atomen verdwijnen nooit bij een reactie.']
+        ],
+        hint: 'Denk aan de blokjes: het bouwwerk verandert, de blokjes niet.',
+        uitwerking: 'Juist. Onjuist: de atomen veranderen niet. Juist. Onjuist: er verdwijnen nooit atomen.'
+      },
+      {
+        id: '1.2', type: 'stappen', vraag: 'Bekijk de tekening van een reactie.', tekening: [['N2', 'O2'], ['NO', 'NO']],
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel N-atomen zijn er voor de pijl?', eenheid: '', antwoord: 2, fouten: [[1, 'Je hebt het molecuul geteld. Tel de bollen met een N.'], [4, 'Je hebt de O-atomen meegeteld.']], uitwerking: 'Er is één molecuul met 2 N-atomen.' },
+          { type: 'getal', label: 'b. Hoeveel O-atomen zijn er na de pijl?', eenheid: '', antwoord: 2, fouten: [[1, 'Er zijn twee moleculen. Kijk in allebei.'], [4, 'Je hebt de N-atomen meegeteld.']], uitwerking: 'Er zijn twee moleculen met elk 1 O-atoom.' },
+          { type: 'keuze', label: 'c. Klopt de tekening?', opties: [['Ja, want links en rechts staan evenveel atomen van elke soort.', 'Links en rechts zijn er 2 N-atomen en 2 O-atomen.'], ['Ja, want links en rechts staan evenveel moleculen.', 'Het aantal moleculen hoeft niet gelijk te zijn. Kijk naar de atomen.'], ['Nee, want de moleculen links en rechts zijn verschillend.', 'Dat hoort zo bij een reactie: er ontstaan nieuwe stoffen.']], antwoord: 'A', uitwerking: 'A: 2 N-atomen en 2 O-atomen, voor en na de pijl.' }
+        ],
+        hint: 'Tel de bollen, niet de groepjes.'
+      },
+      {
+        id: '1.3', type: 'keuze', vraag: 'Een meetapparaat maakt van zuurstof het gas ozon. In deze tekening is een fout gemaakt. Welke?', tekening: [['O2', 'O2'], ['O3']],
+        opties: [
+          ['Er is een atoomsoort veranderd.', 'Links en rechts zie je alleen O-atomen.'],
+          ['Er is een O-atoom verdwenen.', 'Links zijn er 4 O-atomen en rechts 3.'],
+          ['Er zijn te weinig moleculen na de pijl. Dat moeten er altijd evenveel zijn.', 'Het aantal moleculen mag veranderen, het aantal atomen niet.'],
+          ['Een molecuul mag niet uit drie dezelfde atomen bestaan.', 'Dat mag wel. Ozon bestaat echt.']
+        ],
+        antwoord: 'B',
+        hint: 'Tel de O-atomen links en rechts.',
+        uitwerking: 'B: links zijn er 2 × 2 = 4 O-atomen en rechts maar 3.'
+      },
+      {
+        id: '1.4', type: 'getal', vraag: 'In een buis zitten 5 moleculen {H2S}. Dat zijn samen 10 waterstofatomen en 5 zwavelatomen. Alle moleculen vallen uit elkaar en er ontstaan nieuwe stoffen. Hoeveel waterstofatomen zitten er in de nieuwe stoffen samen?', eenheid: 'atomen', antwoord: 10,
+        fouten: [[5, 'Dit is het aantal zwavelatomen.'], [15, 'Dit zijn alle atomen samen. De vraag gaat alleen over waterstof.'], [2, 'Dit is het aantal per molecuul.']],
+        hint: 'Er verdwijnen geen atomen.',
+        uitwerking: 'Er verdwijnen geen atomen, dus het blijven 10 waterstofatomen.'
+      },
+      {
+        id: '1.5', type: 'koppel', vraag: 'Wat verandert er bij een reactie?',
+        opties: ['blijft altijd gelijk', 'kan veranderen'],
+        rijen: [
+          ['het aantal moleculen', 'kan veranderen', 'Van drie moleculen kunnen er bijvoorbeeld twee worden.'],
+          ['het aantal zuurstofatomen', 'blijft altijd gelijk', 'Dit geldt voor elke atoomsoort.'],
+          ['de soort moleculen', 'kan veranderen', 'Er ontstaan juist nieuwe stoffen.'],
+          ['het totale aantal atomen', 'blijft altijd gelijk', 'Atomen verdwijnen niet.']
+        ],
+        hint: 'Bekijk de animatie nog eens en tel de moleculen en de atomen.',
+        uitwerking: 'De atomen blijven altijd gelijk, ook per soort. Het aantal moleculen en de soort moleculen kunnen veranderen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Coëfficiënt en index',
+    titel: 'Coëfficiënt en index',
+    leerdoel: 'Je kent het verschil tussen een coëfficiënt en een index en je kunt er atomen mee tellen.',
+    uitleg: [
+      'In 3 {H2O} staan twee getallen. Ze betekenen iets anders.',
+      'Het kleine cijfer is de **index**. De index hoort bij het atoom dat ervoor staat. In {H2O} zitten 2 H-atomen. Achter de O staat niets. Dat betekent 1 O-atoom.',
+      'Het grote getal vooraan is de **coëfficiënt**. Dat is het aantal moleculen. 3 {H2O} betekent dus: 3 moleculen water.',
+      'Wil je weten hoeveel atomen er in totaal zijn? Doe dan de coëfficiënt keer de index.'
+    ],
+    regel: ['**aantal atomen = coëfficiënt × index**', 'Staat er geen getal? Dan is het **1**. Die 1 schrijf je niet op.', 'Verander je de coëfficiënt, dan heb je meer of minder van dezelfde stof. Verander je de index, dan heb je een **andere stof**.'],
+    sim: 'teller',
+    voorbeeld: [
+      {
+        naam: 'atomen tellen', vraag: 'Hoeveel atomen van elke soort zijn er in 4 {SO3}?',
+        regels: ['Zwavel: achter de S staat geen index, dus 1 per molecuul. 4 × 1 = **4 S-atomen**.', 'Zuurstof: de index is 3. 4 × 3 = **12 O-atomen**.']
+      },
+      {
+        naam: 'dezelfde atoomsoort op twee plekken', vraag: 'Hoeveel O-atomen zijn er samen in 2 {CO2} + 3 {H2O}?',
+        regels: ['In 2 {CO2} zitten 2 × 2 = 4 O-atomen.', 'In 3 {H2O} zitten 3 × 1 = 3 O-atomen.', 'Samen zijn dat 4 + 3 = **7 O-atomen**.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'koppel', vraag: 'Kijk naar 6 {N2O4}. Wat betekenen de getallen?',
+        opties: ['coëfficiënt', 'index van N', 'index van O'],
+        rijen: [
+          ['het getal 2', 'index van N', 'Een index hoort bij het atoom dat ervoor staat.'],
+          ['het getal 6', 'coëfficiënt', 'Dit getal staat groot voor de formule.'],
+          ['het getal 4', 'index van O', 'Een index hoort bij het atoom dat ervoor staat.']
+        ],
+        hint: 'De coëfficiënt staat groot vooraan. Een index staat klein achter een atoom.',
+        uitwerking: '2 is de index van N, 6 is de coëfficiënt en 4 is de index van O.'
+      },
+      {
+        id: '2.2', type: 'keuze', vraag: 'Je ziet een tekening van koolstofmono-oxide. Hoe schrijf je op wat er in het vak zit?', tekening: [['CO', 'CO']],
+        opties: [
+          ['{CO2}', 'Dit is één molecuul met 1 C-atoom en 2 O-atomen.'],
+          ['2 {CO}', 'Je ziet twee losse moleculen CO.'],
+          ['{C2O2}', 'Dit is één molecuul met 4 atomen. Je ziet twee losse moleculen.'],
+          ['{CO}', 'Dit is maar één molecuul.']
+        ],
+        antwoord: 'B',
+        hint: 'Hoeveel losse moleculen zie je? Dat getal staat groot vooraan.',
+        uitwerking: 'B: het zijn 2 moleculen {CO}. De 2 staat groot voor de formule.'
+      },
+      {
+        id: '2.3', type: 'stappen', vraag: 'In een gasfles zit propaan, {C3H8}. Je bekijkt 5 {C3H8}.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel moleculen zijn dit?', eenheid: 'moleculen', antwoord: 5, fouten: [[1, 'Kijk naar de coëfficiënt.'], [15, 'Dit is het aantal C-atomen.'], [55, 'Dit is het aantal atomen.']], uitwerking: 'De coëfficiënt is 5.' },
+          { type: 'getal', label: 'b. Hoeveel C-atomen zijn er in totaal?', eenheid: 'atomen', antwoord: 15, fouten: [[3, 'Dit is het aantal in één molecuul.'], [8, 'Vermenigvuldig de coëfficiënt met de index.'], [40, 'Dit is het aantal H-atomen.']], uitwerking: '5 × 3 = 15' },
+          { type: 'getal', label: 'c. Hoeveel H-atomen zijn er in totaal?', eenheid: 'atomen', antwoord: 40, fouten: [[8, 'Dit is het aantal in één molecuul.'], [13, 'Je hebt opgeteld. Je moet vermenigvuldigen.'], [15, 'Dit is het aantal C-atomen.']], uitwerking: '5 × 8 = 40' }
+        ],
+        hint: 'aantal atomen = coëfficiënt × index'
+      },
+      {
+        id: '2.4', type: 'getal', vraag: 'Hoeveel O-atomen zijn er samen in 4 {CO2} + 6 {H2O}?', eenheid: 'atomen', antwoord: 14,
+        fouten: [[8, 'Dit zijn alleen de O-atomen in {CO2}.'], [6, 'Dit zijn alleen de O-atomen in {H2O}.'], [20, 'In {H2O} hoort de 2 bij de H, niet bij de O.'], [10, 'Je hebt de coëfficiënten opgeteld. In {CO2} zitten 2 O-atomen.'], [3, 'Vergeet de coëfficiënten niet.']],
+        hint: 'Reken eerst per stof en tel daarna op.',
+        uitwerking: '4 × 2 = 8 en 6 × 1 = 6. Samen 8 + 6 = 14 O-atomen.'
+      },
+      {
+        id: '2.5', type: 'keuze', vraag: 'Mees wil 2 moleculen stikstofmono-oxide opschrijven. De formule van stikstofmono-oxide is {NO}. Wat moet Mees opschrijven?',
+        opties: [
+          ['{NO2}', 'Dit is een andere stof: stikstofdioxide.'],
+          ['{N2O}', 'Dit is een andere stof: lachgas.'],
+          ['{N2O2}', 'Dit is één groot molecuul met 4 atomen.'],
+          ['2 {NO}', 'De coëfficiënt geeft het aantal moleculen aan.']
+        ],
+        antwoord: 'D',
+        hint: 'De formule zelf mag niet veranderen.',
+        uitwerking: 'D: het aantal moleculen schrijf je groot voor de formule.'
+      },
+      {
+        id: '2.6', type: 'koppel', vraag: 'Hoeveel atomen van de genoemde soort zijn er?',
+        opties: ['2', '3', '4', '6', '8', '9'],
+        rijen: [
+          ['H in 2 {CH4}', '8', '2 × 4'],
+          ['O in 3 {O3}', '9', 'Doe de coëfficiënt keer de index.'],
+          ['S in 3 {H2S}', '3', 'Achter de S staat geen index. Dan is het er 1 per molecuul.'],
+          ['F in {SF6}', '6', 'Er staat geen coëfficiënt, dus er is 1 molecuul.'],
+          ['Cl in 2 {Cl2}', '4', 'Doe de coëfficiënt keer de index.']
+        ],
+        hint: 'Staat er geen getal, dan is het 1.',
+        uitwerking: '2 × 4 = 8 H, 3 × 3 = 9 O, 3 × 1 = 3 S, 1 × 6 = 6 F en 2 × 2 = 4 Cl.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Van woorden naar formules',
+    titel: 'Van woorden naar formules',
+    leerdoel: 'Je kunt een reactieschema omzetten in formules met toestandsaanduidingen.',
+    uitleg: [
+      'In een **reactieschema** schrijf je de stoffen in woorden. Voor de pijl staan de beginstoffen. Na de pijl staan de reactieproducten. Bijvoorbeeld: koolstof + zuurstof → koolstofdioxide.',
+      'In een **reactievergelijking** vervang je elke naam door de formule van de stof. Iedereen op de wereld kan dat lezen, welke taal je ook spreekt.',
+      'Achter elke formule zet je een **toestandsaanduiding**. Zo weet je of de stof vast, vloeibaar, gasvormig of opgelost in water is.'
+    ],
+    tabellen: [
+      { kop: 'Formules om te onthouden', rijen: [
+        ['stof', 'formule'], ['waterstof', '{H2}'], ['zuurstof', '{O2}'], ['stikstof', '{N2}'], ['chloor', '{Cl2}'], ['koolstof', '{C}'], ['water', '{H2O}'], ['koolstofdioxide', '{CO2}'], ['koolstofmono-oxide', '{CO}']
+      ] },
+      { kop: 'Toestandsaanduidingen', rijen: [
+        ['teken', 'betekenis'], ['(s)', 'vast'], ['(l)', 'vloeibaar'], ['(g)', 'gasvormig'], ['(aq)', 'opgelost in water']
+      ] }
+    ],
+    regel: ['**Elke stof krijgt zijn eigen formule en een toestandsaanduiding.**', 'Metalen hebben als formule alleen hun symbool: ijzer is {Fe}, zink is {Zn}.', 'De gassen waterstof, zuurstof, stikstof en chloor hebben altijd een **2** in hun formule.'],
+    sim: 'vertaler',
+    voorbeeld: [
+      {
+        naam: 'gassen', vraag: 'Bij een blikseminslag reageren stikstof en zuurstof uit de lucht met elkaar. Er ontstaat het gas stikstofmono-oxide, {NO}. Schrijf dit op in formules.',
+        regels: ['Reactieschema: stikstof + zuurstof → stikstofmono-oxide.', 'Vervang de namen: {N2} + {O2} → {NO}.', 'Alle stoffen zijn gassen: **{N2} (g) + {O2} (g) → {NO} (g)**.', 'Deze vergelijking klopt nog niet. Dat leer je in het volgende onderdeel.']
+      }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'koppel', vraag: 'Welke formule hoort bij de stof?',
+        opties: ['CO', 'CO₂', 'H₂O', 'N₂', 'O₂', 'Cl₂'],
+        rijen: [
+          ['stikstof', 'N₂', 'Stikstof heeft het symbool N.'],
+          ['koolstofdioxide', 'CO₂', 'Di betekent twee.'],
+          ['chloor', 'Cl₂', 'Het symbool van chloor heeft twee letters.'],
+          ['zuurstof', 'O₂', 'Zuurstofgas bestaat uit moleculen met 2 atomen.'],
+          ['koolstofmono-oxide', 'CO', 'Mono betekent één.']
+        ],
+        hint: 'Kijk in de tabel bij de uitleg.',
+        uitwerking: 'Stikstof {N2}, koolstofdioxide {CO2}, chloor {Cl2}, zuurstof {O2} en koolstofmono-oxide {CO}.'
+      },
+      {
+        id: '3.2', type: 'koppel', vraag: 'Welke toestandsaanduiding zet je achter de formule?',
+        opties: ['(s)', '(l)', '(g)', '(aq)'],
+        rijen: [
+          ['ijzer in een hek', '(s)', 'Het hek is vast.'],
+          ['keukenzout in soepwater', '(aq)', 'Het zout is opgelost in het water.'],
+          ['water uit de kraan', '(l)', 'Dit water stroomt.'],
+          ['koolstofdioxide in je adem', '(g)', 'Je ademt gassen uit.'],
+          ['ijsblokje', '(s)', 'IJs is vast water.']
+        ],
+        hint: 's = vast, l = vloeibaar, g = gas en aq = opgelost in water.',
+        uitwerking: 'IJzer (s), zout in soep (aq), kraanwater (l), koolstofdioxide in je adem (g) en ijs (s).'
+      },
+      {
+        id: '3.3', type: 'stappen', vraag: 'Koolstofmono-oxide is een giftig gas uit een slecht werkende kachel. Het kan verder verbranden: koolstofmono-oxide + zuurstof → koolstofdioxide. Typ de kleine cijfers gewoon als cijfers.',
+        stappen: [
+          { type: 'formule', label: 'a. Wat is de formule van koolstofmono-oxide?', antwoord: 'CO', fouten: [['CO2', 'Dit is koolstofdioxide. Mono betekent één.'], ['CO1', 'Een index 1 schrijf je niet op.'], ['Co', 'Co is het metaal kobalt. Schrijf de O als hoofdletter.']], uitwerking: 'koolstofmono-oxide is {CO}' },
+          { type: 'formule', label: 'b. Wat is de formule van zuurstof?', antwoord: 'O2', fouten: [['O', 'Zuurstofgas bestaat uit moleculen met 2 atomen.'], ['2O', 'De 2 is een index. Die staat achter de O.'], ['O3', 'Dit is ozon.']], uitwerking: 'zuurstof is {O2}' },
+          { type: 'formule', label: 'c. Wat is de formule van koolstofdioxide?', antwoord: 'CO2', fouten: [['CO', 'Dit is koolstofmono-oxide. Di betekent twee.'], ['C2O', 'De twee hoort bij de O: di-oxide.']], uitwerking: 'koolstofdioxide is {CO2}' }
+        ],
+        hint: 'De formules staan in de tabel bij de uitleg.'
+      },
+      {
+        id: '3.4', type: 'keuze', vraag: 'Snijd je een stuk lood door, dan glimt het. Even later is het dof. Het vaste lood reageert met zuurstof uit de lucht. Er ontstaat vast loodoxide, {PbO}. Wat zijn de juiste formules met toestandsaanduidingen? Je hoeft nog niet te letten op kloppend maken.',
+        opties: [
+          ['{Pb} (s) + {O} (g) → {PbO} (s)', 'Zuurstofgas is {O2}, niet {O}.'],
+          ['{PbO} (s) → {Pb} (s) + {O2} (g)', 'Voor de pijl staan de beginstoffen: lood en zuurstof.'],
+          ['{Pb} (s) + {O2} (g) → {PbO} (s)', 'De formules en de toestandsaanduidingen zijn goed.'],
+          ['{Pb} (s) + {O2} (aq) → {PbO} (s)', 'De zuurstof komt uit de lucht. Dan is het een gas.']
+        ],
+        antwoord: 'C',
+        hint: 'Bepaal eerst welke stoffen voor de pijl horen.',
+        uitwerking: 'C: lood is vast, zuurstof is een gas en loodoxide is vast.'
+      },
+      {
+        id: '3.5', type: 'koppel', vraag: 'Je gooit een stukje magnesium in zoutzuur. Het vaste metaal reageert met het opgeloste waterstofchloride. Er ontstaan opgelost magnesiumchloride en waterstofgas. Kies bij elke stof de formule met de juiste toestand.',
+        opties: ['Mg (s)', 'Mg (l)', 'HCl (aq)', 'HCl (g)', 'MgCl₂ (aq)', 'H₂ (g)', 'H₂O (l)'],
+        rijen: [
+          ['het metaal', 'Mg (s)', 'Er staat dat het metaal vast is.'],
+          ['het waterstofchloride', 'HCl (aq)', 'Er staat dat deze stof is opgelost.'],
+          ['het magnesiumchloride', 'MgCl₂ (aq)', 'Deze stof bevat Mg en Cl.'],
+          ['het gas', 'H₂ (g)', 'Waterstof is niet hetzelfde als water.']
+        ],
+        hint: 'Onderstreep in de tekst de woorden vast, opgelost en gas.',
+        uitwerking: '{Mg} (s) + {HCl} (aq) → {MgCl2} (aq) + {H2} (g). Deze vergelijking is nog niet kloppend.'
+      },
+      {
+        id: '3.6', type: 'keuze', vraag: 'Je leest: {N2O} (g) → {N2} (g) + {O2} (g). Wat vertelt dit je?',
+        opties: [
+          ['Stikstof en zuurstof reageren met elkaar.', 'Die stoffen staan na de pijl. Ze ontstaan dus.'],
+          ['Een gas valt uiteen in twee andere gassen.', 'Er is één beginstof en er zijn twee reactieproducten.'],
+          ['Een gas lost op in water.', 'Dan zou er (aq) staan.'],
+          ['Een vaste stof wordt een gas.', 'Een vaste stof heeft (s).']
+        ],
+        antwoord: 'B',
+        hint: 'Kijk naar de kant van de pijl en naar de letters tussen haakjes.',
+        uitwerking: 'B: {N2O} is de enige beginstof. Alle stoffen zijn gassen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Kloppend maken',
+    titel: 'Een reactievergelijking kloppend maken',
+    leerdoel: 'Je kunt een reactievergelijking kloppend maken door de juiste coëfficiënten te kiezen.',
+    uitleg: [
+      'Er verdwijnen geen atomen. Daarom moeten er voor en na de pijl van elke atoomsoort **evenveel atomen** staan. Dan is de vergelijking **kloppend**.',
+      'Je maakt een vergelijking kloppend met **coëfficiënten**. Dat zijn de getallen voor de formules. De formules zelf verander je nooit, want dan krijg je een andere stof.',
+      '**Stap 1.** Tel van elke atoomsoort hoeveel atomen er links en rechts staan.',
+      '**Stap 2.** Begin met een atoomsoort die links en rechts maar in **één** formule voorkomt. Zet er een coëfficiënt bij, zodat het aantal klopt.',
+      '**Stap 3.** Ga verder met de volgende atoomsoort. Een stof die uit één atoomsoort bestaat, zoals {O2}, bewaar je tot het laatst.',
+      '**Stap 4.** Tel alles nog een keer na. Gebruik de kleinste hele getallen die passen.'
+    ],
+    regel: ['**Verander alleen de getallen voor de formules. Kom nooit aan de kleine cijfers.**', 'Een coëfficiënt 1 schrijf je niet op.'],
+    sim: 'balans',
+    voorbeeld: [
+      {
+        naam: 'aluminium met chloor', vraag: 'Maak kloppend: {Al} (s) + {Cl2} (g) → {AlCl3} (s)',
+        tabel: [['', 'links', 'rechts'], ['{Al}', '1', '1'], ['{Cl}', '2', '3']],
+        regels: ['Het chloor klopt niet: links 2 en rechts 3. Zowel 2 als 3 past in **6**.', 'Links heb je 3 {Cl2} nodig, want 3 × 2 = 6. Rechts heb je 2 {AlCl3} nodig, want 2 × 3 = 6.', 'Nu staan er rechts 2 Al-atomen. Links zet je dus 2 {Al}.', 'Klaar: **2 {Al} (s) + 3 {Cl2} (g) → 2 {AlCl3} (s)**', 'Controle: links en rechts 2 Al en 6 Cl.']
+      },
+      {
+        naam: 'titaan maken', vraag: 'Titaan zit in fietsen en vliegtuigen. Maak kloppend: {TiCl4} (g) + {Mg} (l) → {Ti} (s) + {MgCl2} (l)',
+        regels: ['Begin met chloor: links 4 en rechts 2. Rechts komt 2 {MgCl2}, want 2 × 2 = 4.', 'Nu staan er rechts 2 Mg-atomen. Links zet je 2 {Mg}.', 'Titaan klopt al: links 1 en rechts 1.', 'Klaar: **{TiCl4} (g) + 2 {Mg} (l) → {Ti} (s) + 2 {MgCl2} (l)**']
+      }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [
+          ['Een vergelijking klopt als er links en rechts evenveel moleculen staan.', 'onjuist', 'Het gaat om de atomen van elke soort.'],
+          ['Om kloppend te maken, mag je {H2O} veranderen in {H2O2}.', 'onjuist', 'Dan krijg je een andere stof.'],
+          ['Je mag alleen de getallen voor de formules veranderen.', 'juist', 'Dat zijn de coëfficiënten.'],
+          ['Een coëfficiënt 1 schrijf je niet op.', 'juist', 'Geen getal betekent 1.']
+        ],
+        hint: 'Lees de regel in het blauwe vak nog eens.',
+        uitwerking: 'Onjuist: het gaat om de atomen. Onjuist: dat is een andere stof. Juist. Juist.'
+      },
+      {
+        id: '4.2', type: 'koppel', vraag: 'Is de vergelijking kloppend?',
+        opties: ['kloppend', 'niet kloppend'],
+        rijen: [
+          ['{H2} + {I2} → 2 {HI}', 'kloppend', 'Links en rechts 2 H en 2 I.'],
+          ['{K} + {Cl2} → {KCl}', 'niet kloppend', 'Tel de chlooratomen.'],
+          ['2 {K} + {Cl2} → 2 {KCl}', 'kloppend', 'Links en rechts 2 K en 2 Cl.'],
+          ['{S} + {O2} → {SO3}', 'niet kloppend', 'Tel de zuurstofatomen.']
+        ],
+        hint: 'Tel per atoomsoort links en rechts.',
+        uitwerking: 'De eerste en de derde zijn kloppend. Bij de tweede is er links 2 Cl en rechts 1. Bij de vierde is er links 2 O en rechts 3.'
+      },
+      {
+        id: '4.3', type: 'vergelijking', vraag: 'Natrium reageert heftig met broom. Vul de getallen in. Een vakje met 1 mag je leeg laten.', voor: ['Na (s)', 'Br2 (l)'], na: ['NaBr (s)'], antwoord: '2,1,2',
+        hint: 'Begin met broom. Links staan er 2 Br-atomen. Hoeveel {NaBr} heb je dan nodig?',
+        uitwerking: 'Broom: links 2, dus rechts 2 {NaBr}. Dan zijn er rechts 2 Na-atomen, dus links 2 {Na}.'
+      },
+      {
+        id: '4.4', type: 'vergelijking', vraag: 'Een elektrische vonk maakt van zuurstof het gas ozon. Vul de getallen in.', voor: ['O2 (g)'], na: ['O3 (g)'], antwoord: '3,2',
+        hint: 'In welk getal passen 2 en 3 allebei?',
+        uitwerking: '2 en 3 passen in 6. Links 3 × 2 = 6 en rechts 2 × 3 = 6.'
+      },
+      {
+        id: '4.5', type: 'stappen', vraag: 'Silicium zit in computerchips. Je maakt het uit zand, {SiO2}, en koolstof: {SiO2} (s) + {C} (s) → {Si} (l) + {CO} (g).',
+        stappen: [
+          { type: 'keuze', label: 'a. Welke atoomsoort klopt nog niet?', opties: [['Si', 'Links en rechts staat 1 Si-atoom.'], ['C', 'Links en rechts staat 1 C-atoom.'], ['O', 'Links staan 2 O-atomen en rechts 1.']], antwoord: 'C', uitwerking: 'C: links staan 2 O-atomen en rechts 1.' },
+          { type: 'vergelijking', label: 'b. Maak de vergelijking kloppend.', voor: ['SiO2 (s)', 'C (s)'], na: ['Si (l)', 'CO (g)'], antwoord: '1,2,1,2', uitwerking: 'Voor 2 O-atomen zet je rechts 2 {CO}. Dan zijn er rechts 2 C-atomen, dus links 2 {C}.' }
+        ],
+        hint: 'Zorg eerst dat de O-atomen kloppen. Kijk daarna opnieuw naar C.'
+      },
+      {
+        id: '4.6', type: 'vergelijking', vraag: 'IJzer reageert met chloor. Er ontstaat een bruine rook van ijzerchloride. Vul de getallen in.', voor: ['Fe (s)', 'Cl2 (g)'], na: ['FeCl3 (s)'], antwoord: '2,3,2',
+        hint: 'Kijk naar voorbeeld 1. Het chloor gaat hier net zo.',
+        uitwerking: 'Chloor: 3 × 2 = 6 links en 2 × 3 = 6 rechts. Dan zijn er rechts 2 Fe-atomen, dus links 2 {Fe}.'
+      },
+      {
+        id: '4.7', type: 'vergelijking', vraag: 'Een fabriek maakt chloor uit waterstofchloride en zuurstof. Dit is een lastige. Vul de getallen in.', voor: ['HCl (g)', 'O2 (g)'], na: ['Cl2 (g)', 'H2O (g)'], antwoord: '4,1,2,2',
+        hint: 'Links staan 2 O-atomen. Je hebt dus 2 {H2O} nodig. Hoeveel H-atomen zijn dat?',
+        uitwerking: 'Voor 2 O-atomen zet je rechts 2 {H2O}. Daarin zitten 4 H-atomen, dus links 4 {HCl}. Dan zijn er links 4 Cl-atomen, dus rechts 2 {Cl2}.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Verbrandingen',
+    titel: 'Verbrandingen kloppend maken',
+    leerdoel: 'Je kunt de vergelijking van een volledige verbranding opstellen en kloppend maken.',
+    uitleg: [
+      'Bij een verbranding reageert een stof met **zuurstof**, {O2}. Zuurstof staat dus altijd voor de pijl.',
+      'Veel brandstoffen bestaan uit C-atomen en H-atomen. Is er genoeg zuurstof, dan is de verbranding **volledig**. Uit de C-atomen ontstaat dan {CO2}. Uit de H-atomen ontstaat {H2O}.',
+      'Voor deze verbrandingen is er een vaste volgorde: eerst **C**, dan **H** en als laatste **O**.'
+    ],
+    tabellen: [
+      { kop: 'De vaste volgorde', rijen: [
+        ['stap', 'tel in de brandstof', 'zet neer'],
+        ['1. C', 'aantal C-atomen', 'evenveel {CO2}'],
+        ['2. H', 'aantal H-atomen', 'de helft aan {H2O}'],
+        ['3. O', 'alle O-atomen rechts', 'de helft aan {O2}']
+      ] }
+    ],
+    regel: ['**Volgorde: eerst C, dan H, dan O.**', 'Kom je bij {O2} op een half getal uit? Doe dan **alle** coëfficiënten keer 2.'],
+    sim: 'verbranding',
+    voorbeeld: [
+      {
+        naam: 'pentaan', vraag: 'Maak de volledige verbranding van pentaan kloppend: {C5H12} (l) + {O2} (g) → {CO2} (g) + {H2O} (g)',
+        regels: ['C: er zijn 5 C-atomen, dus 5 {CO2}.', 'H: er zijn 12 H-atomen. In elk {H2O} zitten er 2, dus 12 ÷ 2 = 6 {H2O}.', 'O: rechts staan 5 × 2 + 6 × 1 = 16 O-atomen. Dat is 16 ÷ 2 = 8 {O2}.', 'Klaar: **{C5H12} (l) + 8 {O2} (g) → 5 {CO2} (g) + 6 {H2O} (g)**']
+      },
+      {
+        naam: 'een half getal', vraag: 'Ethyn, {C2H2}, geeft een heel hete lasvlam. Maak kloppend: {C2H2} (g) + {O2} (g) → {CO2} (g) + {H2O} (g)',
+        regels: ['C: 2 {CO2}. H: 1 {H2O}.', 'O: rechts staan 2 × 2 + 1 = 5 O-atomen. Dat is 2½ {O2}. Halve moleculen bestaan niet.', 'Doe alles keer 2: **2 {C2H2} (g) + 5 {O2} (g) → 4 {CO2} (g) + 2 {H2O} (g)**']
+      }
+    ],
+    opgaven: [
+      {
+        id: '5.1', type: 'keuze', vraag: 'Een brandstof bestaat alleen uit C-atomen en H-atomen. Welke stoffen ontstaan er bij de volledige verbranding?',
+        opties: [
+          ['{C} en {H2}', 'De atomen komen terecht bij zuurstofatomen.'],
+          ['{CO2} en {H2O}', 'De C-atomen komen in {CO2} en de H-atomen in {H2O}.'],
+          ['{CO} en {H2O}', '{CO} ontstaat juist als er te weinig zuurstof is.'],
+          ['{CO2} en {O2}', 'Zuurstof is een beginstof. Waar blijven de H-atomen?']
+        ],
+        antwoord: 'B',
+        hint: 'Bij een volledige verbranding is er genoeg zuurstof.',
+        uitwerking: 'B: koolstofdioxide en water.'
+      },
+      {
+        id: '5.2', type: 'stappen', vraag: 'Buteen, {C4H8}, verbrandt volledig: {C4H8} (g) + {O2} (g) → {CO2} (g) + {H2O} (g).',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel moleculen {CO2} ontstaan er uit 1 molecuul {C4H8}?', eenheid: 'moleculen', antwoord: 4, fouten: [[8, 'Dit is het aantal H-atomen.'], [2, 'In elk {CO2} zit 1 C-atoom.']], uitwerking: 'Er zijn 4 C-atomen, dus 4 {CO2}.' },
+          { type: 'getal', label: 'b. Hoeveel moleculen {H2O} ontstaan er?', eenheid: 'moleculen', antwoord: 4, fouten: [[8, 'In elk {H2O} zitten 2 H-atomen.'], [16, 'Je moet delen door 2.']], uitwerking: '8 ÷ 2 = 4 {H2O}' },
+          { type: 'getal', label: 'c. Hoeveel O-atomen staan er dan rechts?', eenheid: 'atomen', antwoord: 12, fouten: [[8, 'Vergeet de O-atomen in {H2O} niet.'], [16, 'In {H2O} zit maar 1 O-atoom.'], [6, 'Dit is al het aantal moleculen {O2}.']], uitwerking: '4 × 2 + 4 × 1 = 12' },
+          { type: 'vergelijking', label: 'd. Maak de vergelijking kloppend.', voor: ['C4H8 (g)', 'O2 (g)'], na: ['CO2 (g)', 'H2O (g)'], antwoord: '1,6,4,4', uitwerking: '12 O-atomen is 12 ÷ 2 = 6 {O2}.' }
+        ],
+        hint: 'Volg de vaste volgorde: eerst C, dan H, dan O.'
+      },
+      {
+        id: '5.3', type: 'vergelijking', vraag: 'Benzine bevat onder andere heptaan, {C7H16}. Maak de volledige verbranding kloppend.', voor: ['C7H16 (l)', 'O2 (g)'], na: ['CO2 (g)', 'H2O (g)'], antwoord: '1,11,7,8',
+        hint: 'C: 7 {CO2}. H: 16 ÷ 2. Tel daarna alle O-atomen rechts.',
+        uitwerking: '7 {CO2} en 8 {H2O}. Rechts staan 14 + 8 = 22 O-atomen, dus 11 {O2}.'
+      },
+      {
+        id: '5.4', type: 'vergelijking', vraag: 'Niet elke brandstof bevat C en H. Bij het verbranden van diwaterstofsulfide, {H2S}, ontstaan zwaveldioxide en water. Vul de getallen in.', voor: ['H2S (g)', 'O2 (g)'], na: ['SO2 (g)', 'H2O (g)'], antwoord: '2,3,2,2',
+        hint: 'Met 1 {H2S} staan er rechts 3 O-atomen. Dat is 1½ {O2}. Wat doe je dan?',
+        uitwerking: 'Met 1 {H2S} heb je 1 {SO2}, 1 {H2O} en 1½ {O2}. Doe alles keer 2: 2, 3, 2 en 2.'
+      },
+      {
+        id: '5.5', type: 'vergelijking', vraag: 'In vuurwerk verbrandt titaanpoeder met witte vonken. Vul de getallen in. Let op: niet elke vergelijking heeft grote getallen nodig.', voor: ['Ti (s)', 'O2 (g)'], na: ['TiO2 (s)'], antwoord: '1,1,1',
+        hint: 'Tel eerst links en rechts. Misschien klopt het al. Vul dan overal een 1 in.',
+        uitwerking: 'Links en rechts staan 1 Ti-atoom en 2 O-atomen. De vergelijking klopt al. Alle coëfficiënten zijn 1.'
+      },
+      {
+        id: '5.6', type: 'vergelijking', vraag: 'Propeen, {C3H6}, is een grondstof voor plastic. Het brandt ook goed. Maak de volledige verbranding kloppend.', voor: ['C3H6 (g)', 'O2 (g)'], na: ['CO2 (g)', 'H2O (g)'], antwoord: '2,9,6,6',
+        hint: 'Je komt eerst uit op 4½ {O2}. Doe daarna alles keer 2.',
+        uitwerking: '3 {CO2} en 3 {H2O} geven 6 + 3 = 9 O-atomen. Dat is 4½ {O2}. Alles keer 2 geeft 2, 9, 6 en 6.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 6 ------------------------------ */
+  {
+    nr: 6,
+    kort: 'Zelf opstellen',
+    titel: 'Zelf een reactievergelijking opstellen',
+    leerdoel: 'Je kunt uit een tekst een complete, kloppende reactievergelijking halen.',
+    uitleg: [
+      'Nu zet je alles achter elkaar. Je begint met een tekst en eindigt met een complete reactievergelijking.',
+      '**Stap 1.** Zoek de beginstoffen en de reactieproducten. Schrijf het reactieschema in woorden.',
+      '**Stap 2.** Vervang elke naam door de formule. Zet de toestandsaanduiding erachter.',
+      '**Stap 3.** Maak de vergelijking kloppend met coëfficiënten.',
+      'Let op woorden als **ontstaat**, **vormt** en **wordt gemaakt**. De stof die daarbij hoort, staat na de pijl. Bij woorden als **reageert met**, **uit** en **verbrandt** horen de stoffen voor de pijl.'
+    ],
+    regel: ['**Woorden → formules → kloppend maken.**', 'Verander de formules niet meer als je bij stap 3 bent.'],
+    sim: 'bouwer',
+    voorbeeld: [
+      {
+        naam: 'van tekst naar vergelijking', vraag: 'Lithium is een zacht metaal. Leg je het in de lucht, dan reageert het met stikstof. Er ontstaat een donkere vaste stof: lithiumnitride, {Li3N}. Stel de reactievergelijking op.',
+        regels: ['Stap 1: lithium + stikstof → lithiumnitride', 'Stap 2: {Li} (s) + {N2} (g) → {Li3N} (s)', 'Stap 3: links staan 2 N-atomen, dus rechts 2 {Li3N}. Daarin zitten 2 × 3 = 6 Li-atomen, dus links 6 {Li}.', 'Klaar: **6 {Li} (s) + {N2} (g) → 2 {Li3N} (s)**']
+      }
+    ],
+    opgaven: [
+      {
+        id: '6.1', type: 'koppel', vraag: 'Bij het maken van glas wordt soda verhit met zand. Er ontstaat een glasachtige stof. Ook komt er koolstofdioxide vrij. Waar horen de stoffen in het reactieschema?',
+        opties: ['voor de pijl', 'na de pijl'],
+        rijen: [
+          ['koolstofdioxide', 'na de pijl', 'Deze stof komt vrij, dus hij ontstaat.'],
+          ['zand', 'voor de pijl', 'Dit is een grondstof.'],
+          ['de glasachtige stof', 'na de pijl', 'Deze stof ontstaat.'],
+          ['soda', 'voor de pijl', 'Met deze stof begin je.']
+        ],
+        hint: 'Waarmee begin je en wat ontstaat er?',
+        uitwerking: 'Soda en zand zijn beginstoffen. De glasachtige stof en koolstofdioxide zijn reactieproducten.'
+      },
+      {
+        id: '6.2', type: 'stappen', vraag: 'De airbag van een auto zit vol met een vaste stof: natriumazide, {NaN3}. Bij een botsing valt die stof razendsnel uit elkaar. Er ontstaan vast natrium en stikstofgas. Het gas blaast de airbag op.',
+        stappen: [
+          { type: 'keuze', label: 'a. Wat is het reactieschema?', opties: [['natrium + stikstof → natriumazide', 'Natriumazide valt uit elkaar. Het is dus de beginstof.'], ['natriumazide + stikstof → natrium', 'Stikstof ontstaat bij de reactie.'], ['natriumazide → natrium + stikstof', 'Er is één beginstof en er zijn twee reactieproducten.']], antwoord: 'C', uitwerking: 'C: natriumazide → natrium + stikstof' },
+          { type: 'formule', label: 'b. Wat is de formule van stikstofgas? Typ het kleine cijfer gewoon als cijfer.', antwoord: 'N2', fouten: [['N', 'Stikstofgas bestaat uit moleculen met 2 atomen.'], ['N3', 'De index 3 hoort bij natriumazide.']], uitwerking: 'stikstof is {N2}' },
+          { type: 'vergelijking', label: 'c. Maak de vergelijking kloppend.', voor: ['NaN3 (s)'], na: ['Na (s)', 'N2 (g)'], antwoord: '2,2,3', uitwerking: 'Stikstof: 3 en 2 passen in 6. Dus 2 {NaN3} en 3 {N2}. Daarbij horen 2 {Na}.' }
+        ],
+        hint: 'Bij c: in welk getal passen 2 en 3 allebei?'
+      },
+      {
+        id: '6.3', type: 'stappen', vraag: 'Een spoorlijn wordt gelast met een mengsel van vast ijzeroxide, {Fe3O4}, en vast aluminium. Er ontstaan vloeibaar ijzer en vast aluminiumoxide, {Al2O3}.',
+        stappen: [
+          { type: 'koppel', label: 'a. Kies bij elke stof de toestandsaanduiding.', opties: ['(s)', '(l)', '(g)', '(aq)'], rijen: [['ijzeroxide', '(s)', 'Lees de tekst nog eens.'], ['aluminium', '(s)', 'Lees de tekst nog eens.'], ['ijzer', '(l)', 'Het ijzer is gesmolten.'], ['aluminiumoxide', '(s)', 'Lees de tekst nog eens.']], uitwerking: 'Alleen ijzer is vloeibaar: (l). De andere stoffen zijn vast: (s).' },
+          { type: 'getal', label: 'b. Het ijzeroxide heeft 4 O-atomen en het aluminiumoxide 3. Wat is het kleinste getal waar 4 en 3 allebei in passen?', eenheid: '', antwoord: 12, fouten: [[7, 'Je hebt opgeteld. Zoek een getal in de tafel van 4 en de tafel van 3.'], [24, 'Dit past, maar het kan kleiner.']], uitwerking: '3 × 4 = 12 en 4 × 3 = 12' },
+          { type: 'vergelijking', label: 'c. Maak de vergelijking kloppend.', voor: ['Fe3O4 (s)', 'Al (s)'], na: ['Fe (l)', 'Al2O3 (s)'], antwoord: '3,8,9,4', uitwerking: 'Voor 12 O-atomen heb je 3 {Fe3O4} en 4 {Al2O3} nodig. Dat geeft 9 {Fe} en 8 {Al}.' }
+        ],
+        hint: 'Bij c: zorg eerst voor 12 O-atomen aan beide kanten. Tel daarna Fe en Al.'
+      },
+      {
+        id: '6.4', type: 'keuze', vraag: 'Fluor, {F2}, is een heel reactief gas. Als het met vaste zwavel, {S}, reageert, ontstaat het gas zwavelhexafluoride, {SF6}. Wat is de juiste reactievergelijking?',
+        opties: [
+          ['{S} (s) + {F6} (g) → {SF6} (g)', 'De formule van fluor is veranderd. Dat mag niet.'],
+          ['{S} (s) + 3 {F2} (g) → {SF6} (g)', 'Links en rechts 1 S en 6 F.'],
+          ['{S} (s) + 6 {F2} (g) → {SF6} (g)', 'Links staan nu 6 × 2 = 12 F-atomen.'],
+          ['{S} (s) + {F2} (g) → {SF2} (g)', 'De formule van het reactieproduct is veranderd.']
+        ],
+        antwoord: 'B',
+        hint: 'Kijk eerst of de formules kloppen. Tel daarna de atomen.',
+        uitwerking: 'B: 3 × 2 = 6 F-atomen links en 6 rechts.'
+      },
+      {
+        id: '6.5', type: 'stappen', vraag: 'In een centrale kan aardgas met stoom reageren. Methaangas, {CH4}, en stoom vormen koolstofmono-oxide en waterstofgas. Zo wordt waterstof gemaakt.',
+        stappen: [
+          { type: 'formule', label: 'a. Wat is de formule van stoom?', antwoord: 'H2O', fouten: [['H2', 'Dit is waterstof. Stoom is gasvormig water.'], ['H20', 'Je hebt een nul getypt. Gebruik de letter O van zuurstof.']], uitwerking: 'Stoom is gasvormig water: {H2O} (g).' },
+          { type: 'vergelijking', label: 'b. Maak de vergelijking kloppend.', voor: ['CH4 (g)', 'H2O (g)'], na: ['CO (g)', 'H2 (g)'], antwoord: '1,1,1,3', uitwerking: 'C en O kloppen al. Links staan 4 + 2 = 6 H-atomen, dus rechts 3 {H2}.' }
+        ],
+        hint: 'Waterstofatomen zitten links in twee stoffen. Tel ze bij elkaar op.'
+      },
+      {
+        id: '6.6', type: 'vergelijking', vraag: 'Je spieren halen energie uit glucose, {C6H12O6}. Dat reageert met zuurstof. Er ontstaan koolstofdioxide en water. Let op: in glucose zitten zelf ook O-atomen. Maak kloppend.', voor: ['C6H12O6 (aq)', 'O2 (aq)'], na: ['CO2 (aq)', 'H2O (l)'], antwoord: '1,6,6,6',
+        hint: 'Doe eerst C en H. Rechts staan dan 18 O-atomen. Glucose levert er al 6.',
+        uitwerking: '6 {CO2} en 6 {H2O} bevatten 12 + 6 = 18 O-atomen. In glucose zitten er al 6. Er zijn er nog 12 nodig, dus 6 {O2}.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'keuze', vraag: 'Wat gebeurt er bij een chemische reactie?', opties: [['De atomen gaan kapot en er ontstaan nieuwe atomen.'], ['De moleculen gaan kapot en de atomen vormen nieuwe moleculen.'], ['De moleculen blijven heel, maar gaan verder uit elkaar.'], ['Een deel van de atomen verdwijnt.']] },
+  { id: 'E2', bij: 2, type: 'getal', eenheid: 'atomen', vraag: 'Hoeveel O-atomen zijn er samen in 3 {SO2} + 5 {H2O}?' },
+  { id: 'E3', bij: 2, type: 'keuze', vraag: 'Wat verandert er als je de index in een formule verandert?', opties: [['Je krijgt meer moleculen van dezelfde stof.'], ['Je krijgt dezelfde stof in een andere fase.'], ['Er verandert niets.'], ['Je krijgt een andere stof.']] },
+  { id: 'E4', bij: 3, type: 'keuze', vraag: 'Vast zink reageert met zuurstof uit de lucht. Er ontstaat vast zinkoxide, {ZnO}. Welke formules en toestandsaanduidingen zijn juist? Let nog niet op kloppend maken.', opties: [['{Zn} (s) + {O} (g) → {ZnO} (s)'], ['{Zn} (l) + {O2} (g) → {ZnO} (s)'], ['{Zn} (s) + {O2} (g) → {ZnO} (s)'], ['{ZnO} (s) → {Zn} (s) + {O2} (g)']] },
+  { id: 'E5', bij: 4, type: 'vergelijking', vraag: 'Maak de vergelijking kloppend. Een vakje met 1 mag je leeg laten.', voor: ['NO (g)', 'O2 (g)'], na: ['NO2 (g)'] },
+  { id: 'E6', bij: 4, type: 'vergelijking', vraag: 'Maak de vergelijking kloppend.', voor: ['Cr (s)', 'O2 (g)'], na: ['Cr2O3 (s)'] },
+  { id: 'E7', bij: 5, type: 'vergelijking', vraag: 'Hexeen, {C6H12}, verbrandt volledig. Maak de vergelijking van deze verbranding kloppend.', voor: ['C6H12 (l)', 'O2 (g)'], na: ['CO2 (g)', 'H2O (g)'] },
+  { id: 'E8', bij: 6, type: 'keuze', vraag: 'Als je kaliumchloraat, {KClO3}, verhit, ontstaan er kaliumchloride en zuurstof. Wat is het reactieschema?', opties: [['kaliumchloraat → kaliumchloride + zuurstof'], ['kaliumchloride + zuurstof → kaliumchloraat'], ['kaliumchloraat + zuurstof → kaliumchloride'], ['kaliumchloraat + kaliumchloride → zuurstof']] },
+  { id: 'E9', bij: 6, type: 'vergelijking', vraag: 'Maak de vergelijking van de ontleding van kaliumchloraat kloppend.', voor: ['KClO3 (s)'], na: ['KCl (s)', 'O2 (g)'] }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+svg text{font-size:16px;font-weight:700;fill:var(--inkt);text-anchor:middle}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}
+.kleuren i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--inkt);flex:none;background:var(--k)}
+.beeldvak{display:block;width:100%;max-width:600px;height:auto;margin:14px 0;background:#F7F9FC;border:2px solid var(--inkt);border-radius:10px}
+.reactie{--m:.74;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;max-width:620px;margin:14px 0}.reactie.een{grid-template-columns:minmax(0,300px)}
+.vakje{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;align-content:center;justify-content:center;min-height:96px;padding:12px 8px;background:#F7F9FC;border:2px solid var(--inkt);border-radius:10px}
+.pijl{align-self:center;font-size:1.8rem;font-weight:700;line-height:1}
+.mol{display:block;height:auto;flex:none;overflow:visible}.mol.nieuw{animation:plop .45s ease-out}@keyframes plop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
+.verg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:1.1rem}.verg label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.verg .teken{font-weight:700}
+.verg input[type=text]{width:3.1em;padding:8px 4px;text-align:center;font-weight:700}
+input[type=text].kort{width:9em}
+.zegt{min-height:3.3em}.keuzekop{font-weight:600;margin:14px 0 6px}
+.stellers{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center;margin:14px 0}.stof{display:grid;justify-items:center;gap:6px}.stof .fo{font-size:1.25rem;font-weight:700;white-space:nowrap}.stof .fo b{color:var(--fout)}
+.stellers>.teken{font-size:1.4rem;font-weight:700}
+.stel{display:inline-flex;align-items:center;border:2px solid var(--inkt);border-radius:8px;overflow:hidden;background:#fff}.stel button{width:40px;height:44px;border:0;background:var(--geel-licht);font-size:1.25rem;font-weight:700;cursor:pointer}.stel button:hover{background:var(--geel)}.stel button:disabled{opacity:.35;cursor:default}.stel button:focus-visible{outline-offset:-3px}.stel b{min-width:1.7em;text-align:center;font-size:1.1rem}
+.wippen{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0}.wip{width:150px;border:2px solid var(--lijn);border-radius:10px;background:#fff;padding:4px}.wip.ok{border-color:var(--goed);background:var(--goed-bg)}
+.wip svg{display:block;width:100%;overflow:visible}.wip g.m{transition:transform .45s ease-out}.wip p{margin:0;text-align:center;font-size:.9rem;font-weight:600}.wip.ok p{color:var(--goed)}
+.telrij td{font-size:1rem}.telrij b{color:var(--teal-donker)}
+.woorden{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0}.woord{border:2px solid var(--lijn);border-radius:10px;padding:8px 14px;text-align:center;background:#fff}.woord.nu{border-color:var(--inkt);background:var(--geel-licht)}.woord.af{border-color:var(--goed);background:var(--goed-bg)}.woord b{display:block;font-size:1.2rem;min-height:1.6em}.woord>span{font-size:.93rem}.woorden>.teken{font-size:1.3rem;font-weight:700}
+.kiesmol{display:flex;flex-wrap:wrap;gap:10px;--m:.68}.kiesmol button{display:grid;justify-items:center;align-content:space-between;gap:8px;min-width:104px;min-height:96px;padding:10px;border:2px solid var(--inkt);border-radius:10px;background:#fff;font-weight:700;cursor:pointer}.kiesmol button:hover{background:var(--geel-licht)}
+.verhaal{padding:14px 18px;background:var(--geel-licht);border-radius:10px;margin:14px 0}
+.plaats{display:grid;gap:8px;max-width:560px}.plaats>div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:6px 6px 6px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.plaats .keer{gap:6px}
+.eindverg{font-size:1.2rem;font-weight:700}
+.tweetab>div{min-width:0;max-width:100%}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label span{flex:1 1 13em}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+@media(prefers-reduced-motion:reduce){.mol.nieuw{animation:none}.wip g.m{transition:none}}
+@media(max-width:560px){header{--t:clamp(1.15rem,6.2vw,1.9rem)}.reactie{--m:.56;gap:6px}.vakje{gap:9px 10px;padding:10px 5px}.pijl{font-size:1.4rem}.beeldvak text{font-size:19px}.sch td,.sch th{white-space:normal;padding-right:12px}.koppel label span{flex:1 1 auto}.koppel select{flex:0 1 9.7em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.wip{width:calc(50% - 7px);max-width:150px}.stel button{width:36px}.kiesmol{--m:.55}.kiesmol button{min-width:90px}.stellers{gap:12px 7px}.stof .fo{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="mavo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en plaatjes, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en plaatjes ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formule = s => '<span class="f">' + veilig(s).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>') + '</span>';
+const tekst = s => veilig(s).replace(/(\d) (?=\{)/g, '$1&nbsp;').replace(/ (?=\((?:s|l|g|aq)\))/g, '&nbsp;').replace(/\b[A-Z][a-z]?-ato+m(?:en)?/g, '<span class="f">$&</span>').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const kaal = s => String(s).replace(/[{}*]/g, '');
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+const legenda = lijst => `<p class="kleuren">${lijst.map(([k, t]) => `<span><i style="--k:${k}"></i> ${veilig(t)}</span>`).join('')}</p>`;
+
+// Atomen in een molecuul: kleur, straal, kleur van de letter en naam.
+const ATOOM = { H: ['#FFFFFF', 15, '', 'waterstof'], C: ['#454B59', 21, '#fff', 'koolstof'], O: ['#D9476B', 21, '#fff', 'zuurstof'], N: ['#2F6FDE', 21, '#fff', 'stikstof'], S: ['#F5CF45', 24, '', 'zwavel'], Cl: ['#3E9E63', 25, '#fff', 'chloor'] };
+// Moleculen die je kunt tekenen: per atoom het symbool en de plek.
+const keten = (n, extra) => { const l = [], b = (n - 1) * 17; for (let i = 0; i < n; i++) l.push(['H', i * 34 - b, -32], ['H', i * 34 - b, 32]); if (extra) l.push(['H', -b - 32, 0], ['H', b + 32, 0]); for (let i = 0; i < n; i++) l.push(['C', i * 34 - b, 0]); return l; };
+const MOL = {
+  C: [['C', 0, 0]], S: [['S', 0, 0]],
+  H2: [['H', -13, 0], ['H', 13, 0]], O2: [['O', -17, 0], ['O', 17, 0]], N2: [['N', -17, 0], ['N', 17, 0]], Cl2: [['Cl', -20, 0], ['Cl', 20, 0]],
+  O3: [['O', -31, 13], ['O', 31, 13], ['O', 0, -8]],
+  HCl: [['H', -26, 0], ['Cl', 9, 0]], CO: [['C', -17, 0], ['O', 17, 0]], NO: [['N', -17, 0], ['O', 17, 0]],
+  H2O: [['H', -25, 14], ['H', 25, 14], ['O', 0, -5]], H2O2: [['H', -36, -24], ['H', 36, 24], ['O', -17, 0], ['O', 17, 0]], H2S: [['H', -27, 15], ['H', 27, 15], ['S', 0, -5]],
+  CO2: [['O', -35, 0], ['O', 35, 0], ['C', 0, 0]], N2O: [['N', -35, 0], ['O', 35, 0], ['N', 0, 0]], CS2: [['S', -38, 0], ['S', 38, 0], ['C', 0, 0]],
+  SO2: [['O', -33, 13], ['O', 33, 13], ['S', 0, -8]], SO3: [['O', 0, -38], ['O', -33, 19], ['O', 33, 19], ['S', 0, 0]],
+  H2CO3: [['H', -58, 36], ['H', 58, 36], ['O', 0, -36], ['O', -31, 19], ['O', 31, 19], ['C', 0, 0]],
+  C2H4: keten(2), C2H6: keten(2, true), C3H8: keten(3, true)
+};
+const atoomBol = (s, x, y) => { const [kleur, r, letter] = ATOOM[s]; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${kleur}" stroke="var(--inkt)" stroke-width="2"/><text x="${x}" y="${y + 6}"${letter ? ` style="fill:${letter}"` : ''}>${s}</text>`; };
+// Een formule uit elkaar halen: 'CO2 (g)' wordt { C: 1, O: 2 }.
+const atomenIn = f => { const t = {}; for (const [, s, n] of f.replace(/\s*\(\w+\)$/, '').matchAll(/([A-Z][a-z]?)(\d*)/g)) t[s] = (t[s] || 0) + Number(n || 1); return t; };
+const inWoorden = f => 'molecuul met ' + Object.entries(atomenIn(f)).map(([s, n]) => `${n} keer ${s}`).join(' en ');
+function molecuul(f, klas = '') {
+  const l = MOL[f], x = l.flatMap(([s, a]) => [a - ATOOM[s][1], a + ATOOM[s][1]]), y = l.flatMap(([s, , b]) => [b - ATOOM[s][1], b + ATOOM[s][1]]);
+  const x0 = Math.min(...x) - 2, y0 = Math.min(...y) - 2, b = Math.max(...x) + 2 - x0, h = Math.max(...y) + 2 - y0;
+  return `<svg class="mol ${klas}" style="width:calc(var(--m)*${b}px)" viewBox="${x0} ${y0} ${b} ${h}" role="img" aria-label="${inWoorden(f)}">${l.map(a => atoomBol(...a)).join('')}</svg>`;
+}
+const vakje = l => `<div class="vakje">${l.map(f => molecuul(f)).join('')}</div>`;
+const tekening = ([voor, na]) => `<div class="reactie${na ? '' : ' een'}">${vakje(voor)}${na ? `<span class="pijl" aria-label="wordt">→</span>${vakje(na)}` : ''}</div>`;
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = v => (v.tabel ? tabel(v.tabel) : '') + (v.tekening ? tekening(v.tekening) : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "6", "2,5" en "6 atomen". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  const s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/(atomen|atoom|moleculen|molecuul)$/, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s) ? { waarde: Number(s) } : null;
+}
+const ongeveer = (a, b, marge = 0.05) => Math.abs(a - b) <= marge;
+
+// Woorden: hoofdletters, spaties en streepjes maken niet uit.
+const netjes = s => String(s).toLowerCase().replace(/[-‐‑‒–—−\s,.;']/g, '').replace(/^(het|de)(?=\w{4})/, '');
+function kijkNaamNa(v, waarde) {
+  const zelfde = ([x]) => netjes(x) === netjes(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: '' };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${kaal(r[0]).replace(/\.$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Vergelijkingen. Het antwoord van de leerling is een rij getallen met komma's ertussen, zoals '2,1,2'. Een leeg vakje telt als 1.
+const getallen = w => String(w).split(',').map(x => x.trim() === '' ? 1 : Number(x));
+const stoffenVan = v => [...v.voor, ...v.na];
+// Telt per atoomsoort de atomen links en rechts: { O: [4, 4], ... }
+function telAtomen(v, n) {
+  const t = {};
+  stoffenVan(v).forEach((f, i) => { for (const [s, k] of Object.entries(atomenIn(f))) { t[s] = t[s] || [0, 0]; t[s][i < v.voor.length ? 0 : 1] += k * n[i]; } });
+  return t;
+}
+const metGetallen = (v, n) => { const d = stoffenVan(v).map((f, i) => (n[i] === 1 ? '' : veilig(n[i]) + '&nbsp;') + tekst('{' + f.replace(/ (\(\w+\))$/, '} $1') + (/\)$/.test(f) ? '' : '}'))); return d.slice(0, v.voor.length).join(' + ') + ' → ' + d.slice(v.voor.length).join(' + '); };
+function kijkVergelijkingNa(v, waarde) {
+  const n = getallen(waarde), goed = getallen(v.antwoord);
+  if (n.length !== goed.length || n.some(x => !Number.isInteger(x) || x < 1)) return { goed: false, uitleg: 'Gebruik hele getallen vanaf 1.' };
+  if (n.every((x, i) => x === goed[i])) return { goed: true, uitleg: '' };
+  const mis = Object.entries(telAtomen(v, n)).filter(([, [l, r]]) => l !== r);
+  if (!mis.length) return { goed: false, uitleg: `De atomen kloppen, maar het kan met kleinere getallen. Deel alle getallen door ${n[0] / goed[0]}.` };
+  const [s, [l, r]] = mis[0];
+  return { goed: false, uitleg: `Tel de ${s}-atomen: links ${l} en rechts ${r}.${mis.length > 1 ? ` Ook ${mis.slice(1).map(m => m[0]).join(' en ')} klopt nog niet.` : ' De andere atoomsoorten kloppen wel.'}` };
+}
+// Formules: hoofdletters tellen mee. Kleine cijfers mogen als gewone cijfers.
+const kaleFormule = s => String(s).replace(/\s+/g, '').replace(/[₀-₉]/g, c => c.charCodeAt(0) - 8320).replace(/\((s|l|g|aq)\)$/, '');
+function kijkFormuleNa(v, waarde) {
+  const w = kaleFormule(waarde);
+  if (w === v.antwoord) return { goed: true, uitleg: '' };
+  const f = (v.fouten || []).find(([x]) => x === w);
+  return { goed: false, uitleg: f ? f[1] : w.toLowerCase() === v.antwoord.toLowerCase() ? 'Let op de hoofdletters. Een symbool begint met een hoofdletter.' : '' };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'koppel') return kijkKoppelNa(v, waarde);
+  if (v.type === 'naam') return kijkNaamNa(v, waarde);
+  if (v.type === 'vergelijking') return kijkVergelijkingNa(v, waarde);
+  if (v.type === 'formule') return kijkFormuleNa(v, waarde);
+  const g = leesGetal(waarde);
+  if (!g) return { goed: false, uitleg: '' };
+  if (ongeveer(g.waarde, v.antwoord, v.marge)) return { goed: true, uitleg: '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w, Math.min(0.05, Math.abs(w) / 50)));
+  return { goed: false, uitleg: f ? f[1] : Math.abs(g.waarde - v.antwoord) <= v.antwoord * .02 ? 'Je zit er heel dichtbij. Reken of lees nog eens precies.' : '' };
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonWaarde = (v, w) => v.type === 'getal' ? veilig(komma(leesGetal(w) ? leesGetal(w).waarde : w) + ' ' + v.eenheid)
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${veilig(keuzeVan(v, w, i))}`).join('; ')
+  : v.type === 'vergelijking' ? metGetallen(v, getallen(w)) : v.type === 'formule' ? formule(kaleFormule(w)) : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij het typen in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'vergelijking') return `<div class="verg">${stoffenVan(v).map((f, i) => `${i ? `<span class="teken">${i === v.voor.length ? '→' : '+'}</span>` : ''}<label><input type="text" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Getal voor ${veilig(f)}">${tekst('{' + f.replace(' ', '} '))}</label>`).join('')}</div>`;
+  if (v.type === 'formule') return `<input type="text" class="kort" ${RUSTIG} maxlength="12" aria-label="Formule">`;
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'vergelijking') {
+    const w = [...el.querySelectorAll('input')].map(i => i.value.trim());
+    if (!w.some(Boolean)) return { melding: 'Vul eerst getallen in. Een vakje met 1 mag je leeg laten.' };
+    return w.every(x => /^\d*$/.test(x) && Number(x || 1) > 0) ? { waarde: w.map(x => String(Number(x || 1))).join(',') } : { melding: 'Vul alleen hele getallen in, vanaf 1.' };
+  }
+  const w = $('input', el).value.trim();
+  if (v.type === 'formule') return w ? { waarde: w } : { melding: 'Vul eerst een formule in.' };
+  if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 4 of 12.' };
+}
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])} <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste) { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${d.sim ? '<div class="blok" id="spelen"></div>' : ''}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  if (d.sim) SIMS[d.sim]($('#spelen'));
+}
+
+/* ---------- G. Animaties ---------- */
+
+const knoppen = (namen, kies) => `<div class="keer">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${tekst(x)}</button>`).join('')}</div>`;
+const drukIn = (rij, i) => rij.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const zet = (el, a) => { for (const [k, w] of Object.entries(a)) el.setAttribute(k, typeof w === 'number' ? w.toFixed(1) : w); };
+const rustig = matchMedia('(prefers-reduced-motion:reduce)').matches;   // 'minder beweging': alleen bewegen als er iets gebeurt
+// Roept per beeldje f(dt) aan zolang el op de pagina staat.
+function lus(el, f) {
+  let vorig = 0;
+  const ga = nu => { if (!el.isConnected) return; const dt = Math.min(nu - (vorig || nu), 40); vorig = nu; if (dt) f(dt); requestAnimationFrame(ga); };
+  requestAnimationFrame(ga);
+}
+
+// Een knop met − en +. Bij elke klik wordt f aangeroepen met de nieuwe waarde.
+function steller(el, waarde, min, max, naam, f) {
+  el.className = 'stel'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', naam);
+  el.innerHTML = '<button aria-label="minder">−</button><b aria-live="polite"></b><button aria-label="meer">+</button>';
+  const [min1, plus] = el.querySelectorAll('button'), toonNu = () => { $('b', el).textContent = waarde; min1.disabled = waarde <= min; plus.disabled = waarde >= max; };
+  min1.onclick = () => { waarde--; toonNu(); f(waarde); }; plus.onclick = () => { waarde++; toonNu(); f(waarde); };
+  toonNu();
+  return { zet: w => { waarde = w; toonNu(); }, uit: () => { min1.disabled = plus.disabled = true; } };
+}
+// Vult een vak met moleculen. Alleen moleculen die erbij komen, krijgen een beweging.
+function vulVak(vak, l) {
+  const oud = [...(vak.dataset.l || '').split(' ')].filter(Boolean), over = {};
+  oud.forEach(f => { over[f] = (over[f] || 0) + 1; });
+  vak.innerHTML = l.map(f => { const was = over[f] > 0; if (was) over[f]--; return molecuul(f, was ? '' : 'nieuw'); }).join('');
+  vak.dataset.l = l.join(' ');
+}
+const herhaal = (f, n) => Array.from({ length: n }, () => f);
+const soortenIn = l => ['C', 'H', 'N', 'O', 'S', 'Cl'].filter(s => l.some(f => atomenIn(f)[s]));
+const atoomLegenda = l => legenda(soortenIn(l).map(s => [ATOOM[s][0], `${s} = ${ATOOM[s][3]}`]));
+
+const SIMS = {
+  // Onderdeel 1: moleculen vallen uit elkaar en de atomen vormen nieuwe moleculen.
+  herschik(el) {
+    const B = 460, H = 250, vier = [[108, 66], [346, 74], [118, 184], [352, 178]], drie = [[104, 64], [346, 92], [214, 190]], twee = [[128, 88], [330, 166]];
+    const reacties = [
+      { n: 'waterstof en chloor', voor: ['H2', 'Cl2', 'H2', 'Cl2'], na: ['HCl', 'HCl', 'HCl', 'HCl'], pv: vier, pn: [[92, 78], [360, 62], [128, 190], [338, 186]] },
+      { n: 'koolstofmono-oxide en zuurstof', voor: ['CO', 'CO', 'O2'], na: ['CO2', 'CO2'], pv: drie, pn: twee },
+      { n: 'lachgas', voor: ['N2O', 'N2O'], na: ['N2', 'O2', 'N2'], pv: twee, pn: drie }];
+    let nr = 0, fase = 0, a = [], t = 0, sinds = 0;
+    el.innerHTML = `<h3>Bekijk een reactie</h3><p>Kies een reactie en klik van links naar rechts op de drie momenten. Tel steeds de moleculen en de atomen.</p><div class="p1">${knoppen(reacties.map(r => r.n), 0)}</div>
+      <svg class="beeldvak" viewBox="0 0 ${B} ${H}" role="img" aria-label="Moleculen die uit elkaar gaan en nieuwe moleculen vormen"></svg><div class="leg1"></div>
+      <div class="p2">${knoppen(['1. Voor de reactie', '2. Tijdens de reactie', '3. Na de reactie'], 0)}</div><p class="zegt" aria-live="polite" style="margin-top:14px"></p><div class="telling"></div>`;
+    const beeldvak = $('.beeldvak', el), R = () => reacties[nr];
+    // De plekken van alle atomen als de moleculen l op de plekken p liggen. Elk molecuul is een beetje gedraaid.
+    const plekken = (l, p) => l.flatMap((f, g) => { const h = [.3, -.35, .15, -.2][g]; return MOL[f].map(([s, x, y]) => ({ s, g, x: p[g][0] + x * Math.cos(h) - y * Math.sin(h), y: p[g][1] + x * Math.sin(h) + y * Math.cos(h) })); });
+    // Geeft elk atoom de dichtstbijzijnde vrije plek van zijn soort.
+    const verdeel = (plek, veld, soort) => { const vrij = [...plek]; for (const q of a) { let b = -1, m = 1e9; vrij.forEach((p, i) => { const d = Math.hypot(p.x - q.x, p.y - q.y); if ((!soort || p.s === q.s) && d < m) { m = d; b = i; } }); q[veld] = vrij.splice(b, 1)[0]; } };
+    const teken = () => { beeldvak.innerHTML = a.map(q => atoomBol(q.s, +q.x.toFixed(1), +q.y.toFixed(1))).join(''); };
+    const zeg = () => {
+      const r = R(), l = fase === 2 ? r.na : r.voor, tel = {}; r.voor.forEach(f => { for (const [s, n] of Object.entries(atomenIn(f))) tel[s] = (tel[s] || 0) + n; });
+      const namen = Object.keys(tel).map(s => ATOOM[s][3] + 'atomen').join(' en ');
+      $('.zegt', el).innerHTML = tekst([`Dit zijn de moleculen van ${r.voor.every(f => f === r.voor[0]) ? 'de beginstof' : 'de beginstoffen'}. Er zijn **${r.voor.length} moleculen**.`, `De moleculen vallen uit elkaar. Je ziet nu losse ${namen}.`,
+        `De atomen zitten in nieuwe moleculen. Er zijn nu **${r.na.length} moleculen**${r.na.length === r.voor.length ? '' : ` in plaats van ${r.voor.length}`}. Het aantal atomen is **niet veranderd**.`][fase]);
+      $('.telling', el).innerHTML = tabel([['', 'moleculen', ...Object.keys(tel).map(s => s + '-atomen')], [['voor', 'tijdens', 'na'][fase], fase === 1 ? 'geen, alleen losse atomen' : String(l.length), ...Object.values(tel).map(String)]]);
+    };
+    const naar = f => {
+      fase = f; sinds = 0; drukIn($('.p2', el), f);
+      if (f === 1) { const kol = a.length > 6 ? 4 : 3, sp = a.map((_, i) => ({ x: B / kol * (i % kol + .5) + [9, -12, 6, -7][i % 4], y: H / 2 * (Math.floor(i / kol) + .5) + [-14, 12, -6, 16, 10][i % 5] })); verdeel(sp, 'd'); a.forEach((q, i) => { q.g = -1 - i; }); }
+      else { verdeel(plekken(f ? R().na : R().voor, f ? R().pn : R().pv), 'd', true); a.forEach(q => { q.g = q.d.g; }); }
+      zeg();
+      if (rustig) { a.forEach(q => { q.x = q.d.x; q.y = q.d.y; }); teken(); }
+    };
+    const kies = i => { nr = i; drukIn($('.p1', el), i); a = plekken(R().voor, R().pv).sort((p, q) => ATOOM[p.s][1] - ATOOM[q.s][1]); $('.leg1', el).innerHTML = atoomLegenda(R().voor); naar(0); teken(); };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    $('.p2', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => naar(i); });
+    kies(0);
+    if (!rustig) lus(beeldvak, dt => {
+      t += dt; sinds += dt;
+      for (const q of a) {
+        const w = q.g * 2.1, x = q.d.x + 4 * Math.sin(t / 900 + w), y = q.d.y + 4 * Math.cos(t / 1100 + w), dx = x - q.x, dy = y - q.y, d = Math.hypot(dx, dy), m = Math.min(d, Math.max(.02, Math.min(.16, d * .005)) * dt);
+        if (d > .01) { q.x += dx / d * m; q.y += dy / d * m; }
+      }
+      // Atomen die niet bij elkaar horen, gaan om elkaar heen.
+      if (sinds < 4000) for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
+        const p = a[i], q = a[j]; if (p.g === q.g) continue;
+        const dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || .1, M = ATOOM[p.s][1] + ATOOM[q.s][1] + 4;
+        if (d < M) { const k = (M - d) / 2 / d, ux = dx * k - dy * k * .6, uy = dy * k + dx * k * .6; p.x += ux; p.y += uy; q.x -= ux; q.y -= uy; }
+      }
+      teken();
+    });
+  },
+
+  // Onderdeel 2: verander de coëfficiënt of de index en kijk wat er met de tekening gebeurt.
+  teller(el) {
+    const paren = [['H2O', 'water', 'H2O2', 'waterstofperoxide', 'O'], ['CO', 'koolstofmono-oxide', 'CO2', 'koolstofdioxide', 'O'], ['O2', 'zuurstof', 'O3', 'ozon', 'O'], ['SO2', 'zwaveldioxide', 'SO3', 'zwaveltrioxide', 'O']];
+    let nr = 0, n = 2, ix = 0;
+    el.innerHTML = `<h3>Verander de getallen</h3><p>Verander eerst de coëfficiënt. Kijk goed naar de tekening. Verander daarna de index. Wat is het verschil?</p><div class="p1">${knoppen(paren.map(p => p[1]), 0)}</div>
+      <p style="font-size:2.3rem;font-weight:800;margin:.35em 0 .2em" class="groot"></p><div class="tweetab" style="gap:12px 34px"><div><p class="keuzekop" style="margin-top:0">coëfficiënt</p><span class="c1a"></span></div><div><p class="keuzekop" style="margin-top:0">index van O</p><span class="c2a"></span></div></div>
+      <div class="reactie een" style="grid-template-columns:minmax(0,1fr)"><div class="vakje"></div></div><div class="leg1"></div><p class="zegt" aria-live="polite"></p><div class="telling"></div>`;
+    const F = () => paren[nr][ix * 2], naam = () => paren[nr][ix * 2 + 1], ixVan = i => atomenIn(paren[nr][i * 2]).O;
+    const teken = wat => {
+      const f = F(), t = atomenIn(f);
+      $('.groot', el).innerHTML = (n > 1 ? `<span style="color:var(--fout)">${n}</span> ` : '') + formule(f);
+      vulVak($('.vakje', el), herhaal(f, n)); $('.leg1', el).innerHTML = atoomLegenda([f]);
+      $('.zegt', el).innerHTML = tekst(wat === 'index' ? `De index is veranderd. Dit is een **andere stof**: ${naam()}. Elk molecuul ziet er nu anders uit.` : wat === 'coef' ? `Er ${n > 1 ? 'zijn' : 'is'} nu **${n} ${n > 1 ? 'moleculen' : 'molecuul'}**. Het is nog steeds dezelfde stof: ${naam()}.` : `Je ziet ${n} ${n > 1 ? 'moleculen' : 'molecuul'} ${naam()}.`);
+      $('.telling', el).innerHTML = tabel([['atoomsoort', 'coëfficiënt × index', 'atomen'], ...Object.entries(t).map(([s, k]) => [`{${s}}`, `${n} × ${k}`, `**${n * k}**`])]);
+    };
+    const s1 = steller($('.c1a', el), n, 1, 6, 'coëfficiënt', w => { n = w; teken('coef'); }); let s2;
+    const kies = i => { nr = i; ix = 0; n = 2; s1.zet(2); drukIn($('.p1', el), i); s2 = steller($('.c2a', el), ixVan(0), ixVan(0), ixVan(1), 'index van O', w => { ix = w === ixVan(1) ? 1 : 0; teken('index'); }); teken(); };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+  },
+
+  // Onderdeel 3: vervang elke naam in een reactieschema door een formule en een toestandsaanduiding.
+  vertaler(el) {
+    const reacties = [
+      { n: 'koolstof met stoom', v: 'Gloeiende **vaste** koolstof reageert met stoom. Er ontstaan twee gassen: koolstofmono-oxide en waterstof.', voor: 2, s: [['koolstof', 'C', 's', ['CO', 'C', 'S']], ['stoom', 'H2O', 'g', ['H2O', 'H2', 'H2O2']], ['koolstofmono-oxide', 'CO', 'g', ['CO2', 'O2', 'CO']], ['waterstof', 'H2', 'g', ['H2O', 'H2', 'HCl']]] },
+      { n: 'prik in frisdrank', v: 'In frisdrank is koolzuur **opgelost**. Draai je de dop eraf, dan valt het koolzuur uiteen in water en het gas koolstofdioxide.', voor: 1, s: [['koolzuur', 'H2CO3', 'aq', ['CO2', 'H2CO3', 'H2O']], ['water', 'H2O', 'l', ['H2O2', 'H2', 'H2O']], ['koolstofdioxide', 'CO2', 'g', ['CO2', 'CO', 'O2']]] },
+      { n: 'brander van een luchtballon', v: 'In de brander van een luchtballon verbrandt propaangas. Er ontstaan koolstofdioxide en waterdamp.', voor: 2, s: [['propaan', 'C3H8', 'g', ['C2H4', 'C3H8', 'CO2']], ['zuurstof', 'O2', 'g', ['O3', 'H2O', 'O2']], ['koolstofdioxide', 'CO2', 'g', ['CO', 'CO2', 'O2']], ['waterdamp', 'H2O', 'g', ['H2O', 'H2O2', 'H2']]] }];
+    const T = ['s', 'l', 'g', 'aq'], TN = { s: 'vast', l: 'vloeibaar', g: 'gasvormig', aq: 'opgelost in water' };
+    let nr = 0, i = 0, deel = 0;
+    el.innerHTML = `<h3>Vertaal een reactieschema</h3><p>Kies een reactie. Zoek bij elke naam eerst de formule en daarna de toestandsaanduiding.</p><div class="p1">${knoppen(reacties.map(r => r.n), 0)}</div><p class="verhaal"></p><div class="woorden"></div><div class="vraagvak"></div><div class="mld" aria-live="polite"></div>`;
+    const R = () => reacties[nr], zeg = (soort, s) => { $('.mld', el).innerHTML = s ? meld(soort, `<p>${tekst(s)}</p>`) : ''; };
+    const teken = () => {
+      const r = R(), klaarNu = i >= r.s.length;
+      $('.woorden', el).innerHTML = r.s.map(([naam, f, t], k) => `${k ? `<span class="teken">${k === r.voor ? '→' : '+'}</span>` : ''}<div class="woord ${k < i ? 'af' : k === i ? 'nu' : ''}"><b>${k < i ? tekst(`{${f}} (${t})`) : k === i && deel ? formule(f) + ' (?)' : '?'}</b><span>${naam}</span></div>`).join('');
+      if (klaarNu) { $('.vraagvak', el).innerHTML = `<p class="eindverg">${metGetallen({ voor: r.s.slice(0, r.voor).map(x => `${x[1]} (${x[2]})`), na: r.s.slice(r.voor).map(x => `${x[1]} (${x[2]})`) }, r.s.map(() => 1))}</p>`; return; }
+      const [naam, f, , keus] = r.s[i];
+      $('.vraagvak', el).innerHTML = deel ? `<p class="keuzekop">In welke toestand is ${naam} hier?</p><div class="keer">${T.map(t => `<button class="knop licht klein">(${t})&ensp;${TN[t]}</button>`).join('')}</div>` : `<p class="keuzekop">Welke formule hoort bij ${naam}?</p><div class="kiesmol">${keus.map(k => `<button>${molecuul(k)}<span>${formule(k)}</span></button>`).join('')}</div>`;
+      $('.vraagvak', el).querySelectorAll('button').forEach((b, k) => { b.onclick = () => {
+        if (deel ? T[k] === r.s[i][2] : keus[k] === f) {
+          if (deel) { i++; deel = 0; } else deel = 1;
+          const af = i >= r.s.length, som = af && telAtomen({ voor: r.s.slice(0, r.voor).map(x => x[1]), na: r.s.slice(r.voor).map(x => x[1]) }, r.s.map(() => 1));
+          zeg('goed', !af ? '**✓ Goed.**' : Object.values(som).every(([l, q]) => l === q) ? '**✓ Klaar!** Tel de atomen maar na: deze vergelijking klopt meteen.' : '**✓ Klaar!** Alle namen zijn formules geworden. Tel je de atomen, dan klopt het nog niet. Dat leer je bij onderdeel 4.');
+          teken(); const eerste = $('.vraagvak button', el); if (eerste) eerste.focus({ preventScroll: true });
+        } else zeg('fout', deel ? `Nog niet goed. (${T[k]}) betekent ${TN[T[k]]}. Lees de tekst nog eens.` : `Nog niet goed. {${keus[k]}} is een andere stof. Kijk ook naar de tabel hierboven.`);
+      }; });
+    };
+    const kies = k => { nr = k; i = 0; deel = 0; drukIn($('.p1', el), k); $('.verhaal', el).innerHTML = tekst(R().v); zeg(); teken(); };
+    $('.p1', el).querySelectorAll('button').forEach((b, k) => { b.onclick = () => kies(k); });
+    kies(0);
+  },
+
+  // Onderdeel 4: kies coëfficiënten en breng voor elke atoomsoort de weegschaal in evenwicht.
+  balans(el) {
+    const reacties = [
+      { n: '1. makkelijk', voor: ['N2', 'O2'], na: ['NO'], antwoord: '1,1,2' }, { n: '2', voor: ['SO2', 'O2'], na: ['SO3'], antwoord: '2,1,2' }, { n: '3', voor: ['O3'], na: ['O2'], antwoord: '2,3' },
+      { n: '4', voor: ['CS2', 'O2'], na: ['CO2', 'SO2'], antwoord: '1,3,1,2' }, { n: '5. moeilijk', voor: ['H2S', 'O2'], na: ['SO2', 'H2O'], antwoord: '2,3,2,2' }];
+    let nr = 0, n = [];
+    el.innerHTML = `<h3>Breng de weegschalen in evenwicht</h3><p>Verander de coëfficiënten met − en +. Elke atoomsoort heeft een eigen weegschaal. Hangen ze allemaal recht, dan is de vergelijking kloppend.</p><div class="p1">${knoppen(reacties.map(r => r.n), 0)}</div>
+      <div class="stellers"></div><div class="reactie"><div class="vakje"></div><span class="pijl" aria-hidden="true">→</span><div class="vakje"></div></div><div class="leg1"></div><div class="wippen"></div><div class="mld zegt" aria-live="polite"></div>`;
+    const R = () => reacties[nr], [links, rechts] = el.querySelectorAll('.vakje');
+    const wip = s => `<div class="wip" data-s="${s}"><svg viewBox="0 0 150 92" aria-hidden="true"><path d="M75 26V82M55 84H95" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round"/><g class="m arm" style="transform-origin:75px 26px"><path d="M27 26H123" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round"/></g>${[27, 123].map((x, i) => `<g class="m s${i}"><path d="M${x} 26L${x - 19} 52M${x} 26L${x + 19} 52" stroke="var(--inkt)" stroke-width="1.500"/><path d="M${x - 24} 52H${x + 24}Q${x + 20} 66 ${x} 66T${x - 24} 52z" fill="${ATOOM[s][0]}" stroke="var(--inkt)" stroke-width="2"/><text x="${x}" y="48" style="font-size:20px;font-weight:800"></text></g>`).join('')}<circle cx="75" cy="26" r="5" fill="var(--inkt)"/></svg><p></p></div>`;
+    const teken = () => {
+      const r = R(), k = r.voor.length, t = telAtomen(r, n); let alles = true;
+      vulVak(links, r.voor.flatMap((f, i) => herhaal(f, n[i]))); vulVak(rechts, r.na.flatMap((f, i) => herhaal(f, n[k + i])));
+      stoffenVan(r).forEach((f, i) => { el.querySelectorAll('.stof .fo')[i].innerHTML = (n[i] > 1 ? `<b>${n[i]}</b> ` : '') + formule(f); });
+      for (const w of el.querySelectorAll('.wip')) {
+        const [l, q] = t[w.dataset.s], h = Math.max(-15, Math.min(15, (q - l) * 5)), dy = 48 * Math.sin(h * Math.PI / 180), tk = w.querySelectorAll('text');
+        $('.arm', w).style.transform = `rotate(${h}deg)`; $('.s0', w).style.transform = `translate(0,${-dy}px)`; $('.s1', w).style.transform = `translate(0,${dy}px)`;
+        tk[0].textContent = l; tk[1].textContent = q; w.classList.toggle('ok', l === q); $('p', w).textContent = `${w.dataset.s}: ${l} en ${q} ${l === q ? '✓' : ''}`; if (l !== q) alles = false;
+      }
+      const goed = getallen(r.antwoord), kleinst = n.every((x, i) => x === goed[i]), mis = Object.entries(t).find(([, [l, q]]) => l !== q);
+      $('.mld', el).innerHTML = kleinst ? meld('goed', `<p><b>✓ Kloppend: ${metGetallen(r, n)}</b></p>${nr < 4 ? '<p>Probeer de volgende.</p>' : '<p>Je hebt de moeilijkste opgelost.</p>'}`) : alles ? meld('let', '<p>Alle weegschalen hangen recht, maar het kan met kleinere getallen.</p>') : meld('info', `<p>${mis[0]} is niet in evenwicht: links ${mis[1][0]} en rechts ${mis[1][1]}. ${mis[1][0] < mis[1][1] ? 'Links' : 'Rechts'} zijn er meer ${mis[0]}-atomen nodig.</p>`);
+    };
+    const kies = i => {
+      nr = i; const r = R(), alle = stoffenVan(r); n = alle.map(() => 1); drukIn($('.p1', el), i); links.dataset.l = rechts.dataset.l = '';
+      $('.stellers', el).innerHTML = alle.map((f, k) => `${k ? `<span class="teken">${k === r.voor.length ? '→' : '+'}</span>` : ''}<div class="stof"><span class="fo"></span><span class="st1"></span></div>`).join('');
+      el.querySelectorAll('.st1').forEach((x, k) => steller(x, 1, 1, 6, `coëfficiënt van ${alle[k]}`, w => { n[k] = w; teken(); }));
+      $('.leg1', el).innerHTML = atoomLegenda(r.voor); $('.wippen', el).innerHTML = soortenIn(r.voor).map(wip).join(''); teken();
+    };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+  },
+
+  // Onderdeel 5: maak een verbranding kloppend in de vaste volgorde C, H, O.
+  verbranding(el) {
+    const stoffen = [['etheen', 'C2H4', 2, 4], ['propaan', 'C3H8', 3, 8], ['ethaan', 'C2H6', 2, 6]];
+    let nr = 0, stap = 0;
+    el.innerHTML = `<h3>Eerst C, dan H, dan O</h3><p>Kies een brandstof. Verbrand 1 molecuul en zet stap voor stap de juiste aantallen neer.</p><div class="p1">${knoppen(stoffen.map(s => s[0]), 0)}</div><p class="eindverg" style="margin:16px 0 0"></p>
+      <div class="reactie"><div class="vakje"></div><span class="pijl" aria-hidden="true">→</span><div class="vakje"></div></div><div class="leg1">${atoomLegenda(['CO2', 'H2'])}</div><div class="vraagvak"></div><div class="mld" aria-live="polite"></div>`;
+    const [links, rechts] = el.querySelectorAll('.vakje');
+    const zeg = (soort, s) => { $('.mld', el).innerHTML = s ? meld(soort, `<p>${tekst(s)}</p>`) : ''; };
+    const teken = () => {
+      const [naam, f, c, h] = stoffen[nr], w = h / 2, o = 2 * c + w, oneven = o % 2 === 1, dubbel = stap === 5;
+      const k = dubbel ? 2 : 1, zuur = dubbel ? o : stap >= 4 && !oneven ? o / 2 : 0;
+      vulVak(links, [...herhaal(f, k), ...herhaal('O2', zuur || (stap === 4 && oneven ? Math.floor(o / 2) : 0))]); vulVak(rechts, [...herhaal('CO2', stap ? c * k : 0), ...herhaal('H2O', stap > 1 ? w * k : 0)]);
+      const g = (aan, x) => aan ? (x === 1 ? '' : x + '&nbsp;') : '<span style="color:var(--fout)">?</span>&nbsp;';
+      $('.eindverg', el).innerHTML = `${g(true, k)}${formule(f)} + ${stap === 4 && oneven ? String(Math.floor(o / 2)) + '½&nbsp;' : g(zuur, zuur)}${formule('O2')} → ${g(stap, c * k)}${formule('CO2')} + ${g(stap > 1, w * k)}${formule('H2O')}`;
+      const vragen = [
+        [`**C** &nbsp;In {${f}} zitten ${c} C-atomen. Hoeveel moleculen {CO2} kun je daarmee maken?`, [1, 2, 3, 4, 6], c, 'In elk molecuul {CO2} zit 1 C-atoom.'],
+        [`**H** &nbsp;In {${f}} zitten ${h} H-atomen. Hoeveel moleculen {H2O} kun je daarmee maken?`, [...new Set([1, 2, 3, 4, h])], w, 'In elk molecuul {H2O} zitten 2 H-atomen. Deel dus door 2.'],
+        ['**O** &nbsp;Tel de rode bollen rechts. Hoeveel O-atomen zijn dat?', [...new Set([2 * c, o, o + w, w])].sort((a, b) => a - b), o, 'Tel de O-atomen in {CO2} en in {H2O} bij elkaar op.'],
+        [`**O** &nbsp;In elk molecuul {O2} zitten 2 O-atomen. Hoeveel {O2} heb je nodig voor ${o} O-atomen?`, oneven ? [Math.floor(o / 2), o / 2, Math.ceil(o / 2), o] : [...new Set([2, o / 2, o / 2 + 1, o])].sort((a, b) => a - b), o / 2, `Deel ${o} door 2.`],
+        ['Een half molecuul bestaat niet. Wat doe je?', ['alles keer 2', 'alleen {O2} keer 2', 'naar boven afronden'], 'alles keer 2', 'Dan kloppen de atomen niet meer. Alle stoffen moeten even veel keer groter worden.']];
+      const v = stap < 4 ? vragen[stap] : stap === 4 && oneven ? vragen[4] : null, half = x => typeof x === 'number' && x % 1 ? Math.floor(x) + '½' : String(x);
+      $('.vraagvak', el).innerHTML = v ? `<p class="keuzekop">${tekst(v[0]).replace('&amp;nbsp;', '&nbsp;')}</p><div class="keer">${v[1].map(x => `<button class="knop licht klein">${tekst(half(x))}</button>`).join('')}</div>` : '';
+      if (!v) zeg('goed', `**✓ Kloppend!** Links en rechts staan ${c * k} C-atomen, ${h * k} H-atomen en ${o * k} O-atomen. ${nr < 2 ? 'Kies nu een andere brandstof.' : ''}`);
+      else $('.vraagvak', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => {
+        if (v[1][i] !== v[2]) return zeg('fout', 'Nog niet goed. ' + v[3]);
+        stap++; zeg('goed', '**✓ Goed.**'); teken(); const e1 = $('.vraagvak button', el); if (e1) e1.focus({ preventScroll: true });
+      }; });
+    };
+    const kies = i => { nr = i; stap = 0; links.dataset.l = rechts.dataset.l = ''; drukIn($('.p1', el), i); zeg(); teken(); };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+  },
+
+  // Onderdeel 6: van een verhaal naar een complete vergelijking.
+  bouwer(el) {
+    const verhalen = [
+      { n: 'draadje in een lamp', v: 'Het draadje in een ouderwetse lamp is van wolfraam. Dat metaal maak je uit vast wolfraamoxide. Je leidt er heet waterstofgas overheen. Er ontstaan vast wolfraam en waterdamp.', voor: 2, s: [['wolfraamoxide', 'WO3 (s)'], ['waterstof', 'H2 (g)'], ['wolfraam', 'W (s)'], ['water', 'H2O (g)']], mix: [2, 1, 3, 0], antwoord: '1,3,1,3' },
+      { n: 'zilveroxide verhitten', v: 'Vast zilveroxide is een zwart poeder. Als je het verhit, blijft er glimmend vast zilver over. Er komt ook zuurstof vrij.', voor: 1, s: [['zilveroxide', 'Ag2O (s)'], ['zilver', 'Ag (s)'], ['zuurstof', 'O2 (g)']], mix: [1, 2, 0], antwoord: '2,4,1' },
+      { n: 'raketmotor', v: 'Een raketmotor werkt op de vloeistof hydrazine. Die verbrandt met zuurstofgas. Uit de motor komen stikstof en waterdamp.', voor: 2, s: [['hydrazine', 'N2H4 (l)'], ['zuurstof', 'O2 (g)'], ['stikstof', 'N2 (g)'], ['water', 'H2O (g)']], mix: [3, 0, 2, 1], antwoord: '1,1,1,2' },
+      { n: 'witte vonken', v: 'In sterretjes zit vast aluminiumpoeder. Dat reageert met zuurstof uit de lucht. Je ziet witte vonken en er ontstaat vast aluminiumoxide.', voor: 2, s: [['aluminium', 'Al (s)'], ['zuurstof', 'O2 (g)'], ['aluminiumoxide', 'Al2O3 (s)']], mix: [2, 0, 1], antwoord: '4,3,2' }];
+    let nr = 0, kant = {}, n = [];
+    el.innerHTML = `<h3>Bouw de vergelijking</h3><p>Lees het verhaal. Zet eerst elke stof aan de goede kant van de pijl. Maak daarna de vergelijking kloppend.</p><div class="p1">${knoppen(verhalen.map(r => r.n), 0)}</div><p class="verhaal"></p><div class="werk"></div><div class="mld" aria-live="polite"></div>`;
+    const R = () => verhalen[nr], zeg = (soort, s) => { $('.mld', el).innerHTML = s ? meld(soort, s) : ''; };
+    const V = () => ({ voor: R().s.slice(0, R().voor).map(x => x[1]), na: R().s.slice(R().voor).map(x => x[1]), antwoord: R().antwoord });
+    const stapTwee = () => {
+      const r = R(), alle = r.s; n = alle.map(() => 1);
+      $('.werk', el).innerHTML = `<p class="keuzekop">Stap 1 en 2: ${alle.map((x, i) => (i ? (i === r.voor ? ' → ' : ' + ') : '') + x[0]).join('')}</p><p class="keuzekop">Stap 3: maak kloppend</p><div class="stellers">${alle.map((x, k) => `${k ? `<span class="teken">${k === r.voor ? '→' : '+'}</span>` : ''}<div class="stof"><span class="fo">${tekst('{' + x[1].replace(' ', '} '))}</span><span class="st1"></span></div>`).join('')}</div><div class="telling"></div>`;
+      const tel = () => {
+        const v = V(), t = telAtomen(v, n); $('.telling', el).innerHTML = tabel([['atoomsoort', 'links', 'rechts', ''], ...Object.entries(t).map(([s, [l, q]]) => [`{${s}}`, String(l), String(q), l === q ? '✓' : '✗'])]);
+        const u = kijkVergelijkingNa(v, n.join(','));
+        if (u.goed) zeg('goed', `<p><b>✓ Klaar: ${metGetallen(v, n)}</b></p>`); else zeg(Object.values(t).every(([l, q]) => l === q) ? 'let' : 'info', `<p>${tekst(u.uitleg)}</p>`);
+      };
+      el.querySelectorAll('.st1').forEach((x, k) => steller(x, 1, 1, 9, `coëfficiënt van ${alle[k][0]}`, w => { n[k] = w; tel(); })); tel();
+    };
+    const kies = i => {
+      nr = i; kant = {}; const r = R(); drukIn($('.p1', el), i); $('.verhaal', el).textContent = r.v; zeg();
+      $('.werk', el).innerHTML = `<div class="plaats">${r.mix.map(k => `<div data-k="${k}"><span><b>${r.s[k][0]}</b></span>${knoppen(['voor de pijl', 'na de pijl'], -1)}</div>`).join('')}</div><button class="knop kijk" style="margin-top:12px">Controleer</button>`;
+      el.querySelectorAll('.plaats>div').forEach(d => d.querySelectorAll('button').forEach((b, w) => { b.onclick = () => { kant[d.dataset.k] = w; drukIn(d, w); zeg(); }; }));
+      $('.kijk', el).onclick = () => {
+        if (Object.keys(kant).length < r.s.length) return zeg('let', '<p>Kies eerst bij elke stof een kant.</p>');
+        const mis = r.s.findIndex((_, k) => kant[k] !== (k < r.voor ? 0 : 1));
+        if (mis >= 0) return zeg('fout', `<p>Kijk nog eens naar <b>${r.s[mis][0]}</b>. ${mis < r.voor ? 'Met deze stof begint de reactie.' : 'Deze stof ontstaat bij de reactie.'}</p>`);
+        stapTwee();
+      };
+    };
+    $('.p1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
+    kies(0);
+  }
+};
+
+/* ---------- Exitticket en inleveren ---------- */
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>
