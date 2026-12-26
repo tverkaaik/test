@@ -63,7 +63,7 @@ const OPDRACHTEN = [
     bestand: 'naamgeving-koolwaterstoffen-havo3.html',
     onderwerp: 'Koolstofchemie',
     klas: '3 havo',
-    omschrijving: 'Zoek de langste keten en geef alkanen, alkenen, alkylgroepen, halogeenalkanen en alcoholen een systematische naam. Met exitticket.'
+    omschrijving: 'Schrijf structuurformules, zoek de langste keten en geef alkanen, alkenen, alkylgroepen, halogeenalkanen en alcoholen een systematische naam. Met exitticket.'
   },
 
   {

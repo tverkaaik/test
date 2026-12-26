@@ -58,16 +58,16 @@
 const INSTELLINGEN = {
   titel: 'Naamgeving koolwaterstoffen 1',
   ondertitel: 'Havo 3 · Koolstofchemie',
-  intro: 'Je leert alkanen, alkenen, halogeenalkanen en alcoholen een systematische naam geven, ook als ze alkylgroepen hebben. Elk onderdeel heeft uitleg, voorbeelden en opgaven. Houd pen en papier bij de hand, want natekenen helpt.',
+  intro: 'Je leert structuurformules schrijven en geeft alkanen, alkenen, halogeenalkanen en alcoholen een systematische naam, ook als ze alkylgroepen hebben. Elk onderdeel heeft uitleg, voorbeelden en opgaven. Houd pen en papier bij de hand, want natekenen helpt.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om alcoholen te verbergen.
-  onderdelen: [1, 2, 3, 4, 5],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 6 weg om alcoholen te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kws-h3-v2'.
-  versie: 'kws-h3-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kws-h3-v3'.
+  versie: 'kws-h3-v2'
 };
 
 const ONDERDELEN = [
@@ -75,11 +75,130 @@ const ONDERDELEN = [
   /* ------------------------------ 1 ------------------------------ */
   {
     nr: 1,
+    kort: 'Structuurformules',
+    titel: 'Structuurformules schrijven',
+    leerdoel: 'Je kunt de structuurformule van een koolwaterstof op drie manieren schrijven en fouten in de schrijfwijze herkennen.',
+    uitleg: [
+      'Een **koolwaterstof** bestaat alleen uit C-atomen en H-atomen. In een structuurformule zie je hoe die aan elkaar vastzitten. Elk streepje is een binding.',
+      'De belangrijkste regel: een **C-atoom heeft altijd vier bindingen** en een H-atoom altijd één. Een dubbele binding telt als twee. Uit je structuurformule moet blijken dat dit klopt.',
+      'Er zijn drie schrijfwijzen die je mag gebruiken:',
+      '**Alle H-atomen** Je tekent elk H-atoom apart, met een streepje naar het C-atoom.',
+      '**Verkort** Je schrijft de H-atomen direct bij hun C-atoom, bijvoorbeeld {CH3} of {CH2}. De streepjes tussen C en H laat je weg. De bindingen tussen de C-atomen teken je wel.',
+      'Staat een C-atoom helemaal links, schrijf dan **{H3C}–**. Het streepje begint zo bij het C-atoom, waar de binding echt zit. {CH3}– mag ook en is niet fout, maar maak van {H3C}– een gewoonte. Later schrijf je dan ook vanzelf goed **HO–C** en niet OH–C: het O-atoom zit aan het C-atoom vast, niet het H-atoom.',
+      '**Alleen streepjes** Je laat de letters H weg, maar tekent wel alle streepjes. Een streepje zonder letter is dan een binding met een H-atoom.',
+      'Wat **niet mag**, is de letters H én de streepjes weglaten. Je ziet dan niet meer dat elk C-atoom vier bindingen heeft.',
+      'De letter H weglaten mag alleen bij H-atomen die aan een C-atoom vastzitten. Bij de {–OH}-groep, die je bij de alcoholen tegenkomt, schrijf je de H altijd op.'
+    ],
+    verken: {
+      tekst: 'Dit is steeds dezelfde stof. Welke schrijfwijzen mogen, en waarom mogen de andere niet?',
+      keuzes: [
+        ['Schrijfwijze 1', 'CC=CC', 'Dit mag: alle H-atomen', null, 'Tel de streepjes bij elk C-atoom. Het zijn er steeds vier, want de dubbele binding telt als twee.', { stijl: 'alleH' }],
+        ['Schrijfwijze 2', 'CC=CC', 'Dit mag: verkort', null, 'De C-atomen in het midden hebben een dubbele en een enkele binding met een C-atoom. Er blijft dus 1 H-atoom over: CH.', {}],
+        ['Schrijfwijze 3', 'CC=CC', 'Dit mag: alleen streepjes', null, 'Elk streepje zonder letter is een binding met een H-atoom.', { stijl: 'streepjes' }],
+        ['Schrijfwijze 4', 'CC=CC', 'Dit mag niet: H-atomen en streepjes ontbreken', null, 'Je kunt niet zien dat elk C-atoom vier bindingen heeft.', { stijl: 'kaal' }],
+        ['Schrijfwijze 5', 'CC=CC', 'Dit mag niet: een C-atoom met vijf bindingen', null, 'Het tweede C-atoom van links heeft 1 + 2 bindingen met C-atomen en 2 met H-atomen. Dat zijn er samen vijf.', { h: { 1: 2 } }]
+      ]
+    },
+    voorbeeld: [
+      {
+        vraag: 'Schrijf deze structuurformule verkort op.',
+        structuur: 'CCC', stijl: 'streepjes',
+        regels: [
+          'Tel bij elk C-atoom de streepjes zonder letter. Zoveel H-atomen zitten eraan vast.',
+          'Van links naar rechts zijn dat er 3, 2 en 3.',
+          'Verkort schrijf je dus: **{H3C} – {CH2} – {CH3}**. Links zet je de H-atomen voor de C, zodat het streepje bij het C-atoom begint.'
+        ]
+      },
+      {
+        vraag: 'Welke fout zit er in deze structuurformule?',
+        structuur: 'CC(C)CC', h: { 1: 2 },
+        regels: [
+          'Kijk naar het C-atoom met de vertakking. Het zit vast aan drie andere C-atomen: links, rechts en onder.',
+          'Daar staan ook nog 2 H-atomen bij. Samen zijn dat 3 + 2 = 5 bindingen. Dat is er één te veel.',
+          'Bij dit C-atoom hoort dus **CH** in plaats van {CH2}.'
+        ]
+      }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'getal',
+        vraag: 'Een C-atoom zit met enkele bindingen vast aan twee andere C-atomen. Hoeveel H-atomen zitten er aan dit C-atoom?',
+        antwoord: 2, eenheid: 'H-atomen',
+        hint: 'Een C-atoom heeft altijd vier bindingen. Hoeveel daarvan zijn er al gebruikt?',
+        uitwerking: 'Twee van de vier bindingen gaan naar een C-atoom. Er blijven 4 – 2 = 2 bindingen over voor H-atomen. Je schrijft {CH2}.',
+        fouten: [
+          [4, 'Vier is het totale aantal bindingen. Twee daarvan gaan al naar een ander C-atoom.'],
+          [3, 'Drie H-atomen horen bij een C-atoom dat aan één ander C-atoom vastzit.'],
+          [1, 'Eén H-atoom hoort bij een C-atoom dat drie bindingen met andere C-atomen heeft.'],
+          [6, 'Een C-atoom heeft vier bindingen in totaal. De bindingen met de C-atomen gaan daarvan af.']
+        ]
+      },
+      {
+        id: '1.2', type: 'getal',
+        structuur: 'C=CCC', stijl: 'streepjes',
+        vraag: 'Hoeveel H-atomen heeft dit molecuul?',
+        antwoord: 8, eenheid: 'H-atomen',
+        hint: 'Tel alleen de streepjes die aan één kant geen letter hebben.',
+        uitwerking: 'Van links naar rechts zitten er 2, 1, 2 en 3 H-atomen aan de C-atomen. Samen zijn dat er 8.',
+        fouten: [
+          [10, 'Kijk goed naar de dubbele binding. De C-atomen daarnaast hebben elk een H-atoom minder.'],
+          [11, 'Je hebt de bindingen tussen de C-atomen meegeteld. Dat zijn geen bindingen met een H-atoom.'],
+          [12, 'Je hebt de streepjes tussen de C-atomen meegeteld. Dat zijn geen bindingen met een H-atoom.'],
+          [7, 'Je mist er één. Kijk ook naar de uiteinden.'],
+          [0, 'De letters H staan er niet bij, maar de H-atomen zijn er wel. Elk los streepje is een H-atoom.']
+        ]
+      },
+      {
+        id: '1.3', type: 'keuze', structuren: true,
+        vraag: 'Vier leerlingen tekenen dezelfde stof. Welke tekening is goed?',
+        opties: [
+          ['CC=C', 'De H-atomen en de streepjes ontbreken. Je ziet niet dat elk C-atoom vier bindingen heeft.', { stijl: 'kaal' }],
+          ['CC=C', 'Tel de bindingen van het middelste C-atoom: 1 + 2 + 2 = 5. Dat is er één te veel.', { h: { 1: 2 } }],
+          ['CC=C', 'Kijk naar het C-atoom rechts: 2 bindingen met C en 1 met H. Dat zijn er maar drie.', { stijl: 'alleH', h: { 2: 1 } }],
+          ['CC=C', 'Klopt. Elk C-atoom heeft vier bindingen, en elk streepje zonder letter is een binding met een H-atoom.', { stijl: 'streepjes' }]
+        ],
+        antwoord: 'D',
+        hint: 'Tel bij elke tekening de bindingen van elk C-atoom. De dubbele binding telt als twee.',
+        uitwerking: 'Alleen bij D zie je bij elk C-atoom vier bindingen. De letters H mag je weglaten, zolang de streepjes er staan.'
+      },
+      {
+        id: '1.4', type: 'getal',
+        structuur: 'CCC=CC', h: { 3: 2 },
+        vraag: 'Eén C-atoom in deze structuurformule heeft vijf bindingen. Het hoeveelste C-atoom van links is dat?',
+        antwoord: 4, eenheid: '',
+        hint: 'Tel bij elk C-atoom de streepjes naar andere C-atomen en de H-atomen bij elkaar op. De dubbele binding telt als twee.',
+        uitwerking: 'Het vierde C-atoom heeft 2 + 1 bindingen met C-atomen en 2 met H-atomen. Dat zijn er vijf. Er hoort CH te staan.',
+        fouten: [
+          [2, 'Dit C-atoom zit aan twee C-atomen vast en heeft twee H-atomen. Dat zijn vier bindingen. Heb je misschien vanaf rechts geteld?'],
+          [3, 'Dit C-atoom heeft 1 + 2 bindingen met C-atomen en 1 met een H-atoom. Dat zijn vier bindingen.'],
+          [1, 'Dit C-atoom zit aan één C-atoom vast en heeft drie H-atomen. Dat zijn vier bindingen.'],
+          [5, 'Dit C-atoom zit aan één C-atoom vast en heeft drie H-atomen. Dat zijn vier bindingen.']
+        ]
+      },
+      {
+        id: '1.5', type: 'keuze', structuren: true,
+        structuur: 'CC(C)C=C',
+        vraag: 'Welke tekening met alleen streepjes hoort bij dezelfde stof?',
+        opties: [
+          ['CCC=CC', 'Het aantal C-atomen klopt, maar hier zitten ze allemaal op één rij.', { stijl: 'streepjes' }],
+          ['C=CC(C)C', 'Klopt. De tekening is alleen gespiegeld: het blijft dezelfde stof.', { stijl: 'streepjes' }],
+          ['CC(C)CC', 'Hier staan alleen enkele bindingen. De dubbele binding ontbreekt.', { stijl: 'streepjes' }],
+          ['CC(C)=CC', 'De dubbele binding begint hier bij het C-atoom met de vertakking. In de opgave zit hij aan het uiteinde.', { stijl: 'streepjes' }]
+        ],
+        antwoord: 'B',
+        hint: 'Kijk waar de vertakking zit en waar de dubbele binding zit. Een gespiegelde tekening is dezelfde stof.',
+        uitwerking: 'Vier C-atomen op een rij, een dubbele binding aan het uiteinde en een {CH3} aan het derde C-atoom, geteld vanaf de dubbele binding. Dat is B, gespiegeld getekend.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
     kort: 'Alkanen en alkenen',
     titel: 'Alkanen en alkenen',
     leerdoel: 'Je kunt de systematische naam geven van onvertakte alkanen en alkenen.',
     uitleg: [
-      'In een structuurformule is elk streepje een binding. Een C-atoom heeft altijd vier bindingen en een H-atoom altijd één. Om ruimte te sparen mag je de H-atomen ook direct bij hun C-atoom schrijven: {CH3} is een C-atoom met drie H-atomen eraan vast.',
       'Een **alkaan** heeft tussen de C-atomen alleen enkele bindingen. De naam eindigt op **-aan**. Een **alkeen** heeft één dubbele binding tussen twee C-atomen. De naam eindigt op **-een**.',
       'Het begin van de naam vertelt hoeveel C-atomen de keten heeft. Deze zes moet je kennen:'
     ],
@@ -143,7 +262,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '1.1', type: 'naam',
+        id: '2.1', type: 'naam',
         structuur: 'CCC', alleH: true,
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: 'propaan',
@@ -156,7 +275,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '1.2', type: 'naam',
+        id: '2.2', type: 'naam',
         structuur: 'CCCCC',
         vraag: 'Hier zijn de H-atomen per C-atoom samengenomen. Geef de systematische naam van deze stof.',
         antwoord: 'pentaan',
@@ -170,7 +289,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '1.3', type: 'naam',
+        id: '2.3', type: 'naam',
         structuur: 'C=CC', alleH: true,
         vraag: 'Van deze stof maken fabrieken een kunststof voor onder andere bakjes en flessendoppen. Geef de systematische naam.',
         antwoord: 'propeen',
@@ -186,7 +305,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '1.4', type: 'naam',
+        id: '2.4', type: 'naam',
         structuur: 'CCC=C', nummers: [4, 3, 2, 1],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: 'but-1-een',
@@ -202,7 +321,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '1.5', type: 'keuze', structuren: true,
+        id: '2.5', type: 'keuze', structuren: true,
         vraag: 'Welke structuurformule hoort bij pent-2-een?',
         opties: [
           ['CCC=CC', 'Klopt. Vanaf rechts begint de dubbele binding bij C-atoom 2.'],
@@ -217,9 +336,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 2 ------------------------------ */
+  /* ------------------------------ 3 ------------------------------ */
   {
-    nr: 2,
+    nr: 3,
     kort: 'Langste keten',
     titel: 'De langste keten vinden',
     leerdoel: 'Je kunt de langste onvertakte keten van C-atomen vinden en zien of een molecuul vertakt is.',
@@ -267,7 +386,7 @@ const ONDERDELEN = [
     },
     opgaven: [
       {
-        id: '2.1', type: 'getal',
+        id: '3.1', type: 'getal',
         structuur: 'CCC(C)CCC', nummers: [1, 2, 3, 0, 4, 5, 6],
         vraag: 'Hoeveel C-atomen heeft de langste keten?',
         antwoord: 6, eenheid: 'C-atomen',
@@ -279,7 +398,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '2.2', type: 'getal',
+        id: '3.2', type: 'getal',
         structuur: 'CC(CCC)C', nummers: [1, 2, 3, 4, 5, 0],
         vraag: 'Hoeveel C-atomen heeft de langste keten?',
         antwoord: 5, eenheid: 'C-atomen',
@@ -292,7 +411,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '2.3', type: 'keuze',
+        id: '3.3', type: 'keuze',
         structuur: 'C(C)CCC', nummers: [2, 1, 3, 4, 5],
         vraag: 'Is dit molecuul vertakt?',
         opties: [
@@ -306,7 +425,7 @@ const ONDERDELEN = [
         uitwerking: 'Elk C-atoom zit aan een of twee andere C-atomen vast. Het molecuul is dus onvertakt. Het is pentaan.'
       },
       {
-        id: '2.4', type: 'keuze', structuren: true,
+        id: '3.4', type: 'keuze', structuren: true,
         vraag: 'Welk molecuul is vertakt?',
         opties: [
           ['C(C)CC(C)', 'De keten maakt bochten, maar elk C-atoom zit aan hoogstens twee andere C-atomen vast.'],
@@ -319,7 +438,7 @@ const ONDERDELEN = [
         uitwerking: 'Alleen bij D zit een C-atoom aan drie andere C-atomen vast.'
       },
       {
-        id: '2.5', type: 'getal',
+        id: '3.5', type: 'getal',
         structuur: 'CC(C)C(CCC)C', nummers: [1, 2, 0, 3, 4, 5, 6, 0],
         vraag: 'Nu een lastige. Hoeveel C-atomen heeft de langste keten?',
         antwoord: 6, eenheid: 'C-atomen',
@@ -334,9 +453,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 3 ------------------------------ */
+  /* ------------------------------ 4 ------------------------------ */
   {
-    nr: 3,
+    nr: 4,
     kort: 'Alkylgroepen',
     titel: 'Vertakte alkanen en alkenen',
     leerdoel: 'Je kunt alkylgroepen herkennen en de systematische naam geven van vertakte alkanen en alkenen.',
@@ -404,7 +523,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '3.1', type: 'stappen',
+        id: '4.1', type: 'stappen',
         structuur: 'CC(C)CCC', nummers: [1, 2, 0, 3, 4, 5],
         vraag: 'Geef deze stof stap voor stap een naam.',
         hint: 'Volg de stappen uit de uitleg. Tel vanaf links en vanaf rechts, en kijk aan welke kant je het eerst de vertakking tegenkomt.',
@@ -421,7 +540,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '3.2', type: 'naam',
+        id: '4.2', type: 'naam',
         structuur: 'CC(CC)CC', nummers: [0, 3, 2, 1, 4, 5],
         vraag: 'Geef de systematische naam van deze stof. Let goed op wat de langste keten is.',
         antwoord: '3-methylpentaan',
@@ -436,7 +555,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '3.3', type: 'naam',
+        id: '4.3', type: 'naam',
         structuur: 'CC(C)C(C)CCC', nummers: [1, 2, 0, 3, 0, 4, 5, 6],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: '2,3-dimethylhexaan',
@@ -453,7 +572,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '3.4', type: 'naam',
+        id: '4.4', type: 'naam',
         structuur: 'CCCC(C)(C)C', nummers: [5, 4, 3, 2, 0, 0, 1],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: '2,2-dimethylpentaan',
@@ -469,7 +588,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '3.5', type: 'naam',
+        id: '4.5', type: 'naam',
         structuur: 'CC(C)C=C', nummers: [4, 3, 0, 2, 1],
         vraag: 'Deze stof heeft een vertakking en een dubbele binding. Geef de systematische naam.',
         antwoord: '3-methylbut-1-een',
@@ -488,7 +607,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '3.6', type: 'keuze', structuren: true,
+        id: '4.6', type: 'keuze', structuren: true,
         vraag: 'Welke structuurformule hoort bij 3-methylhex-1-een?',
         opties: [
           ['C=CCC(C)CC', 'De methylgroep zit hier aan C-atoom 4. Dit is 4-methylhex-1-een.'],
@@ -501,7 +620,7 @@ const ONDERDELEN = [
         uitwerking: 'Een keten van 6 C-atomen, met de dubbele binding bij C-atoom 1 en een methylgroep aan C-atoom 3: structuur C.'
       },
       {
-        id: '3.7', type: 'naam',
+        id: '4.7', type: 'naam',
         structuur: 'CC(C)C(CC)CC', nummers: [1, 2, 0, 3, 0, 0, 4, 5],
         vraag: 'Extra uitdaging: deze stof heeft twee verschillende vertakkingen. Geef de systematische naam.',
         antwoord: '3-ethyl-2-methylpentaan',
@@ -518,9 +637,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 4 ------------------------------ */
+  /* ------------------------------ 5 ------------------------------ */
   {
-    nr: 4,
+    nr: 5,
     kort: 'Halogeenalkanen',
     titel: 'Halogeenalkanen',
     leerdoel: 'Je kunt de systematische naam geven van halogeenalkanen.',
@@ -573,7 +692,7 @@ const ONDERDELEN = [
     },
     opgaven: [
       {
-        id: '4.1', type: 'naam',
+        id: '5.1', type: 'naam',
         structuur: 'CCF', nummers: [2, 1, 0],
         vraag: 'Geef de systematische naam van deze stof. Bedenk ook of er een plaatsnummer nodig is.',
         antwoord: 'fluorethaan',
@@ -590,7 +709,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '4.2', type: 'naam',
+        id: '5.2', type: 'naam',
         structuur: 'CCCC(Br)C', nummers: [5, 4, 3, 2, 0, 1],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: '2-broompentaan',
@@ -606,7 +725,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '4.3', type: 'naam',
+        id: '5.3', type: 'naam',
         structuur: 'CC(F)(F)C', nummers: [1, 2, 0, 0, 3],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: '2,2-difluorpropaan',
@@ -620,7 +739,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '4.4', type: 'naam',
+        id: '5.4', type: 'naam',
         structuur: 'CCC(Cl)CBr', nummers: [4, 3, 2, 0, 1, 0],
         vraag: 'Geef de systematische naam van deze stof met twee verschillende halogenen.',
         antwoord: '1-broom-2-chloorbutaan',
@@ -635,7 +754,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '4.5', type: 'keuze', structuren: true,
+        id: '5.5', type: 'keuze', structuren: true,
         vraag: 'Welke structuurformule hoort bij 1,2-dijoodbutaan?',
         opties: [
           ['CC(I)CCI', 'Hier zitten de joodatomen aan C-atoom 1 en 3. Dit is 1,3-dijoodbutaan.'],
@@ -648,7 +767,7 @@ const ONDERDELEN = [
         uitwerking: 'Butaan heeft 4 C-atomen. Bij B zitten de joodatomen aan C-atoom 1 en 2, vanaf rechts geteld.'
       },
       {
-        id: '4.6', type: 'naam',
+        id: '5.6', type: 'naam',
         structuur: 'CC(C)CCl', nummers: [3, 2, 0, 1, 0],
         vraag: 'Extra uitdaging: deze stof heeft ook een vertakking. Geef de systematische naam.',
         antwoord: '1-chloor-2-methylpropaan',
@@ -665,9 +784,9 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 5 ------------------------------ */
+  /* ------------------------------ 6 ------------------------------ */
   {
-    nr: 5,
+    nr: 6,
     kort: 'Alcoholen',
     titel: 'Alcoholen',
     leerdoel: 'Je kunt alcoholen herkennen en de systematische naam geven van alkanolen.',
@@ -728,7 +847,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '5.1', type: 'naam',
+        id: '6.1', type: 'naam',
         structuur: 'CO', nummers: [1, 0],
         vraag: 'Deze giftige stof is een brandstof voor sommige raceauto’s. Geef de systematische naam.',
         antwoord: 'methanol',
@@ -742,7 +861,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '5.2', type: 'naam',
+        id: '6.2', type: 'naam',
         structuur: 'CCC(O)C', nummers: [4, 3, 2, 0, 1],
         vraag: 'Geef de systematische naam van deze stof.',
         antwoord: 'butaan-2-ol',
@@ -759,7 +878,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '5.3', type: 'keuze', structuren: true,
+        id: '6.3', type: 'keuze', structuren: true,
         vraag: 'Welke structuurformule hoort bij pentaan-3-ol?',
         opties: [
           ['CCC(O)CC', 'Klopt. De {OH}-groep zit aan het middelste C-atoom.'],
@@ -772,7 +891,7 @@ const ONDERDELEN = [
         uitwerking: 'Pentaan heeft 5 C-atomen en -ol hoort bij een {OH}-groep. Die zit bij A aan C-atoom 3.'
       },
       {
-        id: '5.4', type: 'keuze',
+        id: '6.4', type: 'keuze',
         structuur: 'CCCCO', nummers: [4, 3, 2, 1, 0],
         vraag: 'Een leerling noemt deze stof butaan-4-ol. Wat klopt er niet?',
         opties: [
@@ -786,7 +905,7 @@ const ONDERDELEN = [
         uitwerking: 'Je begint te tellen aan de kant waar je het eerst de {OH}-groep tegenkomt. De goede naam is butaan-1-ol.'
       },
       {
-        id: '5.5', type: 'naam',
+        id: '6.5', type: 'naam',
         structuur: 'CC(C)C(O)C', nummers: [4, 3, 0, 2, 0, 1],
         vraag: 'Deze alkanol heeft ook een vertakking. Geef de systematische naam.',
         antwoord: '3-methylbutaan-2-ol',
@@ -805,7 +924,7 @@ const ONDERDELEN = [
         ]
       },
       {
-        id: '5.6', type: 'naam',
+        id: '6.6', type: 'naam',
         structuur: 'OCCCCl', nummers: [0, 1, 2, 3, 0],
         vraag: 'Extra uitdaging: deze stof heeft twee verschillende karakteristieke groepen. Geef de systematische naam.',
         antwoord: '3-chloorpropaan-1-ol',
@@ -831,38 +950,43 @@ const ONDERDELEN = [
    "bij" is het onderdeel waar de vraag bij hoort. Staat dat onderdeel uit, dan vervalt de vraag. */
 const EXITTICKET = [
   {
-    id: 'E1', bij: 1, type: 'naam',
+    id: 'E1', bij: 1, type: 'keuze', structuren: true,
+    vraag: 'Welke structuurformule is goed geschreven?',
+    opties: [['CC(C)C', '', { h: { 1: 2 } }], ['CC(C)C', '', { stijl: 'kaal' }], ['CC(C)C'], ['CC(C)C', '', { h: { 3: 2 } }]]
+  },
+  {
+    id: 'E2', bij: 2, type: 'naam',
     structuur: 'CCCC=C',
     vraag: 'Geef de systematische naam van deze stof.'
   },
   {
-    id: 'E2', bij: 2, type: 'getal',
+    id: 'E3', bij: 3, type: 'getal',
     structuur: 'CC(CCC)CC',
     vraag: 'Hoeveel C-atomen heeft de langste keten?',
     eenheid: 'C-atomen'
   },
   {
-    id: 'E3', bij: 3, type: 'naam',
+    id: 'E4', bij: 4, type: 'naam',
     structuur: 'CCC(C)CC(C)C',
     vraag: 'Geef de systematische naam van deze stof.'
   },
   {
-    id: 'E4', bij: 3, type: 'naam',
+    id: 'E5', bij: 4, type: 'naam',
     structuur: 'CC(C)CC=C',
     vraag: 'Geef de systematische naam van deze stof.'
   },
   {
-    id: 'E5', bij: 4, type: 'naam',
+    id: 'E6', bij: 5, type: 'naam',
     structuur: 'CC(Br)CCCl',
     vraag: 'Geef de systematische naam van deze stof.'
   },
   {
-    id: 'E6', bij: 5, type: 'keuze', structuren: true,
+    id: 'E7', bij: 6, type: 'keuze', structuren: true,
     vraag: 'Welke structuurformule hoort bij butaan-2-ol?',
     opties: [['CCCCO'], ['CC(O)C'], ['CC(Cl)CC'], ['CC(O)CC']]
   },
   {
-    id: 'E7', bij: 5, type: 'naam',
+    id: 'E8', bij: 6, type: 'naam',
     structuur: 'CC(C)CCCO',
     vraag: 'Geef de systematische naam van deze stof.'
   }
