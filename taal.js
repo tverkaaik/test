@@ -17,6 +17,7 @@
 'use strict';
 const VERTAALD = {
   'atomen': 'en de fr es ar zh',
+  'mol': 'zh',
   'molverhouding': 'zh',
   'ph-schaal': 'zh',
   'zuren': 'zh',

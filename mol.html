@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De mol</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<script src="taal.js?v=2"></script>
+<!--
+  Oefenpagina de mol voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     **woord**       wordt vetgedrukt
+     {H2O}           wordt een formule met kleine cijfers (H₂O)
+     {10^23}         wat achter ^ staat, komt klein en hoog te staan (10²³). Zo schrijf je ook {10^-3}
+
+   Plaatjes bij een vraag, voorbeeld of uitleg:
+     tabel: [ ['kop', 'kop'], ['cel', 'cel'], ... ]            een tabel, de eerste rij is de kop
+     eq: 'N2 (g) + 3 H2 (g) -> 2 NH3 (g)'                       een vergelijking
+     breuk: ['links', 'teller', 'noemer', '= uitkomst']        een berekening met een breuk; de uitkomst mag weg
+     gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'] ]     een tabel die de leerling kan uitklappen
+     schema: [ 'mol', ['heen', 'terug'], 'gram' ]              een rekenschema: vakken met daartussen wat je doet
+
+   Soorten vragen (type):
+     koppel       rijen: [ ['tekst', 'goede keuze', 'feedback als het fout is'], ... ], opties: ['keuze 1', 'keuze 2', ...]
+                  De leerling klikt bij elke rij een antwoord aan. De feedback mag weg.
+                  Met slepen: true sleept de leerling de rijen in de goede volgorde. De opties zijn dan de plekken:
+                  ['1', '2', ...], evenveel als er rijen zijn. Zet de rijen zelf niet al in de goede volgorde.
+     getal        antwoord: 3.94, eenheid: 'g', signif: 2      (aantal significante cijfers, mag weg)
+                  marge: 0.01 is zo ver als het antwoord ernaast mag zitten.
+                  macht: 23 hoort bij de eenheid '· 10²³'. Typt de leerling zelf ook de macht van 10, dan is dat ook goed.
+     formule      antwoord: 'Zn'
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]
+   verdieping: true bij een onderdeel zet het woord Verdieping erbij.
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'De mol',
+  ondertitel: 'Havo 4 · Rekenen aan reacties',
+  intro: 'Moleculen zijn te klein om te tellen. Toch wil een scheikundige weten hoeveel het er zijn. Daarvoor gebruik je de mol. Je leert hier wat een mol is en hoe je omrekent tussen mol, gram en volume. Je moet al formules kunnen lezen. De gegevens die je nodig hebt, staan op de pagina. Houd je rekenmachine bij de hand.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 6 weg om de verdieping te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld door het laatste cijfer met 1 te verhogen.
+  versie: 'mol-h4-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Wat is een mol?',
+    titel: 'Wat is een mol?',
+    leerdoel: 'Je kunt uitleggen wat een mol is en je kunt omrekenen tussen mol en aantal deeltjes.',
+    uitleg: [
+      'Een bakker telt broodjes per dozijn en een kantoor koopt papier per pak van 500 vel. Zo’n vaste hoeveelheid is handig als je met grote aantallen werkt. Scheikundigen hebben ook een vaste hoeveelheid: de **mol**.',
+      'Een mol is **6,02·{10^23} deeltjes**. Dat enorme getal heet de constante van Avogadro. Je hoeft het niet uit je hoofd te leren, want het staat in een tabellenboek.',
+      'De grootheid heet **hoeveelheid stof**, met het symbool n. De eenheid is mol. Voor kleine hoeveelheden gebruik je millimol: 1 mol = 1000 mmol. Voor grote hoeveelheden is er kilomol: 1 kmol = 1000 mol.'
+    ],
+    schema: ['aantal deeltjes', [': 6,02·{10^23}', '× 6,02·{10^23}'], 'mol'],
+    uitlegNa: [
+      'Zeg er altijd bij **wat** je telt. In 1 mol {H2O} zit 1 mol watermoleculen. Elk molecuul heeft 2 H-atomen en 1 O-atoom, dus in 1 mol {H2O} zit 2 mol H-atomen en 1 mol O-atomen.'
+    ],
+    regel: ['**1 mol = 6,02·{10^23} deeltjes**, van welke stof dan ook.', '**mol → deeltjes:** keer 6,02·{10^23}', '**deeltjes → mol:** delen door 6,02·{10^23}'],
+    sim: ['druppel', 'uitelkaar'],
+    voorbeeld: [
+      { naam: 'van mol naar deeltjes', vraag: 'Een ballon bevat 0,30 mol helium. Hoeveel heliumatomen zijn dat?', regels: ['Van mol naar deeltjes: vermenigvuldigen.', '0,30 × 6,02·{10^23} = **1,8·{10^23} atomen**.'] },
+      { naam: 'van moleculen naar atomen', vraag: 'Hoeveel mol H-atomen zit er in 0,15 mol {NH3}?', regels: ['Eén molecuul {NH3} heeft 3 H-atomen.', '0,15 × 3 = **0,45 mol H-atomen**.'] }
+    ],
+    opgaven: [
+      {
+        id: '1.1', type: 'keuze', vraag: 'Je hebt 1 mol koper en 1 mol water. Wat is er gelijk?',
+        opties: [['de massa', 'Een koperatoom is zwaarder dan een watermolecuul.'], ['het volume', 'Hoeveel ruimte een mol inneemt, verschilt per stof.'], ['het aantal deeltjes', 'In beide gevallen zijn het er 6,02·{10^23}.'], ['het aantal atomen', 'Een watermolecuul bestaat uit 3 atomen. In een mol water zitten dus meer atomen dan in een mol koper.']], antwoord: 'C',
+        hint: 'De mol is een vaste hoeveelheid. Een vaste hoeveelheid van wat?',
+        uitwerking: 'C: 1 mol koper is 6,02·{10^23} koperatomen, 1 mol water is 6,02·{10^23} watermoleculen.'
+      },
+      {
+        id: '1.2', type: 'stappen', vraag: 'Reken om.',
+        stappen: [
+          { type: 'getal', label: 'a. 35 mmol =', antwoord: .035, eenheid: 'mol', fouten: [[35000, 'Je hebt vermenigvuldigd. 1 mmol is kleiner dan 1 mol.']], uitwerking: '35 : 1000 = 0,035 mol.' },
+          { type: 'getal', label: 'b. 0,0062 mol =', antwoord: 6.2, eenheid: 'mmol', fouten: [], uitwerking: '0,0062 × 1000 = 6,2 mmol.' },
+          { type: 'getal', label: 'c. 2,4 kmol =', antwoord: 2400, eenheid: 'mol', fouten: [], uitwerking: '2,4 × 1000 = 2400 mol.' }
+        ],
+        hint: 'Het werkt net als bij gram: milli is duizend keer zo klein, kilo is duizend keer zo groot.'
+      },
+      {
+        id: '1.3', type: 'stappen', vraag: 'Reken om tussen mol en aantal deeltjes. Gebruik 1 mol = 6,02·{10^23} deeltjes.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel atomen zijn er in 2,0 mol neon?', antwoord: 12.04, signif: 2, macht: 23, eenheid: '· 10²³ atomen', fouten: [[3.01, 'Je hebt gedeeld. Van mol naar deeltjes moet je vermenigvuldigen.']], uitwerking: '2,0 × 6,02·{10^23} = 12·{10^23}. Je mag ook schrijven: 1,2·{10^24} atomen.' },
+          { type: 'getal', label: 'b. Hoeveel moleculen zijn er in 0,50 mol methaan?', antwoord: 3.01, signif: 2, macht: 23, eenheid: '· 10²³ moleculen', fouten: [[12.04, 'Je hebt gedeeld. Van mol naar deeltjes moet je vermenigvuldigen.']], uitwerking: '0,50 × 6,02·{10^23} = 3,0·{10^23} moleculen.' },
+          { type: 'getal', label: 'c. Hoeveel mol is 1,81·{10^24} moleculen {CO2}?', antwoord: 3.007, signif: 3, eenheid: 'mol', fouten: [[.3007, 'Let op de macht van 10: het is {10^24}, niet {10^23}.']], uitwerking: '1,81·{10^24} : 6,02·{10^23} = 3,01 mol.' }
+        ],
+        hint: 'Van mol naar deeltjes: keer 6,02·{10^23}. Terug: delen door 6,02·{10^23}.'
+      },
+      {
+        id: '1.4', type: 'stappen', vraag: 'Een gaspatroontje bevat 0,25 mol propaan, {C3H8}.',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol C-atomen zit daarin?', antwoord: .75, eenheid: 'mol', fouten: [[.25, 'Dit is het aantal mol moleculen. Hoeveel C-atomen heeft één molecuul?'], [3, 'Dit geldt voor 1 mol propaan.']], uitwerking: '0,25 × 3 = 0,75 mol C-atomen.' },
+          { type: 'getal', label: 'b. Hoeveel mol H-atomen zit daarin?', antwoord: 2, eenheid: 'mol', fouten: [[8, 'Dit geldt voor 1 mol propaan.']], uitwerking: '0,25 × 8 = 2,0 mol H-atomen.' },
+          { type: 'getal', label: 'c. Hoeveel mol atomen is dat samen?', antwoord: 2.75, eenheid: 'mol', fouten: [[.25, 'Dit is het aantal mol moleculen.'], [11, 'Dit geldt voor 1 mol propaan.']], uitwerking: '0,75 + 2,0 = 2,75 mol atomen.' }
+        ],
+        hint: 'De kleine cijfers in de formule vertellen hoeveel atomen er in één molecuul zitten.'
+      },
+      {
+        id: '1.5', type: 'koppel', vraag: 'Juist of onjuist?',
+        opties: ['juist', 'onjuist'],
+        rijen: [['In 1 mol {N2} zitten 6,02·{10^23} moleculen.', 'juist', 'Stikstof bestaat uit moleculen {N2}.'], ['In 1 mol {N2} zitten 6,02·{10^23} atomen.', 'onjuist', 'Eén molecuul {N2} bestaat uit 2 atomen.'], ['In 2 mol helium zitten evenveel deeltjes als in 2 mol zwavelzuur.', 'juist', 'De grootte van de deeltjes maakt niet uit.'], ['Van een stof met grote moleculen gaan er minder moleculen in een mol.', 'onjuist', 'Een dozijn blijft ook 12, of je nu eieren of meloenen telt.'], ['In 1 mol {H2O} zit 3 mol atomen.', 'juist', 'Tel de atomen in één molecuul.']],
+        hint: 'Let steeds op wat er geteld wordt: moleculen of atomen.',
+        uitwerking: '1, 3 en 5 zijn juist. In 1 mol {N2} zitten 2 × 6,02·{10^23} atomen. Een mol is altijd hetzelfde aantal deeltjes, hoe groot de deeltjes ook zijn.'
+      },
+      {
+        id: '1.6', type: 'keuze', vraag: 'Stel dat je elke seconde één molecuul telt, dag en nacht. Hoelang duurt het voordat je 1 mol hebt geteld? Een jaar heeft ongeveer 3,2·{10^7} seconden. Het heelal is ongeveer 1,4·{10^10} jaar oud.',
+        opties: [['ongeveer een mensenleven', 'In 80 jaar tel je maar 2,5·{10^9} moleculen.'], ['ongeveer zo lang als het heelal bestaat', 'Deel het aantal deeltjes door het aantal seconden in een jaar.'], ['ruim een miljoen keer zo lang als het heelal bestaat', 'Je bent 1,9·{10^16} jaar bezig.']], antwoord: 'C',
+        hint: 'Reken uit hoeveel jaar het duurt: 6,02·{10^23} : 3,2·{10^7}.',
+        uitwerking: 'C: 6,02·{10^23} : 3,2·{10^7} = 1,9·{10^16} jaar. Dat is 1,3 miljoen keer de leeftijd van het heelal. Tellen gaat dus niet. Daarom gaan we wegen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Molaire massa',
+    titel: 'De molaire massa',
+    leerdoel: 'Je kunt de molaire massa van een stof berekenen en opzoeken.',
+    uitleg: [
+      'De massa van één molecuul bereken je door de atoommassa’s op te tellen. Voor water is dat 2 × 1,008 + 16,00 = 18,02 u. Zo’n massa in u kun je op geen enkele weegschaal aflezen.',
+      'Een mol moleculen kun je wel wegen. Het aantal deeltjes in een mol is zo gekozen dat het getal gelijk blijft: één watermolecuul is 18,02 **u**, en 1 mol water is 18,02 **gram**.',
+      'De massa van 1 mol stof heet de **molaire massa**, met het symbool M. De eenheid is gram per mol: g/mol. In een tabellenboek staat dat vaak als g mol⁻¹.'
+    ],
+    tabellen: [
+      { kop: 'Atoommassa’s', rijen: [['atoom', 'massa (u)', 'atoom', 'massa (u)'], ['{H}', '1,008', '{P}', '30,97'], ['{C}', '12,01', '{S}', '32,06'], ['{N}', '14,01', '{Cl}', '35,45'], ['{O}', '16,00', '{K}', '39,10'], ['{Na}', '22,99', '{Ca}', '40,08'], ['{Mg}', '24,31', '{Fe}', '55,85'], ['{Al}', '26,98', '{Cu}', '63,55']] }
+    ],
+    uitlegNa: [
+      'Bij elke opgave staan de atoommassa’s die je nodig hebt onder **Gegevens**. In een tabellenboek vind je ook de molaire massa van veel stoffen. Een klein verschil in het laatste cijfer is normaal, want de atoommassa’s zijn afgerond.'
+    ],
+    regel: ['**Stap 1.** Tel hoeveel atomen van elke soort er in de formule staan. Een cijfer achter een haakje geldt voor alles tussen de haakjes.', '**Stap 2.** Vermenigvuldig elk aantal met de atoommassa.', '**Stap 3.** Tel op. Schrijf er **g/mol** achter.'],
+    sim: ['atoombalans', 'molmassa'],
+    voorbeeld: [
+      { naam: 'ethanol', vraag: 'Bereken de molaire massa van ethanol, {C2H5OH}.', regels: ['Er zijn 2 C, 5 + 1 = 6 H en 1 O.', '2 × 12,01 + 6 × 1,008 + 16,00 = **46,07 g/mol**.'] },
+      { naam: 'met haakjes', vraag: 'Bereken de molaire massa van calciumnitraat, {Ca(NO3)2}.', regels: ['De 2 achter het haakje geldt voor {NO3}: er zijn 1 Ca, 2 N en 2 × 3 = 6 O.', '40,08 + 2 × 14,01 + 6 × 16,00 = **164,10 g/mol**.'] }
+    ],
+    opgaven: [
+      {
+        id: '2.1', type: 'koppel', vraag: 'Welke eenheid hoort erbij?',
+        opties: ['u', 'g', 'g/mol'],
+        rijen: [['de massa van één molecuul methaan', 'u', 'Eén molecuul is veel te licht om in gram uit te drukken.'], ['de massa van een mol methaan op een balans', 'g', 'Een balans geeft een massa.'], ['de molaire massa van methaan', 'g/mol', 'Dit is een massa per mol.'], ['de massa van één ijzeratoom', 'u', 'Eén atoom is veel te licht om in gram uit te drukken.']],
+        hint: 'Gaat het om één deeltje, om een hoeveelheid op een balans, of om de massa per mol?',
+        uitwerking: 'Eén deeltje: u. Een massa op de balans: g. De molaire massa: g/mol.'
+      },
+      {
+        id: '2.2', type: 'stappen', vraag: 'Bereken de molaire massa. Gebruik de atoommassa’s uit de tabel.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'], ['{N}', '14,01'], ['{O}', '16,00'], ['{S}', '32,06'] ],
+        stappen: [
+          { type: 'getal', label: 'a. stikstof, {N2}', antwoord: 28.02, marge: .03, eenheid: 'g/mol', fouten: [[14.01, 'Een molecuul {N2} bestaat uit 2 atomen.']], uitwerking: '2 × 14,01 = 28,02 g/mol.' },
+          { type: 'getal', label: 'b. zwaveltrioxide, {SO3}', antwoord: 80.06, marge: .05, eenheid: 'g/mol', fouten: [[48.06, 'Er zijn 3 O-atomen.'], [144.18, 'De 3 geldt alleen voor O.']], uitwerking: '32,06 + 3 × 16,00 = 80,06 g/mol.' },
+          { type: 'getal', label: 'c. propaan, {C3H8}', antwoord: 44.09, marge: .05, eenheid: 'g/mol', fouten: [[13.018, 'Kijk naar de kleine cijfers in de formule.'], [44.03, 'Reken voor H met 1,008.']], uitwerking: '3 × 12,01 + 8 × 1,008 = 44,09 g/mol.' }
+        ],
+        hint: 'Een klein cijfer hoort bij het atoom dat ervoor staat.'
+      },
+      {
+        id: '2.3', type: 'stappen', vraag: 'Bereken de molaire massa van deze stoffen met haakjes in de formule.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{O}', '16,00'], ['{Mg}', '24,31'], ['{S}', '32,06'], ['{Fe}', '55,85'] ],
+        stappen: [
+          { type: 'getal', label: 'a. magnesiumhydroxide, {Mg(OH)2}', antwoord: 58.33, marge: .05, eenheid: 'g/mol', fouten: [[41.318, 'De 2 achter het haakje telt mee: er zijn 2 O en 2 H.'], [42.326, 'De 2 geldt ook voor O, niet alleen voor H.']], uitwerking: '24,31 + 2 × 16,00 + 2 × 1,008 = 58,33 g/mol.' },
+          { type: 'getal', label: 'b. ijzer(III)sulfaat, {Fe2(SO4)3}', antwoord: 399.88, marge: .1, eenheid: 'g/mol', fouten: [[207.76, 'De 3 achter het haakje telt mee: er zijn 3 S en 12 O.'], [344.03, 'Er zijn 2 Fe-atomen.']], uitwerking: '2 × 55,85 + 3 × 32,06 + 12 × 16,00 = 399,88 g/mol.' }
+        ],
+        hint: 'Tel eerst alle atomen. Het cijfer achter het haakje geldt voor alles tussen de haakjes.'
+      },
+      {
+        id: '2.4', type: 'koppel', slepen: true, vraag: 'Je zet van elke stof 1 mol op een balans. Sleep de stoffen in de goede volgorde.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{He}', '4,003'], ['{C}', '12,01'], ['{O}', '16,00'], ['{Cl}', '35,45'], ['{Ca}', '40,08'], ['{Hg}', '200,6'] ],
+        opties: ['1 (kleinste massa)', '2', '3', '4', '5 (grootste massa)'],
+        rijen: [['koolstofdioxide, {CO2}', '3', 'De molaire massa is 44,01 g/mol.'], ['kwik, {Hg}', '5 (grootste massa)', 'De atoommassa van kwik is 200,6 u.'], ['helium, {He}', '1 (kleinste massa)', 'De atoommassa van helium is 4,003 u.'], ['calciumchloride, {CaCl2}', '4', 'Tel 40,08 en 2 × 35,45 op.'], ['water, {H2O}', '2', 'De molaire massa is 18,02 g/mol.']],
+        hint: 'Schat de molaire massa van elke stof. De atoommassa van helium is 4,003 u en die van kwik is 200,6 u.',
+        uitwerking: '{He} (4,003 g), {H2O} (18,02 g), {CO2} (44,01 g), {CaCl2} (110,98 g), {Hg} (200,6 g).'
+      },
+      {
+        id: '2.5', type: 'keuze', vraag: 'Een klasgenoot berekent de molaire massa van ammoniumcarbonaat, {(NH4)2CO3}, en schrijft: 14,01 + 4 × 1,008 + 12,01 + 3 × 16,00 = 78,05 g/mol. Wat gaat er mis?',
+        opties: [['Er is maar één {NH4} geteld.', 'De 2 achter het haakje geldt voor N en voor H.'], ['Er zijn te weinig O-atomen geteld.', 'Er staan 3 O-atomen in de formule en die zijn alle drie geteld.'], ['De massa van C moet keer 2.', 'De 2 staat achter het haakje en geldt alleen voor wat tussen de haakjes staat.'], ['De eenheid moet u zijn.', 'De molaire massa heeft de eenheid g/mol. Dat klopt dus.']], antwoord: 'A',
+        hint: 'Tel zelf hoeveel atomen van elke soort er in de formule staan.',
+        uitwerking: 'A: er zijn 2 N en 8 H. 2 × 14,01 + 8 × 1,008 + 12,01 + 3 × 16,00 = 96,09 g/mol.'
+      },
+      {
+        id: '2.6', type: 'stappen', vraag: 'Kristalsoda om mee schoon te maken heeft de formule {Na2CO3·10H2O}. Bij elke {Na2CO3} horen dus 10 watermoleculen.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'], ['{O}', '16,00'], ['{Na}', '22,99'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Bereken de molaire massa van {Na2CO3}.', antwoord: 105.99, marge: .05, eenheid: 'g/mol', fouten: [[83, 'Er zijn 2 Na-atomen.']], uitwerking: '2 × 22,99 + 12,01 + 3 × 16,00 = 105,99 g/mol.' },
+          { type: 'getal', label: 'b. Bereken de molaire massa van kristalsoda, met het water erbij.', antwoord: 286.15, marge: .15, eenheid: 'g/mol', fouten: [[124.01, 'Er horen 10 watermoleculen bij.'], [180.16, 'Dit is alleen het water. Tel {Na2CO3} erbij op.']], uitwerking: '105,99 + 10 × 18,016 = 286,15 g/mol.' },
+          { type: 'getal', label: 'c. Hoeveel procent van de massa is water?', antwoord: 62.96, signif: 3, eenheid: '%', fouten: [[37.04, 'Dit is het deel dat geen water is.'], [170, 'Deel door de massa van het geheel, dus met het water erbij.']], uitwerking: '180,16 : 286,15 × 100% = 63,0%.' }
+        ],
+        hint: 'Bereken eerst de massa van 10 watermoleculen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Mol en gram',
+    titel: 'Omrekenen tussen mol en gram',
+    leerdoel: 'Je kunt met de molaire massa omrekenen van mol naar gram en van gram naar mol.',
+    uitleg: [
+      'De molaire massa is de massa van 1 mol. Heb je 3 mol, dan is de massa 3 keer zo groot. Van mol naar gram **vermenigvuldig** je dus met de molaire massa. Andersom **deel** je door de molaire massa.'
+    ],
+    schema: ['mol', ['× molaire massa', ': molaire massa'], 'gram'],
+    breuk: ['hoeveelheid stof (mol)', 'massa (g)', 'molaire massa (g/mol)'],
+    uitlegNa: [
+      'De molaire massa is in gram per mol. Staat de massa in kilogram of milligram, reken die dan eerst om naar gram.',
+      'Je eindantwoord krijgt evenveel **significante cijfers** als het gegeven met de minste significante cijfers. De molaire massa neem je zo nauwkeurig dat die niet het minst nauwkeurige gegeven is. Rond pas aan het eind af.'
+    ],
+    regel: ['**mol → gram:** keer de molaire massa', '**gram → mol:** delen door de molaire massa', '**Controleer jezelf:** is de massa kleiner dan de molaire massa, dan heb je minder dan 1 mol.'],
+    sim: ['afwegen', 'molgram'],
+    voorbeeld: [
+      { naam: 'van mol naar gram', vraag: 'Bereken de massa van 0,40 mol ammoniak, {NH3}.', regels: ['M = 14,01 + 3 × 1,008 = 17,03 g/mol.', '0,40 mol × 17,03 g/mol = 6,81 g, afgerond **6,8 g**.'] },
+      { naam: 'van gram naar mol', vraag: 'In een bakje zit 12,6 g zuiveringszout, {NaHCO3}. Hoeveel mol is dat?', regels: ['M = 22,99 + 1,008 + 12,01 + 3 × 16,00 = 84,01 g/mol.', '12,6 g : 84,01 g/mol = **0,150 mol**.'] },
+      { naam: 'van kilogram naar mol', vraag: 'Een halter bevat 2,5 kg ijzer. Hoeveel mol is dat?', regels: ['2,5 kg = 2,5·{10^3} g.', '2,5·{10^3} g : 55,85 g/mol = 44,8 mol, afgerond **45 mol**.'] }
+    ],
+    opgaven: [
+      {
+        id: '3.1', type: 'koppel', vraag: 'Wat moet je doen?',
+        opties: ['keer de molaire massa', 'delen door de molaire massa'],
+        rijen: [['Je weegt 8,0 g zwavel af en wilt het aantal mol weten.', 'delen door de molaire massa', 'Dit is van gram naar mol.'], ['Je hebt 0,20 mol zink nodig en wilt weten hoeveel je moet afwegen.', 'keer de molaire massa', 'Dit is van mol naar gram.'], ['Er ontstaat 0,75 mol {CO2} en je wilt de massa weten.', 'keer de molaire massa', 'Dit is van mol naar gram.'], ['Een tablet bevat 0,50 g calcium en je wilt de hoeveelheid stof weten.', 'delen door de molaire massa', 'De hoeveelheid stof is het aantal mol.']],
+        hint: 'Wat heb je en wat wil je weten: mol of gram?',
+        uitwerking: 'Van gram naar mol deel je. Van mol naar gram vermenigvuldig je.'
+      },
+      {
+        id: '3.2', type: 'stappen', vraag: 'Bereken de massa.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'], ['{O}', '16,00'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram is 1,5 mol {CO2}?', antwoord: 66.0, signif: 2, eenheid: 'g', fouten: [[.0341, 'Je hebt gedeeld. Van mol naar gram moet je vermenigvuldigen.'], [29.34, 'Je hebt de molaire massa gedeeld door het aantal mol. Je moet vermenigvuldigen.']], uitwerking: '1,5 × 44,01 = 66 g.' },
+          { type: 'getal', label: 'b. Een ring bevat 0,020 mol goud. Hoeveel gram is dat? De atoommassa van goud is 197,0 u.', antwoord: 3.94, signif: 2, eenheid: 'g', fouten: [[9850, 'Je hebt gedeeld door het aantal mol. Je moet vermenigvuldigen.']], uitwerking: '0,020 × 197,0 = 3,9 g.' },
+          { type: 'getal', label: 'c. Een bruistablet bevat 4,0 mmol vitamine C, {C6H8O6}. Hoeveel gram is dat?', antwoord: .7045, signif: 2, eenheid: 'g', fouten: [[704.5, 'Reken eerst mmol om naar mol.'], [176.12, 'Dit is de massa van 1 mol.']], uitwerking: 'M = 6 × 12,01 + 8 × 1,008 + 6 × 16,00 = 176,12 g/mol. 0,0040 × 176,12 = 0,70 g.' }
+        ],
+        hint: 'Bereken eerst de molaire massa. Daarna vermenigvuldig je met het aantal mol.'
+      },
+      {
+        id: '3.3', type: 'stappen', vraag: 'Bereken de hoeveelheid stof.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{O}', '16,00'], ['{Cl}', '35,45'], ['{Ca}', '40,08'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Een ijsblokje bevat 9,0 g water. Hoeveel mol is dat?', antwoord: .4994, signif: 2, eenheid: 'mol', fouten: [[162.2, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.'], [2.0, 'Je hebt omgekeerd gedeeld. Deel de massa door de molaire massa.']], uitwerking: '9,0 : 18,02 = 0,50 mol.' },
+          { type: 'getal', label: 'b. Je strooit 75 g calciumchloride, {CaCl2}, op een glad pad. Hoeveel mol is dat?', antwoord: .6758, signif: 2, eenheid: 'mol', fouten: [[8323, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.'], [.993, 'Er zijn 2 Cl-atomen in de formule.'], [1.48, 'Je hebt omgekeerd gedeeld. Deel de massa door de molaire massa.']], uitwerking: 'M = 40,08 + 2 × 35,45 = 110,98 g/mol. 75 : 110,98 = 0,68 mol.' },
+          { type: 'getal', label: 'c. Een pijnstiller bevat 500 mg paracetamol. De molaire massa is 151,2 g/mol. Hoeveel mmol is dat?', antwoord: 3.307, signif: 3, eenheid: 'mmol', fouten: [[.003307, 'Dit is het aantal mol. Reken om naar mmol.'], [75.6, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.']], uitwerking: '500 mg = 0,500 g. 0,500 : 151,2 = 0,00331 mol = 3,31 mmol.' }
+        ],
+        hint: 'Staat de massa in gram? Deel die dan door de molaire massa.'
+      },
+      {
+        id: '3.4', type: 'stappen', vraag: 'Een onbekend metaal ligt op de balans. Je weet dat het 0,250 mol is. De balans geeft 16,3 g aan.',
+        gegevens: [ ['naam', 'symbool', 'massa (u)'], ['ijzer', '{Fe}', '55,85'], ['nikkel', '{Ni}', '58,69'], ['koper', '{Cu}', '63,55'], ['zink', '{Zn}', '65,38'], ['gallium', '{Ga}', '69,72'], ['terbium', '{Tb}', '158,9'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Bereken de molaire massa van het metaal.', antwoord: 65.2, signif: 3, eenheid: 'g/mol', fouten: [[4.075, 'Je hebt vermenigvuldigd. Hoe zwaar is een hele mol?'], [.01534, 'Je hebt omgekeerd gedeeld.']], uitwerking: '16,3 g : 0,250 mol = 65,2 g/mol.' },
+          { type: 'formule', label: 'b. Welk metaal is het? Vergelijk met de gegevens en geef het symbool.', antwoord: 'Zn', fouten: [['Cu', 'Koper heeft een atoommassa van 63,55 u. Er is een metaal dat beter past.'], ['Tb', 'Terbium heeft atoomnummer 65. Kijk naar de atoommassa.'], ['Ga', 'Gallium heeft een atoommassa van 69,72 u.'], ['Ni', 'Nikkel heeft een atoommassa van 58,69 u.']], uitwerking: 'Zink, {Zn}: 65,38 u. De meting is afgerond, dus een klein verschil is normaal.' }
+        ],
+        hint: 'De molaire massa is het aantal gram per mol. Deel dus de massa door het aantal mol.'
+      },
+      {
+        id: '3.5', type: 'koppel', slepen: true, vraag: 'Je hebt van elk gas precies 10 g. Van welk gas heb je de meeste mol? Sleep de gassen in de goede volgorde.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{He}', '4,003'], ['{C}', '12,01'], ['{N}', '14,01'], ['{Cl}', '35,45'] ],
+        opties: ['1 (meeste mol)', '2', '3', '4', '5 (minste mol)'],
+        rijen: [['stikstof, {N2}', '3', 'De molaire massa is 28,02 g/mol.'], ['chloor, {Cl2}', '5 (minste mol)', 'De molaire massa is 70,90 g/mol.'], ['methaan, {CH4}', '2', 'De molaire massa is 16,04 g/mol.'], ['propaan, {C3H8}', '4', 'De molaire massa is 44,09 g/mol.'], ['helium, {He}', '1 (meeste mol)', 'De molaire massa is 4,003 g/mol.']],
+        hint: 'Hoe lichter één deeltje is, hoe meer deeltjes er in 10 g gaan.',
+        uitwerking: '{He} (2,5 mol), {CH4} (0,62 mol), {N2} (0,36 mol), {C3H8} (0,23 mol), {Cl2} (0,14 mol). Een kleine molaire massa geeft veel mol per gram.'
+      },
+      {
+        id: '3.6', type: 'stappen', vraag: 'Tandpasta bevat natriumfluoride, {NaF}. Dat beschermt je tanden. Een tube bevat 100 g tandpasta. Daarvan is 0,32 massaprocent {NaF}.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{F}', '19,00'], ['{Na}', '22,99'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel gram {NaF} zit er in de tube?', antwoord: .32, signif: 2, eenheid: 'g', fouten: [[32, '0,32% is minder dan 1 g per 100 g.']], uitwerking: '0,32 : 100 × 100 g = 0,32 g.' },
+          { type: 'getal', label: 'b. Hoeveel mmol {NaF} is dat? De atoommassa van F is 19,00 u.', antwoord: 7.621, signif: 2, eenheid: 'mmol', fouten: [[.007621, 'Dit is het aantal mol. Reken om naar mmol.'], [13.44, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.']], uitwerking: 'M = 22,99 + 19,00 = 41,99 g/mol. 0,32 : 41,99 = 0,0076 mol = 7,6 mmol.' },
+          { type: 'getal', label: 'c. Je gebruikt per keer 1,0 g tandpasta. Hoeveel mmol {NaF} is dat?', antwoord: .07621, signif: 2, eenheid: 'mmol', fouten: [[7.621, 'Dit geldt voor de hele tube.']], uitwerking: 'De tube is genoeg voor 100 keer: 7,62 : 100 = 0,076 mmol.' }
+        ],
+        hint: 'Massaprocent betekent: het aantal gram per 100 g mengsel.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Mol en volume',
+    titel: 'Omrekenen tussen mol en volume',
+    leerdoel: 'Je kunt met de dichtheid en de molaire massa omrekenen tussen mol en volume.',
+    uitleg: [
+      'Een vloeistof of een gas weeg je meestal niet af. Je meet dan het volume. Van volume naar mol ga je in twee stappen, met de massa als tussenstation. Voor de eerste stap heb je de **dichtheid** nodig: de massa van een bepaald volume.'
+    ],
+    schema: ['mol', ['× molaire massa', ': molaire massa'], 'gram', [': dichtheid', '× dichtheid'], 'volume'],
+    uitlegNa: [
+      'Let goed op de eenheid van de dichtheid. Bij **vaste stoffen en vloeistoffen** staat in een tabellenboek vaak {10^3} kg/m³. Dat is hetzelfde getal in **g/cm³**, en 1 cm³ is 1 mL. Bij **gassen** staat er vaak kg/m³. Dat is hetzelfde getal in **g/dm³**, en 1 dm³ is 1 L.',
+      'De dichtheid van een gas hangt sterk af van de temperatuur en de druk. De waarden hieronder gelden bij 273 K en standaarddruk.'
+    ],
+    tabellenNa: [
+      { kop: 'Vast en vloeibaar (293 K)', rijen: [['stof', 'g/cm³'], ['aluminium', '2,70'], ['ijzer', '7,87'], ['goud', '19,3'], ['water', '0,9982'], ['ethanol', '0,80'], ['aceton', '0,79']] },
+      { kop: 'Gassen (273 K)', rijen: [['stof', 'g/dm³'], ['helium', '0,178'], ['methaan', '0,72'], ['stikstof', '1,25'], ['koolstofdioxide', '1,986'], ['propaan', '2,02'], ['chloor', '3,21']] }
+    ],
+    regel: ['**volume → massa:** keer de dichtheid', '**massa → volume:** delen door de dichtheid', '**Let op:** kies cm³ bij g/cm³ en dm³ bij g/dm³. Reken eerst om als dat nodig is.'],
+    sim: ['kubussen', 'molvolume'],
+    voorbeeld: [
+      { naam: 'van mol naar cm³', vraag: 'Je hebt 0,50 mol aceton, {C3H6O}, nodig. Hoeveel cm³ meet je af?', regels: ['M = 3 × 12,01 + 6 × 1,008 + 16,00 = 58,08 g/mol.', 'Van mol naar gram: 0,50 × 58,08 = 29,0 g.', 'Van gram naar cm³: 29,0 g : 0,79 g/cm³ = 36,8 cm³, afgerond **37 cm³**.'] },
+      { naam: 'van dm³ naar mol', vraag: 'Een feestballon bevat 5,0 dm³ helium bij 273 K en standaarddruk. Hoeveel mol helium is dat?', regels: ['Van dm³ naar gram: 5,0 dm³ × 0,178 g/dm³ = 0,89 g.', 'Van gram naar mol: 0,89 g : 4,003 g/mol = **0,22 mol**.'] }
+    ],
+    opgaven: [
+      {
+        id: '4.1', type: 'stappen', vraag: 'Oefen eerst met de eenheden.',
+        stappen: [
+          { type: 'getal', label: 'a. 250 mL =', antwoord: 250, eenheid: 'cm³', fouten: [[.25, 'Dit is het aantal liter. 1 mL is precies 1 cm³.']], uitwerking: '1 mL = 1 cm³, dus 250 mL = 250 cm³.' },
+          { type: 'getal', label: 'b. 0,045 m³ =', antwoord: 45, eenheid: 'dm³', fouten: [[.45, 'In 1 m³ gaan 10 × 10 × 10 dm³.'], [45000, 'Dit is het aantal cm³.']], uitwerking: '1 m³ = 1000 dm³, dus 0,045 m³ = 45 dm³.' },
+          { type: 'getal', label: 'c. In een tabellenboek staat bij koper een dichtheid van 8,96·{10^3} kg/m³. Dat is', antwoord: 8.96, eenheid: 'g/cm³', fouten: [[8960, 'Dit is de dichtheid in kg/m³.']], uitwerking: '{10^3} kg/m³ is hetzelfde als g/cm³, dus 8,96 g/cm³.' },
+          { type: 'getal', label: 'd. In een tabellenboek staat bij zuurstof een dichtheid van 1,43 kg/m³. Dat is', antwoord: 1.43, eenheid: 'g/dm³', fouten: [[1430, 'De kilo valt weg tegen het aantal dm³ in 1 m³.'], [.00143, 'Dit is de dichtheid in g/cm³.']], uitwerking: '1,43 kg/m³ = 1430 g per 1000 dm³ = 1,43 g/dm³.' }
+        ],
+        hint: '1 m³ = 1000 dm³ en 1 dm³ = 1000 cm³.'
+      },
+      {
+        id: '4.2', type: 'stappen', vraag: 'In een maatcilinder zit 25 mL zuivere ethanol, {C2H5OH}. De dichtheid is 0,80 g/cm³.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'], ['{O}', '16,00'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Bereken de massa van de ethanol.', antwoord: 20, signif: 2, eenheid: 'g', fouten: [[31.25, 'Je hebt gedeeld. Van volume naar massa moet je vermenigvuldigen.']], uitwerking: '25 cm³ × 0,80 g/cm³ = 20 g.' },
+          { type: 'getal', label: 'b. Hoeveel mol ethanol is dat?', antwoord: .4341, signif: 2, eenheid: 'mol', fouten: [[921.4, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.'], [.5427, 'Je hebt met 25 g gerekend. Gebruik je antwoord van a.']], uitwerking: '20 g : 46,07 g/mol = 0,43 mol.' }
+        ],
+        hint: 'Volume → massa → mol. Voor de eerste stap gebruik je de dichtheid.'
+      },
+      {
+        id: '4.3', type: 'stappen', vraag: 'Vergelijk 2,0 mol goud met 2,0 mol aluminium.',
+        tabel: [['metaal', 'molaire massa', 'dichtheid'], ['goud', '197,0 g/mol', '19,3 g/cm³'], ['aluminium', '26,98 g/mol', '2,70 g/cm³']],
+        stappen: [
+          { type: 'getal', label: 'a. Bereken het volume van 2,0 mol goud.', antwoord: 20.41, marge: .5, signif: 2, eenheid: 'cm³', fouten: [[394, 'Dit is de massa in gram. Reken nog om naar cm³.'], [7604, 'Je hebt vermenigvuldigd met de dichtheid. Van massa naar volume moet je delen.'], [10.21, 'Dit is het volume van 1 mol.']], uitwerking: '2,0 × 197,0 = 394 g. 394 : 19,3 = 20 cm³.' },
+          { type: 'getal', label: 'b. Bereken het volume van 2,0 mol aluminium.', antwoord: 19.99, signif: 2, eenheid: 'cm³', fouten: [[53.96, 'Dit is de massa in gram. Reken nog om naar cm³.'], [145.7, 'Je hebt vermenigvuldigd met de dichtheid. Van massa naar volume moet je delen.'], [9.993, 'Dit is het volume van 1 mol.']], uitwerking: '2,0 × 26,98 = 53,96 g. 53,96 : 2,70 = 20 cm³.' },
+          { type: 'keuze', label: 'c. Het goud is ruim 7 keer zo zwaar. Toch neemt het evenveel ruimte in. Welke verklaring past daarbij?', opties: [['Een goudatoom is veel zwaarder dan een aluminiumatoom, maar niet veel groter.', 'Evenveel atomen van ongeveer dezelfde grootte nemen evenveel ruimte in.'], ['In 2,0 mol goud zitten meer atomen dan in 2,0 mol aluminium.', 'In 2,0 mol zitten altijd evenveel atomen.'], ['Goud heeft een kleinere dichtheid dan aluminium.', 'Kijk nog eens in de tabel.']], antwoord: 'A', uitwerking: 'A: het aantal atomen is gelijk en de atomen zijn ongeveer even groot. Alleen de massa per atoom verschilt.' }
+        ],
+        hint: 'Mol → gram → cm³. In de tweede stap deel je door de dichtheid.'
+      },
+      {
+        id: '4.4', type: 'stappen', vraag: 'Met een patroon van 16 g koolstofdioxide, {CO2}, pomp je onderweg een fietsband op. De dichtheid van het gas is 1,986 g/dm³ bij 273 K en standaarddruk.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{C}', '12,01'], ['{O}', '16,00'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel dm³ gas is dat bij 273 K en standaarddruk?', antwoord: 8.056, signif: 2, eenheid: 'dm³', fouten: [[31.78, 'Je hebt vermenigvuldigd. Van massa naar volume moet je delen.']], uitwerking: '16 g : 1,986 g/dm³ = 8,1 dm³.' },
+          { type: 'getal', label: 'b. Hoeveel mol {CO2} zit er in de patroon?', antwoord: .3636, signif: 2, eenheid: 'mol', fouten: [[.183, 'Je hebt met het volume gerekend. Gebruik de massa.'], [704.2, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.']], uitwerking: '16 g : 44,01 g/mol = 0,36 mol.' }
+        ],
+        hint: 'De massa is gegeven. Vandaar kun je twee kanten op: naar volume en naar mol.'
+      },
+      {
+        id: '4.5', type: 'keuze', vraag: 'Een klasgenoot wil 0,50 mol ethanol afmeten en schrijft op: 0,50 × 46,07 = 23,0 g en 23,0 × 0,80 = 18 cm³. Wat is er aan de hand?',
+        opties: [['De berekening is goed.', 'Controleer de tweede stap. 1 cm³ ethanol is lichter dan 1 g.'], ['De eerste stap is fout: je moet delen door de molaire massa.', 'Van mol naar gram vermenigvuldig je. Dat is goed gedaan.'], ['De tweede stap is fout: je moet delen door de dichtheid.', 'Van massa naar volume deel je: 23,0 : 0,80 = 29 cm³.'], ['Beide stappen zijn fout.', 'Eén van de twee stappen klopt.']], antwoord: 'C',
+        hint: '1 cm³ ethanol weegt 0,80 g. Heb je voor 23 g meer of minder dan 23 cm³ nodig?',
+        uitwerking: 'C: 23,0 g : 0,80 g/cm³ = 29 cm³. Handige controle: de dichtheid is kleiner dan 1 g/cm³, dus het aantal cm³ is groter dan het aantal gram.'
+      },
+      {
+        id: '4.6', type: 'stappen', vraag: 'Een gasfles voor de barbecue bevat 5,00 kg propaan, {C3H8}. In de fles is het propaan vloeibaar. Als het eruit stroomt, wordt het een gas met een dichtheid van 2,02 kg/m³ (bij 273 K en standaarddruk).',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol propaan zit er in de fles?', antwoord: 113.4, signif: 3, eenheid: 'mol', fouten: [[.1134, 'Reken eerst kilogram om naar gram.']], uitwerking: '5,00 kg = 5,00·{10^3} g. 5,00·{10^3} : 44,09 = 113 mol.' },
+          { type: 'getal', label: 'b. Hoeveel m³ gas levert de fles?', antwoord: 2.475, signif: 3, eenheid: 'm³', fouten: [[10.1, 'Je hebt vermenigvuldigd. Van massa naar volume moet je delen.'], [2475, 'Dit is het aantal dm³.']], uitwerking: '5,00 kg : 2,02 kg/m³ = 2,48 m³.' }
+        ],
+        hint: 'Bij b staan de massa en de dichtheid allebei in kg. Je hoeft dus niets om te rekenen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Mol in een reactie',
+    titel: 'Mol in een reactie',
+    leerdoel: 'Je kunt uit een reactievergelijking afleiden hoeveel mol er reageert en ontstaat.',
+    uitleg: [
+      'De getallen voor de formules in een reactievergelijking heten **coëfficiënten**. Ze geven aan hoeveel moleculen er reageren en ontstaan. Neem je van alles 6,02·{10^23} keer zoveel, dan lees je dezelfde getallen als aantallen **mol**.'
+    ],
+    eq: 'N2 (g) + 3 H2 (g) -> 2 NH3 (g)',
+    uitlegNa: [
+      'Eén molecuul {N2} reageert met 3 moleculen {H2}. Dus 1 mol {N2} reageert met 3 mol {H2} en er ontstaat 2 mol {NH3}.',
+      'Voor de reactie is er 1 + 3 = 4 mol, na de reactie nog maar 2 mol. Het **aantal mol verandert** dus. Dat kan, want de atomen vormen andere moleculen. De atomen zelf verdwijnen niet. Daarom blijft de **massa gelijk**: dat is de wet van behoud van massa.'
+    ],
+    regel: ['Coëfficiënten lees je als aantallen moleculen of als aantallen mol, **nooit als aantallen gram**.', 'De totale **massa** is voor en na de reactie gelijk.', 'Het totale **aantal mol** kan groter worden, kleiner worden of gelijk blijven.'],
+    sim: 'reactie',
+    voorbeeld: [
+      { naam: 'waterstofperoxide', vraag: 'Waterstofperoxide in een ontsmettingsmiddel ontleedt langzaam. Vergelijk het aantal mol en de massa voor en na de reactie.', eq: '2 H2O2 (l) -> 2 H2O (l) + O2 (g)', tabel: [['', 'voor de pijl', 'na de pijl'], ['aantal mol', '2', '2 + 1 = 3'], ['massa (g)', '2 × 34,016 = 68,03', '2 × 18,016 + 32,00 = 68,03']], regels: ['Het aantal mol neemt toe van 2 naar 3. De massa blijft 68,03 g.'] }
+    ],
+    opgaven: [
+      {
+        id: '5.1', type: 'stappen', vraag: 'In een gasbrander verbrandt propaan volledig.', eq: 'C3H8 (g) + 5 O2 (g) -> 3 CO2 (g) + 4 H2O (g)',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol stof reageert er in totaal volgens deze vergelijking?', antwoord: 6, eenheid: 'mol', fouten: [[5, 'Propaan telt ook mee. Er staat geen getal voor, dus dat is 1.'], [7, 'Dit is het aantal mol na de pijl.']], uitwerking: '1 + 5 = 6 mol.' },
+          { type: 'getal', label: 'b. Hoeveel mol stof ontstaat er in totaal?', antwoord: 7, eenheid: 'mol', fouten: [[6, 'Dit is het aantal mol voor de pijl.']], uitwerking: '3 + 4 = 7 mol.' }
+        ],
+        hint: 'Tel de coëfficiënten op. Staat er geen getal, dan is het 1.'
+      },
+      {
+        id: '5.2', type: 'koppel', vraag: 'Is het aantal mol na de reactie groter, kleiner of gelijk?',
+        opties: ['groter', 'kleiner', 'gelijk'],
+        rijen: [['2 {SO2} + {O2} → 2 {SO3}', 'kleiner', 'Voor de pijl staat 2 + 1 = 3 mol.'], ['{CaCO3} → {CaO} + {CO2}', 'groter', 'Voor de pijl staat 1 mol.'], ['{H2} + {Cl2} → 2 {HCl}', 'gelijk', 'Vergeet de coëfficiënt voor {HCl} niet.'], ['4 {Al} + 3 {O2} → 2 {Al2O3}', 'kleiner', 'Kijk naar de coëfficiënten, niet naar de kleine cijfers in de formules.']],
+        hint: 'Tel de coëfficiënten voor de pijl en na de pijl op.',
+        uitwerking: '3 → 2 mol: kleiner. 1 → 2 mol: groter. 2 → 2 mol: gelijk. 7 → 2 mol: kleiner.'
+      },
+      {
+        id: '5.3', type: 'stappen', vraag: 'Controleer met een berekening dat de massa gelijk blijft als methaan verbrandt.', eq: 'CH4 (g) + 2 O2 (g) -> CO2 (g) + 2 H2O (l)',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'], ['{O}', '16,00'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Bereken de totale massa van 1 mol {CH4} en 2 mol {O2}.', antwoord: 80.04, marge: .06, eenheid: 'g', fouten: [[48.04, 'Er reageert 2 mol {O2}.'], [96.08, 'De 2 hoort alleen bij {O2}.']], uitwerking: '16,04 + 2 × 32,00 = 80,04 g.' },
+          { type: 'getal', label: 'b. Bereken de totale massa van 1 mol {CO2} en 2 mol {H2O}.', antwoord: 80.04, marge: .06, eenheid: 'g', fouten: [[62.03, 'Er ontstaat 2 mol {H2O}.']], uitwerking: '44,01 + 2 × 18,016 = 80,04 g.' },
+          { type: 'keuze', label: 'c. Waarom is de massa gelijk gebleven?', opties: [['Omdat het aantal mol gelijk is gebleven.', 'Hier klopt dat toevallig, maar bij veel andere reacties verandert het aantal mol.'], ['Omdat er voor en na de reactie evenveel atomen van elke soort zijn.', 'De atomen vormen alleen andere moleculen.'], ['Omdat de coëfficiënten het aantal gram aangeven.', 'Coëfficiënten geven moleculen of mol aan, nooit gram.']], antwoord: 'B', uitwerking: 'B: in een kloppende vergelijking staan voor en na de pijl dezelfde atomen.' }
+        ],
+        hint: 'Bereken eerst de molaire massa van elke stof en vermenigvuldig die met de coëfficiënt.'
+      },
+      {
+        id: '5.4', type: 'stappen', vraag: 'IJzer roest met zuurstof tot ijzer(III)oxide. Er roest 8,0 mol ijzer.', eq: '4 Fe (s) + 3 O2 (g) -> 2 Fe2O3 (s)',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel keer zoveel ijzer is dat als in de vergelijking?', antwoord: 2, eenheid: 'keer', fouten: [[8, 'In de vergelijking staat al 4 mol ijzer.']], uitwerking: '8,0 : 4 = 2,0 keer.' },
+          { type: 'getal', label: 'b. Hoeveel mol {O2} reageert er mee?', antwoord: 6, eenheid: 'mol', fouten: [[3, 'Dit hoort bij 4 mol ijzer.'], [8, 'Kijk naar de coëfficiënt van {O2}.']], uitwerking: '3 × 2,0 = 6,0 mol {O2}.' },
+          { type: 'getal', label: 'c. Hoeveel mol {Fe2O3} ontstaat er?', antwoord: 4, eenheid: 'mol', fouten: [[2, 'Dit hoort bij 4 mol ijzer.'], [14, 'Het aantal mol blijft niet gelijk. Kijk naar de coëfficiënt van {Fe2O3}.']], uitwerking: '2 × 2,0 = 4,0 mol {Fe2O3}.' }
+        ],
+        hint: 'Alle coëfficiënten mag je met hetzelfde getal vermenigvuldigen.'
+      },
+      {
+        id: '5.5', type: 'koppel', vraag: 'Bij de productie van ammoniak hoort: {N2} + 3 {H2} → 2 {NH3}. Juist of onjuist?',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{N}', '14,01'] ],
+        opties: ['juist', 'onjuist'],
+        rijen: [['1 mol {N2} reageert met 3 mol {H2}.', 'juist', 'Lees de coëfficiënten.'], ['1 g {N2} reageert met 3 g {H2}.', 'onjuist', 'De coëfficiënten geven geen aantallen gram aan.'], ['Uit 28,02 g {N2} kan 34,07 g {NH3} ontstaan.', 'juist', '28,02 g {N2} is 1 mol. Daaruit ontstaat 2 mol {NH3}.'], ['Er verdwijnen atomen, want er is minder mol over.', 'onjuist', 'Er zijn minder moleculen, maar evenveel atomen.']],
+        hint: 'Reken zo nodig de massa’s uit met de molaire massa.',
+        uitwerking: '1 en 3 zijn juist. 2 mol {NH3} is 2 × 17,03 = 34,07 g. Daarvoor is 28,02 g {N2} en 6,05 g {H2} nodig.'
+      },
+      {
+        id: '5.6', type: 'stappen', vraag: 'Bij een botsing vult een airbag zich razendsnel met stikstof. In sommige airbags ontleedt daarvoor 130 g natriumazide, {NaN3}.', eq: '2 NaN3 (s) -> 2 Na (s) + 3 N2 (g)',
+        gegevens: [ ['atoom', 'massa (u)'], ['{N}', '14,01'], ['{Na}', '22,99'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel mol {NaN3} is 130 g?', antwoord: 2, marge: .012, signif: 3, eenheid: 'mol', fouten: [[8453, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.'], [3.514, 'Er zijn 3 N-atomen in de formule.']], uitwerking: 'M = 22,99 + 3 × 14,01 = 65,02 g/mol. 130 : 65,02 = 2,00 mol.' },
+          { type: 'getal', label: 'b. Hoeveel mol {N2} ontstaat daaruit?', antwoord: 3, marge: .02, signif: 3, eenheid: 'mol', fouten: [[2, 'Dit is het aantal mol {NaN3}. Kijk naar de coëfficiënt van {N2}.'], [6, 'In de vergelijking staat al 2 mol {NaN3}.']], uitwerking: 'Er reageert 2,00 mol {NaN3}, precies als in de vergelijking. Er ontstaat dus 3,00 mol {N2}.' },
+          { type: 'getal', label: 'c. Hoeveel dm³ stikstof is dat bij 273 K en standaarddruk? De dichtheid is dan 1,25 g/dm³.', antwoord: 67.2, signif: 3, eenheid: 'dm³', fouten: [[84.06, 'Dit is de massa in gram. Reken nog om naar dm³.'], [33.6, 'Een molecuul {N2} bestaat uit 2 atomen.'], [105.1, 'Je hebt vermenigvuldigd met de dichtheid. Van massa naar volume moet je delen.'], [2.4, 'Reken eerst mol om naar gram.']], uitwerking: '3,00 × 28,02 = 84,06 g. 84,06 : 1,25 = 67,2 dm³. In het echt is het gas warmer en is het volume nog groter.' }
+        ],
+        hint: 'Gram → mol, dan de vergelijking, dan mol → gram → dm³.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 6 ------------------------------ */
+  {
+    nr: 6,
+    verdieping: true,
+    kort: 'Gassen vergelijken',
+    titel: 'Gassen vergelijken',
+    leerdoel: 'Je kunt uitleggen waarom gelijke volumes gas evenveel moleculen bevatten en daarmee rekenen.',
+    uitleg: [
+      'In een gas zitten de moleculen zo ver uit elkaar dat hun eigen grootte bijna niet meetelt. Daarom geldt: **gelijke volumes gas bevatten evenveel moleculen**, als de temperatuur en de druk gelijk zijn. Het maakt niet uit welk gas het is. Dit heet de wet van Avogadro.',
+      'Het volume van 1 mol gas heet het **molair volume**. Bij 273 K en standaarddruk is dat voor elk gas ongeveer **22,4 dm³/mol**. Bij een hogere temperatuur is het groter.',
+      'Bij gassen kun je de coëfficiënten daardoor ook lezen als verhouding tussen **volumes**. Dat mag alleen als alle gassen dezelfde temperatuur en druk hebben.'
+    ],
+    breuk: ['molair volume (dm³/mol)', 'molaire massa (g/mol)', 'dichtheid (g/dm³)'],
+    regel: ['Gelijke volumes gas, dezelfde temperatuur en druk: **evenveel mol**.', 'Bij 273 K en standaarddruk: **1 mol gas is ongeveer 22,4 dm³**.', 'Hoe groter de molaire massa, hoe groter de dichtheid van het gas.'],
+    sim: 'gassen',
+    voorbeeld: [
+      { naam: 'volumes in een reactie', vraag: 'Je verbrandt 6,0 dm³ etheen volledig: {C2H4} (g) + 3 {O2} (g) → 2 {CO2} (g) + 2 {H2O} (g). Hoeveel dm³ zuurstof is er nodig? Alle gassen hebben dezelfde temperatuur en druk.', regels: ['Voor 1 mol {C2H4} is 3 mol {O2} nodig. Dan geldt ook: voor 1 dm³ {C2H4} is 3 dm³ {O2} nodig.', '6,0 × 3 = **18 dm³** {O2}.'] }
+    ],
+    opgaven: [
+      {
+        id: '6.1', type: 'stappen', vraag: 'Bereken het volume van 1 mol gas bij 273 K en standaarddruk.',
+        tabel: [['gas', 'molaire massa', 'dichtheid'], ['{N2}', '28,02 g/mol', '1,25 g/dm³'], ['{CO2}', '44,01 g/mol', '1,986 g/dm³'], ['{NH3}', '17,03 g/mol', '0,77 g/dm³']],
+        stappen: [
+          { type: 'getal', label: 'a. {N2}', antwoord: 22.42, signif: 3, eenheid: 'dm³', fouten: [[35.03, 'Je hebt vermenigvuldigd. Van massa naar volume moet je delen.']], uitwerking: '28,02 : 1,25 = 22,4 dm³.' },
+          { type: 'getal', label: 'b. {CO2}', antwoord: 22.16, signif: 3, eenheid: 'dm³', fouten: [[87.4, 'Je hebt vermenigvuldigd. Van massa naar volume moet je delen.']], uitwerking: '44,01 : 1,986 = 22,2 dm³.' },
+          { type: 'getal', label: 'c. {NH3}', antwoord: 22.12, signif: 2, eenheid: 'dm³', fouten: [[13.11, 'Je hebt vermenigvuldigd. Van massa naar volume moet je delen.']], uitwerking: '17,03 : 0,77 = 22 dm³. Drie heel verschillende gassen, bijna hetzelfde volume.' }
+        ],
+        hint: '1 mol heeft de molaire massa als massa. Deel die door de dichtheid.'
+      },
+      {
+        id: '6.2', type: 'keuze', vraag: 'Je hebt twee even grote ballonnen bij dezelfde temperatuur en druk. In de ene zit helium, in de andere koolstofdioxide. Wat klopt?',
+        gegevens: [ ['atoom', 'massa (u)'], ['{He}', '4,003'], ['{C}', '12,01'], ['{O}', '16,00'] ],
+        opties: [['In de ballon met helium zitten meer deeltjes, want heliumatomen zijn kleiner.', 'De grootte van de deeltjes telt bij een gas bijna niet mee.'], ['In beide ballonnen zitten evenveel deeltjes, maar die met {CO2} is zwaarder.', 'Evenveel mol, maar een {CO2}-molecuul weegt 11 keer zoveel als een heliumatoom.'], ['Beide ballonnen zijn even zwaar, want het volume is gelijk.', 'Vergelijk de molaire massa’s.'], ['In de ballon met {CO2} zitten meer deeltjes, want die is zwaarder.', 'Een grotere massa kan ook komen doordat elk deeltje zwaarder is.']], antwoord: 'B',
+        hint: 'Gebruik de wet van Avogadro en vergelijk daarna de molaire massa’s.',
+        uitwerking: 'B: gelijke volumes bevatten evenveel mol. De massa verschilt, want 4,003 g/mol is veel kleiner dan 44,01 g/mol.'
+      },
+      {
+        id: '6.3', type: 'stappen', vraag: 'Een fabriek laat 30 dm³ koolstofmono-oxide volledig reageren met zuurstof. Alle gassen hebben dezelfde temperatuur en druk.', eq: '2 CO (g) + O2 (g) -> 2 CO2 (g)',
+        stappen: [
+          { type: 'getal', label: 'a. Hoeveel dm³ {O2} is er nodig?', antwoord: 15, eenheid: 'dm³', fouten: [[60, 'Kijk nog eens bij welke stof de 2 staat.'], [30, 'Kijk naar de coëfficiënten: 2 staat tot 1.']], uitwerking: '30 : 2 × 1 = 15 dm³.' },
+          { type: 'getal', label: 'b. Hoeveel dm³ {CO2} ontstaat er?', antwoord: 30, eenheid: 'dm³', fouten: [[45, 'Je hebt de volumes opgeteld. Kijk naar de coëfficiënten.']], uitwerking: '30 : 2 × 2 = 30 dm³.' },
+          { type: 'getal', label: 'c. Met hoeveel dm³ neemt het totale gasvolume af?', antwoord: 15, eenheid: 'dm³', fouten: [[0, 'Het aantal mol gas verandert, dus het volume ook.'], [45, 'Dit is het volume voor de reactie.']], uitwerking: 'Voor: 30 + 15 = 45 dm³. Na: 30 dm³. Het volume neemt 15 dm³ af.' }
+        ],
+        hint: 'De coëfficiënten geven bij gassen ook de verhouding tussen de volumes.'
+      },
+      {
+        id: '6.4', type: 'koppel', vraag: 'Je vult een heel licht ballonnetje met een gas. Stijgt het of zakt het in de lucht? Lucht bestaat vooral uit {N2} en {O2} en heeft een gemiddelde molaire massa van 29 g/mol.',
+        gegevens: [ ['atoom', 'massa (u)'], ['{H}', '1,008'], ['{C}', '12,01'], ['{N}', '14,01'], ['{O}', '16,00'], ['{S}', '32,06'] ],
+        opties: ['stijgt', 'zakt'],
+        rijen: [['methaan, {CH4}', 'stijgt', 'De molaire massa is 16,04 g/mol.'], ['propaan, {C3H8}', 'zakt', 'De molaire massa is 44,09 g/mol.'], ['ammoniak, {NH3}', 'stijgt', 'De molaire massa is 17,03 g/mol.'], ['zwaveldioxide, {SO2}', 'zakt', 'De molaire massa is 64,06 g/mol.']],
+        hint: 'Een gas met een kleinere molaire massa dan lucht heeft ook een kleinere dichtheid.',
+        uitwerking: '{CH4} en {NH3} zijn lichter dan lucht en stijgen. {C3H8} en {SO2} zijn zwaarder en zakken. Daarom blijft propaan uit een lekkende gasfles laag bij de grond hangen.'
+      },
+      {
+        id: '6.5', type: 'stappen', vraag: 'In een lichtreclame zit een onbekend edelgas. Bij 273 K en standaarddruk is de dichtheid 0,90 g/dm³. Reken met een molair volume van 22,4 dm³/mol.',
+        gegevens: [ ['naam', 'symbool', 'massa (u)'], ['helium', '{He}', '4,003'], ['neon', '{Ne}', '20,18'], ['argon', '{Ar}', '39,95'], ['krypton', '{Kr}', '83,80'], ['xenon', '{Xe}', '131,3'] ],
+        stappen: [
+          { type: 'getal', label: 'a. Bereken de molaire massa van het gas.', antwoord: 20.16, signif: 2, eenheid: 'g/mol', fouten: [[24.89, 'Je hebt gedeeld. 1 mol is 22,4 dm³ en elke dm³ weegt 0,90 g.']], uitwerking: '22,4 dm³/mol × 0,90 g/dm³ = 20 g/mol.' },
+          { type: 'formule', label: 'b. Welk edelgas is het? Geef het symbool.', antwoord: 'Ne', fouten: [['F', 'Fluor heeft een atoommassa van 19,00 u, maar het is geen edelgas.'], ['Ca', 'Calcium heeft atoomnummer 20. Kijk naar de atoommassa.'], ['Ar', 'Argon heeft een atoommassa van 39,95 u.'], ['He', 'Helium heeft een atoommassa van 4,003 u.']], uitwerking: 'Neon, {Ne}: 20,18 u.' }
+        ],
+        hint: 'Hoeveel gram weegt 22,4 dm³ van dit gas?'
+      }
+    ]
+  }
+
+];
+
+// Exitticket: elke vraag krijgt één poging. bij = het onderdeel waar de vraag bij hoort.
+// De antwoorden staan hier bewust niet bij. Die staan in het docentbestand, in deel 1B.
+// Bij onderdeel 6 (verdieping) hoort geen exitvraag.
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'keuze', vraag: 'Wat hebben 1 mol lood en 1 mol suiker gemeen?', opties: [['Ze hebben dezelfde massa.'], ['Ze nemen evenveel ruimte in.'], ['Ze bevatten evenveel deeltjes.'], ['Ze bevatten evenveel atomen.']] },
+  { id: 'E2', bij: 1, type: 'getal', vraag: 'Hoeveel mol H-atomen zit er in 0,40 mol butaan, {C4H10}?', eenheid: 'mol' },
+  { id: 'E3', bij: 2, type: 'getal', vraag: 'Bereken de molaire massa van calciumfosfaat, {Ca3(PO4)2}. Atoommassa’s: Ca 40,08 u, P 30,97 u, O 16,00 u.', eenheid: 'g/mol' },
+  { id: 'E4', bij: 3, type: 'getal', vraag: 'Je hebt 0,35 mol natriumhydroxide, {NaOH}, nodig. Hoeveel gram weeg je af? De molaire massa is 40,00 g/mol.', eenheid: 'g' },
+  { id: 'E5', bij: 3, type: 'getal', vraag: 'Hoeveel mol is 45,0 g ijzer(III)oxide, {Fe2O3}? De molaire massa is 159,7 g/mol.', eenheid: 'mol' },
+  { id: 'E6', bij: 4, type: 'getal', vraag: 'Hoeveel cm³ methanol, {CH3OH}, moet je afmeten voor 1,5 mol? De molaire massa is 32,04 g/mol en de dichtheid is 0,79 g/cm³.', eenheid: 'cm³' },
+  { id: 'E7', bij: 4, type: 'getal', vraag: 'Een tank bevat 12 dm³ methaan, {CH4}, bij 273 K en standaarddruk. Hoeveel mol is dat? De molaire massa is 16,04 g/mol en de dichtheid is 0,72 g/dm³.', eenheid: 'mol' },
+  { id: 'E8', bij: 5, type: 'koppel', vraag: 'Is het aantal mol na de reactie groter, kleiner of gelijk?', opties: ['groter', 'kleiner', 'gelijk'], rijen: [['2 {KClO3} → 2 {KCl} + 3 {O2}'], ['{N2} + {O2} → 2 {NO}'], ['{C2H4} + {H2} → {C2H6}']] }
+];
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.jo{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:4px 14px;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
+.jo>span{flex:1 1 16em;padding:6px 0}
+.jo>div{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 -8px}
+.jo label{display:flex;min-width:64px;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-weight:600;cursor:pointer}
+.jo label:hover{background:var(--geel-licht)}
+.jo input{width:20px;height:20px;margin:0;accent-color:var(--inkt);flex:none;cursor:pointer}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+
+/* plaatjes en animaties van deze pagina */
+.klikrij{border:2px solid var(--lijn);border-radius:8px;background:#fff;margin:0 0 8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.klikrij>span{flex:1 1 13em}
+.klikrij>div{display:flex;gap:8px}
+.klikrij label{position:relative;display:grid;justify-items:center;min-width:92px;padding:7px 5px 4px;border:2px solid transparent;border-radius:8px;font-size:.92rem;font-weight:600;cursor:pointer}
+.klikrij label:hover{background:var(--geel-licht)}
+.klikrij label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.klikrij label:has(input:focus-visible){outline:3px solid var(--teal-donker);outline-offset:2px}
+.klikrij input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.icoon{width:38px;height:38px}
+.fb .icoon{width:24px;height:24px;vertical-align:-6px;margin-right:4px}
+.opts.platen{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.platen label>span{flex:1;min-width:0}.platen .breedbeeld{margin:4px 0 0}
+@media(max-width:560px){.klikrij>.vier{display:grid;grid-template-columns:1fr 1fr;width:100%}.jo.meer>div{flex-wrap:wrap}}
+.eq{font-size:clamp(1.1rem,2.7vw,1.4rem);font-weight:600;margin:14px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.eq .term{white-space:nowrap}.eq .cg{margin-right:7px}.eq .op{color:var(--zacht);font-weight:500}
+.breuk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.1rem;font-weight:600}.br{display:inline-flex;flex-direction:column;text-align:center}.br>span{padding:2px 8px}.br>span+span{border-top:2px solid var(--inkt)}
+input[type=text].form{width:9.5em}.prev{min-height:1.7em;font-size:1.15rem;font-weight:700}
+.vgl{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}.vgl .op{font-weight:700;font-size:1.2rem}
+.vt{display:flex;gap:5px;align-items:center}.vt input[type=text].co{width:3em;padding:10px 4px;text-align:center}.vt input[type=text].form{width:7.2em}.vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.verd{display:inline-block;background:var(--inkt);color:#fff;border-radius:7px;padding:3px 11px;font-size:.85rem;font-weight:700;vertical-align:middle}
+svg text{font-size:16px;font-weight:700;fill:var(--inkt);text-anchor:middle}svg text.rechts{text-anchor:end}svg text.links{text-anchor:start}svg text.as{font-size:14px;font-weight:600}
+.kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem;max-width:none}.kleuren span{display:inline-flex;align-items:center;gap:7px}.kleuren span.f{gap:0;display:inline}.kleuren i{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--inkt)}
+.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}
+.breedbeeld{display:block;width:100%;max-width:640px;height:auto;margin:14px 0}
+.knop.licht[aria-pressed=true]:hover{background:var(--geel)}
+.bekzeg{min-height:3.3em}.acties{margin-top:4px}.tel{margin:.4em 0;font-variant-numeric:tabular-nums}.tel b{font-size:1.15rem}
+.schuif{display:block;font-weight:600;max-width:600px;margin:10px 0;font-variant-numeric:tabular-nums}.schuif input{display:block;width:100%;height:44px;margin:0;accent-color:var(--inkt);cursor:pointer}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label>span{flex:1 1 13em}
+.tabelknop{margin:10px 0 14px}.tabelknop summary{cursor:pointer;font-weight:600;color:var(--teal-donker);padding:8px 0}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0;font-weight:700}.schema .vak{padding:12px 16px;border:2px solid var(--inkt);border-radius:10px;background:var(--geel)}.schema .pijlen{display:grid;gap:4px;font-size:.95rem;font-weight:600;color:var(--teal-donker);text-align:center}.schema .heen::after{content:"→"}.schema .terug::after{content:"←"}
+@media(max-width:700px){.schema{flex-direction:column;align-items:flex-start}.schema .pijlen{padding-left:14px;text-align:left}.schema .heen::after{content:"↓"}.schema .terug::after{content:"↑"}}
+.alleen-voorlezen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sleep{list-style:none;counter-reset:plek;display:grid;gap:8px;margin:0;padding:0}
+.sleep li{counter-increment:plek;position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 6px 6px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none}
+.sleep li::before{content:counter(plek);flex:none;width:30px;height:30px;border-radius:50%;background:var(--geel);font-weight:800;line-height:30px;text-align:center}
+.sleep li>span{flex:1}
+.sleep li:hover{border-color:var(--zacht)}
+.sleep li.vast{z-index:2;border-color:var(--inkt);box-shadow:0 8px 20px #00134333;cursor:grabbing}
+.greep{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--zacht);cursor:inherit;touch-action:none}
+.greep svg{display:block;margin:auto}
+.rand{margin:6px 0 6px 14px;font-size:.92rem;font-weight:700;color:var(--zacht)}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.tik{cursor:pointer}.tik .raak{fill:transparent}.tik:hover .raak{fill:#FFE09488}.tik:focus-visible{outline:none}.tik:focus-visible .raak{fill:#FFE094aa;stroke:var(--inkt);stroke-width:4}
+.ruit{stroke:#D3E5E7;stroke-width:1;fill:none}.asl{fill:none;stroke:var(--inkt);stroke-width:2.5}.kromme{fill:none;stroke:#C2262E;stroke-width:3.5;stroke-linejoin:round}.punt{fill:#C2262E;stroke:#fff;stroke-width:1.5}
+.knop.klein:not(.licht){color:#fff}
+.tstap{margin:12px 0}.tstap>p{margin:0 0 6px;font-weight:600}
+.titr{display:grid;grid-template-columns:300fr 330fr;gap:18px;align-items:center;max-width:720px;margin:14px 0}.titr svg{width:100%;height:auto}
+.meters{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}.meters b{font-size:1.15rem}.gel{display:inline-block;width:110px;height:14px;border:2px solid var(--inkt);border-radius:8px;overflow:hidden;vertical-align:middle;background:#fff}.gel i{display:block;height:100%;background:#FFD24A;transition:width .5s}
+.tweetab>div{max-width:100%}
+@media(max-width:560px){svg.breedbeeld text.as{font-size:15px}.sch{font-size:.88rem}.sch td,.sch th{white-space:normal;padding-right:7px}.koppel label>span{flex:1 1 auto}.koppel select{flex:0 1 11.5em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.titr{grid-template-columns:1fr;gap:6px}.titr svg{max-width:340px;margin:0 auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="havo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en formules, nakijken, animaties, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en formules ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Cijfers achter een letter of haakje worden klein en laag. Wat achter ^ staat, wordt klein en hoog.
+const hoog = s => s.replace(/-/g, '−');
+const formule = s => '<span class="f">' + veilig(s).replace(/\^\(([^)]+)\)|\^([-+\d]+)/g, (_, a, b) => `<sup>${hoog(a || b)}</sup>`).replace(/([A-Za-z)])(\d+)(?![^<]*<\/sup>)/g, '$1<sub>$2</sub>') + '</span>';
+const tekst = s => veilig(s).replace(/(\d) (?=°C|g\b|mol\b|mL\b|L\b|J\b|kJ\b|MJ\b|mmol\b|kg\b|u\b|[cd]?m³)/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b[CHON]-ato(om|men)/g, '<span class="f">$&</span>');
+const kaal = s => String(s).replace(/[{}*]/g, '').replace(/\^\(([^)]+)\)/g, '^$1');
+// Hetzelfde in gewone tekens, voor plekken waar geen opmaak kan: keuzelijstjes en schermlezers.
+const LAAG = '₀₁₂₃₄₅₆₇₈₉', HOOG = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', p: 'ᵖ', O: 'ᴼ', H: 'ᴴ' };
+const gewoon = s => String(s).replace(/\{([^}]+)\}/g, (_, f) => f.replace(/([A-Za-z)])(\d+)/g, (_, a, n) => a + [...n].map(c => LAAG[c]).join('')).replace(/\^\(([^)]+)\)|\^([-+\d]+)/g, (_, a, b) => [...(a || b)].map(c => HOOG[c] || c).join(''))).replace(/\*/g, '');
+const komma = g => String(g).replace('.', ',').replace(/^-/, '−');
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+// Een getal met n significante cijfers. Kleine getallen komen in de vorm 3,2·10^-4.
+function wet(x, n) {
+  if (x >= .01 && x < 1000) return x.toPrecision(n).replace('.', ',');
+  const [a, b] = x.toExponential(n - 1).split('e');
+  return `{${a.replace('.', ',')}·10^${Number(b)}}`;
+}
+
+const PIJL = { '->': '→', '<->': '⇄' };
+const pijlVan = v => v.pijl || (String(v.antwoord || '').includes('<->') ? '<->' : '->');
+function vergelijking(eq) {
+  const p = pijlVan({ antwoord: eq }), term = t => { const m = t.trim().match(/^([\d½]+)\s+(.+)$/); return `<span class="term">${m ? `<span class="cg">${m[1]}</span>${formule(m[2])}` : formule(t.trim())}</span>`; };
+  return `<div class="eq">${eq.split(p).map(z => z.split(' + ').map(term).join('<span class="op">+</span>')).join(`<span class="op">${PIJL[p]}</span>`)}</div>`;
+}
+const breuk = (links, teller, noemer, uitkomst) => `<div class="breuk"><span>${tekst(links)} =</span><span class="br"><span>${tekst(teller)}</span><span>${tekst(noemer)}</span></span>${uitkomst ? `<span>${tekst(uitkomst)}</span>` : ''}</div>`;
+
+// Van een ion: de formule zonder lading, en de lading als getal ('SO4^2-' geeft 'SO4' en -2).
+const romp = ion => ion.split('^')[0];
+const lading = ion => { const m = (ion.split('^')[1] || '').match(/^(\d*)([+-])$/); return m ? (m[2] === '-' ? -1 : 1) * Number(m[1] || 1) : 0; };
+
+// Het plaatje bij een vraag of voorbeeld.
+// Formule in een tekening: cijfers achter een letter komen laag te staan. x is het midden.
+function svgF(s, x, y, maat = 16, extra = '') {
+  const uit = String(s).replace(/([A-Za-z)])(\d+)/g, '$1|$2|').split('|').map((t, i) => i % 2 ? `<tspan dy="${(maat * .24).toFixed(1)}" style="font-size:${(maat * .7).toFixed(1)}px">${t}</tspan>` : t ? `<tspan${i ? ` dy="${(-maat * .24).toFixed(1)}"` : ''}>${t}</tspan>` : '').join('');
+  return `<text x="${x}" y="${y}" style="font-size:${maat}px${extra}">${uit}</text>`;
+}
+// Rekenschema: vakken met daartussen wat je heen en terug doet.
+const schema = s => `<div class="schema">${s.map(v => Array.isArray(v) ? `<div class="pijlen"><span>${tekst(v[0])} <b class="heen"></b></span><span><b class="terug"></b> ${tekst(v[1])}</span></div>` : `<div class="vak">${tekst(v)}</div>`).join('')}</div>`;
+const beeld = v => (v.eq ? vergelijking(v.eq) : '') + (v.tabel ? tabel(v.tabel) : '') + (v.breuk ? breuk(...v.breuk) : '') + (v.schema ? schema(v.schema) : '') + (v.gegevens ? `<details class="tabelknop"><summary>Gegevens</summary>${tabel(v.gegevens)}</details>` : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "0,25", "0.25", "2,5·10^-4", "2,5*10-4" en "2,5e-4". Een eenheid achter het getal mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  let s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^(ph|poh|\[oh-?\]|\[h\+?\])=/, '');
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]);
+  s = s.replace(/(g\/mol|gmol\^?-1|atomen|moleculen|[cd]?m\^?3|mol|gram|g|%)$/, '').replace(/^10\^\(?([-+]?\d+)\)?$/, '1e$1').replace(/[·*x×.]10\^\(?([-+]?\d+)\)?$/, 'e$1').replace(/[·*x×]10([-+]?\d+)$/, 'e$1').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s) ? { waarde: Number(s), cijfers: s.replace(/e.*$/, '').replace(/[-+.]/g, '').replace(/^0+/, '').length, dec: (s.replace(/e.*$/, '').split('.')[1] || '').length } : null;
+}
+
+// Woorden: hoofdletters, spaties en streepjes maken niet uit.
+const netjes = s => String(s).toLowerCase().replace(/[-‐‑‒–—−\s,.;']/g, '').replace(/^(het|de)(?=\w{4})/, '');
+function kijkNaamNa(v, waarde) {
+  const zelfde = ([x]) => netjes(x) === netjes(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: '' };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Bij koppelen wordt per rij een letter bewaard: A is de eerste keuze uit het lijstje. 'BDAC' zijn dus vier rijen.
+const LETTERS = 'ABCDEFGH';
+// Een koppelvraag met hoogstens 5 opties krijgt vanzelf keuzerondjes. Met meer opties wordt het een keuzelijst, behalve met rondjes: true.
+const metRondjes = v => v.type === 'koppel' && !v.slepen && !v.kleuren && !v.glaswerk && !v.iconen && (v.rondjes || v.opties.length <= 5);
+const keuzeVan = (v, w, i) => v.opties[LETTERS.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  const mis = v.rijen.map((r, i) => i).filter(i => String(waarde)[i] !== v.antwoord[i]);
+  if (!mis.length) return { goed: true, uitleg: '' };
+  const goed = v.rijen.length - mis.length, r = v.rijen[mis[0]];
+  return { goed: false, uitleg: `${goed ? `Je hebt er ${goed} van de ${v.rijen.length} goed.` : 'Er is er nog geen goed.'} Kijk nog eens naar: **${r[0].replace(/\*/g, '').replace(/\.$/, '')}**.${r[2] ? ' ' + r[2] : ''}` };
+}
+
+// Maakt van wat de leerling typt één vaste schrijfwijze: 'CO32-', 'CO3 2-', 'CO3^2-' en 'CO₃²⁻' worden allemaal 'CO3^2-'.
+function schoon(invoer) {
+  let s = String(invoer).trim().replace(/[₀-₉]/g, c => LAAG.indexOf(c)).replace(/[−–—‐‑₋]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => '^' + [...m].map(c => '0123456789+-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c)]).join('')).replace(/\[/g, '(').replace(/\]/g, ')');
+  if (!s.includes('^')) s = s.replace(/\s+(\d*[+-]\d?)$/, '^$1');
+  s = s.replace(/\s+/g, '').replace(/\^+/g, '^').replace(/\^\(([^)]*)\)/, '^$1');
+  if (s.includes('^') || !/[+-]\d?$/.test(s)) return s;
+  const om = s.match(/^(.*[A-Za-z0-9)])([+-]\d)$/);                     // teken en getal omgedraaid: Ca+2
+  if (om) return om[1] + '^' + om[2];
+  const [, kop, cijfers, teken] = s.match(/^(.*?)(\d*)([+-])$/);
+  // Eén cijfer achter één element is de lading (Fe3+). Anders is het een index (NO3-). Bij twee cijfers is het laatste de lading (CO32-).
+  if (cijfers.length === 1) return /^[A-Z]?[a-z]?$/.test(kop) ? `${kop}^${cijfers}${teken}` : `${kop}${cijfers}^${teken}`;
+  return `${kop}${cijfers.slice(0, -1)}${cijfers.length || kop ? '^' : ''}${cijfers.slice(-1)}${teken}`;
+}
+
+const HOOFDLETTER = 'Let op hoofdletters en kleine letters. Elk symbool begint met een hoofdletter en een eventuele tweede letter is klein.';
+// Vergelijkt één ingevulde formule met de bedoelde formule, met of zonder lading.
+function kijkDeeltjeNa(antwoord, waarde) {
+  if (waarde === antwoord) return { goed: true, uitleg: '' };
+  const [r, l = ''] = waarde.split('^'), q = lading(antwoord), om = l.match(/^([+-])(\d)$/);
+  const gelijk = l && (om ? (om[1] === '-' ? -1 : 1) * om[2] : lading(waarde)) === q;
+  if (r === romp(antwoord)) {
+    if (!l) return { goed: false, uitleg: 'De atomen kloppen, maar de lading mist nog.' };
+    if (!q) return { goed: false, uitleg: 'De atomen kloppen, maar dit deeltje heeft geen lading.' };
+    if (!gelijk) return { goed: false, uitleg: 'De atomen kloppen, maar de lading niet.' };
+    return { goed: true, uitleg: om ? `Schrijf het getal voor het teken: {${antwoord}}.` : `Een lading van 1 schrijf je zonder het getal: {${antwoord}}.` };
+  }
+  if (r.toLowerCase() === romp(antwoord).toLowerCase()) return { goed: false, uitleg: HOOFDLETTER };
+  return { goed: false, uitleg: '' };
+}
+function kijkFormuleNa(v, waarde) {
+  const w = schoon(waarde), r = kijkDeeltjeNa(v.antwoord, w); if (r.goed) return r;
+  const ook = (v.ook || []).find(([x]) => x === w); if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(([x]) => x === w);
+  return f ? { goed: false, uitleg: f[1] } : r;
+}
+
+// Vergelijkingen worden bewaard als tekst: 'O^2- (aq) + H2O (l) -> 2 OH^- (aq)'.
+const leesVergelijking = s => String(s).split(/<->|->/).map(z => z.split(' + ').map(t => {
+  const m = t.trim().match(/^(?:(\S+) )?(\S+) \((\w*)\)$/);
+  return m ? { n: m[1] === undefined ? 1 : Number(m[1]), f: m[2], t: m[3] } : { n: NaN, f: t.trim(), t: '' };
+}));
+function kijkVergelijkingNa(v, waarde) {
+  const goed = leesVergelijking(v.antwoord), mijn = leesVergelijking(waarde), fout = uitleg => ({ goed: false, uitleg });
+  if (mijn.length !== 2) return fout('');
+  const past = (a, b) => kijkDeeltjeNa(b.f, a.f).goed, paren = [], mis = [];
+  for (const k of [0, 1]) {
+    const over = [...goed[k]];
+    for (const x of mijn[k]) { const i = over.findIndex(y => past(x, y)); if (i >= 0) paren.push([x, over.splice(i, 1)[0]]); else mis.push([x, k, over]); }
+  }
+  if (mis.length) {
+    const [x, k, over] = mis[0], vast = (v.fouten || []).find(([f]) => f === x.f);
+    if (vast) return fout(`Kijk nog eens naar {${x.f}}. ${vast[1]}`);
+    if (goed[1 - k].some(y => past(x, y))) return fout(`Kijk nog eens naar {${x.f}}. Hoort dit deeltje voor of na de pijl?`);
+    if (goed[k].some(y => past(x, y))) return fout(`{${x.f}} staat er dubbel. Gebruik een coëfficiënt, of zoek het andere deeltje.`);
+    return fout(`Kijk nog eens naar {${x.f}}. ${over.map(y => kijkDeeltjeNa(y.f, x.f).uitleg).find(Boolean) || 'Dit deeltje hoort hier niet.'}`);
+  }
+  const t = paren.find(([a, b]) => a.t !== b.t);
+  if (t) return fout(`De formules kloppen. Kijk nog eens naar de toestandsaanduiding van {${t[0].f}}. ${{ s: 'Dit is een vaste stof.', l: 'Dit is een vloeistof.', g: 'Dit is een gas.', aq: 'Dit deeltje is opgelost in water.' }[t[1].t]}`);
+  const factor = paren[0][0].n / paren[0][1].n;
+  if (paren.some(([a, b]) => !(a.n > 0) || Math.abs(a.n - b.n * factor) > 1e-9)) return fout('De formules en toestandsaanduidingen kloppen. De vergelijking is nog niet kloppend. Tel de atomen en de lading voor en na de pijl.');
+  return { goed: true, uitleg: factor !== 1 ? 'De vergelijking is kloppend. Gebruik wel de kleinste hele getallen.' : '' };
+}
+
+// Een getal is goed als het dicht genoeg bij het antwoord ligt. Bij een pH telt het verschil, bij andere getallen het percentage.
+function kijkGetalNa(v, waarde) {
+  const g = leesGetal(waarde); if (!g) return { goed: false, uitleg: '' };
+  const speling = x => v.dec !== undefined ? (v.dec === 1 ? .055 : .011) : Math.abs(x) * (v.signif ? Math.min(.02, 6 * 10 ** -v.signif) : .001) + 1e-12;
+  // Staat ·10⁵ al in de eenheid, dan mag de leerling de macht van 10 ook zelf typen.
+  const w = v.macht && Math.abs(g.waarde) >= 1000 ? g.waarde / 10 ** v.macht : g.waarde;
+  const raak = (x, m = speling(x)) => Math.abs(w - x) <= m + 1e-12;
+  const vorm = v.dec !== undefined ? (g.dec === v.dec ? '' : `Je getal klopt. Noteer het met ${v.dec} ${v.dec === 1 ? 'decimaal' : 'decimalen'}.`) : v.signif && g.cijfers !== v.signif ? `Je getal klopt. Noteer het in ${v.signif} ${v.signif === 1 ? 'significant cijfer' : 'significante cijfers'}.` : '';
+  if (raak(v.antwoord, v.marge)) return { goed: true, uitleg: vorm };
+  const f = (v.fouten || []).find(([x]) => raak(x)); if (f) return { goed: false, uitleg: f[1] };
+  if (raak(-v.antwoord, v.marge)) return { goed: false, uitleg: 'Een hoeveelheid is nooit negatief. Laat het minteken weg.' };
+  if (v.dec !== undefined) return { goed: false, uitleg: Math.abs(w - v.antwoord) < .11 ? 'Je zit er heel dichtbij. Rond pas af bij het eindantwoord en reken nog eens na.' : '' };
+  const tien = [10, 100, 1000].find(k => raak(v.antwoord * k) || raak(v.antwoord / k));
+  if (tien) return { goed: false, uitleg: `Je zit er precies een factor ${tien} naast. Controleer de komma, de macht van 10 en het omrekenen van eenheden.` };
+  return { goed: false, uitleg: Math.abs(w - v.antwoord) <= Math.abs(v.antwoord) * .06 ? 'Je zit er heel dichtbij. Rond pas af bij het eindantwoord en reken nog eens na.' : '' };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const optie = v.opties[LETTERS.indexOf(waarde)];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  return { koppel: kijkKoppelNa, naam: kijkNaamNa, formule: kijkFormuleNa, vergelijking: kijkVergelijkingNa }[v.type]?.(v, waarde) || kijkGetalNa(v, waarde);
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonGetal = w => { const m = String(w).replace(/\s+/g, '').match(/^([-−+\d.,]+)(?:e|[·*x×]10\^?\(?)([-−+]?\d+)\)?/i); return m ? `${veilig(komma(m[1]))}·10<sup>${veilig(m[2].replace('-', '−').replace('+', ''))}</sup>` : leesGetal(w) ? veilig(komma(leesGetal(w).cijfers ? String(w).replace(/[^-−+\d.,]/g, '') : w)) : veilig(w); };
+const toonWaarde = (v, w) => v.type === 'getal' ? toonGetal(w) + (v.eenheid ? ' ' + veilig(v.macht && Math.abs(leesGetal(w)?.waarde) >= 1000 ? v.eenheid.replace(/^· 10\S+ /, '') : v.eenheid) : '')
+  : v.type === 'formule' ? formule(schoon(w))
+  : v.type === 'vergelijking' ? leesVergelijking(w).map(z => z.map(x => `${x.n === 1 ? '' : veilig(x.n) + ' '}${formule(x.f)} (${veilig(x.t)})`).join(' + ')).join(` ${PIJL[pijlVan({ antwoord: w })]} `)
+  : v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0].replace(/\.$/, ''))}: ${tekst(keuzeVan(v, w, i))}`).join('; ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Bij koppelen maakt de pagina zelf de lettercode van het goede antwoord.
+const metAntwoord = s => s.type === 'koppel' && s.rijen.every(r => r[1]) ? { ...s, antwoord: s.rijen.map(r => LETTERS[s.opties.indexOf(r[1])]).join('') } : s;
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.3a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...metAntwoord(s), sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...metAntwoord(o), sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+async function maakCode(st) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `${soort}.${b64}.${controle(b64)}`;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort + (d.verdieping ? ' (verdieping)' : ''), `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij formules in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+// Plaatjes bij de opties van een koppelvraag met iconen: [...].
+const ICOON = {
+  vlam: '<path d="M20 37c-11 0 -14 -12 -7 -20c4 -4 6 -8 6 -14c9 5 17 14 14 24c-2 7 -7 10 -13 10z" fill="#F5A623"/><path d="M20 35c-6 0 -6 -7 -2 -11c4 3 8 5 7 8c0 2 -2 3 -5 3z" fill="#FFE094" stroke="none"/>',
+  vlok: '<path d="M20 3V37M5.300 11.500L34.700 28.500M34.700 11.500L5.300 28.500M15 6L20 11L25 6M15 34L20 29L25 34M5 18L12 16L10 9M35 22L28 24L30 31M35 18L28 16L30 9M5 22L12 24L10 31" fill="none" stroke="#2F6FDE" stroke-width="2.600"/>',
+  lamp: '<path d="M15 28C15 23 9 21 9 14a11 11 0 0 1 22 0C31 21 25 23 25 28z" fill="#FFD84D"/><path d="M15 32H25M17 36H23" fill="none"/>',
+  stekker: '<path d="M11 13H29V21a9 9 0 0 1 -18 0z" fill="#9AD5D8"/><path d="M15 13V4M25 13V4M20 30V37" fill="none" stroke-width="3"/>',
+  fiets: '<circle cx="9" cy="26" r="7" fill="#fff"/><circle cx="31" cy="26" r="7" fill="#fff"/><path d="M9 26L15 14H27L31 26M15 14L20 26L27 14M20 26H9M12.500 11H17.500M27 14L26 9H30" fill="none"/>'
+};
+const icoon = (v, n) => v.iconen ? `<svg class="icoon" viewBox="0 0 40 40" aria-hidden="true" stroke="#001343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICOON[v.iconen[n]]}</svg>` : '';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${LETTERS[i]}"><span><b>${LETTERS[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  // De volgorde staat als rijnummers in het verborgen veld, bijvoorbeeld '20143'. Leeg betekent: nog niets versleept.
+  if (v.slepen) {
+    // Bij 'stap 1' of 'zin 1' is het nummer genoeg. Woorden als 'laagst' en 'hoogst' staan boven en onder de lijst.
+    const rand = i => /^(\D+ )?\d+$/.test(v.opties[0]) ? '' : `<p class="rand">${i ? '↓' : '↑'} ${tekst(v.opties.at(i).replace(/^\d+ \((.*)\)$/, '$1'))}</p>`;
+    return `${rand(0)}<ol class="sleep">${v.rijen.map((r, i) => `<li data-rij="${i}"><span>${tekst(r[0])}</span><button type="button" class="greep" aria-label="Verplaats met pijltje omhoog of omlaag: ${veilig(kaal(r[0]))}"><svg width="16" height="24" viewBox="0 0 16 24" fill="currentColor" aria-hidden="true">${[4, 12, 20].map(y => `<circle cx="4" cy="${y}" r="2"/><circle cx="12" cy="${y}" r="2"/>`).join('')}</svg></button></li>`).join('')}</ol>${rand(-1)}<input type="hidden" class="volgorde"><p class="klein">Sleep met de muis, of met je vinger aan de stippen. Met het toetsenbord: Tab en de pijltjes.</p><div class="alleen-voorlezen" aria-live="polite"></div>`;
+  }
+  if (v.iconen) return v.rijen.map((r, i) => `<div class="klikrij" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div${v.opties.length > 3 ? ' class="vier"' : ''}>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}">${icoon(v, n)}${veilig(o)}</label>`).join('')}</div></div>`).join('');
+  if (metRondjes(v)) return v.rijen.map((r, i) => `<div class="jo" role="radiogroup" aria-label="${veilig(kaal(r[0]))}"><span>${tekst(r[0])}</span><div>${v.opties.map((o, n) => `<label><input type="radio" name="${naam}-${i}" value="${LETTERS[n]}"><span>${tekst(o)}</span></label>`).join('')}</div></div>`).join('');
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${LETTERS[i]}">${veilig(gewoon(o))}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Antwoord">`;
+  if (v.type === 'formule') return `<input type="text" class="form" ${RUSTIG} maxlength="24" aria-label="Formule"><span class="prev"></span>`;
+  if (v.type === 'vergelijking') {
+    const vak = nr => `<span class="vt"><input type="text" class="co" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Getal voor formule ${nr}"><input type="text" class="form" ${RUSTIG} maxlength="18" placeholder="formule" aria-label="Formule ${nr}"><select aria-label="Toestandsaanduiding ${nr}"><option value="">(…)</option><option value="s">(s)</option><option value="l">(l)</option><option value="g">(g)</option><option value="aq">(aq)</option></select></span>`;
+    let nr = 0;
+    return `<div><div class="vgl">${v.vakken.map(n => Array.from({ length: n }, () => vak(++nr)).join('<span class="op">+</span>')).join(`<span class="op pijl">${PIJL[pijlVan(v)]}</span>`)}</div><div class="prev" style="margin-top:10px"></div></div>`;
+  }
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+const typtip = v => v.type === 'formule' ? '<p class="klein">Typ cijfers en lading er gewoon achter, bijvoorbeeld H2O. Rechts zie je hoe de pagina je antwoord leest.</p>'
+  : v.type === 'vergelijking' ? '<p class="klein">Zet het getal in het smalle vak. Is het 1, dan mag je dat leeg laten. Typ de cijfers in een formule er gewoon achter, bijvoorbeeld H2O.</p>' : '';
+
+// Leest de vakken van een vergelijking en maakt er één regel tekst van.
+function leesVakken(el) {
+  const zijden = [[]];
+  for (const k of $('.vgl', el).children) {
+    if (k.classList.contains('vt')) { const [co, f] = k.querySelectorAll('input'); zijden[zijden.length - 1].push({ co: co.value.trim().replace(/\s+/g, ''), f: schoon(f.value), t: $('select', k).value }); }
+    else if (k.classList.contains('pijl')) zijden.push([]);
+  }
+  return zijden;
+}
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.slepen) {
+    const veld = $('.volgorde', el), w = veld.value;
+    if (w) return { waarde: v.rijen.map((_, i) => LETTERS[w.indexOf(i)]).join('') };
+    veld.value = v.rijen.map((_, i) => i).join('');         // wie nog een keer klikt, kiest bewust voor deze volgorde
+    return { melding: 'Je hebt nog niets versleept. Staat alles volgens jou al goed? Klik dan nog een keer op de knop.' };
+  }
+  if (v.iconen || metRondjes(v)) { const w = [...el.querySelectorAll('.klikrij,.jo')].map(r => $('input:checked', r)); return w.every(Boolean) ? { waarde: w.map(i => i.value).join('') } : { melding: ['juist,onjuist', 'ja,nee'].includes(v.opties.join()) ? `Klik eerst bij elke rij ${v.opties.join(' of ')} aan.` : 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(s => s.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'vergelijking') {
+    const z = leesVakken(el), alle = z.flat();
+    if (alle.some(x => !x.f)) return { melding: 'Vul in elk vak een formule in.' };
+    if (alle.some(x => x.co && !/^[1-9]\d?$/.test(x.co))) return { melding: 'Voor een formule hoort een heel getal, of niets.' };
+    if (alle.some(x => !x.t)) return { melding: 'Kies achter elke formule een toestandsaanduiding.' };
+    return { waarde: z.map(d => d.map(x => `${x.co && x.co !== '1' ? x.co + ' ' : ''}${x.f} (${x.t})`).join(' + ')).join(` ${pijlVan(v)} `) };
+  }
+  const w = $('input', el).value.trim();
+  if (v.type === 'naam') return w ? { waarde: w } : { melding: 'Vul eerst een woord in.' };
+  if (v.type === 'formule') return w ? { waarde: schoon(w) } : { melding: 'Vul eerst een formule in.' };
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '') } : { melding: 'Vul een getal in, bijvoorbeeld 0,25.' };
+}
+// Laat tijdens het typen zien hoe de pagina de formule leest.
+function werkVoorbeeldBij(el) {
+  el.querySelectorAll('.prev').forEach(p => {
+    const vgl = p.previousElementSibling;
+    if (vgl.classList.contains('vgl')) {
+      const z = leesVakken(p.parentElement);
+      p.innerHTML = z.flat().some(x => x.f) ? z.map(d => d.map(x => `${x.co && x.co !== '1' ? veilig(x.co) + ' ' : ''}${x.f ? formule(x.f) : '…'}${x.t ? ` (${x.t})` : ''}`).join(' + ')).join(` ${$('.pijl', vgl).textContent} `) : '';
+    } else p.innerHTML = vgl.value.trim() ? formule(schoon(vgl.value)) : '';
+  });
+}
+for (const g of ['input', 'change']) addEventListener(g, e => { const vak = e.target.closest('.blok'); if (vak) werkVoorbeeldBij(vak); });
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  if ($('.tabelknop[open]', el)) html = html.replace('class="tabelknop"', '$& open');
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.slepen ? `<ol>${[...juist[1]].map((_, i) => `<li>${tekst(s.rijen[juist[1].indexOf(LETTERS[i])][0])}</li>`).join('')}</ol>` : s.rijen.map((x, i) => `<p>${tekst(x[0])} ${icoon(s, LETTERS.indexOf(juist[1][i]))}<b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && s.type !== 'keuze' && s.type !== 'koppel' ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>`) + typtip(s) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+/* Rijen slepen (slepen: true). De gesleepte rij blijft zelf staan in de pagina; alleen zijn buren wisselen van plek.
+   Zo raakt een vinger of het toetsenbord de rij onderweg niet kwijt. */
+function herstelVolgorde(el) {
+  const veld = $('.volgorde', el); if (!veld || !veld.value) return;
+  const lijst = $('.sleep', el);
+  for (const i of veld.value) lijst.append($(`[data-rij="${i}"]`, lijst));
+}
+// Laat rij li van plek wisselen met de rij erboven (-1) of eronder (1). Geeft true terug als dat kon.
+function wissel(li, kant) {
+  const buur = kant < 0 ? li.previousElementSibling : li.nextElementSibling; if (!buur) return false;
+  const van = buur.offsetTop;
+  if (kant < 0) li.after(buur); else li.before(buur);
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) buur.animate([{ transform: `translateY(${van - buur.offsetTop}px)` }, { transform: 'none' }], 150);
+  li.parentNode.parentNode.querySelector('.volgorde').value = [...li.parentNode.children].map(x => x.dataset.rij).join('');
+  return true;
+}
+document.addEventListener('pointerdown', e => {
+  const li = e.target.closest('.sleep li');
+  // Met een vinger sleep je aan de stippen, zodat je over de rest van de rij gewoon kunt scrollen.
+  if (!li || e.button || (e.pointerType === 'touch' && !e.target.closest('.greep'))) return;
+  let begin = e.clientY + scrollY;
+  const beweeg = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    const y = ev.clientY + scrollY;
+    for (const kant of [-1, 1]) {
+      for (;;) {
+        const buur = kant < 0 ? li.previousElementSibling : li.nextElementSibling, oud = li.offsetTop;
+        if (!buur || (y - begin) * kant < Math.abs(buur.offsetTop + buur.offsetHeight / 2 - oud - li.offsetHeight / 2) / 2) break;
+        wissel(li, kant); begin += li.offsetTop - oud;
+      }
+    }
+    // De rij gaat niet verder dan de rand van de lijst.
+    const lijst = li.parentNode, top = lijst.firstElementChild.offsetTop, onder = lijst.lastElementChild.offsetTop + lijst.lastElementChild.offsetHeight;
+    li.style.transform = `translateY(${Math.min(onder - li.offsetTop - li.offsetHeight, Math.max(top - li.offsetTop, y - begin))}px)`;
+  };
+  const los = ev => {
+    if (ev.pointerId !== e.pointerId) return;
+    li.classList.remove('vast'); li.style.transform = '';
+    removeEventListener('pointermove', beweeg); removeEventListener('pointerup', los); removeEventListener('pointercancel', los);
+  };
+  li.classList.add('vast');
+  addEventListener('pointermove', beweeg); addEventListener('pointerup', los); addEventListener('pointercancel', los);
+});
+document.addEventListener('keydown', e => {
+  const greep = e.target.closest('.greep'), kant = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!greep || !kant) return;
+  e.preventDefault();
+  const li = greep.closest('li');
+  if (wissel(li, kant)) li.parentNode.parentNode.querySelector('.alleen-voorlezen').textContent = `Nu op plek ${[...li.parentNode.children].indexOf(li) + 1}`;
+});
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    herstelVolgorde(nu);
+    werkVoorbeeldBij(nu);
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste && s.type !== 'vergelijking') { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+      herstelVolgorde(nu);
+      werkVoorbeeldBij(nu);
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a>${d.verdieping ? ' <span class="verd">Verdieping</span>' : ''}<br>${tekst(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2>${d.verdieping ? '<p><span class="verd">Verdieping</span> Dit onderdeel gaat verder dan de basisstof. Vraag je docent of je het moet kennen. Het komt niet terug in het exitticket.</p>' : ''}<p class="doel">${tekst(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${tekst(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${beeld({ eq: d.eq, schema: d.schema, breuk: d.breuk })}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellenNa ? `<div class="tweetab">${d.tabellenNa.map(t => `<div><h3>${tekst(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${[].concat(d.sim || []).map((_, k) => `<div class="blok" id="spelen${k}"></div>`).join('')}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  [].concat(d.sim || []).forEach((naam, k) => SIMS[naam]($('#spelen' + k)));
+}
+
+/* ---------- G. Animaties ---------- */
+
+const knoppen = (namen, kies) => `<div class="keer keuze">${namen.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}"><span>${tekst(x)}</span></button>`).join('')}</div>`;
+const drukIn = (el, i) => el.querySelectorAll('.keuze button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+const klem = (x, a, b) => Math.min(b, Math.max(a, x));
+const naarToe = (nu, doel, stap) => Math.abs(doel - nu) <= stap ? doel : nu + Math.sign(doel - nu) * stap;
+
+// Roept fn steeds aan met de verstreken tijd in ms, zolang el op de pagina staat.
+function lus(el, fn) {
+  let vorig = 0;
+  requestAnimationFrame(function beurt(nu) {
+    if (!el.isConnected) return;
+    const dt = Math.min(nu - (vorig || nu), 40); vorig = nu;
+    if (dt) fn(dt);
+    requestAnimationFrame(beurt);
+  });
+}
+// Zet de knoppen onder de animatie. Elke knop: [tekst, wat er gebeurt]. Een lege lijst betekent: even wachten.
+function acties(el, lijst) {
+  const vak = $('.acties', el);
+  if (!lijst.length) { vak.querySelectorAll('button').forEach(b => { b.disabled = true; }); return; }
+  vak.innerHTML = lijst.map(([t], i) => `<button class="knop${i ? ' licht' : ''}"><span>${tekst(t)}</span></button>`).join('');
+  vak.querySelectorAll('button').forEach((b, i) => { b.onclick = lijst[i][1]; });
+}
+const mengKleur = (a, b, t) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = h(a), y = h(b); return `rgb(${x.map((v, i) => Math.round(v + klem(t, 0, 1) * (y[i] - v))).join(',')})`; };
+const cijf = (x, d) => (d === undefined ? String(x) : x.toFixed(d)).replace('.', ',').replace('-', '−');
+const metTeken = (x, d) => (x > 0 ? '+' : '') + cijf(x, d);
+// Rondt af zonder de rekenfoutjes van de computer, zoals 0.30000000000000004.
+const rond = (x, d = 3) => Number(x.toFixed(d));
+const kiesUit = L => L[Math.floor(Math.random() * L.length)];
+const zegIn = el => s => { $('.bekzeg', el).innerHTML = tekst(s); };
+
+// Een oefenmachine: steeds nieuwe getallen. maak() geeft { vraag, eq, tabel, stappen: [{ label, uitwerking, ...een vraag van het type getal }] }.
+function trainer(el, kop, uitleg, namen, maak) {
+  el.innerHTML = `<h3>${kop}</h3><p>${tekst(uitleg)}</p>${knoppen(namen, 0)}<div class="som"></div><p class="tel" aria-live="polite"></p><div class="keer acties"></div>`;
+  let nr = 0, som, goed = 0, hulp = false, vorige = '';
+  const stand = () => { $('.tel', el).innerHTML = goed ? `zonder hulp opgelost: <b>${goed}</b>` : ''; };
+  const nieuweSom = () => {
+    for (let k = 0; k < 9; k++) { som = maak(nr); if (som.vraag + som.eq !== vorige) break; }
+    vorige = som.vraag + som.eq; hulp = false;
+    $('.som', el).innerHTML = `<p class="vraag" style="margin-top:16px">${tekst(som.vraag)}</p>${beeld(som)}${som.stappen.map((s, i) => `<div class="tstap" data-i="${i}"><p>${tekst(s.label)}</p><div class="rij"><input type="text" ${RUSTIG} maxlength="20" aria-label="${veilig(gewoon(s.label))}"><span>${veilig(s.eenheid)}</span></div><div class="mld" aria-live="polite"></div></div>`).join('')}`;
+    acties(el, [['Controleer', kijk], ['Laat de uitwerking zien', toonUit], ['Nieuwe som', nieuweSom]]);
+  };
+  const vakken = () => [...el.querySelectorAll('.tstap')];
+  const kijk = () => {
+    let alles = true;
+    vakken().forEach((v, i) => {
+      const s = som.stappen[i], w = $('input', v).value.trim(), r = w && leesGetal(w) ? kijkNa(s, w) : null;
+      if (!r || !r.goed) alles = false;
+      $('.mld', v).innerHTML = !w ? '' : !r ? meld('let', '<p>Vul een getal in, bijvoorbeeld 0,25.</p>') : r.goed ? meld('goed', `<p><b>✓ Goed.</b> ${tekst(r.uitleg)}</p>`) : meld('fout', `<p><b>Nog niet goed.</b> ${tekst(r.uitleg || 'Reken nog eens na.')}</p>`);
+    });
+    if (alles) { if (!hulp) goed++; stand(); acties(el, [['Nieuwe som', nieuweSom]]); }
+  };
+  const toonUit = () => { hulp = true; vakken().forEach((v, i) => { $('.mld', v).innerHTML = meld('info', `<p>${tekst(som.stappen[i].uitwerking)}</p>`); }); acties(el, [['Nieuwe som', nieuweSom]]); };
+  $('.som', el).onkeydown = e => { if (e.key === 'Enter') { const b = $('.acties button', el); if (b.textContent === (window.VERTAAL ? VERTAAL('Controleer') : 'Controleer')) kijk(); } };
+  el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); nieuweSom(); }; });
+  nieuweSom();
+}
+
+/* ---------- Gegevens voor de animaties en de oefenmachines ---------- */
+
+const AVOGADRO = 6.02e23;
+const MASSA = { H: 1.008, He: 4.003, C: 12.01, N: 14.01, O: 16, F: 19, Na: 22.99, Mg: 24.31, Al: 26.98, P: 30.97, S: 32.06, Cl: 35.45, K: 39.1, Ca: 40.08, Fe: 55.85, Cu: 63.55, Zn: 65.38, Au: 197 };
+const KLEUR = { H: '#FFFFFF', C: '#4A5265', O: '#E2574C', N: '#4F86E8', S: '#FFD84D' };
+const STRAAL = { H: 11, C: 16, O: 16, N: 16, S: 18 };
+// Telt de atomen in een formule, ook met haakjes: 'Ca(OH)2' geeft { Ca: 1, O: 2, H: 2 }.
+function telAtomen(f) {
+  const uit = {}, tel = (s, keer) => { for (const [, a, n] of s.matchAll(/([A-Z][a-z]?)(\d*)/g)) uit[a] = (uit[a] || 0) + keer * (n || 1); };
+  tel(f.replace(/\(([^)]+)\)(\d*)/g, (_, s, n) => { tel(s, Number(n || 1)); return ''; }), 1);
+  // In de volgorde van de formule.
+  return Object.fromEntries([...new Set(f.match(/[A-Z][a-z]?/g))].map(a => [a, uit[a]]));
+}
+const molmassa = f => rond(Object.entries(telAtomen(f)).reduce((s, [a, n]) => s + n * MASSA[a], 0));
+const massaCijf = a => cijf(MASSA[a], a === 'H' || a === 'He' ? 3 : a === 'Au' ? 1 : 2);
+const optelsom = f => Object.entries(telAtomen(f)).map(([a, n]) => (n > 1 ? n + ' × ' : '') + massaCijf(a)).join(' + ');
+const Mtekst = f => cijf(molmassa(f), f === 'Au' ? 1 : 2);
+const atoom = (el, x, y, r = STRAAL[el]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${KLEUR[el]}" stroke="#001343" stroke-width="1.800"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" style="font-size:${r < 13 ? 13 : 15}px${el === 'C' || el === 'O' || el === 'N' ? ';fill:#fff' : ''}">${el}</text>`;
+// Waar de atomen in een molecuul zitten, vanaf het midden.
+const VORM = {
+  H2: [['H', -10, 0], ['H', 10, 0]], N2: [['N', -14, 0], ['N', 14, 0]], O2: [['O', -14, 0], ['O', 14, 0]],
+  CO: [['C', -14, 0], ['O', 14, 0]], H2O: [['H', -17, 11], ['H', 17, 11], ['O', 0, -4]], CO2: [['O', -27, 0], ['O', 27, 0], ['C', 0, 0]],
+  NH3: [['H', -20, 8], ['H', 20, 8], ['H', 0, 19], ['N', 0, -4]], CH4: [['H', -18, -14], ['H', 18, -14], ['H', -18, 14], ['H', 18, 14], ['C', 0, 0]],
+  H2O2: [['H', -27, -15], ['H', 27, 15], ['O', -14, 0], ['O', 14, 0]]
+};
+const zacht = p => p * p * (3 - 2 * p);
+const geheel = x => cijf(rond(x, 0));
+const sig = (x, n) => { const s = Number(x.toPrecision(n)); return cijf(s >= 10 ** (n - 1) ? s : Number(s).toFixed(Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(s)))))); };
+
+const SIMS = {
+  // Onderdeel 1: een bol water op ware schaal, van één molecuul tot een mol.
+  druppel(el) {
+    el.innerHTML = `<h3>Van één molecuul naar een mol</h3><p>Neem steeds 10 keer zoveel watermoleculen. Vanaf wanneer kun je het water zien?</p><svg class="breedbeeld" viewBox="0 0 600 290" role="img" aria-label="Een bol water met een schaalverdeling in millimeter"></svg><p class="tel"></p>
+      <label class="schuif"><span>aantal moleculen</span><input type="range" min="0" max="24" step="1" value="0"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const sch = $('input', el), zeg = zegIn(el), aantal = k => k > 23 ? AVOGADRO : 10 ** k, dia = n => (6 * n * 18.02 / AVOGADRO / .9982 / Math.PI) ** (1 / 3) * 10;
+    let d = 0;
+    const zet = () => {
+      const k = Number(sch.value), n = aantal(k), D = dia(n);
+      $('.tel', el).innerHTML = `<b>${k > 23 ? '602' + ' 000'.repeat(7) : String(BigInt(10) ** BigInt(k)).replace(/\B(?=(\d{3})+$)/g, ' ')}</b>`;
+      sch.setAttribute('aria-valuetext', k > 23 ? '6,02·10²³' : '10^' + k);
+      const m = tekst(`massa: ${wet(n * 18.02 / AVOGADRO, 3)} g`);
+      $('.bekzeg', el).innerHTML = `${m}<br>` + tekst(k > 23 ? '**Dit is precies 1 mol water.** Het is een flinke slok en het weegt 18,0 g.' : D < .05 ? 'Dit is te klein om met het blote oog te zien.' : D < 1 ? 'Nu zie je een heel klein stipje.' : D < 10 ? 'Dit is een druppel.' : 'Nu kun je het water makkelijk zien en wegen.');
+      acties(el, k > 23 ? [['Begin opnieuw', () => { sch.value = 0; zet(); }]] : [[k === 23 ? 'Maak er 1 mol van' : '10 keer zoveel', () => { sch.value = k + 1; zet(); $('.acties button', el).focus(); }]]);
+    };
+    sch.oninput = zet; zet();
+    lus(el, dt => {
+      const doel = dia(aantal(Number(sch.value))); d += (doel - d) * Math.min(1, dt / 160);
+      const r = d * 3.5, x = 200, y = 252 - r;
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="284" rx="10"/><path d="M30 253H370" stroke="#001343" stroke-width="2.500"/>${r > .17 ? `<circle cx="${x}" cy="${y.toFixed(1)}" r="${Math.max(r, .6).toFixed(2)}" fill="#BFE0F5" stroke="#2F6FDE" stroke-width="${Math.min(2, r / 4).toFixed(2)}"/>${r > 12 ? `<path d="M${(x - r * .6).toFixed(1)} ${(y - r * .25).toFixed(1)}A${(r * .65).toFixed(1)} ${(r * .65).toFixed(1)} 0 0 1 ${(x - r * .1).toFixed(1)} ${(y - r * .64).toFixed(1)}" fill="none" stroke="#fff" stroke-width="${(r * .08).toFixed(1)}" stroke-linecap="round"/>` : ''}` : ''}
+        ${r < 6 ? `<path d="M${x} 190V232M${x - 7} 224L${x} 234L${x + 7} 224" fill="none" stroke="#8A3FA0" stroke-width="3"/><text x="${x}" y="180" style="fill:#8A3FA0">${r > .17 ? 'hier' : 'onzichtbaar klein'}</text>` : ''}
+        <text class="as links" x="410" y="52">10 mm</text><path d="M410 64H480M410 58V70M480 58V70" stroke="#001343" stroke-width="2.500"/><text class="as links" x="410" y="100">middellijn van de bol:</text><text class="links" x="410" y="124">${doel >= .01 ? sig(doel, 2) + ' mm' : 'minder dan 0,01 mm'}</text>`;
+    });
+  },
+
+  // Onderdeel 1: haal moleculen uit elkaar en tel het aantal mol atomen.
+  uitelkaar(el) {
+    const S = ['H2O', 'CO2', 'NH3', 'CH4'];
+    el.innerHTML = `<h3>Van mol moleculen naar mol atomen</h3><p>Elk getekend molecuul staat hier voor 1 mol moleculen. Haal ze uit elkaar en tel de atomen.</p>${knoppen(S.map(s => `{${s}}`), 0)}<svg class="breedbeeld" viewBox="0 0 600 230" role="img" aria-label="Moleculen die in losse atomen uit elkaar gaan"></svg>
+      <label class="schuif"><span></span><input type="range" min="1" max="4" step="1" value="2"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const sch = $('input', el), zeg = zegIn(el); let nr = 0, p = 0, doel = 0, plek = [];
+    const n = () => Number(sch.value);
+    const klaar = () => { const t = Object.entries(telAtomen(S[nr])).map(([a, k]) => [a, k * n()]); if (doel) zeg(`${n()} mol {${S[nr]}} bevat ${t.map(([a, k]) => `**${k} mol ${a}-atomen**`).join(' en ')}. Samen is dat ${t.reduce((s, x) => s + x[1], 0)} mol atomen.`); else zeg('Voorspel eerst: hoeveel mol atomen van elke soort krijg je?'); acties(el, [doel ? ['Maak er weer moleculen van', () => ga(0)] : ['Haal ze uit elkaar', () => ga(1)]]); };
+    const ga = d => { doel = d; acties(el, []); };
+    const begin = () => {
+      p = doel = 0; $('.schuif span', el).innerHTML = tekst(`${n()} mol {${S[nr]}}`);
+      const soort = Object.keys(telAtomen(S[nr])), teller = {}; plek = [];
+      for (let m = 0; m < n(); m++) for (const [a, dx, dy] of VORM[S[nr]]) {
+        const i = teller[a] = (teller[a] ?? -1) + 1, r = STRAAL[a];
+        plek.push([a, 300 + (m - (n() - 1) / 2) * 130 + dx, 105 + dy, 130 + i * (2 * r + 5), 72 + soort.indexOf(a) * 82]);
+      }
+      klaar();
+    };
+    lus(el, dt => {
+      if (p !== doel) { p = naarToe(p, doel, dt / 1300); if (p === doel) klaar(); }
+      const s = zacht(p), t = Object.entries(telAtomen(S[nr]));
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="224" rx="10"/>${p === 1 ? t.map(([a, k], i) => `<text class="links" x="24" y="${78 + i * 82}">${k * n()} mol</text>`).join('') : ''}${p === 0 ? Array.from({ length: n() }, (_, m) => `<text class="as" x="${300 + (m - (n() - 1) / 2) * 130}" y="172">1 mol</text>`).join('') : ''}${plek.map(([a, x0, y0, x1, y1]) => atoom(a, x0 + (x1 - x0) * s, y0 + (y1 - y0) * s)).join('')}`;
+    });
+    sch.oninput = begin;
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); begin(); }; });
+    begin();
+  },
+
+  // Onderdeel 2: leg de atomen van een molecuul één voor één op de balans.
+  atoombalans(el) {
+    const S = ['H2O', 'CO2', 'HNO3', 'H2SO4', 'C2H5OH'];
+    el.innerHTML = `<h3>De massa van een molecuul</h3><p>Leg alle atomen van één molecuul op de balans. Daarna neem je er een hele mol van.</p>${knoppen(S.map(s => `{${s}}`), 0)}<svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Balans met de atomen van een molecuul"></svg><p class="tel"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const zeg = zegIn(el); let nr = 0, lijst = [], k = 0, p = 1, alles = false, mol = 0, molDoel = 0;
+    const som = () => { const t = {}; lijst.slice(0, p < 1 ? k - 1 : k).forEach(a => { t[a] = (t[a] || 0) + 1; }); return t; };
+    const totaal = () => Object.entries(som()).reduce((s, [a, n]) => s + n * MASSA[a], 0);
+    const knop = () => {
+      if (molDoel) { zeg(`1 mol {${S[nr]}} heeft een massa van ${Mtekst(S[nr])} **gram**. Het getal is gelijk gebleven, de eenheid is anders. De molaire massa is **${Mtekst(S[nr])} g/mol**.`); acties(el, [['Opnieuw', begin]]); return; }
+      if (k < lijst.length) { acties(el, [['Leg een atoom op de balans', () => stap()], ['Leg alles erop', () => { alles = true; stap(); }]]); return; }
+      zeg(`Eén molecuul {${S[nr]}} heeft een massa van ${optelsom(S[nr])} = **${Mtekst(S[nr])} u**. Dat is veel te licht voor een echte balans.`);
+      acties(el, [['Neem 6,02·{10^23} moleculen', () => { molDoel = 1; acties(el, []); }]]);
+    };
+    const stap = () => { k++; p = 0; acties(el, []); };
+    const begin = () => { lijst = Object.entries(telAtomen(S[nr])).flatMap(([a, n]) => Array(n).fill(a)); k = 0; p = 1; alles = false; mol = molDoel = 0; zeg('De balans staat op 0 u. Leg het eerste atoom erop.'); knop(); };
+    const B = i => [300 + (i - (lijst.length - 1) / 2) * 44, 44], O = i => { const per = Math.min(5, lijst.length), rij = Math.floor(i / per), inrij = Math.min(per, lijst.length - rij * per); return [300 + (i % per - (inrij - 1) / 2) * 37, 166 - rij * 35]; };
+    lus(el, dt => {
+      if (p < 1) { p = Math.min(1, p + dt / (alles ? 260 : 650)); if (p === 1) { const a = lijst[k - 1]; if (alles && k < lijst.length) stap(); else { alles = false; if (k < lijst.length) zeg(`Een ${a}-atoom erbij: ${massaCijf(a)} u.`); knop(); } } }
+      if (mol !== molDoel) { mol = naarToe(mol, molDoel, dt / 1200); if (mol === molDoel) knop(); }
+      const m = zacht(mol), t = totaal();
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="294" rx="10"/><path d="M170 184H430L418 198H182z" fill="#C9EBEE" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><path d="M288 198H312V212H288z" fill="#8790A8" stroke="#001343" stroke-width="2.500"/><path d="M196 212H404L424 282H176z" fill="#FFE094" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><rect x="228" y="226" width="144" height="40" rx="6" fill="#001343"/><text x="300" y="253" style="font-size:20px;fill:#fff">${t ? cijf(t, Number.isInteger(rond(t, 2)) || rond(t, 3) === 1.008 ? 3 : 2).replace(/,(\d\d)0$/, ',$1') : '0'} ${mol > .5 ? 'g' : 'u'}</text>
+        ${m > 0 ? `<g opacity="${m.toFixed(2)}"><path d="M214 183Q238 150 262 128Q300 ${(128 - 34 * m).toFixed(0)} 338 128Q362 150 386 183z" fill="#BFE0F5" stroke="#001343" stroke-width="2.500"/><text x="300" y="146" style="font-size:18px">1 mol</text>${svgF(S[nr], 300, 170, 17)}</g>` : ''}
+        ${m < 1 ? `<g opacity="${(1 - m).toFixed(2)}">${lijst.map((a, i) => { const s = i < k - 1 ? 1 : i === k - 1 ? zacht(p) : 0, b = B(i), o = O(i); return atoom(a, b[0] + (o[0] - b[0]) * s, b[1] + (o[1] - b[1]) * s - Math.sin(s * Math.PI) * 14, 16); }).join('')}</g>` : ''}`;
+      const so = Object.entries(som());
+      $('.tel', el).innerHTML = so.length ? tekst(so.map(([a, n]) => (n > 1 ? n + ' × ' : '') + massaCijf(a)).join(' + ')) : '&nbsp;';
+    });
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); begin(); }; });
+    begin();
+  },
+
+  // Onderdeel 2: oefenmachine voor de molaire massa.
+  molmassa(el) {
+    const L = [['CO', 'SO2', 'H2S', 'C2H6', 'C4H10', 'P2O5', 'NaCl', 'MgCl2', 'Al2O3', 'K2S', 'CuO', 'N2O', 'Fe3O4', 'H2O2'], ['Ca(OH)2', 'Al(OH)3', 'Mg(NO3)2', '(NH4)2S', 'Cu(NO3)2', 'Al2(SO4)3', 'Fe(OH)3', 'Ca(HCO3)2', '(NH4)3PO4']];
+    trainer(el, 'Oefenmachine: molaire massa', 'Bereken de molaire massa met de atoommassa’s uit de tabel. Klaar? Neem een nieuwe som.', ['zonder haakjes', 'met haakjes'], nr => {
+      const f = kiesUit(L[nr]), t = telAtomen(f), M = molmassa(f), plat = molmassa(f.replace(/[()]/g, '|').replace(/\|\d+/g, '').replace(/\|/g, ''));
+      return { vraag: `Bereken de molaire massa van {${f}}.`, stappen: [{ type: 'getal', label: 'M =', eenheid: 'g/mol', antwoord: M, marge: .06 + M * .0002, fouten: nr && Math.abs(plat - M) > 1 ? [[plat, 'Het cijfer achter het haakje geldt voor alles tussen de haakjes.']] : [], uitwerking: `${Object.entries(t).map(([a, n]) => `${n} ${a}`).join(', ')}: ${optelsom(f)} = **${cijf(M, 2)} g/mol**` }] };
+    });
+  },
+
+  // Onderdeel 3: weeg een stof af en kijk hoeveel mol dat is.
+  afwegen(el) {
+    const S = [['water', 'H2O', '#BFE0F5'], ['zwavel', 'S', '#FFE36E'], ['ijzer', 'Fe', '#A9B0BF'], ['goud', 'Au', '#F2C230']];
+    el.innerHTML = `<h3>Hoeveel mol ligt er op de balans?</h3><p>Elk vakje is 1 mol. Vergelijk hoeveel mol je krijgt bij dezelfde massa.</p>${knoppen(S.map(s => s[0]), 0)}<svg class="breedbeeld" viewBox="0 0 600 250" role="img" aria-label="Balans met een stof en vakjes van 1 mol"></svg>
+      <label class="schuif"><span></span><input type="range" min="1" max="200" step="1" value="36"></label><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const sch = $('input', el), zeg = zegIn(el); let nr = 0, doel = 0, open = true;
+    const M = () => molmassa(S[nr][1]), g = () => Number(sch.value);
+    const teken = () => {
+      const [, f, kleur] = S[nr], n = g() / M(), h = 24 + 62 * Math.cbrt(g() / 200);
+      $('.schuif span', el).textContent = `${g()} g`;
+      const vak = Array.from({ length: 12 }, (_, i) => { const x = 322 + i % 6 * 43, y = 84 + Math.floor(i / 6) * 48, deel = open ? klem(n - i, 0, 1) : 0; return `<rect x="${x}" y="${y}" width="36" height="40" fill="#fff"/>${deel ? `<rect x="${x}" y="${(y + 40 * (1 - deel)).toFixed(1)}" width="36" height="${(40 * deel).toFixed(1)}" fill="${kleur}"/>` : ''}<rect x="${x}" y="${y}" width="36" height="40" rx="3" fill="none" stroke="#001343" stroke-width="2"/>`; }).join('');
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="244" rx="10"/><path d="M${(150 - h * 1.15).toFixed(1)} 142Q${(150 - h * .5).toFixed(1)} ${(142 - h * .9).toFixed(1)} 150 ${(142 - h).toFixed(1)}Q${(150 + h * .5).toFixed(1)} ${(142 - h * .9).toFixed(1)} ${(150 + h * 1.15).toFixed(1)} 142z" fill="${kleur}" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><path d="M36 143H264L254 156H46z" fill="#C9EBEE" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><path d="M62 156H238L256 226H44z" fill="#FFE094" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><rect x="88" y="170" width="124" height="40" rx="6" fill="#001343"/><text x="150" y="197" style="font-size:20px;fill:#fff">${g()} g</text>
+        ${vak}<text class="links" x="322" y="60">${open ? sig(n, 3) + ' mol' : '? mol'}</text>${svgF(f, 560, 60, 18)}`;
+    };
+    const uitleg = () => { if (open && !doel) zeg(`${g()} g : ${Mtekst(S[nr][1])} g/mol = **${sig(g() / M(), 3)} mol**`); };
+    const opdracht = () => { let nieuw; do { nieuw = kiesUit([.5, 1, 1.5, 2, 2.5, 3]); } while (nieuw === doel || nieuw * M() > 200); doel = nieuw; open = false; zeg(`Weeg **${cijf(doel)} mol ${S[nr][0]}** af. De molaire massa is ${Mtekst(S[nr][1])} g/mol. Rond af op hele grammen.`); acties(el, [['Controleer', kijk], ['Stop met de opdracht', vrij]]); teken(); };
+    const kijk = () => {
+      const goed = Math.abs(g() - doel * M()) <= .75; open = goed;
+      if (goed) { zeg(`**Goed!** ${cijf(doel)} mol × ${Mtekst(S[nr][1])} g/mol = ${sig(doel * M(), 3)} g.`); acties(el, [['Nieuwe opdracht', opdracht], ['Zelf proberen', vrij]]); }
+      else zeg(`Dit is te ${g() > doel * M() ? 'veel' : 'weinig'}. Vermenigvuldig ${cijf(doel)} mol met ${Mtekst(S[nr][1])} g/mol.`);
+      teken();
+    };
+    const vrij = () => { doel = 0; open = true; uitleg(); acties(el, [['Geef me een opdracht', opdracht]]); teken(); };
+    sch.oninput = () => { teken(); uitleg(); };
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); vrij(); }; });
+    vrij();
+  },
+
+  // Onderdeel 3: oefenmachine voor mol en gram.
+  molgram(el) {
+    const L = ['H2O', 'CO2', 'NaCl', 'NaHCO3', 'CaCO3', 'C6H12O6', 'Fe2O3', 'NH3', 'H2SO4', 'Cu', 'Al', 'CH4', 'KCl', 'MgCl2'];
+    trainer(el, 'Oefenmachine: mol en gram', 'De molaire massa is gegeven. Klaar? Neem een nieuwe som.', ['van mol naar gram', 'van gram naar mol', 'met mmol en kg'], nr => {
+      const f = kiesUit(L), M = molmassa(f), bij = `De molaire massa van {${f}} is ${cijf(M, 2)} g/mol.`;
+      const stap = (label, eenheid, antwoord, fout, tip, uitwerking) => ({ type: 'getal', label, eenheid, antwoord, marge: antwoord * .013, fouten: [[fout, tip]], uitwerking: `${uitwerking} = **${geefWet(antwoord)} ${eenheid}**` });
+      const geefWet = x => sig(x, 3);
+      if (nr === 0) { const n = kiesUit([.15, .2, .25, .4, .6, 1.2, 2.5, 3.5]); return { vraag: `Hoeveel gram is ${cijf(n)} mol {${f}}? ${bij}`, stappen: [stap('massa =', 'g', n * M, n / M, 'Je hebt gedeeld. Van mol naar gram moet je vermenigvuldigen.', `${cijf(n)} × ${cijf(M, 2)}`)] }; }
+      if (nr === 1) { const g = kiesUit([2.5, 5, 8, 12, 20, 45, 60, 150]); return { vraag: `Hoeveel mol is ${cijf(g)} g {${f}}? ${bij}`, stappen: [stap('hoeveelheid stof =', 'mol', g / M, g * M, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.', `${cijf(g)} : ${cijf(M, 2)}`)] }; }
+      if (Math.random() < .5) { const n = kiesUit([2.5, 5, 12, 25, 40, 75]); return { vraag: `Hoeveel gram is ${cijf(n)} mmol {${f}}? ${bij}`, stappen: [stap('massa =', 'g', n * M / 1000, n * M, 'Reken eerst mmol om naar mol.', `${cijf(rond(n / 1000, 4))} × ${cijf(M, 2)}`)] }; }
+      const kg = kiesUit([.25, .5, 1.5, 2, 5, 25]); return { vraag: `Hoeveel mol is ${cijf(kg)} kg {${f}}? ${bij}`, stappen: [stap('hoeveelheid stof =', 'mol', kg * 1000 / M, kg / M, 'Reken eerst kilogram om naar gram.', `${kg * 1000} : ${cijf(M, 2)}`)] };
+    });
+  },
+
+  // Onderdeel 4: het volume van 1 mol van verschillende stoffen, op schaal.
+  kubussen(el) {
+    const S = [['goud', 'Au', 19.3, 'cm³', '#F2C230', '19,3'], ['aluminium', 'Al', 2.7, 'cm³', '#C3C9D6', '2,70'], ['ijzer', 'Fe', 7.87, 'cm³', '#9098AA', '7,87'], ['water', 'H2O', .9982, 'cm³', '#BFE0F5', '0,9982'], ['ethanol', 'C2H5OH', .8, 'cm³', '#D9D3F2', '0,80'], ['koolstofdioxide (gas)', 'CO2', 1.986, 'dm³', '#E3E6EE', '1,986']];
+    el.innerHTML = `<h3>Hoe groot is 1 mol?</h3><p>Voorspel eerst: van welke stof neemt 1 mol de meeste ruimte in? Klik daarna op de stoffen. De kubussen staan op schaal.</p>${knoppen(S.map(s => s[0]), -1)}<svg class="breedbeeld" viewBox="0 0 600 340" role="img" aria-label="Kubussen met het volume van 1 mol stof, op schaal"></svg><p class="bekzeg" aria-live="polite"></p>`;
+    const zeg = zegIn(el), p = S.map(() => 0), aan = S.map(() => false), V = S.map(s => molmassa(s[1]) / s[2] * (s[3] === 'dm³' ? 1000 : 1));
+    zeg('Klik op een stof.');
+    lus(el, dt => {
+      S.forEach((_, i) => { if (aan[i]) p[i] = Math.min(1, p[i] + dt / (i === 5 ? 1500 : 600)); });
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="334" rx="10"/><path d="M20 290H580" stroke="#001343" stroke-width="2.500"/><path d="M26 40H112M26 34V46M112 34V46" stroke="#001343" stroke-width="2.500"/><text class="as links" x="26" y="28">10 cm</text>${S.map((s, i) => {
+        if (!p[i]) return '';
+        const r = Math.cbrt(V[i]) * 8.6 * zacht(p[i]), x = (i === 5 ? 440 : 46 + i * 58) - r / 2, y = 290 - r, d = r * (i === 5 ? .12 : .28), f = v => v.toFixed(1);
+        return `<path d="M${f(x)} ${f(y)}l${f(d)} ${f(-d)}h${f(r)}v${f(r)}l${f(-d)} ${f(d)}" fill="${mengKleur(s[4], '#4A5678', .25)}" stroke="#001343" stroke-width="1.500" stroke-linejoin="round"/><path d="M${f(x + r)} ${f(y)}l${f(d)} ${f(-d)}" stroke="#001343" stroke-width="1.500"/><rect x="${f(x)}" y="${f(y)}" width="${f(r)}" height="${f(r)}" fill="${s[4]}" stroke="#001343" stroke-width="1.500"/>${p[i] === 1 ? svgF(s[1], f(x + r / 2), 310, 14) + `<text class="as" x="${f(x + r / 2)}" y="328">${sig(V[i], 3)}${i === 5 ? ' cm³' : ''}</text>` : ''}`;
+      }).join('')}${aan.slice(0, 5).some(Boolean) ? '<text class="as links" x="312" y="328">cm³</text>' : ''}`;
+    });
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => {
+      aan[i] = true; b.setAttribute('aria-pressed', true); const [naam, f, , e, , d] = S[i], v = V[i] / (e === 'dm³' ? 1000 : 1);
+      zeg(`1 mol ${naam} weegt ${Mtekst(f)} g. Het volume is ${Mtekst(f)} g : ${d} g/${e} = **${sig(v, 3)} ${e}**.` + (i === 5 ? ' Dat is 22,2 liter. In een gas zitten de moleculen ver uit elkaar, dus 1 mol neemt veel ruimte in.' : aan.slice(0, 3).every(Boolean) && i < 3 ? ' De drie metalen verschillen veel in massa, maar weinig in volume.' : ''));
+    }; });
+  },
+
+  // Onderdeel 4: oefenmachine voor mol en volume.
+  molvolume(el) {
+    const L = [[['water', 'H2O', '0,9982'], ['ethanol', 'C2H5OH', '0,80'], ['aceton', 'C3H6O', '0,79'], ['methanol', 'CH3OH', '0,79'], ['glycerol', 'C3H8O3', '1,26'], ['ijzer', 'Fe', '7,87'], ['aluminium', 'Al', '2,70'], ['koper', 'Cu', '8,96'], ['magnesium', 'Mg', '1,74']],
+      [['helium', 'He', '0,178'], ['methaan', 'CH4', '0,72'], ['stikstof', 'N2', '1,25'], ['zuurstof', 'O2', '1,43'], ['koolstofdioxide', 'CO2', '1,986'], ['propaan', 'C3H8', '2,02'], ['ammoniak', 'NH3', '0,77'], ['chloor', 'Cl2', '3,21']]];
+    trainer(el, 'Oefenmachine: mol en volume', 'Reken in twee stappen, met de massa ertussen. Klaar? Neem een nieuwe som.', ['vast en vloeibaar', 'gas'], nr => {
+      const [naam, f, dt] = kiesUit(L[nr]), d = Number(dt.replace(',', '.')), M = molmassa(f), e = nr ? 'dm³' : 'cm³', Mt = cijf(M, 2);
+      const bij = `De molaire massa is ${Mt} g/mol en de dichtheid is ${dt} g/${e}.`;
+      const stap = (label, eenheid, antwoord, fouten, uitwerking) => ({ type: 'getal', label, eenheid, antwoord, marge: antwoord * .016, fouten, uitwerking: `${uitwerking} = **${sig(antwoord, 3)} ${eenheid}**` });
+      if (Math.random() < .5) { const n = kiesUit([.2, .25, .5, .8, 1.5, 2, 3]), m = n * M; return { vraag: `Hoeveel ${e} is ${cijf(n)} mol {${f}} (${naam})? ${bij}`, stappen: [stap('massa =', 'g', m, [[n / M, 'Je hebt gedeeld. Van mol naar gram moet je vermenigvuldigen.']], `${cijf(n)} × ${Mt}`), stap('volume =', e, m / d, d === .9982 ? [] : [[m * d, 'Je hebt vermenigvuldigd met de dichtheid. Van massa naar volume moet je delen.']], `${sig(m, 3)} : ${dt}`)] }; }
+      const v = kiesUit(nr ? [2, 4, 5, 10, 15, 50] : [5, 10, 20, 25, 50, 100]), m = v * d; return { vraag: `Hoeveel mol is ${v} ${e} {${f}} (${naam})? ${bij}`, stappen: [stap('massa =', 'g', m, d === .9982 ? [] : [[v / d, 'Je hebt gedeeld. Van volume naar massa moet je vermenigvuldigen.']], `${v} × ${dt}`), stap('hoeveelheid stof =', 'mol', m / M, [[m * M, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.']], `${sig(m, 3)} : ${Mt}`)] };
+    });
+  },
+
+  // Onderdeel 5: laat stoffen reageren en vergelijk het aantal mol en de massa.
+  reactie(el) {
+    const R = [['ammoniak maken', 'N2 (g) + 3 H2 (g) -> 2 NH3 (g)'], ['methaan verbranden', 'CH4 (g) + 2 O2 (g) -> CO2 (g) + 2 H2O (g)'], ['waterstofperoxide ontleden', '2 H2O2 (l) -> 2 H2O (l) + O2 (g)'], ['koolstofmono-oxide verbranden', '2 CO (g) + O2 (g) -> 2 CO2 (g)']], K = ['meer mol', 'minder mol', 'evenveel mol'];
+    el.innerHTML = `<h3>Blijft het aantal mol gelijk?</h3><p>Elk getekend molecuul staat voor 1 mol. Voorspel eerst wat er met het aantal mol gebeurt.</p>${knoppen(R.map(r => r[0]), 0)}<div class="vg"></div><svg class="breedbeeld" viewBox="0 0 600 290" role="img" aria-label="Moleculen die reageren, met het aantal mol en de massa eronder"></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
+    const zeg = zegIn(el); let nr = 0, p = 0, bezig = false, keus = 0, plek = [], tal = [0, 0], massa = 0;
+    const zijde = z => z.flatMap(x => Array(x.n).fill(x.f));
+    const zet = z => { const atomen = [], B = 540 / z.length; z.forEach((f, m) => VORM[f].forEach(([a, dx, dy]) => atomen.push([a, 30 + B * (m + .5) + dx, 84 + dy]))); return atomen; };
+    const klaar = () => {
+      bezig = false; const d = Math.sign(tal[1] - tal[0]), goed = d > 0 ? 0 : d < 0 ? 1 : 2;
+      zeg(`${keus === goed ? '**Goed voorspeld!**' : '**Kijk nog eens goed.**'} Het aantal mol gaat van ${tal[0]} naar ${tal[1]}. De atomen zijn er allemaal nog, dus de massa blijft ${cijf(massa, 2)} g.`);
+      acties(el, [['Opnieuw', begin], ['Volgende reactie', () => { nr = (nr + 1) % R.length; drukIn(el, nr); begin(); }]]);
+    };
+    const begin = () => {
+      const [a, b] = leesVergelijking(R[nr][1]).map(zijde), van = zet(a), naar = zet(b), over = naar.slice();
+      // Elk atoom krijgt een plek in een product, met hetzelfde symbool.
+      plek = van.map(x => { const i = over.findIndex(y => y[0] === x[0]); return [...x, ...over.splice(i, 1)[0].slice(1)]; });
+      tal = [a.length, b.length]; massa = rond(a.reduce((s, f) => s + molmassa(f), 0)); p = 0; bezig = false;
+      $('.vg', el).innerHTML = vergelijking(R[nr][1]); zeg('Is er na de reactie meer, minder of evenveel mol?');
+      acties(el, K.map((t, i) => [t, () => { keus = i; bezig = true; zeg('De stoffen reageren…'); acties(el, []); }])); el.querySelectorAll('.acties button').forEach(x => x.classList.add('licht'));
+    };
+    lus(el, dt => {
+      if (bezig) { p = Math.min(1, p + dt / 2200); if (p === 1) klaar(); }
+      const s = zacht(p), boog = Math.sin(s * Math.PI), rij = (y, naam, l, r) => `<text class="links" x="26" y="${y}">${naam}</text><text x="270" y="${y}">${l}</text><text x="470" y="${y}">${p === 1 ? r : '?'}</text>`;
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="284" rx="10"/>${plek.map(([a, x0, y0, x1, y1], i) => atoom(a, x0 + (x1 - x0) * s + boog * 14 * Math.sin(i * 2.4), y0 + (y1 - y0) * s + boog * 34 * Math.cos(i * 1.7))).join('')}<path d="M20 160H580" stroke="#D3E5E7" stroke-width="2"/><text class="as" x="270" y="186">voor de reactie</text><text class="as" x="470" y="186">na de reactie</text>${rij(222, 'aantal mol', tal[0], tal[1])}${rij(260, 'massa', cijf(massa, 2) + ' g', cijf(massa, 2) + ' g')}`;
+    });
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); begin(); }; });
+    begin();
+  },
+
+  // Onderdeel 6: twee cilinders met een even groot volume van een verschillend gas.
+  gassen(el) {
+    const G = [['helium', 'He', .178, '#FFE094'], ['methaan', 'CH4', .72, '#9AD5D8'], ['stikstof', 'N2', 1.25, '#4F86E8'], ['koolstofdioxide', 'CO2', 1.986, '#8790A8'], ['propaan', 'C3H8', 2.02, '#C79BD8']];
+    el.innerHTML = `<h3>Twee gassen, hetzelfde volume</h3><p>Links zit helium, rechts kies je zelf een gas. De temperatuur (273 K) en de druk zijn gelijk. Elk bolletje staat voor 0,1 mol. Verander het volume.</p>${knoppen(G.slice(1).map(g => g[0]), 2)}<svg class="breedbeeld" viewBox="0 0 600 330" role="img" aria-label="Twee cilinders met gas"></svg><label class="schuif"><span></span><input type="range" min="9" max="45" step="1" value="22"></label><p class="bekzeg" aria-live="polite"></p>`;
+    const sch = $('input', el), zeg = zegIn(el); let nr = 3, t = 0, v = 22;
+    const fase = Array.from({ length: 60 }, () => [Math.random() * 6.28, Math.random() * 6.28, .7 + Math.random() * .6]);
+    const nu = () => { const V = Number(sch.value), [naam, f, d] = G[nr], a = V * .178 / 4.003, b = V * d / molmassa(f); $('.schuif span', el).textContent = `volume: ${V} dm³`; zeg(`Links ${sig(a, 2)} mol, rechts ${sig(b, 2)} mol: **vrijwel evenveel**. Het gas rechts is wel **${sig(d / .178, 2)} keer zo zwaar**, want elk molecuul ${naam} is zwaarder dan een heliumatoom.`); };
+    const cil = (x, g, k) => {
+      const H = v * 4.6, top = 262 - H, n = Math.round(v * g[2] / molmassa(g[1]) * 10), rijen = Math.ceil(n / 4), r = 8, kw = 200 / 4, kh = H / rijen, ax = kw / 2 - r - 2, ay = Math.max(0, kh / 2 - r - 1);
+      return `<rect x="${x}" y="${top.toFixed(1)}" width="200" height="${H.toFixed(1)}" fill="#fff"/>${Array.from({ length: n }, (_, i) => { const q = fase[i + k * 30], rij = Math.floor(i / 4), inrij = Math.min(4, n - rij * 4), b = 200 / inrij; return `<circle cx="${(x + b * (i % 4 + .5) + ax * Math.sin(t / 900 * q[2] + q[0])).toFixed(1)}" cy="${(262 - kh * (rij + .5) + ay * Math.sin(t / 700 * q[2] + q[1])).toFixed(1)}" r="${r}" fill="${g[3]}" stroke="#001343" stroke-width="1.500"/>`; }).join('')}
+        <path d="M${x} 40V262H${x + 200}V40" fill="none" stroke="#001343" stroke-width="3.500"/><rect x="${x + 2}" y="${(top - 12).toFixed(1)}" width="196" height="12" fill="#8790A8" stroke="#001343" stroke-width="2"/><path d="M${x + 100} ${(top - 12).toFixed(1)}V20" stroke="#001343" stroke-width="5"/>${svgF(g[1], x + 100, 286, 17)}<text class="as" x="${x + 100}" y="310">${sig(v * g[2], 2)} g</text>`;
+    };
+    lus(el, dt => { t += dt; v += (Number(sch.value) - v) * Math.min(1, dt / 140); if (Math.abs(sch.value - v) < .05) v = Number(sch.value); $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="324" rx="10"/>${cil(60, G[0], 0)}${cil(340, G[nr], 1)}`; });
+    sch.oninput = nu;
+    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i + 1; drukIn(el, i); nu(); }; });
+    nu();
+  }
+};
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>`}${typtip(v)}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('.knop', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) {
+        const ander = $(`[data-ex="${id}"]`, m);
+        ander.querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+        herstelVolgorde(ander);
+      }
+      m.querySelectorAll('[data-ex]').forEach(werkVoorbeeldBij);
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>
