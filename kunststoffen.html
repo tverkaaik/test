@@ -216,7 +216,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '3.1', type: 'koppel', vraag: 'In de tekening zie je de lange moleculen van twee kunststoffen. Welke soort is het?', plaat: 'soorten',
+        id: '3.1', type: 'koppel', vraag: 'Je ziet een uitsnede uit twee kunststoffen. De lange moleculen lopen buiten beeld door. Welke soort is het?', plaat: 'soorten',
         opties: ['thermoharder', 'thermoplast'],
         rijen: [['tekening 1', 'thermoharder', 'Zijn de lange moleculen met elkaar verbonden?'], ['tekening 2', 'thermoplast', 'Zijn de lange moleculen met elkaar verbonden?']],
         hint: 'Zoek de dwarsverbindingen.',
@@ -657,7 +657,7 @@ svg text.at{font-size:15px;font-weight:700}svg text.at.wit{fill:#fff}svg text.at
 .vuur path{animation:flakker .5s ease-in-out infinite alternate}@keyframes flakker{to{transform:scale(.93,1.06)}}
 .plaat{display:block;width:100%;max-width:560px;margin:14px 0}
 .kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:7px}.kleuren i{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--inkt)}
-.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}.tikbaar{cursor:pointer}.tikbaar:hover .ring{stroke:#C2410C;stroke-width:3}.ring{fill:transparent;stroke:none}
+.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.lijst{fill:none;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}.tikbaar{cursor:pointer}.tikbaar:hover .ring{stroke:#C2410C;stroke-width:3}.ring{fill:transparent;stroke:none}
 .bandA{fill:#FFE9B0}.bandB{fill:#CDEBED}.herhaal{fill:none;stroke:#C2410C;stroke-width:3.5;stroke-dasharray:8 5}
 figure{margin:0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.93rem;color:var(--zacht);text-align:center;margin-top:4px;line-height:1.35}
 .film{display:grid;grid-template-columns:200fr 360fr;gap:14px;max-width:600px;margin:14px 0}.breedbeeld{display:block;width:100%;max-width:620px;height:auto;margin:14px 0}
@@ -729,16 +729,19 @@ const ketting = (n, x, y, zij) => `<path class="wijs" stroke-dasharray="1 8" d="
 // Lange moleculen als kralensnoer. verbind: met dwarsverbindingen.
 const golf = (i, x) => Math.sin(x * .028 + i * 1.7) * 9 + Math.sin(x * .061 + i) * 4;
 const DWARS = [[0, 3], [0, 12], [1, 7], [1, 16], [2, 2], [2, 11], [3, 6], [3, 15], [4, 3], [4, 12]];
+// Een uitsnede uit een kunststof: de lange moleculen lopen aan alle kanten buiten beeld door. Wat rechts verdwijnt, komt links op dezelfde hoogte terug.
+const UITSNEDE = { b: 284, h: 190, n: 22 };                       // n = aantal kralen naast elkaar
+const golfRond = (i, x) => { const h = 2 * Math.PI * x / UITSNEDE.b; return Math.sin(h + i * 1.7) * 9 + Math.sin(3 * h + i) * 4; };
 const strengen = verbind => {
-  const X = k => 14 + k * 13, Y = (i, k) => 74 + i * 42 + golf(i, X(k)), rij = [0, 1, 2, 3];
-  return (verbind ? DWARS.filter(([i]) => i < 3).map(([i, k]) => `<path d="M${X(k)} ${Y(i, k)}L${X(k)} ${Y(i + 1, k)}" stroke="#C2410C" stroke-width="7" stroke-linecap="round"/>`).join('') : '')
-    + rij.map(i => Array.from({ length: 20 }, (_, k) => bol(X(k), Y(i, k), 6.5, i % 2 ? '#F2C230' : '#68C1C5', 1)).join('')).join('');
+  const { b, h, n } = UITSNEDE, X = k => 3 + (k + .2) * b / n, Y = (i, k) => 44 + (i + .5) * h / 4 + golfRond((i + 4) % 4, X(k));
+  return (verbind ? [...DWARS.filter(([i]) => i < 4), [-1, 6], [-1, 15]].map(([i, k]) => `<path d="M${X(k)} ${Y(i, k)}L${X(k)} ${Y(i + 1, k)}" stroke="#C2410C" stroke-width="7" stroke-linecap="round"/>`).join('') : '')
+    + [-1, 0, 1, 2, 3, 4].map(i => Array.from({ length: n + 2 }, (_, k) => bol(X(k), Y(i, k), 6.5, i % 2 ? '#F2C230' : '#68C1C5', 1)).join('')).join('');
 };
 
 const PLATEN = {
   etheenketting: ['0 0 480 90', 'Een stukje polymeer met 14 C-atomen op een rij. Aan elk C-atoom zitten 2 H-atomen.', () => ketting(7, 30, 45, 'H')],
   pvcketting: ['0 0 400 110', 'Een stukje polymeer met 10 C-atomen op een rij. Aan elk tweede C-atoom zit een chlooratoom.', () => ketting(5, 50, 45, 'Cl')],
-  soorten: ['0 0 600 240', 'Twee tekeningen van lange moleculen. In tekening 1 zijn de moleculen met elkaar verbonden, in tekening 2 niet.', () => [true, false].map((v, i) => `<g transform="translate(${i * 310} 0)"><rect class="doos" x="3" y="44" width="284" height="190" rx="10"/>${strengen(v)}${nummer(i + 1, 145, 20)}</g>`).join('')]
+  soorten: ['0 0 600 240', 'Twee tekeningen van lange moleculen. In tekening 1 zijn de moleculen met elkaar verbonden, in tekening 2 niet.', () => [true, false].map((v, i) => `<g transform="translate(${i * 310} 0)"><clipPath id="uitsnede${i}"><rect x="3" y="44" width="284" height="190" rx="10"/></clipPath><rect class="doos" x="3" y="44" width="284" height="190" rx="10"/><g clip-path="url(#uitsnede${i})">${strengen(v)}</g><rect class="lijst" x="3" y="44" width="284" height="190" rx="10"/>${nummer(i + 1, 145, 20)}</g>`).join('')]
 };
 const plaatje = naam => { const [vak, zeg, teken] = PLATEN[naam]; return `<svg class="plaat ${naam}" viewBox="${vak}" role="img" aria-label="${zeg}">${teken()}</svg>`; };
 

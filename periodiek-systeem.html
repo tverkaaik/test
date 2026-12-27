@@ -122,12 +122,12 @@ const ONDERDELEN = [
         uitwerking: 'Chloor en ozon hebben één atoomsoort: niet-ontleedbaar. Propaan en waterstofchloride hebben er twee: verbindingen.'
       },
       {
-        id: '1.4', type: 'koppel', vraag: 'In elk bakje zie je de moleculen van een stof of een mengsel, sterk vergroot. Wat zit erin?', plaat: 'bakjes',
+        id: '1.4', type: 'koppel', vraag: 'Elk plaatje is een uitsnede uit een stof of een mengsel, sterk vergroot. Van een molecuul aan de rand zie je soms maar een deel. Wat laat het plaatje zien?', plaat: 'bakjes',
         opties: ['verbinding', 'niet-ontleedbare stof', 'mengsel'],
         rijen: [
-          ['bakje 1', 'mengsel', 'Zijn alle moleculen gelijk?'],
-          ['bakje 2', 'verbinding', 'Alle moleculen zijn gelijk. Kijk nu naar de atoomsoorten.'],
-          ['bakje 3', 'niet-ontleedbare stof', 'Alle moleculen zijn gelijk en alle atomen ook.']
+          ['plaatje 1', 'mengsel', 'Zijn alle moleculen gelijk?'],
+          ['plaatje 2', 'verbinding', 'Alle moleculen zijn gelijk. Kijk nu naar de atoomsoorten.'],
+          ['plaatje 3', 'niet-ontleedbare stof', 'Alle moleculen zijn gelijk en alle atomen ook.']
         ],
         hint: 'Kijk eerst of alle moleculen gelijk zijn. Zo ja, tel dan de atoomsoorten in één molecuul.',
         uitwerking: 'Bakje 1 heeft twee soorten moleculen: een mengsel. Bakje 2 heeft één soort molecuul met twee atoomsoorten: een verbinding. Bakje 3 heeft één soort molecuul met één atoomsoort: een niet-ontleedbare stof.'
@@ -442,7 +442,7 @@ const ONDERDELEN = [
         uitwerking: 'Goud en lood zijn metalen en argon is een edelgas: losse atomen. Koolstofdioxide en alcohol bestaan uit moleculen.'
       },
       {
-        id: '5.2', type: 'koppel', vraag: 'Bekijk de drie tekeningen. Wat zie je?', plaat: 'stapels',
+        id: '5.2', type: 'koppel', vraag: 'Elke tekening is een uitsnede uit een stof, sterk vergroot. Wat zie je?', plaat: 'stapels',
         opties: ['zuiver metaal', 'legering', 'stof met moleculen'],
         rijen: [
           ['tekening 1', 'legering', 'Er zijn twee soorten atomen in één stapeling.'],
@@ -659,7 +659,7 @@ input[type=text].form{width:9.5em}.prev{min-height:1.7em;font-size:1.15rem;font-
 .verd{display:inline-block;background:var(--inkt);color:#fff;border-radius:7px;padding:3px 11px;font-size:.85rem;font-weight:700;vertical-align:middle}
 svg text{font-size:16px;font-weight:700;fill:var(--inkt);text-anchor:middle}svg text.rechts{text-anchor:end}svg text.links{text-anchor:start}svg text.as{font-size:14px;font-weight:600}
 .kleuren{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;font-size:.95rem;max-width:none}.kleuren span{display:inline-flex;align-items:center;gap:7px}.kleuren span.f{gap:0;display:inline}.kleuren i{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--inkt)}
-.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}
+.doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.lijst{fill:none;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.3}
 .breedbeeld{display:block;width:100%;max-width:640px;height:auto;margin:14px 0}
 .knop.licht[aria-pressed=true]:hover{background:var(--geel)}
 .bekzeg{min-height:3.3em}.acties{margin-top:4px}.tel{margin:.4em 0;font-variant-numeric:tabular-nums}.tel b{font-size:1.15rem}
@@ -821,12 +821,13 @@ function molecuul(naam, x, y, t = 0, maat = 1) {
 }
 const nummer = (n, x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#001343"/><text x="${x}" y="${y + 6}" style="fill:#fff">${n}</text>`;
 
-// Plekken van moleculen in een bakje. Ze raken elkaar niet.
-const BAKJES = [
-  [['water', 40, 42, .3], ['stikstof', 110, 36, 1.1], ['water', 152, 78, 2.4], ['stikstof', 48, 104, .2], ['water', 104, 92, 4], ['stikstof', 146, 142, 2.2], ['water', 82, 150, 1], ['stikstof', 34, 160, 1.7]],
-  [['koolstofdioxide', 42, 38, .4], ['koolstofdioxide', 122, 44, 2.6], ['koolstofdioxide', 74, 92, 1.5], ['koolstofdioxide', 144, 106, .9], ['koolstofdioxide', 44, 148, 2.9], ['koolstofdioxide', 118, 158, .1]],
-  [['ozon', 38, 44, .5], ['ozon', 104, 34, 2], ['ozon', 152, 80, 3.6], ['ozon', 78, 90, 5], ['ozon', 34, 134, 1.2], ['ozon', 92, 152, 4.2], ['ozon', 150, 146, 2.8]]
+// Plekken van moleculen in een uitsnede: [ molecuul, x, y, draaihoek ]. Ze raken elkaar niet, ook niet over de rand heen.
+const UITSNEDEN = [
+  [['stikstof', 69, 178, 2.4], ['water', 178, 74, 1.7], ['stikstof', 8, 165, 4], ['stikstof', 29, 38, 1.3], ['water', 92, 62, 2.7], ['water', 54, 107, 4.3], ['stikstof', 132, 30, 4.8], ['water', 125, 146, 1.8]],
+  [['koolstofdioxide', 48, 92, .5], ['koolstofdioxide', 179, 153, 1.6], ['koolstofdioxide', 155, 64, 5.3], ['koolstofdioxide', 77, 167, 5.1], ['koolstofdioxide', 114, 18, 1.1], ['koolstofdioxide', 35, 44, .6], ['koolstofdioxide', 115, 112, 5.1]],
+  [['ozon', 165, 100, 5.6], ['ozon', 40, 102, 4.9], ['ozon', 18, 159, 2.7], ['ozon', 133, 71, 5.8], ['ozon', 88, 123, 2.7], ['ozon', 109, 179, 3.9], ['ozon', 47, 47, 5.9], ['ozon', 154, 31, 4.2]]
 ];
+const TWEETALLEN = [[49, 17, 2], [154, 133, 2.7], [49, 91, 2], [10, 57, 1.1], [111, 14, 4.8], [76, 125, 2.8], [116, 77, 1.6]];
 const draai = (binnenste, hoek, x, y) => `<g transform="rotate(${(hoek * 57.3).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})">${binnenste}</g>`;
 
 // Een stapeling van atomen: elke rij ligt een halve plek verschoven. kleur(i) kiest de kleur van atoom i.
@@ -835,14 +836,28 @@ function stapel(x, y, kolommen, rijen, r, kleur, tril = () => [0, 0]) {
   return Array.from({ length: kolommen * rijen }, (_, i) => { const rij = Math.floor(i / kolommen), [a, b] = tril(i); return `<circle cx="${(x + r + (i % kolommen + (rij % 2) / 2) * d + a).toFixed(1)}" cy="${(y + r + rij * d * .866 + b).toFixed(1)}" r="${r}" fill="${kleur(i)}" stroke="#001343" stroke-width="1.300"/>`; }).join('');
 }
 
+// Een uitsnede van b bij h met vier open randen: wat aan de ene kant half buiten beeld valt, is aan de andere kant verder te zien.
+// dingen = [ x, y, teken(x, y) ], ver = hoever een ding hoogstens uitsteekt.
+let uitsnedeNr = 0;
+function uitsnede(links, boven, b, h, dingen, ver) {
+  const id = `uitsnede${++uitsnedeNr}`, vak = `width="${b}" height="${h}" rx="10"`, plekken = (p, m) => [p, p - m, p + m].filter(q => q > -ver && q < m + ver);
+  return `<g transform="translate(${links} ${boven})"><clipPath id="${id}"><rect ${vak}/></clipPath><rect class="doos" ${vak}/><g clip-path="url(#${id})">${dingen.map(([x, y, teken]) => plekken(x, b).map(p => plekken(y, h).map(q => teken(p, q)).join('')).join('')).join('')}</g><rect class="lijst" ${vak}/></g>`;
+}
+// Een stapeling die aan alle kanten doorloopt: 6 rijen van 6 atomen, elke rij ligt een halve plek verschoven.
+const STAPEL = { b: 182, h: 157.6 };
+const atoomRond = (x, y, r, kleur) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${kleur}" stroke="#001343" stroke-width="1.300"/>`;
+const stapelRond = kleur => Array.from({ length: 36 }, (_, i) => { const rij = Math.floor(i / 6); return [(i % 6 + (rij % 2) / 2 + .3) * STAPEL.b / 6, (rij + .3) * STAPEL.h / 6, (x, y) => atoomRond(x, y, 14, kleur(i))]; });
+
 const PLATEN = {
   modellen: ['0 0 600 170', 'Een molecuul ammoniak, links als ruimtevullend model en rechts als bol-staafmodel', () => molecuul('ammoniak', 170, 64, 1) + molecuul('ammoniak', 430, 62, 0) + '<text class="as" x="170" y="156">ruimtevullend model</text><text class="as" x="430" y="156">bol-staafmodel</text>'],
   methanol: ['0 0 600 150', 'Molecuul met zes bollen: een C, een O en vier keer H', () => molecuul('methanol', 300, 75)],
   drie: ['0 0 600 185', 'Drie moleculen. Molecuul 1: twee keer H en twee keer O. Molecuul 2: vier keer P. Molecuul 3: een C, een Cl en drie keer H.', () => [['waterstofperoxide', 100], ['fosfor', 300], ['chloormethaan', 485]].map(([m, x], i) => molecuul(m, x, 112) + nummer(i + 1, x, 20)).join('')],
-  bakjes: ['0 0 600 232', 'Drie bakjes met moleculen. Bakje 1: moleculen met twee keer H en een O, en moleculen met twee keer N. Bakje 2: moleculen met een C en twee keer O. Bakje 3: moleculen met drie keer O.', () => BAKJES.map((b, i) => `<g transform="translate(${8 + i * 200} 36)"><rect class="doos" x="0" y="0" width="184" height="188" rx="10"/>${b.map(([m, x, y, h]) => draai(molecuul(m, x, y, 1, .4), h, x, y)).join('')}</g>` + nummer(i + 1, 100 + i * 200, 17)).join('')],
-  stapels: ['0 0 600 200', 'Drie tekeningen. Tekening 1: stapeling met twee kleuren atomen door elkaar. Tekening 2: losse groepjes van twee gelijke atomen. Tekening 3: stapeling van gelijke atomen.', () => stapel(14, 40, 6, 6, 13, i => [2, 7, 11, 16, 21, 24, 29, 34].includes(i) ? '#C9D3EA' : '#D9864A')
-    + [[232, 60, .4], [300, 52, 2.2], [364, 76, 1.2], [258, 112, 1.8], [318, 122, .1], [240, 168, 2.7], [302, 176, .9], [366, 150, 2.4]].map(([x, y, h]) => draai(`<circle cx="${x - 10}" cy="${y}" r="13" fill="#57B26B" stroke="#001343" stroke-width="1.300"/><circle cx="${x + 10}" cy="${y}" r="13" fill="#57B26B" stroke="#001343" stroke-width="1.300"/>`, h, x, y)).join('')
-    + stapel(414, 40, 6, 6, 13, () => '#A9B0BF') + [102, 300, 500].map((x, i) => nummer(i + 1, x, 17)).join('')]
+  bakjes: ['0 0 600 232', 'Drie plaatjes met moleculen. Plaatje 1: moleculen met twee keer H en een O, en moleculen met twee keer N. Plaatje 2: moleculen met een C en twee keer O. Plaatje 3: moleculen met drie keer O.', () => UITSNEDEN.map((l, i) => uitsnede(8 + i * 200, 36, 184, 188, l.map(([m, x, y, h]) => [x, y, (p, q) => draai(molecuul(m, p, q, 1, .4), h, p, q)]), 32) + nummer(i + 1, 100 + i * 200, 17)).join('')],
+  stapels: ['0 0 600 200', 'Drie tekeningen. Tekening 1: stapeling met twee kleuren atomen door elkaar. Tekening 2: losse groepjes van twee gelijke atomen. Tekening 3: stapeling van gelijke atomen.', () => [
+    stapelRond(i => [2, 6, 11, 15, 22, 25, 29, 34].includes(i) ? '#C9D3EA' : '#D9864A'),
+    TWEETALLEN.map(([x, y, h]) => [x, y, (p, q) => draai(atoomRond(p - 10, q, 13, '#57B26B') + atoomRond(p + 10, q, 13, '#57B26B'), h, p, q)]),
+    stapelRond(() => '#A9B0BF')
+  ].map((l, i) => uitsnede(9 + i * 200, 38, STAPEL.b, STAPEL.h, l, 26) + nummer(i + 1, 100 + i * 200, 17)).join('')]
 };
 const plaatje = naam => { const [vak, zeg, teken] = PLATEN[naam]; return `<svg class="breedbeeld" viewBox="${vak}" role="img" aria-label="${zeg}">${teken()}</svg>`; };
 
