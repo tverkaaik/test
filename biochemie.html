@@ -81,7 +81,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'biochemie-h5-v2'.
-  versie: 'biochemie-h5-v2'
+  versie: 'biochemie-h5-v3'
 };
 
 // Gegevens die bij meer opgaven nodig zijn.
@@ -437,13 +437,13 @@ const ONDERDELEN = [
         uitwerking: 'Olijfolie: lipase. Zetmeel: amylase. Eiwit bij pH 8: trypsine. Eiwit bij pH 2: pepsine.'
       },
       {
-        id: '5.3', type: 'stappen', vraag: 'In een wasmiddel zit een enzym uit een bacterie die in warme bronnen leeft. De grafiek is bedacht, maar de vorm klopt met echte enzymen.', grafiek: { opt: 60, max: 90 },
+        id: '5.3', type: 'stappen', vraag: 'Een sapfabriek doet het enzym pectinase bij fijngemalen appels. Het breekt de celwanden af, zodat er meer sap vrijkomt. De grafiek is bedacht, maar de vorm klopt met echte enzymen.', grafiek: { opt: 50, max: 80 },
         stappen: [
-          { type: 'getal', label: 'a. Lees het temperatuuroptimum af.', antwoord: 60, eenheid: '°C', marge: 1.5, fouten: [[37, 'Dat is het optimum van enzymen in je lichaam. Lees het af bij de top.'], [100, 'Dit is de activiteit. Lees de temperatuur af.']], uitwerking: 'De top van de grafiek ligt bij 60 °C.' },
-          { type: 'keuze', label: 'b. De was draait eerst op 90 °C. Daarna koelt het water af tot 60 °C. Hoe goed werkt het enzym dan?', opties: [['Heel goed, want 60 °C is het optimum.', 'Bedenk wat er bij 90 °C met het enzym is gebeurd.'], ['Half zo goed.', 'De vorm van alle enzymmoleculen is veranderd.'], ['Niet, want de vorm is blijvend veranderd.', 'Afkoelen maakt dat niet ongedaan.']], antwoord: 'C', uitwerking: 'C: bij 90 °C is de activiteit 0. Het enzym is zijn vorm kwijt en krijgt die bij het afkoelen niet terug.' },
-          { type: 'keuze', label: 'c. Een andere was draait op 20 °C. Daarna wordt het water 60 °C. Hoe goed werkt het enzym dan?', opties: [['Goed, want bij een lage temperatuur blijft het enzym heel.', 'Het werkte alleen langzamer.'], ['Niet, want de kou heeft het enzym kapotgemaakt.', 'Vergelijk het met eten in de koelkast: na opwarmen gaat het bederf gewoon door.'], ['Slecht, want een enzym werkt maar één keer.', 'Een enzym wordt niet verbruikt.']], antwoord: 'A', uitwerking: 'A: kou maakt de reactie alleen langzamer. De vorm van het enzym verandert niet.' }
+          { type: 'getal', label: 'a. Bij welke temperatuur komt het sap het snelst vrij?', antwoord: 50, eenheid: '°C', marge: 1.5, fouten: [[37, 'Dat is het optimum van enzymen in je lichaam. Lees het af bij de top.'], [100, 'Dit is de activiteit. Lees de temperatuur af.']], uitwerking: 'De top van de grafiek ligt bij 50 °C.' },
+          { type: 'getal', label: 'b. Om energie te besparen werkt de fabriek bij 30 °C. Hoeveel procent van de hoogste activiteit heeft het enzym dan?', antwoord: 53, eenheid: '%', marge: 7, fouten: [[100, 'Dit is de activiteit bij 50 °C.'], [30, 'Dit is de temperatuur. Lees de activiteit af.']], uitwerking: 'Bij 30 °C is de activiteit iets meer dan 50%.' },
+          { type: 'keuze', label: 'c. Het sap is klaar, maar het enzym zit er nog in. De fabriek verhit het sap kort tot 80 °C. Wat gebeurt er met het enzym?', opties: [['Het verdampt en verdwijnt uit het sap.', 'Een enzym is een groot eiwit. Dat verdampt niet.'], ['Het stopt even en werkt na het afkoelen weer.', 'Dat geldt voor een te lage temperatuur, niet voor een te hoge.'], ['Het werkt juist extra snel.', 'Kijk in de grafiek naar de activiteit boven 65 °C.'], ['Het verliest zijn vorm en werkt ook na het afkoelen niet meer.', 'De verandering van de vorm is blijvend.']], antwoord: 'D', uitwerking: 'D: bij 80 °C is de activiteit 0. Het enzym is zijn vorm blijvend kwijt.' }
         ],
-        hint: 'Vergelijk het met de regel: te koud is niet hetzelfde als te warm.'
+        hint: 'Ga vanaf de as recht naar de lijn. Vergelijk c met de regel over te warm.'
       },
       {
         id: '5.4', type: 'getal', vraag: 'Pepsine werkt het best bij pH = 2,5. Bereken de concentratie {H^+} in mol/L bij die pH.', antwoord: 0.00316, eenheid: 'mol/L', marge: 0.0002,
@@ -524,17 +524,17 @@ const ONDERDELEN = [
         uitwerking: 'Elke T zit in een paar met A. Er zijn dus 35 paren A-T. De andere 80 − 35 = 45 paren zijn C-G. In elk paar zit één G, dus 45 keer.'
       },
       {
-        id: '6.5', type: 'naam', vraag: 'Een coderende streng begint met de basen hieronder. Geef de eerste vier aminozuren, met symbolen van drie letters en streepjes ertussen.', stroken: [['coderende streng (DNA)', 'ATGCTTAAAGAT']], naslag: CODONS, antwoord: 'Met-Leu-Lys-Asp',
-        fouten: [['Tyr-Glu-Phe-Leu', 'Je hebt de matrijsstreng als code gebruikt.'], ['Met-Leu-Lys', 'Er staan twaalf basen. Hoeveel codons zijn dat?']],
-        hint: 'Maak eerst het RNA: vervang elke T door U. Verdeel het daarna in groepjes van drie.',
-        uitwerking: 'Het RNA is AUG CUU AAA GAU. Dat is Met-Leu-Lys-Asp.'
+        id: '6.5', type: 'keuze', vraag: 'Werk nu terug. Een eiwitketen begint met Met-Ser-Glu-Tyr. Welke code kan de coderende streng van het DNA hebben?', naslag: CODONS,
+        opties: [['AUG UCA GAA UAC', 'Hier staat U in. Dit is RNA en geen DNA.'], ['TAC AGT CTT ATG', 'Dit is de matrijsstreng die erbij hoort.'], ['ATG AGT CAA TAT', 'Het RNA is dan AUG AGU CAA UAU. CAA is Gln, niet Glu.'], ['ATG TCA GAA TAC', 'Het RNA is dan AUG UCA GAA UAC.']], antwoord: 'D',
+        hint: 'Maak van elke code eerst het RNA en zoek de codons op. Let ook op het verschil tussen DNA en RNA.',
+        uitwerking: 'D: het RNA is AUG UCA GAA UAC. Dat is Met-Ser-Glu-Tyr.'
       },
       {
-        id: '6.6', type: 'stappen', vraag: 'Bij sikkelcelziekte is er in het DNA voor hemoglobine één base veranderd. De rode bloedcellen krijgen daardoor een andere vorm. Hier zie je een stukje van de coderende streng.', stroken: [['gezond', 'CCTGAGGAG'], ['sikkelcelziekte', 'CCTGTGGAG']], naslag: CODONS,
+        id: '6.6', type: 'stappen', vraag: 'Een onderzoeker verandert in het DNA van een gistcel steeds één base. Zo ontstaan drie varianten. Je ziet een stukje uit het midden van de coderende streng.', stroken: [['oorspronkelijk', 'TATGAAGGT'], ['variant 1', 'TACGAAGGT'], ['variant 2', 'TATAAAGGT'], ['variant 3', 'TAAGAAGGT']], naslag: CODONS,
         stappen: [
-          { type: 'naam', label: 'a. Welk aminozuur hoort bij het tweede codon van het gezonde DNA? Geef het symbool.', antwoord: 'Glu', ook: [['glutaminezuur', '']], fouten: [['Gln', 'Dit symbool lijkt erop, maar het is een ander aminozuur. Zoek GAG nog eens op.'], ['Pro', 'Dit hoort bij het eerste codon.'], ['Leu', 'Je hebt de matrijsstreng gebruikt.']], uitwerking: 'Het codon in het RNA is GAG: Glu (glutaminezuur).' },
-          { type: 'naam', label: 'b. Welk aminozuur komt er bij sikkelcelziekte op die plek?', antwoord: 'Val', ook: [['valine', '']], fouten: [['Glu', 'Dit is het aminozuur van het gezonde DNA.'], ['His', 'Je hebt de matrijsstreng gebruikt.']], uitwerking: 'GTG wordt in het RNA GUG: Val (valine).' },
-          { type: 'keuze', label: 'c. Waardoor kan één ander aminozuur zo’n groot effect hebben?', opties: [['Het eiwit wordt veel korter.', 'Het aantal aminozuren blijft gelijk.'], ['De nieuwe zijgroep heeft andere eigenschappen, dus het eiwit krijgt een andere vorm.', 'Glu heeft een zuurgroep in de zijgroep. Val heeft daar alleen C en H.'], ['Er kunnen geen peptidebindingen meer ontstaan.', 'Elk aminozuur kan een peptidebinding vormen.'], ['Het DNA valt uit elkaar.', 'Een andere base verandert de code, niet de stevigheid van het DNA.']], antwoord: 'B', uitwerking: 'B: de zijgroep van Glu is hydrofiel en die van Val hydrofoob. De eiwitten gaan daardoor aan elkaar plakken.' }
+          { type: 'naam', label: 'a. Welk aminozuur staat er in variant 2 op de plek van Glu? Geef het symbool.', antwoord: 'Lys', ook: [['lysine', '']], fouten: [['Glu', 'Dit is het aminozuur van het oorspronkelijke DNA.'], ['Phe', 'Je hebt de matrijsstreng gebruikt.'], ['Tyr', 'Dit hoort bij het eerste codon.']], uitwerking: 'AAA blijft in het RNA AAA: Lys (lysine).' },
+          { type: 'koppel', label: 'b. Wat is het gevolg voor het eiwit?', opties: ['geen verschil', 'één ander aminozuur', 'de keten is te kort'], rijen: [['variant 1', 'geen verschil', 'Zoek UAU en UAC allebei op.'], ['variant 2', 'één ander aminozuur', 'Alleen het tweede codon is anders.'], ['variant 3', 'de keten is te kort', 'Zoek UAA op.']], uitwerking: 'UAU en UAC zijn allebei Tyr. In variant 2 is Glu vervangen door Lys. In variant 3 staat het stopcodon UAA, dus de keten eindigt daar.' },
+          { type: 'keuze', label: 'c. Waardoor heeft niet elke verandering in het DNA gevolgen voor het eiwit?', opties: [['Bij veel aminozuren horen meerdere codons.', 'Een ander codon kan dus hetzelfde aminozuur geven.'], ['Het ribosoom herstelt de fout.', 'Het ribosoom leest alleen de codons.'], ['Alleen de matrijsstreng telt mee.', 'De matrijsstreng verandert mee met de coderende streng.']], antwoord: 'A', uitwerking: 'A: er zijn 64 codons en maar 20 aminozuren. De meeste aminozuren hebben daarom meer dan één codon.' }
         ],
         hint: 'Verdeel het DNA in groepjes van drie. Vervang T door U en zoek het codon op.'
       }

@@ -57,7 +57,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6, 7, 8],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'bindingen-h4-v2'.
-  versie: 'bindingen-h4-v2'
+  versie: 'bindingen-h4-v3'
 };
 
 const ONDERDELEN = [
@@ -528,22 +528,22 @@ const ONDERDELEN = [
         uitwerking: 'Vaste stof op de bodem: verzadigd. Kan er nog een schepje bij: onverzadigd. Aan een heldere oplossing zie je het niet.'
       },
       {
-        id: '8.2', type: 'stappen', vraag: 'Je ziet de ijklijn voor de oplosbaarheid van ureum in water.', plaat: 'ureumlijn',
+        id: '8.2', type: 'stappen', vraag: 'Een tuinder lost ureum op in water en geeft dat als meststof aan de planten. Je ziet de ijklijn van ureum.', plaat: 'ureumlijn',
         stappen: [
-          { type: 'getal', label: 'a. Lees de oplosbaarheid bij 60 °C af.', eenheid: 'g per kg water', antwoord: 2510, marge: 60, fouten: [[1670, 'Dit is de waarde bij 40 °C.'], [4000, 'Dit is de waarde bij 80 °C.'], [251, 'Kijk nog eens naar de getallen op de verticale as.']], uitwerking: 'Bij 60 °C lees je ongeveer 2500 g per kg water af.' },
-          { type: 'getal', label: 'b. Bij welke temperatuur lost er maximaal 2000 g op in 1 kg water?', eenheid: '°C', antwoord: 49, marge: 3, fouten: [[20, 'Begin bij 2000 op de verticale as.'], [80, 'Begin bij 2000 op de verticale as.']], uitwerking: 'Ga van 2000 op de verticale as naar de lijn en dan omlaag. Je leest ongeveer 49 °C af.' },
-          { type: 'keuze', label: 'c. Je doet 1500 g ureum in 1 kg water van 20 °C en roert. Wat krijg je?', opties: [['een onverzadigde oplossing', 'Bij 20 °C lost er maar ongeveer 1080 g op.'], ['een verzadigde oplossing met vaste stof op de bodem', 'Ongeveer 1080 g lost op, de rest zakt naar de bodem.'], ['een verzadigde oplossing zonder vaste stof', 'Er is meer ureum dan er kan oplossen.']], antwoord: 'B', uitwerking: 'B: bij 20 °C lost er ongeveer 1080 g op. Er blijft ongeveer 420 g op de bodem liggen.' }
+          { type: 'getal', label: 'a. Hoe warm moet 1 kg water minstens zijn om er 3000 g ureum in op te lossen?', eenheid: '°C', antwoord: 68, marge: 3, fouten: [[60, 'Bij 60 °C lost er ongeveer 2500 g op. Dat is nog te weinig.'], [80, 'Bij 80 °C lost er al 4000 g op. Het kan ook bij een lagere temperatuur.']], uitwerking: 'Ga van 3000 op de verticale as naar de lijn en dan omlaag. Je leest ongeveer 68 °C af.' },
+          { type: 'getal', label: 'b. De tuinder gebruikt regenwater van 10 °C. Hoeveel gram ureum lost er maximaal op in 1 kg van dat water?', eenheid: 'gram', antwoord: 860, marge: 70, fouten: [[1080, 'Dit is de waarde bij 20 °C.'], [667, 'Dit is de waarde bij 0 °C.'], [86, 'Kijk nog eens naar de getallen op de verticale as.']], uitwerking: 'Bij 10 °C lees je ongeveer 860 g af.' },
+          { type: 'keuze', label: 'c. In een ander vat zit 1 kg water van 40 °C met 1200 g ureum. Alles is opgelost. Kan er nog ureum bij?', opties: [['Nee, de oplossing is verzadigd.', 'Bij 40 °C kan er meer dan 1200 g oplossen.'], ['Ja, nog ongeveer 470 g.', 'Bij 40 °C lost er ongeveer 1670 g op.'], ['Ja, nog ongeveer 1670 g.', 'Dit is het totaal dat kan oplossen. Er zit al 1200 g in.']], antwoord: 'B', uitwerking: 'B: 1670 − 1200 = 470 g. De oplossing is nog onverzadigd.' }
         ],
         hint: 'Ga vanaf de as recht naar de lijn en dan recht naar de andere as.'
       },
       {
-        id: '8.3', type: 'stappen', vraag: 'De oplosbaarheid van ureum is 2510 g per kg water bij 60 °C en 1080 g per kg water bij 20 °C. Je maakt een verzadigde oplossing met 500 g water van 60 °C.',
+        id: '8.3', type: 'stappen', vraag: 'In een open bak zit 2,00 kg water van 20 °C met 1800 g opgelost ureum. Er verdampt langzaam water, maar de temperatuur blijft 20 °C. De oplosbaarheid van ureum is dan 1080 g per kg water.',
         stappen: [
-          { type: 'getal', label: 'a. Hoeveel gram ureum is er opgelost bij 60 °C?', eenheid: 'gram', antwoord: 1255, marge: 5, fouten: [[2510, 'Dit geldt voor 1 kg water. Jij hebt 500 g.'], [5020, 'Je hebt minder water, dus er lost minder op.'], [540, 'Dit is de waarde bij 20 °C.']], uitwerking: '0,500 kg × 2510 g/kg = 1255 g.' },
-          { type: 'getal', label: 'b. Hoeveel gram ureum blijft er opgelost als je afkoelt tot 20 °C?', eenheid: 'gram', antwoord: 540, marge: 3, fouten: [[1080, 'Dit geldt voor 1 kg water. Jij hebt 500 g.'], [1255, 'Dit is de hoeveelheid bij 60 °C.'], [2160, 'Je hebt minder water, dus er lost minder op.']], uitwerking: '0,500 kg × 1080 g/kg = 540 g.' },
-          { type: 'getal', label: 'c. Hoeveel gram vaste ureum ontstaat er tijdens het afkoelen?', eenheid: 'gram', antwoord: 715, marge: 6, fouten: [[1430, 'Reken met 500 g water, niet met 1 kg.'], [1795, 'Je moet aftrekken, niet optellen.']], uitwerking: '1255 − 540 = 715 g.' }
+          { type: 'getal', label: 'a. Hoeveel gram ureum kan er aan het begin maximaal in de bak oplossen?', eenheid: 'gram', antwoord: 2160, marge: 5, fouten: [[1080, 'Dit geldt voor 1 kg water. Er is 2,00 kg.'], [540, 'Er is meer dan 1 kg water, dus er lost meer op.'], [1800, 'Dit zit er al in. Bereken wat er maximaal in kan.']], uitwerking: '2,00 kg × 1080 g/kg = 2160 g. De oplossing is dus nog onverzadigd.' },
+          { type: 'getal', label: 'b. Na een week is er nog 1,25 kg water. Hoeveel gram ureum is er dan opgelost?', eenheid: 'gram', antwoord: 1350, marge: 5, fouten: [[1800, 'Zoveel kan er niet meer oplossen in 1,25 kg water.'], [864, 'Je hebt gedeeld door 1,25. Er is meer dan 1 kg water, dus er lost meer op dan 1080 g.'], [1080, 'Dit geldt voor 1 kg water. Er is 1,25 kg.'], [810, 'Je hebt gerekend met het water dat verdampt is.']], uitwerking: '1,25 kg × 1080 g/kg = 1350 g. Dat is minder dan 1800 g, dus de oplossing is verzadigd.' },
+          { type: 'getal', label: 'c. Hoeveel gram vast ureum ligt er dan op de bodem?', eenheid: 'gram', antwoord: 450, marge: 5, fouten: [[810, 'Je bent uitgegaan van 2160 g. Er zat 1800 g in de bak.'], [360, 'Dit kon er aan het begin nog bij.'], [3150, 'Je moet aftrekken, niet optellen.']], uitwerking: '1800 − 1350 = 450 g.' }
         ],
-        hint: '500 g water is 0,500 kg.'
+        hint: 'Het ureum verdampt niet. Alleen de hoeveelheid water verandert.'
       },
       {
         id: '8.4', type: 'koppel', vraag: 'Een open fles cola bevat opgelost koolstofdioxide. Juist of onjuist?',

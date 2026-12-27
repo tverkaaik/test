@@ -66,7 +66,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6, 7],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'evenwichten-h4-v2'.
-  versie: 'evenwichten-h4-v1'
+  versie: 'evenwichten-h4-v2'
 };
 
 const ONDERDELEN = [
@@ -497,12 +497,12 @@ const ONDERDELEN = [
         uitwerking: 'Meer {Fe^3+} of {SCN^-}: naar rechts, dus donkerder. Minder {Fe^3+}: naar links, dus lichter.'
       },
       {
-        id: '7.2', type: 'stappen', vraag: 'Koolstofmono-oxide, {CO}, is giftig. Het verdringt zuurstof van hemoglobine: {HbO2} (aq) + {CO} (aq) ⇄ {HbCO} (aq) + {O2} (aq).',
+        id: '7.2', type: 'stappen', vraag: 'In het water van een visvijver is dit evenwicht: {NH4^+} (aq) ⇄ {NH3} (aq) + {H^+} (aq). {NH3} is giftig voor vissen, {NH4^+} bijna niet.',
         stappen: [
-          { type: 'keuze', label: 'a. Iemand ademt {CO} in. Welke kant verschuift het evenwicht op?', opties: [['naar links', '{CO} staat links. Het evenwicht verschuift ervan af.'], ['naar rechts', 'Er ontstaat meer {HbCO} en er is minder {HbO2}.']], antwoord: 'B', uitwerking: 'B: het bloed kan daardoor minder zuurstof vervoeren.' },
-          { type: 'keuze', label: 'b. In het ziekenhuis krijgt het slachtoffer zuivere zuurstof. Waarom helpt dat?', opties: [['Door de extra {O2} verschuift het evenwicht naar links en komt er weer {HbO2}.', '{O2} staat rechts, dus het evenwicht verschuift naar links.'], ['{O2} verbrandt de {CO} in het bloed.', 'Dat gebeurt niet bij lichaamstemperatuur.'], ['Door de extra {O2} verschuift het evenwicht naar rechts.', '{O2} staat rechts. Het evenwicht verschuift ervan af.']], antwoord: 'A', uitwerking: 'A: de {CO} komt los van het hemoglobine en wordt uitgeademd.' }
+          { type: 'keuze', label: 'a. Op een zonnige dag nemen de waterplanten veel {CO2} op. Daardoor daalt de concentratie {H^+}. Welke kant verschuift het evenwicht op?', opties: [['naar links', '{H^+} staat rechts. Het evenwicht verschuift naar de stof die verdwijnt.'], ['naar rechts', 'Er is minder {H^+} en er ontstaat meer {NH3}.']], antwoord: 'B', uitwerking: 'B: er verdwijnt {H^+}, dus het evenwicht verschuift naar rechts.' },
+          { type: 'keuze', label: 'b. Wat merken de vissen daarvan?', opties: [['Het water wordt gezonder, want er is minder {NH4^+}.', '{NH4^+} is bijna niet giftig. Kijk wat ervoor in de plaats komt.'], ['Het water wordt giftiger, want er ontstaat {NH3}.', 'Bij de verschuiving naar rechts ontstaat {NH3}.'], ['Niets, want er komt geen stof bij.', 'Er is juist een stof verdwenen: {H^+}. Het evenwicht verschuift daardoor.']], antwoord: 'B', uitwerking: 'B: een deel van het {NH4^+} wordt omgezet in het giftige {NH3}.' }
         ],
-        hint: 'Stof erbij: het evenwicht verschuift van die stof af.'
+        hint: 'Stof eraf: het evenwicht verschuift naar die stof toe.'
       },
       {
         id: '7.3', type: 'stappen', vraag: 'Koralen bouwen hun skelet van kalk, {CaCO3}. Door de uitstoot van {CO2} wordt zeewater zuurder: er komt meer {H^+} in. Twee evenwichten spelen een rol: (1) {HCO3^-} ⇄ {H^+} + {CO3^2-} en (2) {Ca^2+} + {CO3^2-} ⇄ {CaCO3}.',
@@ -513,17 +513,17 @@ const ONDERDELEN = [
         hint: 'Welk deeltje komt in beide evenwichten voor?'
       },
       {
-        id: '7.4', type: 'koppel', slepen: true, vraag: 'Hoe groeit een druipsteen? Zet de gebeurtenissen op volgorde. Je begint op het moment dat er een druppel aan het plafond van de grot hangt.',
+        id: '7.4', type: 'koppel', slepen: true, vraag: 'In je bloed is dit evenwicht: {CO2} (aq) + {H2O} (l) ⇄ {H^+} (aq) + {HCO3^-} (aq). Iemand ademt van schrik heel snel in en uit. Zet de gebeurtenissen op volgorde.',
         opties: ['1', '2', '3', '4'],
-        rijen: [['Het evenwicht met kalk verschuift naar links.', '3'], ['{CO2} ontsnapt uit de druppel naar de lucht in de grot.', '1', 'Dit is de eerste verandering.'], ['Er zet zich vast {CaCO3} af.', '4', 'Dit is het eindresultaat.'], ['Er is minder {CO2} (aq) in de druppel.', '2']],
+        rijen: [['De concentratie {H^+} daalt en de pH van het bloed stijgt.', '4', 'Dit is het eindresultaat.'], ['Er is minder {CO2} (aq) in het bloed.', '2'], ['De longen ademen extra veel {CO2} uit.', '1', 'Dit is de eerste verandering.'], ['Het evenwicht verschuift naar links.', '3']],
         hint: 'Oorzaak eerst, gevolg daarna.',
-        uitwerking: '1: {CO2} ontsnapt. 2: er is minder {CO2} (aq). 3: het evenwicht verschuift naar links. 4: er ontstaat {CaCO3}.'
+        uitwerking: '1: er gaat extra {CO2} weg via de longen. 2: er is minder {CO2} (aq) in het bloed. 3: het evenwicht verschuift naar links. 4: er is minder {H^+}, dus de pH stijgt.'
       },
       {
-        id: '7.5', type: 'keuze', vraag: 'Een grot trekt elke dag honderden bezoekers. Zij ademen {CO2} uit. De druppels in de grot nemen daardoor extra {CO2} op. Wat is het gevaar voor de druipstenen?',
-        opties: [['Ze groeien te snel.', 'Meer {CO2} (aq) verschuift het evenwicht van {CO2} af, dus naar rechts.'], ['Er gebeurt niets, want {CO2} is een gas.', 'Het gas lost op in de druppels.'], ['Ze kunnen langzaam oplossen.', 'Extra {CO2} verschuift het evenwicht naar rechts. Vast {CaCO3} verdwijnt.']], antwoord: 'C',
-        hint: 'Aan welke kant van de pijl staat {CO2}?',
-        uitwerking: 'C: het evenwicht verschuift naar rechts en er lost kalk op. Daarom beperken sommige grotten het aantal bezoekers.'
+        id: '7.5', type: 'keuze', vraag: 'Diep onder water ademt een duiker lucht in die sterk is samengeperst. In de longen zit dan veel meer stikstof per liter. Het evenwicht is {N2} (g) ⇄ {N2} (aq). Waarom moet de duiker daarna langzaam omhoog?',
+        opties: [['Boven water is er minder {N2} (g) in de longen. Het evenwicht verschuift dan naar links en bij snel stijgen ontstaan er gasbellen in het bloed.', 'De opgeloste stikstof wordt weer gas. Dat moet rustig via de longen gaan.'], ['Boven water verschuift het evenwicht naar rechts. Er lost dan te veel stikstof op.', 'Er is boven water juist minder {N2} (g). Het evenwicht verschuift naar de stof die verdwijnt.'], ['Stikstof reageert boven water met de zuurstof in het bloed.', 'Stikstof en zuurstof reageren niet bij lichaamstemperatuur.']], antwoord: 'A',
+        hint: 'Is er boven water meer of minder {N2} (g) in de longen dan diep onder water?',
+        uitwerking: 'A: diep onder water lost er extra stikstof op in het bloed. Bij het stijgen verschuift het evenwicht naar links en wordt die stikstof weer gas. Gaat dat te snel, dan ontstaan er bellen in het bloed.'
       }
     ]
   }
