@@ -81,7 +81,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'biochemie-h5-v2'.
-  versie: 'biochemie-h5-v1'
+  versie: 'biochemie-h5-v2'
 };
 
 // Gegevens die bij meer opgaven nodig zijn.
@@ -169,12 +169,12 @@ const ONDERDELEN = [
         hint: 'Welke groep hebben alle suikers?'
       },
       {
-        id: '1.6', type: 'stappen', vraag: 'Je ziet een stukje van een molecuul zetmeel. Het hele molecuul heeft een massa van 3,24·{10^5} u.', mol: 'zetmeel',
+        id: '1.6', type: 'stappen', vraag: 'Je ziet een stukje van een molecuul zetmeel. Een aardappel bewaart hierin energie.', mol: 'zetmeel',
         stappen: [
-          { type: 'formule', label: 'a. Geef de molecuulformule van één herhalende eenheid. Tel één O-brug mee.', antwoord: 'C6H10O5', fouten: [['C6H12O6', 'Dit is glucose. Bij het koppelen verdwijnt er bij elke brug een watermolecuul.'], ['C6H10O6', 'Je hebt de O-brug twee keer geteld.'], ['C6H10O4', 'Tel ook de O-brug mee.'], ['C6H11O5', 'Tel de H-atomen nog eens.']], uitwerking: 'Eén ring met één O-brug is {C6H10O5}. Dat is glucose min één watermolecuul.' },
-          { type: 'getal', label: 'b. Bereken uit hoeveel eenheden dit molecuul bestaat. De massa van één eenheid is 162,1 u.', antwoord: 1999, eenheid: 'eenheden', marge: 6, fouten: [[1798, 'Je hebt gerekend met de massa van glucose. Neem de massa van één eenheid.']], uitwerking: '3,24·{10^5} : 162,1 = 2,00·{10^3} eenheden.' }
+          { type: 'naam', label: 'a. Uit welk monosacharide is deze keten opgebouwd?', antwoord: 'glucose', ook: [['D-glucose', '']], fouten: [['fructose', 'Fructose heeft een ring van vijf atomen.'], ['galactose', 'Kijk goed naar de stand van de OH-groepen.'], ['sacharose', 'Dit is een disacharide. Gevraagd is één eenheid.'], ['maltose', 'Dit is een disacharide. Gevraagd is één eenheid.']], uitwerking: 'Alle ringen komen van glucose.' },
+          { type: 'getal', label: 'b. Een keten bestaat uit 850 van deze ringen. Hoeveel C-atomen zitten er in de hele keten?', antwoord: 5100, eenheid: 'C-atomen', fouten: [[4250, 'Je hebt alleen de C-atomen in de ring geteld. Buiten de ring zit er nog één.'], [850, 'Dit is het aantal ringen. Tel de C-atomen van één ring.']], uitwerking: 'Elke eenheid heeft 6 C-atomen: 850 × 6 = 5100. Bij het koppelen gaat er alleen water af, dus geen C-atoom.' }
         ],
-        hint: 'Bij a: vergelijk een ring in de keten met een los molecuul glucose. Bij b: deel de totale massa door de massa van één eenheid.'
+        hint: 'Vergelijk een ring in de keten met de losse monosachariden uit de uitleg.'
       }
     ]
   },
@@ -464,13 +464,14 @@ const ONDERDELEN = [
         uitwerking: 'Onjuist, juist, onjuist, juist.'
       },
       {
-        id: '5.6', type: 'stappen', vraag: 'Chymotrypsine is een enzym uit de alvleesklier. Het knipt een eiwitketen alleen door **achter** Phe of Tyr, dus aan de kant van de C=O-groep. Je voegt het toe aan het peptide Gly-Phe-Ser-Ala-Tyr-Val-Lys.', naslag: AMINOZUREN,
+        id: '5.6', type: 'stappen', vraag: 'Een onderzoeker wil weten in welke volgorde zeven aminozuren in een peptide zitten. Twee enzymen knippen het peptide elk op andere plaatsen. De stukken liggen door elkaar, maar elk stuk staat in de goede leesrichting.', naslag: AMINOZUREN,
+        tabel: [['enzym', 'stukken'], ['enzym 1', 'Ser-Ala-Glu-Leu en Val-Gly-Phe'], ['enzym 2', 'Glu-Leu, Val-Gly en Phe-Ser-Ala']],
         stappen: [
-          { type: 'getal', label: 'a. In hoeveel stukken knipt het enzym dit peptide?', antwoord: 3, eenheid: 'stukken', fouten: [[2, 'Er zijn twee plekken waar het enzym knipt. Hoeveel stukken geeft dat?'], [7, 'Het enzym knipt niet elke peptidebinding.']], uitwerking: 'Het enzym knipt achter Phe en achter Tyr. Dat geeft 3 stukken.' },
-          { type: 'naam', label: 'b. Geef het middelste stuk, met symbolen en streepjes.', antwoord: 'Ser-Ala-Tyr', fouten: [['Phe-Ser-Ala', 'Het enzym knipt achter Phe, niet ervoor.'], ['Ser-Ala', 'Het enzym knipt achter Tyr. Tyr hoort dus nog bij dit stuk.']], uitwerking: 'De stukken zijn Gly-Phe, Ser-Ala-Tyr en Val-Lys.' },
-          { type: 'keuze', label: 'c. Waardoor knipt chymotrypsine alleen achter Phe en Tyr?', opties: [['Alleen Phe en Tyr hebben een peptidegroep.', 'Er zit een peptidegroep tussen alle aminozuren.'], ['Phe en Tyr zijn de grootste aminozuren en zitten het losst.', 'De peptidebinding is overal even sterk.'], ['De zijgroep met de ring past precies in het actieve centrum.', 'Vergelijk de zijgroepen: bij beide zit er een ring van zes C-atomen in.']], antwoord: 'C', uitwerking: 'C: Phe en Tyr hebben allebei een zijgroep met een zesring. Alleen zo’n zijgroep past in het actieve centrum.' }
+          { type: 'naam', label: 'a. Welk aminozuur staat vooraan? Geef het symbool.', antwoord: 'Val', ook: [['valine', 'Goed. Het symbool is Val.']], fouten: [['Ser', 'Bij enzym 2 zit er nog iets vóór Ser.'], ['Phe', 'Bij enzym 1 zit er nog iets vóór Phe.'], ['Glu', 'Bij enzym 1 zit er nog iets vóór Glu.']], uitwerking: 'Alleen Val staat bij beide enzymen aan het begin van een stuk.' },
+          { type: 'naam', label: 'b. Geef het hele peptide, met symbolen en streepjes.', antwoord: 'Val-Gly-Phe-Ser-Ala-Glu-Leu', fouten: [['Ser-Ala-Glu-Leu-Val-Gly-Phe', 'Controleer dit met enzym 2: zit Phe daar aan Ser vast?']], uitwerking: 'Enzym 2 laat zien dat Ser na Phe komt. Het stuk Ser-Ala-Glu-Leu hoort dus achter Val-Gly-Phe.' },
+          { type: 'keuze', label: 'c. Waardoor knippen de twee enzymen op verschillende plaatsen?', opties: [['Het ene enzym is een eiwit en het andere niet.', 'Beide enzymen zijn eiwitten.'], ['In elk actief centrum past een andere zijgroep.', 'De vorm van het actieve centrum bepaalt waar een enzym knipt.'], ['De peptidebindingen in het peptide zijn niet even sterk.', 'De peptidebinding is overal hetzelfde. Kijk naar het enzym.']], antwoord: 'B', uitwerking: 'B: elk enzym heeft een eigen actief centrum. Daar past maar een bepaalde zijgroep in.' }
         ],
-        hint: 'Schrijf het peptide op en zet een streep achter elke Phe en elke Tyr.'
+        hint: 'Leg de stukken van enzym 1 en enzym 2 onder elkaar en zoek waar ze overlappen.'
       }
     ]
   },
@@ -517,10 +518,10 @@ const ONDERDELEN = [
         uitwerking: 'AUG GCU AAC: tegenover elke A van de matrijsstreng komt een U.'
       },
       {
-        id: '6.4', type: 'getal', vraag: 'In het DNA van een gistcel is 31% van alle basen adenine (A). Bereken hoeveel procent guanine (G) is.', antwoord: 19, eenheid: '%',
-        fouten: [[31, 'Dit is het percentage T. A hoort bij T, niet bij G.'], [38, 'Dit is C en G samen.'], [69, 'Trek ook T eraf. Daarna moet je de rest nog verdelen.']],
-        hint: 'Er is evenveel T als A, en evenveel G als C. Alles samen is 100%.',
-        uitwerking: 'T is ook 31%. Voor C en G samen blijft 100 − 62 = 38% over. G is de helft: 19%.'
+        id: '6.4', type: 'getal', vraag: 'Een stukje DNA is 80 basenparen lang. In de twee strengen samen zit 35 keer thymine (T). Hoe vaak zit guanine (G) in dit stukje?', antwoord: 45, eenheid: 'keer',
+        fouten: [[35, 'Dit is het aantal A. A hoort bij T, niet bij G.'], [90, 'Dit is C en G samen.'], [125, 'Trek ook A eraf. Daarna moet je de rest nog verdelen.'], [22.5, 'Je hebt een keer te veel gedeeld. In elk paar C-G zit één G.']],
+        hint: 'Hoeveel van de 80 paren zijn een A-T-paar? Wat zijn de andere paren?',
+        uitwerking: 'Elke T zit in een paar met A. Er zijn dus 35 paren A-T. De andere 80 − 35 = 45 paren zijn C-G. In elk paar zit één G, dus 45 keer.'
       },
       {
         id: '6.5', type: 'naam', vraag: 'Een coderende streng begint met de basen hieronder. Geef de eerste vier aminozuren, met symbolen van drie letters en streepjes ertussen.', stroken: [['coderende streng (DNA)', 'ATGCTTAAAGAT']], naslag: CODONS, antwoord: 'Met-Leu-Lys-Asp',

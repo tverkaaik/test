@@ -57,7 +57,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'mengsels-m3-v2'.
-  versie: 'mengsels-m3-v1'
+  versie: 'mengsels-m3-v2'
 };
 
 const ONDERDELEN = [
@@ -201,11 +201,11 @@ const ONDERDELEN = [
         uitwerking: 'Korrels: suspensie. Helder: oplossing. Druppels: emulsie.'
       },
       {
-        id: '2.2', type: 'naam', vraag: 'Hoe heet een hulpstof die ervoor zorgt dat olie en water gemengd blijven?',
+        id: '2.2', type: 'naam', vraag: 'Op een bak roomijs staat: bevat E471. Zonder deze stof zouden de vetdruppels samenklonteren en zou het ijs niet glad zijn. Wat voor soort hulpstof is E471?',
         antwoord: 'emulgator', ook: [['een emulgator', ''], ['emulgatoren', '']],
-        fouten: [['emulsie', 'Dat is de naam van het mengsel. Hoe heet de hulpstof?'], ['oplosmiddel', 'Een oplosmiddel hoort bij een oplossing. Olie lost niet op in water.']],
+        fouten: [['emulsie', 'Dat is de naam van het mengsel. Hoe heet de hulpstof?'], ['oplosmiddel', 'Een oplosmiddel hoort bij een oplossing. Vet lost niet op in water.']],
         hint: 'Het woord lijkt op emulsie.',
-        uitwerking: 'Dat is een emulgator.'
+        uitwerking: 'Dat is een emulgator. Hij houdt de vetdruppels uit elkaar.'
       },
       {
         id: '2.3', type: 'koppel', vraag: 'Twee flessen met olie en water zijn even hard geschud. Een uur later kijk je met een microscoop. Wat hoort bij elk plaatje?',
@@ -531,7 +531,7 @@ const EXITTICKET = [
   { id: 'E6', bij: 4, type: 'getal', eenheid: 'massa%', vraag: 'In 350 gram pindarepen zit 70 gram suiker. Bereken het massapercentage suiker.' },
   { id: 'E7', bij: 4, type: 'getal', eenheid: 'mL', vraag: 'Een fles van 600 mL ruitensproeiervloeistof bevat 25 volume% alcohol. Hoeveel mL alcohol zit erin?' },
   { id: 'E8', bij: 5, type: 'getal', eenheid: 'g/L', vraag: 'In 400 mL water van 20 °C lost hoogstens 86 gram van een zout op. Bereken de oplosbaarheid.' },
-  { id: 'E9', bij: 5, type: 'keuze', vraag: 'Je hebt een verzadigde oplossing van kaliumchloride in water van 70 °C. Je laat de oplossing afkoelen. Wat zie je?', opties: [['De oplossing wordt onverzadigd.'], ['Er verandert niets.'], ['Al het water wordt vast.'], ['Er komt vast kaliumchloride op de bodem.']] }
+  { id: 'E9', bij: 5, type: 'keuze', vraag: 'Je lost zo veel mogelijk aluin op in heet water. Daarna hang je een draadje in het glas. Wat zie je de volgende ochtend?', opties: [['Het draadje is opgelost.'], ['Er is niets veranderd.'], ['Het aluin is verdampt.'], ['Er zitten kristallen van aluin aan het draadje.']] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */

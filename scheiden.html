@@ -55,7 +55,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'scheiden-m3-v2'.
-  versie: 'scheiden-m3-v1'
+  versie: 'scheiden-m3-v2'
 };
 
 const ONDERDELEN = [
@@ -92,10 +92,10 @@ const ONDERDELEN = [
         uitwerking: 'Zakken is bezinken, voorzichtig schenken is afgieten. Vloeistof met vaste stof is een suspensie, twee vloeistoffen is een emulsie.'
       },
       {
-        id: '1.2', type: 'keuze', vraag: 'Van welk verschil in stofeigenschap maak je gebruik bij bezinken?',
-        opties: [['kleur', 'Met kleur kun je stoffen herkennen, maar daardoor zakken ze niet.'], ['kookpunt', 'Bij bezinken verwarm je niets.'], ['dichtheid', 'De stof met de grootste dichtheid zakt naar de bodem.'], ['geur', 'Geur heeft niets met zakken te maken.']], antwoord: 'C',
+        id: '1.2', type: 'keuze', vraag: 'Een baggerschip pompt water met zand in het ruim. Het schip wacht even, en daarna loopt het water over de rand terug in zee. Door welke stofeigenschap blijft het zand achter?',
+        opties: [['kleur', 'Met kleur kun je stoffen herkennen, maar daardoor zakken ze niet.'], ['kookpunt', 'De schipper verwarmt niets.'], ['dichtheid', 'De stof met de grootste dichtheid ligt onderin.'], ['geur', 'Geur heeft niets met zakken te maken.']], antwoord: 'C',
         hint: 'Waarom zakt een steen in water, en drijft een kurk?',
-        uitwerking: 'C: de vaste stof zakt omdat hij een grotere dichtheid heeft dan de vloeistof.'
+        uitwerking: 'C: zand heeft een grotere dichtheid dan water en zakt naar de bodem van het ruim. Dat is bezinken.'
       },
       {
         id: '1.3', type: 'koppel', vraag: 'Een glas vies slootwater heeft een nacht stilgestaan. Wat zie je bij elk nummer?',
@@ -216,10 +216,10 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '3.1', type: 'keuze', vraag: 'Van welk verschil in stofeigenschap maak je gebruik bij extraheren?',
-        opties: [['oplosbaarheid', 'De ene stof lost op, de andere niet.'], ['dichtheid', 'Dichtheid gebruik je bij bezinken.'], ['deeltjesgrootte', 'Deeltjesgrootte gebruik je bij filtreren en zeven.'], ['kookpunt', 'Bij extraheren hoeft er niets te koken.']], antwoord: 'A',
-        hint: 'Wat doet de ene stof wel in het extractiemiddel, en de andere niet?',
-        uitwerking: 'A: bij extraheren gebruik je een verschil in oplosbaarheid.'
+        id: '3.1', type: 'keuze', vraag: 'Een handdoek ligt in zeewater en droogt op. Er zit nu zout in de stof. Je spoelt de handdoek uit met kraanwater en het zout is weg. Waarin verschillen zout en katoen?',
+        opties: [['Zout lost op in water, katoen niet.', 'Je gebruikt een verschil in oplosbaarheid.'], ['Zout heeft een grotere dichtheid dan katoen.', 'Dichtheid gebruik je bij bezinken.'], ['De korrels zout zijn groter dan de draden katoen.', 'Deeltjesgrootte gebruik je bij filtreren en zeven.'], ['Zout heeft een lager kookpunt dan katoen.', 'Bij het uitspoelen kookt er niets.']], antwoord: 'A',
+        hint: 'Wat doet het zout wel in het water, en het katoen niet?',
+        uitwerking: 'A: je extraheert het zout met water. Dat kan door een verschil in oplosbaarheid.'
       },
       {
         id: '3.2', type: 'naam', vraag: 'Een bakker legt een vanillestokje in alcohol. De smaakstof lost op in de alcohol. Hoe noem je de alcohol bij deze scheiding?',
@@ -350,10 +350,10 @@ const ONDERDELEN = [
         uitwerking: 'Kleurstoffen, geurstoffen en smaakstoffen hechten goed. Zand haal je weg door bezinken of filtreren.'
       },
       {
-        id: '5.2', type: 'keuze', vraag: 'Van welk verschil in stofeigenschap maak je gebruik bij adsorberen?',
-        opties: [['kookpunt', 'Kookpunt gebruik je bij indampen en destilleren.'], ['deeltjesgrootte', 'Deeltjesgrootte gebruik je bij filtreren en zeven.'], ['oplosbaarheid', 'Oplosbaarheid gebruik je bij extraheren.'], ['aanhechtingsvermogen', 'De ongewenste stof hecht goed aan de koolstof.']], antwoord: 'D',
-        hint: 'De ongewenste stof blijft plakken.',
-        uitwerking: 'D: de ene stof hecht beter aan het adsorptiemiddel dan de andere.'
+        id: '5.2', type: 'keuze', vraag: 'In een gasmasker zitten korrels actieve koolstof. Een giftig gas blijft in het masker achter. De zuurstof gaat er gewoon doorheen. Waarin verschillen de twee gassen?',
+        opties: [['Het giftige gas heeft een lager kookpunt.', 'In het masker wordt niets gekookt.'], ['De deeltjes van het giftige gas zijn te groot voor de gaatjes.', 'Zo werkt een filter of een zeef, maar niet actieve koolstof.'], ['Het giftige gas lost beter op in water.', 'Oplosbaarheid gebruik je bij extraheren.'], ['Het giftige gas hecht beter aan de koolstof.', 'Dit is een verschil in aanhechtingsvermogen.']], antwoord: 'D',
+        hint: 'Het giftige gas blijft plakken.',
+        uitwerking: 'D: bij adsorberen gebruik je een verschil in aanhechtingsvermogen. De ene stof hecht beter dan de andere.'
       },
       {
         id: '5.3', type: 'stappen', vraag: 'Je schudt rode limonade met zwart poeder van actieve koolstof.',

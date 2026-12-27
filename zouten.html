@@ -63,7 +63,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-h4-v4'.
-  versie: 'zouten-h4-v3'
+  versie: 'zouten-h4-v4'
 };
 
 // De oplosbaarheidstabel: g = goed, m = matig, s = slecht, - = komt in deze opgaven niet voor.
@@ -634,10 +634,10 @@ const ONDERDELEN = [
       },
       {
         id: '4.7', type: 'formule',
-        vraag: 'Het mineraal spinel bestaat uit magnesium-ionen, aluminium-ionen en oxide-ionen. Er zijn twee keer zoveel aluminium-ionen als magnesium-ionen. Geef de verhoudingsformule.',
-        antwoord: 'MgAl2O4', ionen: ['Mg^2+', 'Al^3+', 'O^2-'],
-        hint: 'Begin met 1 magnesium-ion en 2 aluminium-ionen en tel de plusladingen op.',
-        uitwerking: '2+ en 2 × 3+ is samen 8+. Daarvoor zijn 4 oxide-ionen nodig: {MgAl2O4}.'
+        vraag: 'Bij het maken van aluminium wordt het dubbelzout kryoliet gebruikt. Het bestaat uit natrium-ionen, aluminium-ionen en fluoride-ionen. Op elk aluminium-ion zijn er drie natrium-ionen. Geef de verhoudingsformule.',
+        antwoord: 'Na3AlF6', ionen: ['Na^+', 'Al^3+', 'F^-'],
+        hint: 'Begin met 3 natrium-ionen en 1 aluminium-ion en tel de plusladingen op.',
+        uitwerking: '3 × 1+ en 3+ is samen 6+. Daarvoor zijn 6 fluoride-ionen nodig: {Na3AlF6}.'
       }
     ]
   },
@@ -705,14 +705,14 @@ const ONDERDELEN = [
       },
       {
         id: '5.2', type: 'formule',
-        vraag: 'Magnesiumchloride neemt per mol 6 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.',
-        antwoord: 'MgCl2·6H2O', ionen: ['Mg^2+', 'Cl^-'], kristalwater: true,
-        hint: 'Stel eerst de formule van magnesiumchloride op.',
-        uitwerking: 'Magnesiumchloride is {MgCl2}. Met 6 watermoleculen: {MgCl2·6H2O}.'
+        vraag: 'In een stukje van een roze kristal zitten 5 kobalt(II)-ionen, 10 chloride-ionen en 30 watermoleculen. Geef de verhoudingsformule van dit zouthydraat.',
+        antwoord: 'CoCl2·6H2O', ionen: ['Co^2+', 'Cl^-'], kristalwater: true,
+        hint: 'Deel alle aantallen door het aantal kobalt-ionen.',
+        uitwerking: '5 : 10 : 30 is hetzelfde als 1 : 2 : 6. De formule is {CoCl2·6H2O}.'
       },
       {
         id: '5.3', type: 'formule',
-        vraag: 'Aluminiumnitraat komt meestal voor met 9 mol kristalwater per mol zout. Geef de verhoudingsformule van dit zouthydraat.',
+        vraag: 'Op een etiket staat: aluminiumnitraat-nonahydraat. Nona betekent negen. Geef de verhoudingsformule van dit zouthydraat.',
         antwoord: 'Al(NO3)3·9H2O', ionen: ['Al^3+', 'NO3^-'], kristalwater: true,
         hint: 'Let op de haakjes in de formule van aluminiumnitraat.',
         uitwerking: 'Aluminiumnitraat is {Al(NO3)3}. Met 9 watermoleculen: {Al(NO3)3·9H2O}.'
@@ -1281,7 +1281,7 @@ const EXITTICKET = [
   { id: 'E4', bij: 3, type: 'naam', groot: 'FeSO4', vraag: 'Geef de systematische naam van dit zout.' },
   { id: 'E5', bij: 4, type: 'getal', eenheid: '', vraag: 'Hydrotalciet is een dubbelzout met de formule {Mg6Al2(OH)_nCO3}. Bepaal de waarde van n.' },
   { id: 'E6', bij: 4, type: 'formule', vraag: 'Een dubbelzout bestaat uit natrium-ionen, zink-ionen en sulfaat-ionen. Er zijn twee keer zoveel natrium-ionen als zink-ionen. Geef de verhoudingsformule.' },
-  { id: 'E7', bij: 5, type: 'formule', kristalwater: true, vraag: 'IJzer(II)sulfaat neemt per mol 7 mol kristalwater op. Geef de verhoudingsformule van het zouthydraat.' },
+  { id: 'E7', bij: 5, type: 'formule', kristalwater: true, vraag: 'In een stukje van een blauwgroen kristal zitten 4 nikkel(II)-ionen, 4 sulfaat-ionen en 24 watermoleculen. Geef de verhoudingsformule van dit zouthydraat.' },
   { id: 'E8', bij: 6, type: 'vergelijking', vakken: [1, 2], vraag: 'Geef de oplosvergelijking van natriumsulfiet.' },
   { id: 'E9', bij: 7, type: 'vergelijking', vakken: [2, 1], vraag: 'Geef de indampvergelijking van een kaliumfosfaatoplossing.' },
   {

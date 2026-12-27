@@ -66,7 +66,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zuur-basetitraties-h4-v2'.
-  versie: 'zuur-basetitraties-h4-v1'
+  versie: 'zuur-basetitraties-h4-v2'
 };
 
 const ONDERDELEN = [
@@ -178,13 +178,13 @@ const ONDERDELEN = [
         hint: 'Buret: 12,40 mL. Pipet: 25,00 mL.'
       },
       {
-        id: '2.3', type: 'stappen', vraag: 'Accuzuur is een oplossing van zwavelzuur. Een monteur verdunt het en titreert 10,00 mL met natronloog van 0,200 mol/L. Er is 21,30 mL nodig. Zwavelzuur en {OH^-} reageren in de molverhouding 1 : 2.',
+        id: '2.3', type: 'stappen', vraag: 'In appelsap zit appelzuur, {C4H6O5}. Een sapmaker titreert 20,00 mL sap met natronloog van 0,100 mol/L. Na 19,60 mL slaat de indicator om. Eén molecuul appelzuur kan twee {H^+}-ionen afstaan.',
         stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol {OH^-} is er toegevoegd?', antwoord: 4.26e-3, eenheid: 'mol', signif: 3, fouten: [[4.26, 'Reken mL eerst om naar liter.']], uitwerking: '0,02130 L × 0,200 mol/L = {4,26·10^-3} mol.' },
-          { type: 'getal', label: 'b. Hoeveel mol zwavelzuur zat er in de erlenmeyer?', antwoord: 2.13e-3, eenheid: 'mol', signif: 3, fouten: [[4.26e-3, 'De verhouding is niet 1 : 1.'], [8.52e-3, 'Voor elk {H2SO4} zijn 2 {OH^-} nodig. Er is dus minder zwavelzuur.']], uitwerking: '{4,26·10^-3} : 2 = {2,13·10^-3} mol.' },
-          { type: 'getal', label: 'c. Bereken de molariteit van het verdunde zwavelzuur.', antwoord: 0.213, eenheid: 'mol/L', signif: 3, fouten: [[0.1, 'Deel door het gepipetteerde volume.'], [0.426, 'Je bent de molverhouding vergeten.']], uitwerking: '{2,13·10^-3} mol : 0,01000 L = 0,213 mol/L.' }
+          { type: 'getal', label: 'a. Hoeveel mol appelzuur zat er in het sap in de erlenmeyer?', antwoord: 9.80e-4, eenheid: 'mol', signif: 3, fouten: [[1.96e-3, 'Dit is het aantal mol {OH^-}. De verhouding is niet 1 : 1.'], [3.92e-3, 'Voor elk molecuul appelzuur zijn 2 {OH^-} nodig. Er is dus minder appelzuur.'], [0.98, 'Reken mL eerst om naar liter.']], uitwerking: '0,01960 L × 0,100 mol/L = {1,96·10^-3} mol {OH^-}. Appelzuur : {OH^-} = 1 : 2, dus {1,96·10^-3} : 2 = {9,80·10^-4} mol appelzuur.' },
+          { type: 'getal', label: 'b. Hoeveel gram appelzuur zit er in 1 liter sap? De molaire massa is 134,09 g/mol.', antwoord: 6.57, eenheid: 'g/L', signif: 3, fouten: [[0.131, 'Dit is de massa in 20,00 mL. Reken om naar 1 liter.'], [13.1, 'Je bent de molverhouding vergeten.'], [0.049, 'Dit is de molariteit. Reken nog om naar gram.'], [6.70, 'Deel door het gepipetteerde volume sap, niet door het volume natronloog.']], uitwerking: '{9,80·10^-4} mol : 0,02000 L = 0,0490 mol/L. 0,0490 × 134,09 = 6,57 g/L.' },
+          { type: 'keuze', label: 'c. De sapmaker wil 5,0 tot 6,0 g appelzuur per liter. Wat kan helpen?', opties: [['mengen met sap van zoetere appels, waar minder zuur in zit', 'Het gehalte aan zuur wordt dan lager.'], ['een deel van het water laten verdampen', 'Dan wordt het aantal gram zuur per liter juist hoger.'], ['niets doen, want het gehalte klopt al', 'Vergelijk je antwoord bij b met 6,0 g/L.']], antwoord: 'A', uitwerking: 'A: 6,57 g/L is te hoog. Met sap waar minder zuur in zit, daalt het gehalte.' }
         ],
-        hint: 'Er is twee keer zoveel {OH^-} nodig als er zwavelzuur is.'
+        hint: 'Er is twee keer zoveel {OH^-} nodig als er appelzuur is.'
       },
       {
         id: '2.4', type: 'stappen', vraag: 'Een glazenwasser onderzoekt een middel met ammoniak. 5,00 mL wordt getitreerd met zoutzuur van 0,500 mol/L. Er is 17,60 mL nodig. De reactie is {NH3} + {H^+} → {NH4^+}.',
@@ -195,14 +195,13 @@ const ONDERDELEN = [
         hint: 'Doe stap 1, 2 en 3 achter elkaar. Rond tussendoor niet af.'
       },
       {
-        id: '2.5', type: 'stappen', vraag: 'Wassoda bestaat uit natriumcarbonaat en kristalwater. Je lost 1,30 g wassoda op en titreert alles met zoutzuur van 0,500 mol/L. Er is 18,40 mL nodig. De reactie is {CO3^2-} + 2 {H^+} → {CO2} + {H2O}.',
+        id: '2.5', type: 'stappen', vraag: 'Op een pot staat: kaliumcarbonaat, zuiver. Je twijfelt daaraan. Je lost 0,345 g uit de pot op en titreert met zoutzuur van 0,250 mol/L. De reactie is {CO3^2-} + 2 {H^+} → {CO2} + {H2O}.',
         stappen: [
-          { type: 'getal', label: 'a. Hoeveel mol {H^+} heb je toegevoegd?', antwoord: 9.20e-3, eenheid: 'mol', signif: 3, fouten: [[9.2, 'Reken mL eerst om naar liter.']], uitwerking: '0,01840 L × 0,500 mol/L = {9,20·10^-3} mol.' },
-          { type: 'getal', label: 'b. Hoeveel mol {CO3^2-} zat er in de wassoda?', antwoord: 4.60e-3, eenheid: 'mol', signif: 3, fouten: [[9.2e-3, 'De verhouding is 1 : 2.'], [1.84e-2, 'Er is minder {CO3^2-} dan {H^+}. Deel door 2.']], uitwerking: '{9,20·10^-3} : 2 = {4,60·10^-3} mol.' },
-          { type: 'getal', label: 'c. Hoeveel gram natriumcarbonaat is dat? De molaire massa is 105,99 g/mol.', antwoord: 0.488, eenheid: 'gram', signif: 3, fouten: [[0.975, 'Je hebt de molverhouding niet gebruikt.']], uitwerking: '{4,60·10^-3} mol × 105,99 g/mol = 0,488 g.' },
-          { type: 'getal', label: 'd. Bereken het massapercentage natriumcarbonaat in de wassoda.', antwoord: 37.5, eenheid: '%', signif: 3, fouten: [[0.375, 'Vermenigvuldig nog met 100%.'], [266, 'Je hebt andersom gedeeld. Deel het deel door het geheel.'], [62.5, 'Dit is het percentage kristalwater.']], uitwerking: '0,488 g : 1,30 g × 100% = 37,5%.' }
+          { type: 'getal', label: 'a. Stel dat de stof zuiver is. Hoeveel mol {K2CO3} heb je dan opgelost? De molaire massa is 138,21 g/mol.', antwoord: 2.496e-3, eenheid: 'mol', signif: 3, fouten: [[47.7, 'Je hebt vermenigvuldigd. Van gram naar mol moet je delen.'], [401, 'Je hebt andersom gedeeld.']], uitwerking: '0,345 g : 138,21 g/mol = {2,50·10^-3} mol.' },
+          { type: 'getal', label: 'b. Voorspel hoeveel mL zoutzuur je dan nodig hebt.', antwoord: 19.97, eenheid: 'mL', signif: 3, fouten: [[9.99, 'Voor elk {CO3^2-}-ion zijn 2 {H^+}-ionen nodig.'], [0.01997, 'Dit is het volume in liter. Reken om naar mL.'], [4.99, 'Je hebt door 2 gedeeld. Er is juist twee keer zoveel {H^+} nodig.']], uitwerking: '2 × {2,496·10^-3} = {4,99·10^-3} mol {H^+}. {4,99·10^-3} : 0,250 = 0,0200 L = 20,0 mL.' },
+          { type: 'keuze', label: 'c. Bij de titratie is maar 17,8 mL zoutzuur nodig. Wat is een goede verklaring?', opties: [['Het zoutzuur was sterker dan je dacht, dus de stof is zuiver.', 'De molariteit van het zoutzuur is bekend.'], ['De stof heeft water uit de lucht opgenomen. In 0,345 g zit dus minder {K2CO3}.', 'Water reageert niet met {H^+}, maar telt wel mee op de weegschaal.'], ['Er zit meer {CO3^2-} in de stof dan je dacht.', 'Dan zou je juist meer zoutzuur nodig hebben.']], antwoord: 'B', uitwerking: 'B: er is minder zoutzuur nodig, dus er zat minder carbonaat in. De stof uit de pot is niet zuiver.' }
         ],
-        hint: 'Massapercentage = massa van het deel : totale massa × 100%.'
+        hint: 'Reken deze keer de andere kant op: van gram naar mol en dan naar mL.'
       },
       {
         id: '2.6', type: 'keuze', vraag: 'Je titreert natronloog met zoutzuur, maar let even niet op en voegt te veel toe. Je rekent met het afgelezen volume. Hoe is de berekende molariteit van de natronloog?',

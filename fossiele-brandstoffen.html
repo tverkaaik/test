@@ -61,18 +61,18 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'fossiel-m3-v2'.
-  versie: 'fossiel-m3-v1'
+  versie: 'fossiel-m3-v2'
 };
 
 // De fracties van aardolie, voor de uitleg en voor het uitklapmenu.
 const FRACTIES = [
   ['fractie', 'C-atomen', 'kooktraject', 'gebruik'],
-  ['gassen', '1 tot 4', 'lager dan 20 °C', 'gasfles, lpg'],
-  ['benzine', '5 tot 8', '65 tot 120 °C', 'auto’s'],
-  ['nafta', '8 tot 10', '90 tot 180 °C', 'grondstof voor plastic'],
-  ['kerosine', '10 tot 14', '190 tot 250 °C', 'vliegtuigen'],
-  ['diesel', '14 tot 18', '250 tot 360 °C', 'vrachtwagens'],
-  ['stookolie', '18 tot 30', '300 tot 360 °C', 'grote schepen'],
+  ['gassen', '1 tot 4', 'lager dan 35 °C', 'gasfles, lpg'],
+  ['benzine', '5 tot 8', '35 tot 125 °C', 'auto’s'],
+  ['nafta', '8 tot 10', '115 tot 175 °C', 'grondstof voor plastic'],
+  ['kerosine', '10 tot 14', '165 tot 255 °C', 'vliegtuigen'],
+  ['diesel', '14 tot 18', '245 tot 330 °C', 'vrachtwagens'],
+  ['stookolie', '18 tot 30', '310 tot 380 °C', 'grote schepen'],
   ['bitumen', 'meer dan 30', 'verdampt niet', 'asfalt, dakbedekking']
 ];
 
@@ -159,9 +159,9 @@ const ONDERDELEN = [
     uitleg: [
       'Ruwe aardolie is een **mengsel** van honderden stoffen. De meeste zijn **koolwaterstoffen**. De moleculen daarvan bestaan alleen uit koolstofatomen (C) en waterstofatomen (H).',
       'De stoffen hebben verschillende **kookpunten**. Daarom kun je aardolie scheiden door te destilleren. Dat gebeurt in een hoge **destillatietoren**. Je krijgt dan geen zuivere stoffen, maar groepen stoffen met kookpunten die dicht bij elkaar liggen. Zo’n groep heet een **fractie**. Deze manier van scheiden heet **gefractioneerde destillatie**.',
-      'Een oven maakt de olie heel heet. Bijna alles verdampt. De damp stijgt op in de toren. Onderin is het ongeveer 360 °C, bovenin ongeveer 20 °C. Onderweg koelt de damp af. Elke stof **condenseert** op de hoogte waar het koel genoeg is.',
+      'Een oven maakt de olie heel heet. Bijna alles verdampt. De damp stijgt op in de toren. Onderin is het ongeveer 380 °C, bovenin ongeveer 20 °C. Onderweg koelt de damp af. Elke stof **condenseert** op de hoogte waar het koel genoeg is.',
       'Stoffen met een hoog kookpunt condenseren al onderin. Stoffen met een laag kookpunt komen veel hoger. De gassen verlaten de toren aan de bovenkant.',
-      'Een zuivere stof heeft een **kookpunt**: tijdens het koken blijft de temperatuur gelijk. Een fractie is nog steeds een mengsel. Tijdens het koken stijgt de temperatuur langzaam door. Een fractie heeft daarom een **kooktraject**, bijvoorbeeld van 190 tot 250 °C.'
+      'Een zuivere stof heeft een **kookpunt**: tijdens het koken blijft de temperatuur gelijk. Een fractie is nog steeds een mengsel. Tijdens het koken stijgt de temperatuur langzaam door. Een fractie heeft daarom een **kooktraject**, bijvoorbeeld van 165 tot 255 °C.'
     ],
     plaat: 'kooklijnen',
     uitlegNa: ['In diagram **A** kookt een zuivere stof: de lijn loopt een tijdje vlak. In diagram **B** kookt een mengsel: de lijn blijft stijgen.'],
@@ -185,8 +185,8 @@ const ONDERDELEN = [
         uitwerking: 'Alleen C en H: koolwaterstof. Groep stoffen: fractie. Hierin wordt gescheiden: destillatietoren. Temperaturen waartussen een mengsel kookt: kooktraject.'
       },
       {
-        id: '2.2', type: 'keuze', vraag: 'Van welk verschil in stofeigenschap maak je gebruik in een destillatietoren?',
-        opties: [['oplosbaarheid', 'Dat verschil gebruik je bij extraheren.'], ['deeltjesgrootte', 'Dat verschil gebruik je bij filtreren en zeven.'], ['kleur', 'Aan een kleur kun je een stof herkennen, maar niet scheiden.'], ['kookpunt', 'Elke stof condenseert op een andere hoogte.']], antwoord: 'D',
+        id: '2.2', type: 'keuze', vraag: 'Waarom komen benzine en diesel op verschillende hoogten uit de destillatietoren?',
+        opties: [['Benzine lost op in water en diesel niet.', 'Ze lossen allebei niet op in water. In de toren zit ook geen oplosmiddel.'], ['Diesel blijft hangen in de gaatjes van een filter.', 'In de toren wordt niet gefiltreerd.'], ['Diesel heeft een andere kleur dan benzine.', 'Aan een kleur kun je een stof herkennen, maar niet scheiden.'], ['Diesel condenseert al bij een hogere temperatuur dan benzine.', 'De kookpunten verschillen, dus elke fractie condenseert op een andere hoogte.']], antwoord: 'D',
         hint: 'Waarom condenseert de ene stof eerder dan de andere?',
         uitwerking: 'D: bij destilleren gebruik je een verschil in kookpunt.'
       },
@@ -196,7 +196,7 @@ const ONDERDELEN = [
         rijen: [
           ['Hier is het het heetst.', 'onderin', 'De hete olie komt hier de toren binnen.'],
           ['Hier komen de stoffen met de laagste kookpunten.', 'bovenin', 'Deze stoffen blijven het langst een gas.'],
-          ['Hier condenseren stoffen met een hoog kookpunt.', 'onderin', 'Voor deze stoffen is 300 °C al koel genoeg.'],
+          ['Hier condenseren stoffen met een hoog kookpunt.', 'onderin', 'Voor deze stoffen is 330 °C al koel genoeg.'],
           ['Hier is het ongeveer 20 °C.', 'bovenin', 'De damp koelt af als hij opstijgt.']
         ],
         hint: 'De damp koelt af op weg naar boven.',
@@ -271,11 +271,11 @@ const ONDERDELEN = [
         uitwerking: '1 gassen, 2 benzine, 3 kerosine, 4 diesel en 5 bitumen.'
       },
       {
-        id: '3.3', type: 'stappen', vraag: 'Gebruik de tabel met fracties.',
+        id: '3.3', type: 'stappen', vraag: 'Een laborant verwarmt een beetje aardolie in een kolf. Gebruik de tabel met fracties.',
         uitklap: { kop: 'Tabel met fracties', rijen: FRACTIES },
         stappen: [
-          { type: 'naam', label: 'a. Een fractie kookt tussen 250 en 360 °C. Welke fractie is dit?', antwoord: 'diesel', ook: [['dieselolie', ''], ['de diesel', '']], fouten: [['kerosine', 'Kerosine kookt tussen 190 en 250 °C. Kijk een regel lager.'], ['stookolie', 'Stookolie begint pas bij 300 °C te koken. Kijk een regel hoger.']], uitwerking: 'In de tabel hoort 250 tot 360 °C bij diesel.' },
-          { type: 'naam', label: 'b. Een koolwaterstof heeft 6 C-atomen. In welke fractie zit deze stof?', antwoord: 'benzine', ook: [['autobenzine', '']], fouten: [['nafta', 'Nafta begint pas bij 8 C-atomen.'], ['gassen', 'Gassen hebben hooguit 4 C-atomen.'], ['gas', 'Gassen hebben hooguit 4 C-atomen.']], uitwerking: '6 ligt tussen 5 en 8. De stof zit dus in benzine.' }
+          { type: 'keuze', label: 'a. De temperatuur stijgt langzaam tot 150 °C. Wat zit er dan nog helemaal in de kolf?', opties: [['gassen, benzine en nafta', 'Gassen en benzine zijn dan al verdampt.'], ['kerosine, diesel, stookolie en bitumen', 'Deze fracties koken pas boven 150 °C.'], ['alleen bitumen', 'Kijk bij welke temperatuur kerosine begint te koken.']], antwoord: 'B', uitwerking: 'B: gassen en benzine zijn verdampt en nafta is voor een deel verdampt. De andere vier fracties beginnen pas bij 165 °C of hoger te koken.' },
+          { type: 'keuze', label: 'b. Later druppelt er een zuivere stof uit de koeler die kookt bij 287 °C. Hoeveel C-atomen kan een molecuul van die stof hebben?', opties: [['7', 'Dat past bij benzine. Benzine kookt al onder 125 °C.'], ['12', 'Dat past bij kerosine. Kerosine kookt al onder 255 °C.'], ['16', '287 °C hoort bij diesel: 14 tot 18 C-atomen.'], ['25', 'Dat past bij stookolie. Stookolie kookt pas vanaf 310 °C.']], antwoord: 'C', uitwerking: 'C: 287 ligt tussen 245 en 330. De stof hoort dus bij diesel, met 14 tot 18 C-atomen.' }
         ],
         hint: 'Zoek eerst de goede kolom en daarna de goede regel.'
       },
@@ -287,7 +287,7 @@ const ONDERDELEN = [
       },
       {
         id: '3.5', type: 'keuze', vraag: 'Bitumen komt onder uit de toren. Welke uitleg klopt?',
-        opties: [['Bitumen heeft kleine moleculen en een laag kookpunt.', 'Dan zou het juist bovenin zitten.'], ['Bitumen lost niet op in de rest van de olie.', 'In een destillatietoren gaat het om het kookpunt.'], ['Bitumen heeft grote moleculen en een heel hoog kookpunt.', 'Daardoor verdampt het niet bij 360 °C.']], antwoord: 'C',
+        opties: [['Bitumen heeft kleine moleculen en een laag kookpunt.', 'Dan zou het juist bovenin zitten.'], ['Bitumen lost niet op in de rest van de olie.', 'In een destillatietoren gaat het om het kookpunt.'], ['Bitumen heeft grote moleculen en een heel hoog kookpunt.', 'Daardoor verdampt het niet bij 380 °C.']], antwoord: 'C',
         hint: 'Kijk in de tabel naar het aantal C-atomen van bitumen.',
         uitwerking: 'C: door de grote moleculen is het kookpunt heel hoog. Bitumen verdampt niet.'
       }
@@ -456,7 +456,7 @@ const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'keuze', vraag: 'Welke rij bestaat alleen uit fossiele brandstoffen?', opties: [['aardolie, hout, steenkool'], ['aardgas, steenkool, waterstof'], ['steenkool, aardolie, aardgas'], ['aardgas, alcohol, aardolie']] },
   { id: 'E2', bij: 1, type: 'keuze', vraag: 'Waaruit is aardolie ontstaan?', opties: [['uit gesmolten gesteente van een vulkaan'], ['uit resten van algen en diertjes in zee'], ['uit zout water dat is ingedampt'], ['uit zand dat is samengeperst']] },
   { id: 'E3', bij: 2, type: 'keuze', vraag: 'Stof R kookt bij 75 °C en stof S bij 260 °C. Welke stof condenseert het laagst in de destillatietoren?', opties: [['R, want die stof heeft het laagste kookpunt'], ['S, want die stof heeft het hoogste kookpunt'], ['R, want onderin is het koud'], ['S, want onderin is het koud']] },
-  { id: 'E4', bij: 2, type: 'naam', vraag: 'Kerosine kookt niet bij één temperatuur, maar tussen 190 en 250 °C. Hoe heet dat?' },
+  { id: 'E4', bij: 2, type: 'naam', vraag: 'Kerosine kookt niet bij één temperatuur, maar tussen 165 en 255 °C. Hoe heet dat?' },
   { id: 'E5', bij: 3, type: 'koppel', vraag: 'Welke fractie past bij elk gebruik?', opties: ['bitumen', 'gassen', 'kerosine', 'nafta'], rijen: [['een weg asfalteren'], ['een vliegtuig laten vliegen'], ['plastic speelgoed maken'], ['een kooktoestel op een camping']] },
   { id: 'E6', bij: 4, type: 'naam', formule: true, vraag: 'Een alkaan heeft 13 C-atomen. Wat is de molecuulformule? Typ de cijfers gewoon achter de letters.' },
   { id: 'E7', bij: 5, type: 'naam', formule: true, vraag: '{C8H18} wordt gekraakt. Er ontstaan twee moleculen. Eén daarvan is {C4H10}. Wat is de formule van het andere molecuul?' },
@@ -697,10 +697,10 @@ function bodem(t, soort, namen = true) {
 
 // Destillatietoren, 620 bij 570. De zeven uitgangen staan van boven naar onder.
 const FRACTIES = [
-  ['gassen', '#FFF6D0', 4.5, 20], ['benzine', '#FFE094', 5.5, 120], ['nafta', '#F6C04B', 6.5, 180], ['kerosine', '#E9962E', 7.5, 250],
-  ['diesel', '#C96A2B', 8.5, 360], ['stookolie', '#8A4A2B', 9.5, 360], ['bitumen', '#3A2A28', 11, 9999]];
+  ['gassen', '#FFF6D0', 4.5, 35], ['benzine', '#FFE094', 5.5, 125], ['nafta', '#F6C04B', 6.5, 175], ['kerosine', '#E9962E', 7.5, 255],
+  ['diesel', '#C96A2B', 8.5, 330], ['stookolie', '#8A4A2B', 9.5, 380], ['bitumen', '#3A2A28', 11, 9999]];
 const RIJ = i => 56 + 72 * i, BAK = { x: 384, b: 104 };
-function toren({ namen = true, kies = -1, oven = 360, bakken = true } = {}) {
+function toren({ namen = true, kies = -1, oven = 380, bakken = true } = {}) {
   return `<defs><linearGradient id="hitte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEBF3"/><stop offset=".5" stop-color="#FBE3B5"/><stop offset="1" stop-color="#F2A27E"/></linearGradient></defs>
     <rect x="150" y="22" width="180" height="500" rx="44" fill="url(#hitte)"/>
     <path class="wand" d="M150 438V66Q150 22 194 22H286Q316 22 326 41H${BAK.x}M330 71V113M${BAK.x} 71H330M150 466V478Q150 522 194 522H286Q318 522 327 503H${BAK.x}M330 473V431M330 473H${BAK.x}"/>
@@ -1193,10 +1193,10 @@ const SIMS = {
 
   // Onderdeel 2: verwarm aardolie en stuur de moleculen de toren in. Elk molecuul condenseert op zijn eigen hoogte.
   toren(el) {
-    const TEMP = [180, 250, 360], N = 3, V = .125, TUSSEN = 380;
+    const TEMP = [175, 255, 380], N = 3, V = .125, TUSSEN = 380;
     el.innerHTML = `<h3>Scheid zelf aardolie</h3><p>Hoe groter de bol, hoe groter het molecuul. Kies hoe heet de oven wordt. Voorspel eerst: wat komt er onder uit de toren?</p>${knoppen(TEMP.map(t => `oven ${t} °C`), 2)}
       <svg class="breedbeeld hoog" viewBox="0 0 620 570" role="img" aria-label="Een destillatietoren waarin moleculen opstijgen en op verschillende hoogten condenseren"><g class="vast"></g><g class="los"></g></svg>${onderkant}`;
-    let heet = 360, bollen = [], t = 0, loopt = false;
+    let heet = 380, bollen = [], t = 0, loopt = false;
     const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, FEED = 452, LANE = 179;
     const kies = i => { heet = TEMP[i]; drukIn(el, i); loopt = false; t = 0; bollen = []; $('.los', el).innerHTML = ''; $('.vast', el).innerHTML = toren({ oven: heet }); zeg(`De oven is ${heet} °C. De aardolie staat klaar.`); acties(el, [['Pomp de olie in de toren', start]]); };
     const start = () => {
@@ -1219,8 +1219,8 @@ const SIMS = {
       if (!loopt) return; t += dt;
       if (teken()) {
         loopt = false;
-        zeg(heet === 360 ? 'Gelukt! De kleinste moleculen hebben het **laagste kookpunt** en komen het hoogst. Alleen **bitumen** verdampt niet en blijft onderin.'
-          : `De oven is niet heet genoeg. Alleen stoffen die koken onder ${heet} °C zijn verdampt. ${heet === 180 ? 'Kerosine, diesel, stookolie en bitumen' : 'Diesel, stookolie en bitumen'} blijven **vloeibaar** en zitten onderin nog door elkaar.`);
+        zeg(heet === 380 ? 'Gelukt! De kleinste moleculen hebben het **laagste kookpunt** en komen het hoogst. Alleen **bitumen** verdampt niet en blijft onderin.'
+          : `De oven is niet heet genoeg. Alleen stoffen die koken onder ${heet} °C zijn verdampt. ${heet === 175 ? 'Kerosine, diesel, stookolie en bitumen' : 'Diesel, stookolie en bitumen'} blijven **vloeibaar** en zitten onderin nog door elkaar.`);
         acties(el, [['Nog een keer', start]]);
       }
     });

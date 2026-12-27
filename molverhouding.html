@@ -46,7 +46,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'mol-h4-v3'.
-  versie: 'mol-h4-v2'
+  versie: 'mol-h4-v3'
 };
 
 const ONDERDELEN = [
@@ -62,28 +62,28 @@ const ONDERDELEN = [
       'Een mol is een vast aantal deeltjes. Daarom geldt dezelfde verhouding ook voor het aantal mol. Die verhouding heet de **molverhouding**. Staat er geen getal voor een formule, dan is de coëfficiënt 1.',
       'Let op: de molverhouding zegt niets over het aantal gram. Een mol van de ene stof weegt meestal niet evenveel als een mol van een andere stof.'
     ],
-    schuif: { eq: 'Fe2O3 + 3 CO -> 2 Fe + 3 CO2', keren: [1, 2, 10, 0.5] },
+    schuif: { eq: 'TiCl4 + 2 Mg -> Ti + 2 MgCl2', keren: [1, 2, 10, 0.5] },
     voorbeeld: {
-      vraag: 'Wat is de molverhouding {Fe2O3} : {CO} : {Fe} in deze reactie?',
-      eq: 'Fe2O3 + 3 CO -> 2 Fe + 3 CO2',
+      vraag: 'Van titaan maken ze onder andere kunstheupen. Wat is de molverhouding {TiCl4} : {Mg} : {MgCl2} in deze reactie?',
+      eq: 'TiCl4 + 2 Mg -> Ti + 2 MgCl2',
       regels: [
-        'Voor {Fe2O3} staat geen getal, dus de coëfficiënt is 1.',
-        'Voor {CO} staat een 3 en voor {Fe} staat een 2.',
-        'De molverhouding is {Fe2O3} : {CO} : {Fe} = **1 : 3 : 2**.'
+        'Voor {TiCl4} staat geen getal, dus de coëfficiënt is 1.',
+        'Voor {Mg} staat een 2 en voor {MgCl2} staat ook een 2.',
+        'De molverhouding is {TiCl4} : {Mg} : {MgCl2} = **1 : 2 : 2**.'
       ]
     },
     opgaven: [
       {
         id: '1.1', type: 'verhouding',
-        eq: 'N2 + 3 H2 -> 2 NH3',
+        eq: '2 SO2 + O2 -> 2 SO3',
         vraag: 'Geef de molverhouding in deze reactie.',
-        stoffen: ['N2', 'H2', 'NH3'], antwoord: '1:3:2',
+        stoffen: ['SO2', 'O2', 'SO3'], antwoord: '2:1:2',
         hint: 'Kijk naar het getal vóór elke formule. Staat er niets, dan is het 1.',
-        uitwerking: 'De coëfficiënten zijn 1, 3 en 2. De molverhouding is dus 1 : 3 : 2.',
+        uitwerking: 'De coëfficiënten zijn 2, 1 en 2. De molverhouding is dus 2 : 1 : 2.',
         fouten: [
           ['2:2:3', 'Je hebt de kleine cijfers in de formules gebruikt. Die horen bij het molecuul zelf. Voor de molverhouding heb je de getallen vóór de formules nodig.'],
-          ['2:3:1', 'De getallen kloppen, maar staan bij de verkeerde stof. Lees van links naar rechts.'],
-          ['1:3:3', 'Bij {NH3} hoort het getal dat vóór de formule staat, niet het kleine cijfer 3.']
+          ['2:2:2', 'Voor {O2} staat geen getal. De kleine 2 hoort bij het molecuul.'],
+          ['2:0:2', 'Staat er geen getal voor een formule, dan is de coëfficiënt 1.']
         ]
       },
       {
@@ -135,7 +135,7 @@ const ONDERDELEN = [
     nr: 2,
     kort: 'Mol naar mol',
     titel: 'Van mol naar mol rekenen',
-    leerdoel: 'Je kunt met de molverhouding berekenen hoeveel mol van een andere stof nodig is of ontstaat.',
+    leerdoel: 'Je kunt van het aantal mol van één stof naar het aantal mol van een andere stof rekenen.',
     uitleg: [
       'Weet je van één stof het aantal mol, dan kun je met de molverhouding het aantal mol van elke andere stof in de reactie berekenen.',
       'Dat gaat in twee stappen. **Deel** eerst door de coëfficiënt van de stof die je kent. **Vermenigvuldig** daarna met de coëfficiënt van de stof die je zoekt.',
@@ -170,16 +170,17 @@ const ONDERDELEN = [
       },
       {
         id: '2.2', type: 'getal',
-        eq: 'N2 + 3 H2 -> 2 NH3',
-        vraag: 'Hoeveel mol {NH3} ontstaat er uit 4,5 mol {H2}? Er is genoeg {N2}.',
-        antwoord: 3.0, eenheid: 'mol', signif: 2,
-        hint: 'Deel eerst door de coëfficiënt van {H2}.',
-        uitwerking: '4,5 : 3 = 1,5 en 1,5 × 2 = 3,0 mol {NH3}.',
+        eq: '4 NH3 + 5 O2 -> 4 NO + 6 H2O',
+        vraag: 'Een fabriek verbrandt 1,2 mol {NH3}. Er is genoeg {O2}. Hoeveel mol {H2O} ontstaat er?',
+        antwoord: 1.8, eenheid: 'mol', signif: 2,
+        hint: 'Deel eerst door de coëfficiënt van {NH3}.',
+        uitwerking: '1,2 : 4 = 0,30 en 0,30 × 6 = 1,8 mol {H2O}.',
         fouten: [
-          [6.75, 'Je hebt de verhouding omgedraaid. Deel door de coëfficiënt van de stof die je kent ({H2}).'],
-          [4.5, 'Je hebt de molverhouding niet gebruikt. De verhouding {H2} : {NH3} is 3 : 2.'],
-          [9.0, 'Je hebt wel met 2 vermenigvuldigd, maar nog niet door 3 gedeeld.'],
-          [1.5, 'Goed begin: je hebt door 3 gedeeld. Vermenigvuldig nu nog met de coëfficiënt van {NH3}.']
+          [0.80, 'Je hebt de verhouding omgedraaid. Deel door de coëfficiënt van de stof die je kent ({NH3}).'],
+          [1.2, 'Je hebt de molverhouding niet gebruikt. De verhouding {NH3} : {H2O} is 4 : 6.'],
+          [7.2, 'Je hebt wel met 6 vermenigvuldigd, maar nog niet door 4 gedeeld.'],
+          [0.30, 'Goed begin: je hebt door 4 gedeeld. Vermenigvuldig nu nog met de coëfficiënt van {H2O}.'],
+          [1.5, 'Dit is het aantal mol {O2} dat nodig is. Gevraagd is {H2O}.']
         ]
       },
       {
@@ -223,11 +224,11 @@ const ONDERDELEN = [
     leerdoel: 'Je kunt met het stappenplan de massa van een andere stof in de reactie berekenen.',
     uitleg: [
       'Op een weegschaal lees je gram af, maar de molverhouding werkt alleen met mol. Je rekent daarom eerst om naar mol, gebruikt dan de molverhouding en rekent daarna terug naar gram.',
-      '**Stap 1** Stel de kloppende reactievergelijking op.',
-      '**Stap 2** Reken de massa van de gegeven stof om naar mol: massa : molaire massa.',
-      '**Stap 3** Leid de molverhouding af uit de reactievergelijking.',
-      '**Stap 4** Bereken met de molverhouding het aantal mol van de gevraagde stof.',
-      '**Stap 5** Reken dat aantal mol om naar gram: aantal mol × molaire massa.',
+      '**Stap 1** Schrijf de reactievergelijking op en maak hem kloppend.',
+      '**Stap 2** Van gram naar mol: deel de massa die je kent door de molaire massa.',
+      '**Stap 3** Zoek twee coëfficiënten op: die van de stof die je kent en die van de stof die je zoekt.',
+      '**Stap 4** Van mol naar mol: deel door de eerste coëfficiënt en vermenigvuldig met de tweede.',
+      '**Stap 5** Van mol naar gram: vermenigvuldig met de molaire massa van de stof die je zoekt.',
       'Rond pas aan het einde af. De molaire massa zoek je normaal op in een tabellenboek. Bij deze opgaven is hij gegeven.'
     ],
     voorbeeld: {
@@ -291,37 +292,37 @@ const ONDERDELEN = [
       },
       {
         id: '3.3', type: 'stappen',
-        eq: 'Fe2O3 + 3 CO -> 2 Fe + 3 CO2',
-        vraag: 'In een hoogoven reageert 80,0 g ijzer(III)oxide ({Fe2O3}). Bereken hoeveel gram ijzer ontstaat.',
-        gegeven: '{Fe2O3}: 159,7 g mol⁻¹ · {Fe}: 55,85 g mol⁻¹',
-        hint: 'Schrijf op je blaadje: gram {Fe2O3} → mol {Fe2O3} → mol {Fe} → gram {Fe}.',
+        eq: 'TiCl4 + 2 Mg -> Ti + 2 MgCl2',
+        vraag: 'Een fabriek maakt titaan in een oven. Bereken hoeveel gram magnesium nodig is voor 95,0 g {TiCl4}.',
+        gegeven: '{TiCl4}: 189,67 g mol⁻¹ · {Mg}: 24,31 g mol⁻¹',
+        hint: 'Schrijf op je blaadje: gram {TiCl4} → mol {TiCl4} → mol {Mg} → gram {Mg}.',
         stappen: [
-          { label: 'Stap 2: aantal mol {Fe2O3}', type: 'getal', antwoord: 0.5009, eenheid: 'mol',
-            uitwerking: '80,0 : 159,7 = 0,5009 mol {Fe2O3}.',
-            fouten: [[1.996, 'Je hebt precies andersom gedeeld. Het is massa gedeeld door molaire massa.'], [1.432, 'Je hebt de molaire massa van {Fe} gebruikt. De 80,0 g hoort bij {Fe2O3}.']] },
-          { label: 'Stap 3 en 4: aantal mol {Fe}', type: 'getal', antwoord: 1.0019, eenheid: 'mol',
-            uitwerking: '{Fe2O3} : {Fe} = 1 : 2, dus 0,5009 × 2 = 1,002 mol {Fe}.',
-            fouten: [[0.2505, 'Je hebt de verhouding omgedraaid.'], [0.5009, 'Je hebt de molverhouding niet gebruikt.'], [1.503, 'Je hebt de coëfficiënt van {CO} of {CO2} gebruikt. Zoek die van {Fe}.']] },
-          { label: 'Stap 5: massa {Fe}', type: 'getal', antwoord: 55.96, eenheid: 'g', signif: 3,
-            uitwerking: '1,002 × 55,85 = 56,0 g {Fe}.',
-            fouten: [[27.98, 'Je hebt gerekend met het aantal mol {Fe2O3} in plaats van {Fe}.'], [111.9, 'Je hebt de molverhouding twee keer gebruikt. De 2 zit al in het aantal mol {Fe}.'], [160, 'Je hebt de molaire massa van {Fe2O3} gebruikt in plaats van die van {Fe}.']] }
+          { label: 'Stap 2: aantal mol {TiCl4}', type: 'getal', antwoord: 0.5009, eenheid: 'mol',
+            uitwerking: '95,0 : 189,67 = 0,5009 mol {TiCl4}.',
+            fouten: [[1.997, 'Je hebt precies andersom gedeeld. Het is massa gedeeld door molaire massa.'], [3.908, 'Je hebt de molaire massa van {Mg} gebruikt. De 95,0 g hoort bij {TiCl4}.']] },
+          { label: 'Stap 3 en 4: aantal mol {Mg}', type: 'getal', antwoord: 1.0017, eenheid: 'mol',
+            uitwerking: '{TiCl4} : {Mg} = 1 : 2, dus 0,5009 × 2 = 1,002 mol {Mg}.',
+            fouten: [[0.2504, 'Je hebt de verhouding omgedraaid.'], [0.5009, 'Je hebt de molverhouding niet gebruikt.']] },
+          { label: 'Stap 5: massa {Mg}', type: 'getal', antwoord: 24.35, eenheid: 'g', signif: 3,
+            uitwerking: '1,002 × 24,31 = 24,4 g {Mg}.',
+            fouten: [[12.18, 'Je hebt gerekend met het aantal mol {TiCl4} in plaats van {Mg}.'], [48.7, 'Je hebt de molverhouding twee keer gebruikt. De 2 zit al in het aantal mol {Mg}.'], [190, 'Je hebt de molaire massa van {TiCl4} gebruikt in plaats van die van {Mg}.']] }
         ]
       },
       {
         id: '3.4', type: 'getal',
-        eq: 'N2 + 3 H2 -> 2 NH3',
-        vraag: 'Nu zonder tussenstappen. Bereken hoeveel gram {NH3} ontstaat uit 5,0 g {H2}. Er is genoeg {N2}.',
-        gegeven: '{H2}: 2,016 g mol⁻¹ · {NH3}: 17,03 g mol⁻¹',
-        antwoord: 28.16, eenheid: 'g', signif: 2,
-        hint: 'Gram {H2} → mol {H2} → mol {NH3} → gram {NH3}. Schrijf elke stap op.',
-        uitwerking: '5,0 : 2,016 = 2,480 mol {H2}. {H2} : {NH3} = 3 : 2, dus 2,480 : 3 × 2 = 1,653 mol {NH3}. 1,653 × 17,03 = 28 g {NH3}.',
+        eq: '3 NO2 + H2O -> 2 HNO3 + NO',
+        vraag: 'Nu zonder tussenstappen. Bereken hoeveel gram salpeterzuur ({HNO3}) ontstaat uit 12,0 g {NO2}. Er is genoeg water.',
+        gegeven: '{NO2}: 46,01 g mol⁻¹ · {HNO3}: 63,02 g mol⁻¹',
+        antwoord: 10.96, eenheid: 'g', signif: 3,
+        hint: 'Gram {NO2} → mol {NO2} → mol {HNO3} → gram {HNO3}. Schrijf elke stap op.',
+        uitwerking: '12,0 : 46,01 = 0,2608 mol {NO2}. {NO2} : {HNO3} = 3 : 2, dus 0,2608 : 3 × 2 = 0,1739 mol {HNO3}. 0,1739 × 63,02 = 11,0 g {HNO3}.',
         fouten: [
-          [42.24, 'Je hebt de molverhouding niet gebruikt. Tussen mol {H2} en mol {NH3} zit nog een stap.'],
-          [63.36, 'Je hebt de molverhouding omgedraaid. Deel door 3 en vermenigvuldig met 2.'],
-          [3.333, 'Je hebt de molverhouding op het aantal gram toegepast. Reken eerst om naar mol.'],
-          [1.653, 'Dit is het aantal mol {NH3}. Reken dat nog om naar gram.'],
-          [14.08, 'Je hebt wel door 3 gedeeld, maar niet met 2 vermenigvuldigd.'],
-          [84.47, 'Je hebt wel met 2 vermenigvuldigd, maar niet door 3 gedeeld.']
+          [16.44, 'Je hebt de molverhouding niet gebruikt. Tussen mol {NO2} en mol {HNO3} zit nog een stap.'],
+          [24.65, 'Je hebt de molverhouding omgedraaid. Deel door 3 en vermenigvuldig met 2.'],
+          [8.0, 'Je hebt de molverhouding op het aantal gram toegepast. Reken eerst om naar mol.'],
+          [0.1739, 'Dit is het aantal mol {HNO3}. Reken dat nog om naar gram.'],
+          [5.48, 'Je hebt wel door 3 gedeeld, maar niet met 2 vermenigvuldigd.'],
+          [32.87, 'Je hebt wel met 2 vermenigvuldigd, maar niet door 3 gedeeld.']
         ]
       }
     ]
