@@ -659,7 +659,7 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .film.lees .doos{fill:#DDEFF2}.film.lees .dl.suiker,.film.lees .dl.krijt{stroke-width:2.5}
 .film.lees .in{clip-path:url(#vakrand)}.lijst{fill:none;stroke:var(--inkt);stroke-width:3}
 .film.schud .in{clip-path:url(#schudrand)}
-.een.open .in{clip-path:url(#mengrand)}
+figure.open .in{clip-path:url(#mengrand)}
 </style>
 </head>
 <body>
@@ -772,7 +772,7 @@ function vulling(soort, kans) {
     else {
       plek.forEach(b => bellen.push({ ...b, vast: true }));
       vol.filter(p => plek.every(b => ver(p, b) > b.r + R + 3)).forEach(([x, y]) => d.push({ x, y, k: 'korrel', g: -1, vast: true }));
-      bellen.forEach((b, i) => { for (let n = 0, t = 0; n < (soort === 'natvast' ? 6 : 2) && t < 3000; t++) { const x = b.x + (kans() - .5) * 2 * b.r, y = b.y + (kans() - .5) * 2 * b.r; if (Math.hypot(x - b.x, y - b.y) < b.r - R - 3 && vrij(x, y)) { d.push({ x, y, k: soort === 'natvast' ? 'water' : 'gas', g: -1, bel: i }); n++; } } });
+      bellen.forEach((b, i) => { for (let n = 0, t = 0; n < (soort === 'natvast' ? 6 : 3) && t < 3000; t++) { const x = b.x + (kans() - .5) * 2 * b.r, y = b.y + (kans() - .5) * 2 * b.r; if (Math.hypot(x - b.x, y - b.y) < b.r - R - 3 && vrij(x, y)) { d.push({ x, y, k: soort === 'natvast' ? 'water' : 'gas', g: -1, bel: i }); n++; } } });
     }
   }
   if (soort === 'schuim') {
@@ -1418,22 +1418,24 @@ function maakOlie(met) {
 
 /* Een uitsnede uit het midden van een mengsel, met vier open randen. Wat links uit beeld gaat, komt rechts weer binnen, en wat onder verdwijnt, komt boven terug.
    Het aantal deeltjes blijft dus altijd gelijk. Een deeltje, korrel, druppel of bel op de rand is aan beide kanten te zien.
-   gas = aantal losse gasdeeltjes, vocht = aantal losse vloeistofdeeltjes, klomp = vorm en kleur van de korrels, bel = kleur en aantal van de deeltjes in de bellen of holtes,
+   gas = aantal losse gasdeeltjes, vocht = aantal losse vloeistofdeeltjes, stof = aantal deeltjes van een tweede gas of van een opgeloste stof, klomp = vorm en kleur van de korrels, bel = kleur en aantal van de deeltjes in de bellen of holtes,
    druppel = hetzelfde voor druppels: een druppel heeft een soepele rand en de moleculen erin schuiven langs elkaar.
-     rooster = kleur van een vaste stof om alles heen. Een vaste stof staat stil, daarin bewegen alleen de deeltjes in de bellen. */
+   rooster = kleur van een vaste stof om alles heen. Een vaste stof staat stil, daarin bewegen alleen de deeltjes in de bellen. */
 const UITSNEDE = {
   suspensie: { klomp: [KORREL, 'korrel'], vocht: 98 }, rook: { klomp: [KORREL, 'korrel'], gas: 13 }, vastvast: { rooster: 'korrel', stuk: 'tin' },
   emulsie: { druppel: ['olie', [10, 11, 9]], vocht: 85 }, nevel: { druppel: ['water', [10, 11, 9]], gas: 12 }, natvast: { rooster: 'korrel', bel: ['water', [8, 11, 6]] },
-  schuim: { bel: ['gas', [3, 3, 3]], vocht: 81 }, gasmengsel: { gas: 14, stof: 7 }, vastschuim: { rooster: 'korrel', bel: ['gas', [3, 3, 3]] }
+  schuim: { bel: ['gas', [3, 3, 3]], vocht: 81 }, gasmengsel: { gas: 14, stof: 7 }, vastschuim: { rooster: 'korrel', bel: ['gas', [3, 3, 3]] },
+  oplossing: { stof: 14, vocht: 112 }
 };
 // Hoe vloeistof beweegt. stroom = hoe snel ze in een druppel of holte rondstroomt, buiten = hetzelfde voor het water eromheen, draai = hoe snel de stroom van richting verandert, dwaal = eigen beweging van elk molecuul,
 // zacht = vanaf hoeveel ruimte moleculen elkaar gaan afremmen, duw = hoe hard, vul = hoe sterk ze zich over de lege plekken verdelen, rand = hoe sterk de rand ze naar binnen duwt, traag = hoe geleidelijk de snelheid verandert (ms).
 const KOLK = { stroom: .045, buiten: .014, draai: .001, dwaal: .032, zacht: 11, duw: .09, vul: .05, rand: .03, traag: 220 };
+const OPENDOOS = () => DOOS().replace('</svg>', '<defs><clipPath id="mengrand"><rect x="3" y="3" width="354" height="294" rx="10"/></clipPath></defs><rect class="lijst" x="3" y="3" width="354" height="294" rx="10"/></svg>');
 function maakUitsnede(vak, soort) {
   const { h: H, R, D } = VAK, U = UITSNEDE[soort], X = ROND.van, W = ROND.breed, Y = 3, HO = H - 2 * Y, P = 2 * Math.PI, vast = !!U.rooster, nat = !!U.vocht, inhoud = U.bel || U.druppel;
   const kortY = d => d > HO / 2 ? d - HO : d < -HO / 2 ? d + HO : d, wikkelY = y => y < Y ? y + HO : y >= Y + HO ? y - HO : y;
   const toeval = (a, b) => a + Math.random() * (b - a), ver = (p, q) => Math.hypot(kort(p.x - q.x), kortY(p.y - q.y)), richting = s => { const h = toeval(0, P); return [s * Math.cos(h), s * Math.sin(h)]; };
-  const snel = k => k === 'gas' || k === 'stof' ? VAART.gas : VAART.water, d = [], klompen = [], bellen = [];
+  const snel = k => k === 'gas' || (k === 'stof' && !nat) ? VAART.gas : VAART.water, d = [], klompen = [], bellen = [];
   const los = (k, x, y, meer) => d.push({ x, y, k, v: richting(snel(k)), s: toeval(.7, 1.3), dx: 0, dy: 0, ...meer });
   const plekken = [[22, 96], [214, vast ? 80 : 62], [132, vast ? 222 : 214]], maat = U.druppel ? [54, 56, 52] : soort === 'schuim' ? [54, 62, 50] : [50, 58, 46];
   // Alle vaste stoffen liggen in dezelfde versprongen stapeling. Met 14 rijen van 14 sluit die aan alle kanten op zichzelf aan.
@@ -1918,7 +1920,7 @@ const SIMS = {
     const kol = [1, 2, 0], af = {}; let nu = [0, 0], m;
     el.innerHTML = `<h3>Maak zelf een mengsel</h3><p>Klik op een vakje in de tabel. Je verdeelt dan de stof links in de stof erboven. Bekijk de deeltjes en kies de naam. Lukt het je om alle negen vakjes in te vullen?</p>
       <div class="tw"><table class="raster"><tr><th></th>${kol.map(k => `<th>in een ${WAT[k]}</th>`).join('')}</tr>${vak.map((r, i) => `<tr><th>${WAT[i]}</th>${r.map((_, j) => `<td><button data-v="${i}${j}">?</button></td>`).join('')}</tr>`).join('')}</table></div>
-      <figure class="een open">${DOOS().replace('</svg>', '<defs><clipPath id="mengrand"><rect x="3" y="3" width="354" height="294" rx="10"/></clipPath></defs><rect class="lijst" x="3" y="3" width="354" height="294" rx="10"/></svg>')}<figcaption class="bij"></figcaption></figure><div class="leg1"></div>
+      <figure class="een open">${OPENDOOS()}<figcaption class="bij"></figcaption></figure><div class="leg1"></div>
       <div class="keer raad">${NAMEN.map(n => `<button class="knop licht klein">${n}</button>`).join('')}</div><p class="bekzeg" aria-live="polite"></p>`;
     const raad = $('.raad', el);
     const kies = (i, j) => {
@@ -1956,7 +1958,7 @@ const SIMS = {
     let lijst = [], nu, stap = 0, goed = 0, mis = 0, m;
     const kn = (id, t) => `<button class="tak" data-t="${id}">${t}</button>`;
     el.innerHTML = `<h3>Speur het uit</h3><p>Je krijgt acht onbekende mengsels. Klik in het schema van boven naar beneden, tot je bij de naam bent.</p>
-      <div class="speur"><div><p class="wat"></p><figure>${DOOS()}<figcaption>De deeltjes, sterk vergroot</figcaption></figure><div class="leg1"></div></div>
+      <div class="speur"><div><p class="wat"></p><figure class="open">${OPENDOOS()}<figcaption>De deeltjes, sterk vergroot</figcaption></figure><div class="leg1"></div></div>
       <div class="boom"><p>1. Is het mengsel helder of troebel?</p><div class="twee">${kn('helder', 'helder')}${kn('troebel', 'troebel')}</div>
         <p class="k2">2. Welke stof zit eromheen?</p><div class="drie">${kn('vl', 'vloeistof')}${kn('gas', 'gas')}${kn('va', 'vaste stof')}</div>
         <p class="k3">3. Wat is erin verdeeld?</p><div class="drie"><div>${kn('suspensie', 'korrels: <b>suspensie</b>')}${kn('emulsie', 'druppels: <b>emulsie</b>')}${kn('schuim', 'bellen: <b>schuim</b>')}</div><div>${kn('rook', 'korrels: <b>rook</b>')}${kn('nevel', 'druppels: <b>nevel</b>')}</div><div>${kn('schuim2', 'bellen: <b>schuim</b>')}</div></div></div></div>
@@ -1973,7 +1975,7 @@ const SIMS = {
     const volgende = () => {
       if (!lijst.length) { lijst = [...alle].sort(() => Math.random() - .5); goed = 0; }
       nu = lijst.pop(); stap = 0; mis = 0; el.querySelectorAll('.tak').forEach(b => b.classList.remove('mis')); $('.wat', el).innerHTML = `<b>Mengsel ${alle.length - lijst.length} van ${alle.length}.</b> ${veilig(nu.n)}`;
-      m = maakDeeltjes($('.in', el), vulling(nu.s, Math.random)); $('.leg1', el).innerHTML = legenda(nu.leg); $('.doe', el).hidden = true; zetTakken(); zeg('Begin bovenaan in het schema.');
+      m = maakUitsnede($('.in', el), nu.s); m.teken(); $('.leg1', el).innerHTML = legenda(nu.leg); $('.doe', el).hidden = true; zetTakken(); zeg('Begin bovenaan in het schema.');
     };
     const klaar = () => {
       stap = 9; if (!mis) goed++; zetTakken(); const naam = nu.weg[2].replace('2', ''), eind = !lijst.length;
