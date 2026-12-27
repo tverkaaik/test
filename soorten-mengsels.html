@@ -1418,22 +1418,24 @@ function maakOlie(met) {
 
 /* Een uitsnede uit het midden van een mengsel, met vier open randen. Wat links uit beeld gaat, komt rechts weer binnen, en wat onder verdwijnt, komt boven terug.
    Het aantal deeltjes blijft dus altijd gelijk. Een deeltje, korrel, druppel of bel op de rand is aan beide kanten te zien.
-   gas = aantal losse gasdeeltjes, vocht = aantal losse vloeistofdeeltjes, klomp = vorm en kleur van de korrels of druppels, bel = kleur van de deeltjes in de bellen,
-   rooster = kleur van een vaste stof om alles heen. Een vaste stof staat stil, daarin bewegen alleen de deeltjes in de bellen. */
+   gas = aantal losse gasdeeltjes, vocht = aantal losse vloeistofdeeltjes, klomp = vorm en kleur van de korrels, bel = kleur en aantal van de deeltjes in de bellen of holtes,
+   druppel = hetzelfde voor druppels: een druppel heeft een soepele rand en de moleculen erin schuiven langs elkaar.
+     rooster = kleur van een vaste stof om alles heen. Een vaste stof staat stil, daarin bewegen alleen de deeltjes in de bellen. */
 const UITSNEDE = {
   suspensie: { klomp: [KORREL, 'korrel'], vocht: 98 }, rook: { klomp: [KORREL, 'korrel'], gas: 13 }, vastvast: { rooster: 'korrel', stuk: 'tin' },
-  emulsie: { klomp: [DRUPPEL, 'olie'], vocht: 98 }, nevel: { klomp: [DRUPPEL, 'water'], gas: 13 }, natvast: { rooster: 'korrel', bel: ['water', [7, 10, 6]] },
+  emulsie: { druppel: ['olie', [10, 11, 9]], vocht: 85 }, nevel: { druppel: ['water', [10, 11, 9]], gas: 12 }, natvast: { rooster: 'korrel', bel: ['water', [8, 11, 6]] },
   schuim: { bel: ['gas', [3, 3, 3]], vocht: 81 }, gasmengsel: { gas: 14, stof: 7 }, vastschuim: { rooster: 'korrel', bel: ['gas', [2, 2, 2]] }
 };
+const KOLK = { stroom: .05, draai: .0012, vaart: 1.8 };          // in een druppel: hoe snel de vloeistof stroomt, hoe snel de stroom van richting verandert, hoeveel sneller de moleculen bewegen
 function maakUitsnede(vak, soort) {
-  const { h: H, R, D } = VAK, U = UITSNEDE[soort], X = ROND.van, W = ROND.breed, Y = 3, HO = H - 2 * Y, P = 2 * Math.PI, vast = !!U.rooster, nat = !!U.vocht;
+  const { h: H, R, D } = VAK, U = UITSNEDE[soort], X = ROND.van, W = ROND.breed, Y = 3, HO = H - 2 * Y, P = 2 * Math.PI, vast = !!U.rooster, nat = !!U.vocht, inhoud = U.bel || U.druppel;
   const kortY = d => d > HO / 2 ? d - HO : d < -HO / 2 ? d + HO : d, wikkelY = y => y < Y ? y + HO : y >= Y + HO ? y - HO : y;
   const toeval = (a, b) => a + Math.random() * (b - a), ver = (p, q) => Math.hypot(kort(p.x - q.x), kortY(p.y - q.y)), richting = s => { const h = toeval(0, P); return [s * Math.cos(h), s * Math.sin(h)]; };
   const snel = k => k === 'gas' || k === 'stof' ? VAART.gas : VAART.water, d = [], klompen = [], bellen = [];
   const los = (k, x, y, meer) => d.push({ x, y, k, v: richting(snel(k)), s: toeval(.7, 1.3), dx: 0, dy: 0, ...meer });
-  const plekken = [[22, 96], [214, vast ? 80 : 62], [132, vast ? 222 : 214]], maat = soort === 'schuim' ? [54, 62, 50] : [50, 58, 46];
+  const plekken = [[22, 96], [214, vast ? 80 : 62], [132, vast ? 222 : 214]], maat = U.druppel ? [54, 56, 52] : soort === 'schuim' ? [54, 62, 50] : [50, 58, 46];
   // Alle vaste stoffen liggen in dezelfde versprongen stapeling. Met 14 rijen van 14 sluit die aan alle kanten op zichzelf aan.
-  if (U.bel || U.stuk) plekken.forEach(([x, y], i) => bellen.push({ x, y, r: maat[i], hoek: toeval(0, P), i }));
+  if (inhoud || U.stuk) plekken.forEach(([x, y], i) => bellen.push({ x, y, r: maat[i], hoek: toeval(0, P), kolk: toeval(0, P), i }));
   if (vast) for (let i = 0; i < 196; i++) {
     const rij = Math.floor(i / 14), p = { x: X + (i % 14 + (rij % 2 ? .75 : .25)) * W / 14, y: Y + (rij + .5) * HO / 14 }, b = bellen.find(b => ver(p, b) < b.r + (U.stuk ? 0 : R + 3));
     if (!b || U.stuk) d.push({ ...p, k: b ? U.stuk : U.rooster, vast: true });
@@ -1446,12 +1448,16 @@ function maakUitsnede(vak, soort) {
   // Een korrel of druppel beweegt en draait als een geheel.
   const volg = () => { for (const g of klompen) { g.x = wikkel(g.x); g.y = wikkelY(g.y); g.c = Math.cos(g.stand); g.s = Math.sin(g.stand); } for (const p of d) if (p.g) { p.x = wikkel(p.g.x + p.a * p.g.c - p.b * p.g.s); p.y = wikkelY(p.g.y + p.a * p.g.s + p.b * p.g.c); } };
   volg();
-  if (U.bel) bellen.forEach((b, i) => { for (let n = 0; n < U.bel[1][i]; n++) { const h = toeval(0, P), a = toeval(0, b.r - R - 3); los(U.bel[0], b.x + a * Math.cos(h), b.y + a * Math.sin(h), { bel: b }); } });
+  if (inhoud) bellen.forEach((b, i) => { for (let n = 0; n < inhoud[1][i]; n++) { const h = toeval(0, P), a = toeval(0, b.r - R - 3); los(inhoud[0], b.x + a * Math.cos(h), b.y + a * Math.sin(h), { bel: b }); } });
   // Elk los deeltje komt op de ruimste van een paar willekeurige plekken.
   const buiten = d.length, plek = () => { let beste, ruim = -1e9; for (let t = 0; t < 14; t++) { const q = { x: toeval(X, X + W), y: toeval(Y, Y + HO) }, a = Math.min(90, ...d.map(p => ver(p, q)), ...bellen.map(b => ver(b, q) - b.r)); if (a > ruim) { ruim = a; beste = q; } } return beste; };
   for (const [k, n] of [['gas', U.gas], ['stof', U.stof], ['water', U.vocht]]) for (let i = 0; i < (n || 0); i++) { const q = plek(); los(k, q.x, q.y); }
 
   let paren = [], tijd = 0;
+  // De rand van een druppel golft een beetje. Een bel en een holte zijn rond.
+  const straal = (b, h) => U.druppel ? b.r * (1 + .05 * Math.sin(2 * h + tijd / 900 + b.i) + .03 * Math.sin(3 * h - tijd / 700 + 2 * b.i)) : b.r;
+  // Vloeistof in een druppel of holte kolkt: in het midden stroomt ze de ene kant op, langs de rand weer terug. De richting verandert steeds.
+  const kolk = p => { const b = p.bel, c = b.r - R - 3, x = kort(p.x - b.x) / c, y = kortY(p.y - b.y) / c, e = Math.cos(b.kolk), f = Math.sin(b.kolk), m = 1 - x * x - y * y, l = 2 * (y * e - x * f); return [KOLK.stroom * (m * e - y * l), KOLK.stroom * (m * f + x * l)]; };
   // In een vloeistof duwen deeltjes die dicht bij elkaar zitten elkaar zachtjes weg. Zo ontstaan er geen lege plekken.
   function zoekParen(kracht) {
     paren = []; const V = DRUK.ver;
@@ -1459,8 +1465,8 @@ function maakUitsnede(vak, soort) {
     for (let i = 0; i < d.length; i++) for (let j = 0; j < i; j++) {
       const p = d[i], q = d[j]; if ((p.vast && q.vast) || (p.g && p.g === q.g) || p.bel !== q.bel) continue;
       const y = kortY(p.y - q.y); if (y > V || y < -V) continue; const x = kort(p.x - q.x), a = Math.hypot(x, y) || .01; if (a > V + 6) continue;
-      paren.push([p, q]); if (p.k === 'gas' || q.k === 'gas' || a > V || !(nat || U.bel)) continue;
-      const f = kracht * (1 - a / V) / a; p.dx += f * x; p.dy += f * y; q.dx -= f * x; q.dy -= f * y;
+      paren.push([p, q]); if (p.k === 'gas' || q.k === 'gas' || a > V || !(nat || inhoud)) continue;
+      const bij = p.bel ? 34 : V; if (a > bij) continue; const f = kracht * (1 - a / bij) / a; p.dx += f * x; p.dy += f * y; q.dx -= f * x; q.dy -= f * y;
     }
   }
   const duw = (p, x, y) => { const q = p.g || p; q.x += x; q.y += y; if (p.g) for (const r of d) if (r.g === p.g) { r.x += x; r.y += y; } };
@@ -1476,7 +1482,7 @@ function maakUitsnede(vak, soort) {
       if (zp) { vp[0] -= zp * naar * nx; vp[1] -= zp * naar * ny; } if (zq) { vq[0] += zq * naar * nx; vq[1] += zq * naar * ny; }
     }
     for (const b of bellen) for (const p of d) {
-      if (p.vast) continue; const x = kort(p.x - b.x), y = kortY(p.y - b.y), a = Math.hypot(x, y) || .01, in1 = p.bel === b, grens = in1 ? b.r - R - 3 : b.r + R + 3;
+      if (p.vast) continue; const x = kort(p.x - b.x), y = kortY(p.y - b.y), a = Math.hypot(x, y) || .01, in1 = p.bel === b, rb = straal(b, Math.atan2(y, x)), grens = in1 ? rb - R - 3 : rb + R + 3;
       if (in1 ? a <= grens : a >= grens) continue;
       erg = Math.max(erg, Math.abs(a - grens)); p.x = b.x + x / a * grens; p.y = b.y + y / a * grens;
       const n = (p.v[0] * x + p.v[1] * y) / a; if (in1 ? n > 0 : n < 0) { p.v[0] -= 2 * n * x / a; p.v[1] -= 2 * n * y / a; }
@@ -1506,7 +1512,7 @@ function maakUitsnede(vak, soort) {
       const n = Math.ceil(dt / 12); for (let i = 0; i < n; i++) klein(dt / n);
     },
     teken() {
-      gebruikt = 0; for (const b of bellen) cirkel('bel', b.x, b.y, b.r);
+      gebruikt = 0; if (!U.druppel) for (const b of bellen) cirkel('bel', b.x, b.y, b.r);
       // Deeltjes in een vaste stof trillen een klein beetje op hun plek.
       d.forEach((p, i) => { const t = p.vast ? .5 : 0; cirkel(`dl ${p.k}`, p.x + t * Math.sin(tijd * .011 + i * 2.4), p.y + t * Math.cos(tijd * .013 + i * 1.7), R); });
       for (let n = gebruikt; n < cirkels.length; n++) zet(cirkels[n].el, { cx: -999 });
@@ -1519,16 +1525,18 @@ function maakUitsnede(vak, soort) {
       g.hoek += toeval(-.5, .5) * .06 * Math.sqrt(dt / 16); const k = Math.min(1, dt * .003), s = nat ? .013 : .02;
       g.v[0] += (s * Math.cos(g.hoek) - g.v[0]) * k; g.v[1] += (s * Math.sin(g.hoek) - g.v[1]) * k; g.x += g.v[0] * dt; g.y += g.v[1] * dt; g.stand += g.draai * dt;
     }
-    if (!vast) for (const b of bellen) {
-      b.hoek += toeval(-.5, .5) * .06 * Math.sqrt(dt / 16); let x = .012 * Math.cos(b.hoek) * dt, y = .012 * Math.sin(b.hoek) * dt;
+    for (const b of bellen) {
+      b.kolk += (b.i % 2 ? 1 : -1) * KOLK.draai * dt + toeval(-.5, .5) * .15 * Math.sqrt(dt / 16);
+      if (vast) continue; b.hoek += toeval(-.5, .5) * .06 * Math.sqrt(dt / 16); const s = soort === 'nevel' ? .018 : .012; let x = s * Math.cos(b.hoek) * dt, y = s * Math.sin(b.hoek) * dt;
       for (const c of bellen) if (c !== b) { const e = kort(b.x - c.x), f = kortY(b.y - c.y), a = Math.hypot(e, f), M = b.r + c.r + 2 * R + 8; if (a < M) { x += e / a * (M - a) / 2; y += f / a * (M - a) / 2; b.hoek = Math.atan2(f, e); } }
       b.x = wikkel(b.x + x); b.y = wikkelY(b.y + y); for (const p of d) if (p.bel === b) { p.x += x; p.y += y; }
     }
     volg(); zoekParen(DRUK.rust);
     for (const p of d) if (!p.vast && !p.g) {
-      const wil = snel(p.k) * p.s, h = (Math.random() - .5) * (snel(p.k) === VAART.gas ? .04 : .5) * Math.sqrt(dt / 16), [a, b] = p.v, f = 1 + (wil / (Math.hypot(a, b) || .001) - 1) * Math.min(1, dt * .01);
+      const wil = snel(p.k) * p.s * (p.bel && p.k !== 'gas' ? KOLK.vaart : 1), h = (Math.random() - .5) * (snel(p.k) === VAART.gas ? .04 : .5) * Math.sqrt(dt / 16), [a, b] = p.v, f = 1 + (wil / (Math.hypot(a, b) || .001) - 1) * Math.min(1, dt * .01);
       p.v = [(a * Math.cos(h) - b * Math.sin(h)) * f, (a * Math.sin(h) + b * Math.cos(h)) * f];
-      p.x = wikkel(p.x + (p.v[0] + p.dx) * dt); p.y = wikkelY(p.y + (p.v[1] + p.dy) * dt);
+      const [sx, sy] = p.bel && p.k !== 'gas' ? kolk(p) : [0, 0];
+      p.x = wikkel(p.x + (p.v[0] + p.dx + sx) * dt); p.y = wikkelY(p.y + (p.v[1] + p.dy + sy) * dt);
     }
     for (let k = 0; k < 9 && scheid() > .05; k++);
   }
