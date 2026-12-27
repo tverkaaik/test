@@ -81,6 +81,7 @@ const ONDERDELEN = [
         ['', 'oplossing', 'suspensie'],
         ['wat zit erin?', 'opgeloste stof', 'korrels vaste stof'],
         ['licht', 'gaat erdoorheen', 'wordt tegengehouden'],
+        ['tekst erachter', 'kun je lezen', 'kun je niet lezen'],
         ['uiterlijk', 'helder', 'troebel'],
         ['kleur', 'kleurloos of gekleurd', 'wit of gekleurd']
       ] },
@@ -91,8 +92,8 @@ const ONDERDELEN = [
         ['gas', 'koolstofdioxide in bruiswater']
       ] }
     ],
-    regel: ['**Helder: je kunt erdoorheen kijken. Troebel: je kunt er niet doorheen kijken.**', 'Helder betekent niet kleurloos. Een helder mengsel mag best rood of blauw zijn. En wit is een kleur: iets wat wit is, is niet kleurloos.'],
-    sim: 'licht',
+    regel: ['**Helder: je kunt erdoorheen kijken. Troebel: je kunt er niet doorheen kijken.**', 'Zo test je het snel: houd een tekst achter het glas. Kun je de tekst lezen, dan is het mengsel helder.', 'Helder betekent niet kleurloos. Een helder mengsel mag best rood of blauw zijn. En wit is een kleur: iets wat wit is, is niet kleurloos.'],
+    sim: 'leesproef',
     voorbeeld: [
       {
         naam: 'spiritus', vraag: 'Spiritus bestaat uit alcohol, water en een blauwe kleurstof. Je kunt de letters op het etiket aan de achterkant van de fles door de spiritus heen lezen. Welk soort mengsel is het?',
@@ -163,13 +164,13 @@ const ONDERDELEN = [
         uitwerking: 'Eerst ligt er een hoopje poeder. Door het roeren wordt alles wit en troebel. Daarna zakken de korrels en wordt het water van boven af helder. Aan het eind ligt er een vlak laagje.'
       },
       {
-        id: '1.6', type: 'stappen', vraag: 'Yara onderzoekt water uit een beek. Ze schijnt met een lamp door een glazen bak met beekwater en meet aan de andere kant hoeveel licht erdoorheen komt. Dat doet ze op een droge dag en na een flinke regenbui.',
-        tabel: [['meting', 'licht dat erdoorheen komt'], ['bak met zuiver water', '100%'], ['beekwater, droge dag', '92%'], ['beekwater, na regen', '15%']],
+        id: '1.6', type: 'stappen', vraag: 'Yara onderzoekt water uit een beek. Ze zet een hoge glazen buis op een kaart met tekst en kijkt van boven door het water. Ze giet er steeds beekwater bij, tot ze de tekst niet meer kan lezen. Dan meet ze hoe hoog het water staat. Dat doet ze op een droge dag en na een flinke regenbui.',
+        tabel: [['beekwater', 'waterhoogte waarbij de tekst onleesbaar wordt'], ['droge dag', '85 cm'], ['na regen', '6 cm']],
         stappen: [
-          { type: 'keuze', label: 'a. Waardoor komt er na de regen zo weinig licht door het water?', opties: [['Er is meer zout opgelost in het water.', 'Een opgeloste stof houdt het licht bijna niet tegen.'], ['Er zweven korrels grond in het water.', 'De regen spoelt grond van de oever in de beek.'], ['Er is meer water in de beek.', 'De bak is bij elke meting even groot.']], antwoord: 'B', uitwerking: 'B: de regen spoelt grond in de beek. De korrels houden het licht tegen.' },
-          { type: 'keuze', label: 'b. Yara laat de bak met het water van na de regen een nacht staan. Ze verplaatst niets en meet opnieuw. Wat verwacht je?', opties: [['meer dan 15%', 'De korrels zijn gezakt, dus het licht gaat er weer beter doorheen.'], ['precies 15%', 'In een suspensie verandert er iets als hij stilstaat.'], ['minder dan 15%', 'Er komen geen korrels bij. Waar gaan de korrels heen?']], antwoord: 'A', uitwerking: 'A: de korrels zakken naar de bodem. Het water wordt helderder en er komt meer licht doorheen.' }
+          { type: 'keuze', label: 'a. Waardoor kan Yara de tekst na de regen al bij 6 cm water niet meer lezen?', opties: [['Er is meer zout opgelost in het water.', 'Door een oplossing heen kun je een tekst gewoon lezen.'], ['Er zweven korrels grond in het water.', 'De regen spoelt grond van de oever in de beek.'], ['Er stroomt meer water door de beek.', 'Yara kijkt in haar buis door maar 6 cm water. De hoeveelheid water in de beek maakt dan niet uit.']], antwoord: 'B', uitwerking: 'B: de regen spoelt grond in de beek. De korrels houden het licht tegen, dus het water is troebel.' },
+          { type: 'keuze', label: 'b. Yara laat de buis met 6 cm water van na de regen een nacht staan. De volgende dag schenkt ze het bovenste water voorzichtig over in een schone buis op de kaart. Wat verwacht je?', opties: [['Ze kan de tekst nu wel lezen.', 'De korrels zijn gezakt en in de oude buis achtergebleven.'], ['Ze kan de tekst nog steeds niet lezen.', 'In een suspensie verandert er iets als hij stilstaat. Waar gaan de korrels heen?']], antwoord: 'A', uitwerking: 'A: de korrels zijn naar de bodem gezakt. Het bovenste water is helder geworden, dus de tekst is weer te lezen.' }
         ],
-        hint: 'Vergelijk het met de animatie. Wat deed de lichtmeter bij klei?'
+        hint: 'Vergelijk het met de animatie. Wat gebeurde er met de tekst toen je klei door het water roerde?'
       }
     ]
   },
@@ -643,7 +644,7 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .platen.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .opts.kiesplaat{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:680px}.opts.kiesplaat.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .opts.kiesplaat label{flex-direction:column;gap:8px;padding:8px}.opts.kiesplaat svg{display:block;width:100%;height:auto}.opts.kiesplaat span{display:flex;align-items:center;gap:8px;justify-content:center}.opts.kiesplaat input{margin:0}
-.film.licht{grid-template-columns:300fr 330fr;max-width:690px;align-items:end}.film.licht .lepel{opacity:0}
+.film.lees{grid-template-columns:300fr 330fr;max-width:690px;align-items:end}.film.lees .lepel{opacity:0}.kaart text{font-size:21px;font-weight:700}
 .een{max-width:360px;margin:14px 0}
 .raster{width:100%;max-width:640px}.raster th{padding:6px 10px;text-align:center;font-weight:700}.raster tr>th:first-child{text-align:left}.raster td{padding:4px}
 .raster button{width:100%;min-height:50px;padding:4px;border:2px dashed var(--zacht);border-radius:8px;background:#fff;font-weight:700;cursor:pointer}.raster button.af{border-style:solid;border-color:var(--goed);background:var(--goed-bg);color:var(--goed)}.raster button.nu{border:3px solid var(--teal-donker)}.raster button:hover{background:var(--geel-licht)}
@@ -653,7 +654,7 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .tak.open{border-color:var(--inkt);color:var(--inkt);cursor:pointer}.tak.open:hover{background:var(--geel-licht)}.tak.mis{border-color:var(--fout);background:var(--fout-bg);color:var(--fout)}.tak.weg{border-color:var(--inkt);background:var(--geel);color:var(--inkt)}
 .vk{min-width:104px;min-height:46px;border:2px dashed var(--zacht);border-radius:8px;background:#fff;font-weight:700;cursor:pointer;padding:4px 8px}.vk.nu{border:3px solid var(--teal-donker);background:var(--teal-licht)}.kaartjes{margin:12px 0}.vulv .vht tr:first-child td{background:var(--geel-licht);font-weight:700}
 @media(max-width:760px){.speur{grid-template-columns:minmax(0,1fr)}.speur figure{max-width:300px}.speur .wat{min-height:0}}
-@media(max-width:560px){.film.licht{grid-template-columns:minmax(0,1fr)}.film.licht figure{max-width:320px}.opts.kiesplaat{gap:6px}.opts.kiesplaat label{padding:4px}.opts.kiesplaat.n4,.platen.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.raster{font-size:.86rem}.raster th{padding:4px}.raster button{overflow-wrap:anywhere}.tak{font-size:.86rem;padding:5px 4px}.vk{min-width:78px;font-size:.88rem;padding:2px}.vulv .vht{font-size:.88rem}.vulv .vht th,.vulv .vht td{padding:5px}}
+@media(max-width:560px){.film.lees{grid-template-columns:minmax(0,1fr)}.film.lees figure{max-width:320px}.opts.kiesplaat{gap:6px}.opts.kiesplaat label{padding:4px}.opts.kiesplaat.n4,.platen.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.raster{font-size:.86rem}.raster th{padding:4px}.raster button{overflow-wrap:anywhere}.tak{font-size:.86rem;padding:5px 4px}.vk{min-width:78px;font-size:.88rem;padding:2px}.vulv .vht{font-size:.88rem}.vulv .vht th,.vulv .vht td{padding:5px}}
 </style>
 </head>
 <body>
@@ -1246,36 +1247,32 @@ function maakDeeltjes(vak, v, { vaart = VAART } = {}) {
 }
 
 const SIMS = {
-  // Onderdeel 1: roer een stof door water en kijk hoeveel licht erdoorheen komt.
-  licht(el) {
-    // naam, lost op, kleur van het water, kleur van het licht erachter, kleur van het hoopje, hoe snel de korrels zakken, klasse van de deeltjes
+  // Onderdeel 1: roer een stof door water en kijk of je de tekst achter het glas nog kunt lezen.
+  leesproef(el) {
+    // naam, lost op, kleur van het water, kleur van het hoopje, hoe snel de korrels zakken, klasse van de deeltjes
     const stoffen = [
-      { naam: 'suiker', los: true, tint: '#DDF1F3', straal: '#FFD84D', hoop: '#FFFFFF', k: 'stof' },
-      { naam: 'blauwe kleurstof', los: true, tint: '#3F8FD0', straal: '#7DBBEA', hoop: '#1F5F9E', k: 'blauw' },
+      { naam: 'suiker', los: true, tint: '#DDF1F3', hoop: '#FFFFFF', k: 'stof' },
+      { naam: 'blauwe kleurstof', los: true, tint: '#3F8FD0', hoop: '#1F5F9E', k: 'blauw' },
       { naam: 'krijtpoeder', los: false, tint: '#F6F6F2', hoop: '#FFFFFF', zak: .02, k: 'krijt' },
       { naam: 'klei', los: false, tint: '#B98A5E', hoop: '#94643A', zak: .035, k: 'korrel' }];
     let nr = 0, stand = 'begin', t = 0, vuil = 0, op = 0, m, richt = [], plekken = [];
-    el.innerHTML = `<h3>Probeer het zelf</h3><p>Links staat een lamp, rechts een lichtmeter. Kies een stof en voorspel: komt er na het roeren nog licht bij de meter?</p>${knoppen(stoffen.map(s => s.naam), 0)}
-      <div class="film licht"><figure><svg viewBox="0 0 300 260" role="img" aria-label="Een lamp schijnt door een glas water op een lichtmeter">
-        <path class="bundel" d="M44 112H82V148H44z" fill="#FFD84D"/><rect class="nat" x="82" y="70" width="126" height="152" fill="#DDF1F3" opacity=".5"/>
-        ${[0, 1, 2, 3, 4, 5].map(i => `<rect class="in5" x="${82 + i * 21}" y="112" width="21.500" height="36" fill="#FFD84D"/>`).join('')}<rect class="tint" x="82" y="70" width="126" height="152"/><ellipse class="gloed" cx="96" cy="130" rx="26" ry="40" fill="#FFD84D"/>
-        <rect class="uit" x="208" y="112" width="46" height="36"/><path class="hoopje" stroke="#7A5A34" stroke-width="1.5"/><path class="lepel" d="M0 0V-150"/><path class="glas" d="M80 34V216q0 8 8 8H202q8 0 8 -8V34"/>
-        <path d="M6 106H30L44 112V148L30 154H6z" fill="#8892AB" stroke="var(--inkt)" stroke-width="2.500" stroke-linejoin="round"/>
-        <rect x="254" y="78" width="38" height="104" rx="6" fill="#fff" stroke="var(--inkt)" stroke-width="2.500"/><rect class="wijzer" x="262" width="22" fill="#F2B705"/><rect x="262" y="88" width="22" height="84" fill="none" stroke="#8892AB" stroke-width="1.500"/>
-        <text x="26" y="178">lamp</text><text class="r" x="296" y="204">lichtmeter</text></svg><figcaption>Wat je ziet</figcaption></figure>
+    el.innerHTML = `<h3>Probeer het zelf</h3><p>Achter het bekerglas staat een kaart met tekst. Kies een stof en voorspel: kun je de tekst na het roeren nog lezen?</p>${knoppen(stoffen.map(s => s.naam), 0)}
+      <div class="film lees"><figure><svg viewBox="0 0 300 260" role="img" aria-label="Een bekerglas met water voor een kaart met tekst">
+        <defs><linearGradient id="troebel" x1="0" y1="0" x2="0" y2="1"><stop class="g0" offset="0"/><stop class="g1" offset=".25"/></linearGradient></defs>
+        <rect x="12" y="78" width="276" height="112" rx="6" fill="#fff" stroke="#8892AB" stroke-width="2"/><g class="kaart"><text x="150" y="108">Kun jij deze</text><text x="150" y="137">tekst achter het</text><text x="150" y="166">glas nog lezen?</text></g>
+        <rect class="nat" x="52" y="64" width="196" height="172" fill="#BFE5E8" opacity=".3"/><rect class="tint" x="52" width="196"/>
+        <path class="hoopje" stroke="#7A5A34" stroke-width="1.5"/><path class="lepel" d="M0 0V-165"/><path class="glas" d="M50 28V230q0 8 8 8H242q8 0 8 -8V28"/></svg><figcaption>Wat je ziet</figcaption></figure>
       <figure>${DOOS()}<figcaption>De deeltjes, sterk vergroot</figcaption></figure></div><div class="leg1"></div>
       <p class="bekzeg" aria-live="polite"></p><button class="knop doe"></button>`;
-    const knop = $('.doe', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, rij = $('.keer', el), stukken = [...el.querySelectorAll('.in5')];
+    const knop = $('.doe', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, rij = $('.keer', el);
     const beeldGlas = () => {
-      const s = stoffen[nr], vol = s.los ? 1 - op : stand === 'begin' ? 1 : 1 - vuil, w = Math.sqrt(Math.max(0, vol)), h = 20 * w, b = 18 + 40 * w, dicht = s.los ? 0 : Math.min(1, vuil * 1.1);
-      const door = s.los ? 1 - (s.k === 'blauw' ? .3 : .04) * op : Math.exp(-3.4 * dicht);
-      zet($('.tint', el), { fill: s.tint }); $('.tint', el).style.opacity = s.los ? (.45 * op).toFixed(2) : (.93 * dicht).toFixed(2);
-      stukken.forEach((r, i) => { r.style.opacity = s.los ? .75 : (.75 * Math.exp(-1.1 * dicht * i)).toFixed(2); });
-      $('.gloed', el).style.opacity = (.5 * dicht).toFixed(2);
-      const uit = $('.uit', el); uit.setAttribute('fill', s.los && op > .4 ? s.straal : '#FFD84D'); uit.style.opacity = (.95 * door).toFixed(2);
-      zet($('.wijzer', el), { y: 172 - 84 * door, height: 84 * door });
-      const hoop = $('.hoopje', el); zet(hoop, { fill: s.hoop, d: s.los || stand === 'begin' ? `M${145 - b} 221Q${145 - b * .4} ${221 - 2 * h} 145 ${221 - 2 * h}T${145 + b} 221z` : `M83 221V${221 - 13 * vol}H207V221z` }); hoop.style.opacity = vol > .03 ? 1 : 0;
-      const l = $('.lepel', el); l.style.opacity = stand === 'roer' ? 1 : 0; zet(l, { transform: `translate(${(145 + 38 * Math.sin(t / 170)).toFixed(1)} 206) rotate(${(8 * Math.cos(t / 170)).toFixed(1)})` });
+      const s = stoffen[nr], vol = s.los ? 1 - op : stand === 'begin' ? 1 : 1 - vuil, w = Math.sqrt(Math.max(0, vol)), h = 20 * w, b = 20 + 46 * w, zakt = stand === 'zak';
+      // Bij het zakken van de korrels wordt het water van boven af helder. De grens tussen helder en troebel is wazig.
+      const top = zakt ? 64 + 172 * (1 - vuil) : 64, tint = $('.tint', el);
+      zet(tint, { y: top, height: Math.max(0, 236 - top) }); tint.setAttribute('fill', s.los ? s.tint : 'url(#troebel)'); tint.style.opacity = s.los ? (.38 * op).toFixed(2) : zakt ? 1 : Math.min(1, vuil * 1.15).toFixed(2);
+      el.querySelectorAll('stop').forEach(q => q.setAttribute('stop-color', s.tint)); $('.g0', el).setAttribute('stop-opacity', zakt ? Math.max(0, 1 - (1 - vuil) * 12).toFixed(2) : 1);
+      const hoop = $('.hoopje', el); zet(hoop, { fill: s.hoop, d: s.los || stand === 'begin' ? `M${150 - b} 235Q${150 - b * .4} ${235 - 2 * h} 150 ${235 - 2 * h}T${150 + b} 235z` : `M53 235V${235 - 13 * vol}H247V235z` }); hoop.style.opacity = vol > .03 ? 1 : 0;
+      const l = $('.lepel', el); l.style.opacity = stand === 'roer' ? 1 : 0; zet(l, { transform: `translate(${(150 + 66 * Math.sin(t / 190)).toFixed(1)} 222) rotate(${(8 * Math.cos(t / 190)).toFixed(1)})` });
     };
     const kies = i => {
       nr = i; stand = 'begin'; t = 0; vuil = 0; op = 0; drukIn(rij, i); const s = stoffen[i], v = { d: [], bellen: [] };
@@ -1286,7 +1283,7 @@ const SIMS = {
       m = maakDeeltjes($('.in', el), v);
       $('.leg1', el).innerHTML = legenda([['water', 'water'], [s.k, s.los ? s.naam : `${s.naam}: korrels`]]);
       knop.textContent = 'Roer'; knop.disabled = false; beeldGlas();
-      zeg(`Er ligt een hoopje ${s.naam} op de bodem. Het licht gaat door het water naar de meter.`);
+      zeg(`Er ligt een hoopje ${s.naam} op de bodem. Door het water heen kun je de tekst lezen.`);
     };
     knop.onclick = () => {
       const s = stoffen[nr]; if (stand === 'klaar' && s.los) return kies(nr);
@@ -1305,17 +1302,17 @@ const SIMS = {
         const vast = m.d.filter(p => p.vast), weg = Math.min(15, Math.floor(t / 330));
         if (15 - vast.length < weg) { const p = vast.sort((a, b) => a.y - b.y || Math.abs(b.x - 180) - Math.abs(a.x - 180))[0]; p.vast = false; p.v = [p.x < 180 ? -.05 : .05, -.05]; p.naar = plekken.pop(); }
         op += (1 - vast.length / 15 - op) * Math.min(1, dt * .003);
-        if (!vast.length && t > 8500) { op = 1; stand = 'klaar'; knop.disabled = false; knop.textContent = 'Begin opnieuw'; zeg(`Het licht bereikt de meter. Het mengsel is **helder**${nr ? ', ook al is het blauw' : ' en kleurloos'}. Dit is een **oplossing**: de stof is zo fijn verdeeld dat hij het licht niet tegenhoudt.`); }
+        if (!vast.length && t > 8500) { op = 1; stand = 'klaar'; knop.disabled = false; knop.textContent = 'Begin opnieuw'; zeg(`Je kunt de tekst nog steeds **lezen**. Het mengsel is **helder**${nr ? ', ook al is het blauw' : ' en kleurloos'}. Dit is een **oplossing**: de stof is zo fijn verdeeld dat hij het licht niet tegenhoudt.`); }
       }
       if (!s.los) {
-        vuil += roert ? (1 - vuil) * Math.min(1, dt * .003) : stand === 'zak' ? -dt * s.zak * .0045 : 0; vuil = Math.max(vuil, 0);
+        vuil += roert ? (1 - vuil) * Math.min(1, dt * .003) : stand === 'zak' && t > 3000 ? -dt * s.zak * .0045 : 0; vuil = Math.max(vuil, 0);
         m.kracht = g => {
           const p = g.leden[4];
           if (roert) { const [zx, zy] = richt[g.g], a = Math.hypot(zx - p.x, zy - p.y) || 1, v = Math.min(.13, a * .003); return [(zx - p.x) / a * v + .02 * Math.sin(t / 300 + g.g), (zy - p.y) / a * v]; }
-          return stand === 'zak' ? [(richt[g.g][0] - p.x) * .0006, s.zak] : [0, .01];
+          return stand === 'zak' ? [(richt[g.g][0] - p.x) * .0006, t > 3000 ? s.zak : .003] : [0, .01];
         };
-        if (roert && t > 4200) { stand = 'zak'; t = 0; zeg('De korrels houden het licht tegen. Het mengsel is **troebel**. Dit is een **suspensie**. Wacht even en houd de lichtmeter in de gaten…'); }
-        if (stand === 'zak' && vuil <= 0 && t > 5000) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Het licht kan er weer doorheen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
+        if (roert && t > 4200) { stand = 'zak'; t = 0; zeg('Je kunt de tekst **niet meer lezen**. De korrels houden het licht tegen: het mengsel is **troebel**. Dit is een **suspensie**. Wacht even en blijf naar de tekst kijken…'); }
+        if (stand === 'zak' && vuil <= 0 && t > 5000) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Je kunt de tekst weer lezen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
       }
       m.stap(dt); m.teken(); beeldGlas();
     });

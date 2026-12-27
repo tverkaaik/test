@@ -39,7 +39,7 @@ const OPDRACHTEN = [
     bestand: 'soorten-mengsels.html',
     onderwerp: 'Stoffen en mengsels',
     klas: '3 havo',
-    omschrijving: 'Herken oplossing, suspensie, emulsie, rook, nevel en schuim, meet of een mengsel helder is en ontdek wat een emulgator doet. Met exitticket.'
+    omschrijving: 'Herken oplossing, suspensie, emulsie, rook, nevel en schuim, test of je door een mengsel heen kunt lezen en ontdek wat een emulgator doet. Met exitticket.'
   },
 
   {
