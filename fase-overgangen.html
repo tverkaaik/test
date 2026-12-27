@@ -58,7 +58,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'fasen-m3-v2'.
-  versie: 'fasen-m3-v1'
+  versie: 'fasen-m3-v2'
 };
 
 const ONDERDELEN = [
@@ -325,12 +325,12 @@ const ONDERDELEN = [
         uitwerking: 'A: 150 K ligt onder het smeltpunt van 178 K, dus aceton is vast.'
       },
       {
-        id: '4.2', type: 'koppel', vraag: 'Kwik heeft een smeltpunt van 234 K en een kookpunt van 630 K. In welke fase is kwik bij deze temperaturen?',
-        lijn: [234, 630],
+        id: '4.2', type: 'koppel', vraag: 'Alcohol smelt bij 159 K en kookt bij 351 K. In welke fase is alcohol bij deze temperaturen?',
+        lijn: [159, 351],
         opties: ['vast', 'vloeibaar', 'gas'],
-        rijen: [['200 K', 'vast', '200 K ligt onder het smeltpunt.'], ['350 K', 'vloeibaar', '350 K ligt tussen het smeltpunt en het kookpunt.'], ['700 K', 'gas', '700 K ligt boven het kookpunt.'], ['600 K', 'vloeibaar', '600 K ligt nog onder het kookpunt.']],
+        rijen: [['340 K', 'vloeibaar', '340 K ligt nog onder het kookpunt.'], ['400 K', 'gas', '400 K ligt boven het kookpunt.'], ['175 K', 'vloeibaar', '175 K ligt net boven het smeltpunt.'], ['120 K', 'vast', '120 K ligt onder het smeltpunt.']],
         hint: 'Zet elke temperatuur op de lijn. Ligt hij voor, tussen of na de twee punten?',
-        uitwerking: '200 K: vast. 350 K: vloeibaar. 700 K: gas. 600 K: vloeibaar.'
+        uitwerking: '340 K: vloeibaar. 400 K: gas. 175 K: vloeibaar. 120 K: vast.'
       },
       {
         id: '4.3', type: 'stappen', vraag: 'Glycerol zit in handcrème. Het smeltpunt is 291 K en het kookpunt is 563 K. Een fles glycerol staat in een schuur waar het 10 °C is.',
@@ -341,12 +341,12 @@ const ONDERDELEN = [
         hint: 'Reken eerst om naar kelvin. Daarna kun je vergelijken met het smeltpunt en het kookpunt.'
       },
       {
-        id: '4.4', type: 'koppel', vraag: 'Je verwarmt vier stoffen tot 400 K. In welke fase is elke stof dan?',
-        tabel: [['stof', 'smeltpunt (K)', 'kookpunt (K)'], ['jodium', '387', '458'], ['tin', '505', '2875'], ['ammoniak', '195', '240'], ['azijnzuur', '290', '391']],
+        id: '4.4', type: 'koppel', vraag: 'In een laboratorium koelen ze vier stoffen af tot 200 K. In welke fase is elke stof dan?',
+        tabel: [['stof', 'smeltpunt (K)', 'kookpunt (K)'], ['zuurstof', '54', '90'], ['chloor', '172', '239'], ['jodium', '387', '458'], ['ammoniak', '195', '240']],
         opties: ['vast', 'vloeibaar', 'gas'],
-        rijen: [['jodium', 'vloeibaar', '400 K ligt tussen 387 K en 458 K.'], ['tin', 'vast', '400 K ligt onder 505 K.'], ['ammoniak', 'gas', '400 K ligt boven 240 K.'], ['azijnzuur', 'gas', '400 K ligt boven 391 K.']],
+        rijen: [['zuurstof', 'gas', '200 K ligt boven 90 K.'], ['chloor', 'vloeibaar', '200 K ligt tussen 172 K en 239 K.'], ['jodium', 'vast', '200 K ligt onder 387 K.'], ['ammoniak', 'vloeibaar', '200 K ligt net boven 195 K.']],
         hint: 'Maak voor elke stof een temperatuurlijn op papier.',
-        uitwerking: 'Jodium is vloeibaar, tin is vast, en ammoniak en azijnzuur zijn gassen.'
+        uitwerking: 'Zuurstof is een gas, jodium is vast, en chloor en ammoniak zijn vloeibaar.'
       },
       {
         id: '4.5', type: 'stappen', vraag: 'Op een winterdag in Siberië is het −50 °C. Iemand wil dat meten met een kwikthermometer. Kwik smelt bij 234 K.',
