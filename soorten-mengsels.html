@@ -1257,12 +1257,11 @@ function maakKorrels(vak, kleur, aantalWater) {
   const kruis = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
   // De hoekpunten van de omtrek, op volgorde.
   const omtrek = punten => { const p = [...punten].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = l => l.reduce((r, q) => { while (r.length > 1 && kruis(r.at(-2), r.at(-1), q) <= .01) r.pop(); r.push(q); return r; }, []); return [...half(p).slice(0, -1), ...half([...p].reverse()).slice(0, -1)]; };
-  const soorten = [...KORRELS].sort(() => Math.random() - .5);
-  const korrels = soorten.map((rijen, g) => {
+  const korrels = KORRELS.map(rijen => {
     let l = rijen.flatMap((n, r) => Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * D, -r * D * .87]));
     const mx = l.reduce((s, p) => s + p[0], 0) / l.length, my = l.reduce((s, p) => s + p[1], 0) / l.length; l = l.map(([x, y]) => [x - mx, y - my]);
     const traag = MASSA * (l.reduce((s, [x, y]) => s + x * x + y * y, 0) / l.length + R * R / 2);
-    return { x: B * (2 * g + 1) / 6, y: Y2 - Math.max(...l.map(p => p[1])), h: 0, vx: 0, vy: 0, w: 0, l, rl: omtrek(l), traag, zwaar: .85 + .05 * l.length, rust: true };
+    return { x: 0, y: Y2 - Math.max(...l.map(p => p[1])), h: 0, vx: 0, vy: 0, w: 0, l, rl: omtrek(l), traag, zwaar: .85 + .05 * l.length, rust: true };
   });
   const zetK = k => { const c = Math.cos(k.h), s = Math.sin(k.h), f = ([x, y]) => [k.x + x * c - y * s, k.y + x * s + y * c]; k.p = k.l.map(f); k.r = k.rl.map(f); };
   // Het punt van korrel k dat het dichtst bij (x, y) ligt, met de richting naar buiten en de afstand (negatief = binnen de omtrek).
@@ -1275,7 +1274,10 @@ function maakKorrels(vak, kleur, aantalWater) {
     }
     return binnen ? { d: diepst, x: x - nx * diepst, y: y - ny * diepst, nx, ny } : { d: beste, x: bx, y: by, nx: (x - bx) / (beste || 1), ny: (y - by) / (beste || 1) };
   };
-  korrels.forEach(zetK);
+  // De plek waar elke korrel op de bodem hoort: met overal evenveel ruimte ernaast.
+  const half = k => Math.max(...k.p.map(p => Math.abs(p[0] - k.x))) + R;
+  const verdeel = rij => { const vrij = (B - 2 * rand - rij.reduce((s, k) => s + 2 * half(k), 0)) / (rij.length + 1); let plek = rand; rij.forEach(k => { k.doel = plek + vrij + half(k); plek = k.doel + half(k); }); };
+  korrels.forEach(zetK); verdeel(korrels); korrels.forEach(k => { k.x = k.doel; zetK(k); });
   const water = [];
   for (let n = 0; water.length < aantalWater && n < 9000; n++) { const x = lo + Math.random() * (X2 - lo), y = lo + Math.random() * (Y2 - lo), h = Math.random() * 6.28; if (water.every(q => Math.hypot(q.x - x, q.y - y) >= D) && korrels.every(k => naast(k, x, y).d > WK)) water.push({ x, y, vx: .035 * Math.cos(h), vy: .035 * Math.sin(h), s: .7 + .6 * Math.random() }); }
   vak.innerHTML = korrels.map(() => `<path class="kvlak ${kleur}"/>`).join('') + korrels.map(k => k.l.map(() => `<circle class="dl ${kleur}" r="${R}"/>`).join('')).join('') + water.map(() => `<circle class="dl water" r="${R}"/>`).join('');
@@ -1294,19 +1296,28 @@ function maakKorrels(vak, kleur, aantalWater) {
     const X = P * x / B, Y = P * y / H, a = uit.roer * Math.cos(tijd / 1500), b = uit.roer * .8 * Math.sin(tijd / 1100 + 1), sx = Math.sin(X), cx = Math.cos(X), sy = Math.sin(Y), cy = Math.cos(Y), s2 = Math.sin(2 * X), c2 = Math.cos(2 * X);
     return [(a * sx + b * s2) * cy, -(a * cx + 2 * b * c2) * sy * H / B, (a * sx * 2 + b * s2 * 5) * sy * P / B / 2];
   };
-  const tik = (k, px, py, nx, ny, wil, m2 = 0) => {               // stoot tegen korrel k in punt p, langs n. m2 = 1 / massa van het andere deeltje
+  const tik = (k, px, py, nx, ny, wil, m2 = 0) => { if (k.vast) return 0;               // stoot tegen korrel k in punt p, langs n. m2 = 1 / massa van het andere deeltje
     const a = (px - k.x) * ny - (py - k.y) * nx, v = k.vx * nx + k.vy * ny + k.w * a, j = (wil - v) / (1 / MASSA + a * a / k.traag + m2);
     if (j > 0) { k.vx += j * nx / MASSA; k.vy += j * ny / MASSA; k.w += j * a / k.traag; } return Math.max(j, 0);
   };
-  const schuif = (k, px, py, nx, ny, diep) => { const a = (px - k.x) * ny - (py - k.y) * nx, j = diep / (1 / MASSA + a * a / k.traag); k.x += j * nx / MASSA; k.y += j * ny / MASSA; k.h += j * a / k.traag; zetK(k); };
+  const schuif = (k, px, py, nx, ny, diep) => { if (k.vast) return; const a = (px - k.x) * ny - (py - k.y) * nx, j = diep / (1 / MASSA + a * a / k.traag); k.x += j * nx / MASSA; k.y += j * ny / MASSA; k.h += j * a / k.traag; zetK(k); };
   function klein(dt) {
     tijd += dt;
     // Tijdens het zakken drijven de korrels rustig uit elkaar, zodat ze naast elkaar op de bodem komen.
-    const rij = [...korrels].sort((a, b) => a.x - b.x), half = k => Math.max(...k.p.map(p => Math.abs(p[0] - k.x))) + R, vrij = (B - 2 * rand - rij.reduce((s, k) => s + 2 * half(k), 0)) / 4;
-    let plek = rand; rij.forEach(k => { k.doel = plek + vrij + half(k); plek = k.doel + half(k); });
+    verdeel([...korrels].sort((a, b) => a.x - b.x));
+    // Liggen alle korrels plat op hun plek, dan blijven ze daar liggen tot er weer geroerd wordt.
+    const stil = !uit.roer && korrels.every(k => k.rust && (k.vast || Math.abs(k.x - k.doel) < 6));
+    for (const k of korrels) { k.vast = stil; if (stil) k.vx = k.vy = k.w = 0; }
     for (const k of korrels) {
+      if (k.vast) continue;
       const [sx, sy, sw] = stroom(k.x, k.y), mee = 1 - Math.exp(-dt / 260), kant = uit.zink ? Math.max(-.03, Math.min(.03, (k.doel - k.x) * .0016)) : 0;
       k.vx += (sx + kant - k.vx) * mee; k.vy += (sy + uit.zink * k.zwaar - k.vy) * mee; k.w += (sw - k.w) * (1 - Math.exp(-dt / 500)) + (uit.zink && !k.rust ? (Math.random() - .5) * 6e-6 * dt : 0);
+    }
+    // Een korrel die op een hoekpunt staat, kantelt naar de kant die al het laagst is. Zo blijft hij niet op een punt balanceren.
+    if (uit.zink) for (const k of korrels) {
+      const n = k.r.length, i = k.r.reduce((a, q, j) => q[1] > k.r[a][1] ? j : a, 0); if (k.vast || k.rust || k.r[i][1] < Y2 - 3) continue;
+      const schuin = q => (k.r[i][1] - q[1]) / Math.hypot(q[0] - k.r[i][0], q[1] - k.r[i][1]), a = k.r[(i + 1) % n], b = k.r[(i + n - 1) % n], naar = schuin(a) < schuin(b) ? a : b;
+      k.w += Math.sign(naar[0] - k.r[i][0]) * 3e-6 * dt;
     }
     // Tijdens het roeren houden de korrels ruimte tussen elkaar en langs het glas, zodat er altijd water langs kan stromen.
     const WEG = 34, duw = (k, nx, ny, kracht) => { k.vx += kracht * 5e-4 * dt * nx; k.vy += kracht * 5e-4 * dt * ny; };
@@ -1330,10 +1341,10 @@ function maakKorrels(vak, kleur, aantalWater) {
       for (const q of korrels) if (q !== k && Math.hypot(q.x - k.x, q.y - k.y) < 130) for (const [x, y] of k.r) {
         const c = naast(q, x, y); if (c.d > KK + .5) continue;
         const a = (c.x - q.x) * c.ny - (c.y - q.y) * c.nx, j = tik(k, x, y, c.nx, c.ny, q.vx * c.nx + q.vy * c.ny + q.w * a, 1 / MASSA + a * a / q.traag);
-        q.vx -= j * c.nx / MASSA; q.vy -= j * c.ny / MASSA; q.w -= j * a / q.traag;
+        if (q.vast) continue; q.vx -= j * c.nx / MASSA; q.vy -= j * c.ny / MASSA; q.w -= j * a / q.traag;
       }
     }
-    for (const k of korrels) { k.x += k.vx * dt; k.y += k.vy * dt; k.h += k.w * dt; zetK(k); }
+    for (const k of korrels) if (!k.vast) { k.x += k.vx * dt; k.y += k.vy * dt; k.h += k.w * dt; zetK(k); }
     for (const p of water) { p.x += (p.vx + p.sx) * dt; p.y += (p.vy + p.sy) * dt; }
     for (let ronde = 0; ronde < 8; ronde++) {
       for (const k of korrels) {
@@ -1353,7 +1364,7 @@ function maakKorrels(vak, kleur, aantalWater) {
           const c = naast(k, p.x, p.y); if (c.d >= WK) continue;
           p.x += c.nx * (WK - c.d) * .92; p.y += c.ny * (WK - c.d) * .92; schuif(k, c.x, c.y, -c.nx, -c.ny, (WK - c.d) * .08);
           const a = (c.x - k.x) * c.ny - (c.y - k.y) * c.nx, naar = p.vx * c.nx + p.vy * c.ny - (k.vx * c.nx + k.vy * c.ny + k.w * a);
-          if (naar < 0) { p.vx -= 1.8 * naar * c.nx; p.vy -= 1.8 * naar * c.ny; if (!ronde) { k.vx += .1 * naar * c.nx / MASSA; k.vy += .1 * naar * c.ny / MASSA; k.w += .1 * naar * a / k.traag; } }
+          if (naar < 0) { p.vx -= 1.8 * naar * c.nx; p.vy -= 1.8 * naar * c.ny; if (!ronde && !k.vast) { k.vx += .1 * naar * c.nx / MASSA; k.vy += .1 * naar * c.ny / MASSA; k.w += .1 * naar * a / k.traag; } }
         }
         if (p.x < lo) { p.x = lo; p.vx = Math.abs(p.vx); } else if (p.x > X2) { p.x = X2; p.vx = -Math.abs(p.vx); }
         if (p.y < lo) { p.y = lo; p.vy = Math.abs(p.vy); } else if (p.y > Y2) { p.y = Y2; p.vy = -Math.abs(p.vy); }
@@ -1427,7 +1438,7 @@ const SIMS = {
         m.roer = roert ? .13 * Math.min(1, t / 700) : stand === 'zak' ? .13 * Math.exp(-t / 900) : 0; if (m.roer < .002) m.roer = 0;
         m.zink = roert ? 0 : s.zak * (stand === 'zak' ? Math.min(1, Math.max(0, (t - 1200) / 1800)) : 1);
         if (roert && t > 4200) { stand = 'zak'; t = 0; zeg('Je kunt de tekst **niet meer lezen**. De korrels houden het licht tegen: het mengsel is **troebel**. Dit is een **suspensie**. Wacht even en blijf naar de tekst kijken…'); }
-        if (stand === 'zak' && vuil <= 0 && t > 5000 && m.korrels.every(k => k.rust)) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Je kunt de tekst weer lezen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
+        if (stand === 'zak' && vuil <= 0 && t > 5000 && m.korrels.every(k => k.vast)) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Je kunt de tekst weer lezen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
       }
       m.stap(dt); m.teken(); beeldGlas();
     });
