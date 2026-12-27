@@ -131,6 +131,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Biochemie',
+    bestand: 'biochemie.html',
+    onderwerp: 'Koolstofchemie',
+    klas: '5 havo',
+    omschrijving: 'Bouw en splits koolhydraten, vetten en eiwitten, lees hun structuurformules en ontdek wanneer een enzym werkt. Met verdieping over DNA en exitticket.'
+  },
+
+  {
     titel: 'Chemisch evenwicht',
     bestand: 'evenwichten.html',
     onderwerp: 'Evenwichten',
