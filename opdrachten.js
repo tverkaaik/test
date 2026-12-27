@@ -27,6 +27,14 @@
 const OPDRACHTEN = [
 
   {
+    titel: 'Veiligheid',
+    bestand: 'veiligheid.html',
+    onderwerp: 'Practicum en onderzoek',
+    klas: '3 havo',
+    omschrijving: 'Maak etiketten met gevarenpictogrammen, zoek de fouten in een practicumlokaal, bedien een brander en onderzoek witte poeders. Met exitticket.'
+  },
+
+  {
     titel: 'Soorten mengsels',
     bestand: 'soorten-mengsels.html',
     onderwerp: 'Stoffen en mengsels',
