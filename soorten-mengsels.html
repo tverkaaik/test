@@ -1428,18 +1428,18 @@ const ROET = grillig([[[1, 2, 3], [0, 1, 2, 3], [0, 1, 2], [1, 2]], [[0, 1], [0,
 const SLIB = grillig([[[0, 1, 2], [0, 1, 2], [1, 2]], [[1, 2], [0, 1, 2], [0, 1, 2, 3], [1, 2]], [[0, 1], [0]], [[0, 1, 2], [0, 1]]]);
 const UITSNEDE = {
   suspensie: { klomp: [KORREL, 'korrel'], vocht: 98 }, rook: { klomp: [KORREL, 'korrel'], gas: 13 }, vastvast: { rooster: 'korrel', stuk: 'tin' },
-  emulsie: { druppel: ['olie', [10, 11, 9]], vocht: 85 }, nevel: { druppel: ['water', [10, 11, 9]], gas: 12 }, natvast: { rooster: 'korrel', bel: ['water', [8, 11, 6]] },
+  emulsie: { druppel: ['olie', [13, 15, 11]], vocht: 82, hecht: [57, 60, 54] }, nevel: { druppel: ['water', [13, 15, 11]], gas: 12, hecht: [60, 63, 57] },
+  natvast: { rooster: 'korrel', bel: ['water', [10, 14, 8]], hecht: [50, 58, 46] },
   schuim: { bel: ['gas', [3, 3, 3]], vocht: 81 }, gasmengsel: { gas: 14, stof: 7 }, vastschuim: { rooster: 'korrel', bel: ['gas', [3, 3, 3]] },
-  oplossing: { stof: 14, vocht: 112 }, roet: { klompen: [ROET, 'roet'], gas: 12 }, slib: { klompen: [SLIB, 'korrel'], vocht: 97 },
-  spray: { druppel: ['water', [13, 15, 11]], gas: 12, hecht: [60, 63, 57] }, melk: { druppel: ['olie', [13, 15, 11]], vocht: 82, hecht: [57, 60, 54] }
+  oplossing: { stof: 14, vocht: 112 }, roet: { klompen: [ROET, 'roet'], gas: 12 }, slib: { klompen: [SLIB, 'korrel'], vocht: 97 }
 };
 // Hoe vloeistof beweegt. stroom = hoe snel ze in een druppel of holte rondstroomt, buiten = hetzelfde voor het water eromheen, draai = hoe snel de stroom van richting verandert, dwaal = eigen beweging van elk molecuul,
 // zacht = vanaf hoeveel ruimte moleculen elkaar gaan afremmen, duw = hoe hard, vul = hoe sterk ze zich over de lege plekken verdelen, rand = hoe sterk de rand ze naar binnen duwt, traag = hoe geleidelijk de snelheid verandert (ms).
 const KOLK = { stroom: .045, buiten: .014, draai: .001, dwaal: .032, zacht: 11, duw: .09, vul: .05, rand: .03, traag: 220 };
 const OPENDOOS = () => DOOS().replace('</svg>', '<defs><clipPath id="mengrand"><rect x="3" y="3" width="354" height="294" rx="10"/></clipPath></defs><rect class="lijst" x="3" y="3" width="354" height="294" rx="10"/></svg>');
 // Druppels met hecht: de moleculen trekken elkaar aan. De druppel blijft dan compact, zonder lege plek binnenin, en vervormt een beetje.
-// kier = kleinste afstand tussen twee middelpunten, trek = hoe hard ze naar het midden worden getrokken, rek = hoe sterk de druppel vervormt.
-const HECHT = { kier: 24.4, trek: .12, rek: .028, stroom: .034, dwaal: .03, zacht: 3, duw: .1, draai: .0015 };
+// kier = kleinste afstand tussen twee middelpunten, trek = hoe hard ze naar het midden worden getrokken, rek = hoe sterk de druppel vervormt, holte = trek in een holte van een vaste stof: daar vult de vloeistof de hele ruimte.
+const HECHT = { kier: 24.6, trek: .12, rek: .028, stroom: .034, dwaal: .03, holte: .05, zacht: 3, duw: .1, draai: .0015 };
 function maakUitsnede(vak, soort) {
   const { h: H, R, D } = VAK, U = UITSNEDE[soort], X = ROND.van, W = ROND.breed, Y = 3, HO = H - 2 * Y, P = 2 * Math.PI, vast = !!U.rooster, nat = !!U.vocht, inhoud = U.bel || U.druppel;
   const kortY = d => d > HO / 2 ? d - HO : d < -HO / 2 ? d + HO : d, wikkelY = y => y < Y ? y + HO : y >= Y + HO ? y - HO : y;
@@ -1473,7 +1473,7 @@ function maakUitsnede(vak, soort) {
   const kolk = p => {
     if (U.hecht) {
       const b = p.bel, c = b.r - R - 3, x = kort(p.x - b.x) / c, y = kortY(p.y - b.y) / c, a = Math.hypot(x, y) || .01, e = Math.cos(b.kolk), f = Math.sin(b.kolk), m = 1 - x * x - y * y, l = 2 * (y * e - x * f);
-      const h = tijd / 1100 + 2 * b.i, u = HECHT.rek * Math.cos(1.7 * h), g = HECHT.rek * Math.sin(1.1 * h), t = HECHT.trek * Math.min(1, a * 2) / a;
+      const h = tijd / 1100 + 2 * b.i, rek = vast ? 0 : HECHT.rek, u = rek * Math.cos(1.7 * h), g = rek * Math.sin(1.1 * h), t = (vast ? HECHT.holte : HECHT.trek) * Math.min(1, a * 2) / a;
       return [HECHT.stroom * (m * e - y * l) + u * x + g * y - t * x, HECHT.stroom * (m * f + x * l) + g * x - u * y - t * y];
     }
     const b = p.bel, c = b.r - R - 3, x = kort(p.x - b.x) / c, y = kortY(p.y - b.y) / c, e = Math.cos(b.kolk), f = Math.sin(b.kolk), m = 1 - x * x - y * y, l = 2 * (y * e - x * f); return [KOLK.stroom * (m * e - y * l), KOLK.stroom * (m * f + x * l)]; };
@@ -1578,7 +1578,7 @@ function maakUitsnede(vak, soort) {
       p.v = [(a * Math.cos(h) - b * Math.sin(h)) * f, (a * Math.sin(h) + b * Math.cos(h)) * f];
       p.x = wikkel(p.x + (p.v[0] + p.dx) * dt); p.y = wikkelY(p.y + (p.v[1] + p.dy) * dt);
     }
-    for (let k = 0; k < 9 && scheid() > .05; k++);
+    for (let k = 0; k < (U.hecht ? 12 : 9) && scheid() > .05; k++);
   }
   return uit;
 }
@@ -1965,10 +1965,10 @@ const SIMS = {
       { n: 'Ruitenvloeistof voor de auto. Door de blauwe vloeistof heen zie je je hand.', s: 'oplossing', leg: [W, S], weg: ['helder', '', 'oplossing'] },
       { n: 'Appelsap uit een fles, zo helder als glas.', s: 'oplossing', leg: [W, S], weg: ['helder', '', 'oplossing'] },
       { n: 'Rivierwater vol slib. Je ziet je voeten niet meer staan.', s: 'slib', leg: [K, W], weg: ['troebel', 'vl', 'suspensie'] },
-      { n: 'Koffiemelk. Er zweeft melkvet in water en het vet is vloeibaar.', s: 'melk', leg: [O, W], weg: ['troebel', 'vl', 'emulsie'] },
+      { n: 'Koffiemelk. Er zweeft melkvet in water en het vet is vloeibaar.', s: 'emulsie', leg: [O, W], weg: ['troebel', 'vl', 'emulsie'] },
       { n: 'Scheerschuim op je hand. Het is wit en luchtig.', s: 'schuim', leg: [G, W], weg: ['troebel', 'vl', 'schuim'] },
       { n: 'Een zwarte wolk uit een oude dieselmotor.', s: 'roet', leg: [['roet', 'vaste stof'], G], weg: ['troebel', 'gas', 'rook'] },
-      { n: 'Wat er uit een plantenspuit komt.', s: 'spray', leg: [W, G], weg: ['troebel', 'gas', 'nevel'] },
+      { n: 'Wat er uit een plantenspuit komt.', s: 'nevel', leg: [W, G], weg: ['troebel', 'gas', 'nevel'] },
       { n: 'Een drijfplankje voor zwemles. Het is stevig en toch heel licht.', s: 'vastschuim', leg: [G, K], weg: ['troebel', 'va', 'schuim2'] }];
     let lijst = [], nu, stap = 0, goed = 0, mis = 0, m;
     const kn = (id, t) => `<button class="tak" data-t="${id}">${t}</button>`;
