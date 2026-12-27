@@ -677,7 +677,7 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .kleuren .water,.kleuren .waterlaag{background:var(--water)}.kleuren .stof{background:var(--stof)}.kleuren .korrel{background:var(--korrel)}.kleuren .bloem{background:#FBF3D9}.kleuren .gas{background:var(--gas)}.kleuren .olie{background:var(--olie)}.kleuren .koper{background:var(--koper)}.kleuren .tin{background:#EDEFF5}.kleuren .emul{width:12px;height:12px;background:#A32A1E}.kleuren .kleurstof{background:#E8505B}.kleuren .waterlaag{background:#BCE3E5;border-radius:4px}
 .doos{fill:#F7F9FC;stroke:var(--inkt);stroke-width:3}.dl{stroke:var(--inkt);stroke-width:1.5}
 .dl.water{fill:var(--water)}.dl.stof{fill:var(--stof)}.dl.korrel{fill:var(--korrel)}.dl.bloem{fill:#FBF3D9}.dl.gas{fill:var(--gas)}.dl.koper{fill:var(--koper)}.dl.tin{fill:#EDEFF5}.dl.kleurstof{fill:#E8505B}.bel{fill:#fff;stroke:#7C89A8;stroke-width:2;stroke-dasharray:6 5}
-.waterlaag{fill:#BCE3E5}.olielaag,.olie{fill:var(--olie);stroke:#8A6A00;stroke-width:1.5}.staart{stroke:#A32A1E;stroke-width:2}.kopje2{fill:#A32A1E}
+.lijst{fill:none;stroke:var(--inkt);stroke-width:3}.waterlaag{fill:#BCE3E5}.olielaag,.olie{fill:var(--olie);stroke:#8A6A00;stroke-width:1.5}.staart{stroke:#A32A1E;stroke-width:2}.kopje2{fill:#A32A1E}
 .platen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px;margin:14px 0}.platen.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px}figure{margin:0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.93rem;color:var(--zacht);text-align:center;margin-top:4px;line-height:1.35}
 .film{display:grid;grid-template-columns:200fr 360fr;gap:14px;max-width:600px;margin:14px 0}
 .glas{fill:none;stroke:var(--inkt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.lepel{stroke:#8892AB;stroke-width:7;stroke-linecap:round;fill:none}.achter{font-size:46px!important;font-weight:800!important}
@@ -759,6 +759,68 @@ function vulling(soort, kans) {
 const rondje = p => `<circle class="dl ${p.k}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${VAK.R}"/>`;
 const tekenVulling = v => v.bellen.map(b => `<circle class="bel" cx="${b.x}" cy="${b.y}" r="${b.r}"/>`).join('') + v.d.map(rondje).join('');
 
+// Stilstaande plaatjes zijn een uitsnede uit het midden van een mengsel, met vier open randen: wat links of boven half buiten beeld valt, is rechts of onder verder te zien.
+// ROND = waar het beeld begint en hoe breed en hoog het is. kort en kortY = de kortste afstand, ook over de rand heen. inBeeld = een plek buiten beeld komt aan de andere kant terug.
+const ROND = { van: 3, breed: VAK.b - 6, hoog: VAK.h - 6 }, HOOG = ROND.hoog;
+const kort = d => d > ROND.breed / 2 ? d - ROND.breed : d < -ROND.breed / 2 ? d + ROND.breed : d, kortY = d => d > HOOG / 2 ? d - HOOG : d < -HOOG / 2 ? d + HOOG : d;
+const inBeeld = p => { p.x = 3 + (((p.x - 3) % ROND.breed) + ROND.breed) % ROND.breed; p.y = 3 + (((p.y - 3) % HOOG) + HOOG) % HOOG; return p; };
+// Korrels van een vaste stof: elke korrel heeft een eigen vorm en grootte, met dezelfde versprongen stapeling als andere vaste stoffen. Per rij: de plekken waar een deeltje zit.
+const grillig = korrels => korrels.map(k => k.flatMap((rij, r) => rij.map(c => [(c + (r % 2) / 2) * VAK.D, r * VAK.D * .87])));
+const ROET = grillig([[[1, 2, 3], [0, 1, 2, 3], [0, 1, 2], [1, 2]], [[0, 1], [0, 1, 2], [2, 3], [2]], [[1, 2], [0, 1], [1]], [[0, 1], [0]]]);
+const SLIB = grillig([[[0, 1, 2], [0, 1, 2], [1, 2]], [[1, 2], [0, 1, 2], [0, 1, 2, 3], [1, 2]], [[0, 1], [0]], [[0, 1, 2], [0, 1]]]);
+const [ZESTAL] = grillig([[[0, 1], [0, 1, 2], [1]]]);
+// Maakt de deeltjes van een stilstaand plaatje. kans is een toevalsgetal tussen 0 en 1.
+// d = deeltjes { x, y, k: kleur, g: groep }, g = nummer van de korrel of druppel. bellen = gasbellen in een vloeistof.
+function uitsnede(soort, kans) {
+  const { R, D } = VAK, W = ROND.breed, vast = soort === 'legering', ver = (p, q) => Math.hypot(kort(p.x - q.x), kortY(p.y - q.y)), d = [], bellen = [];
+  const kies = (a, b) => a + kans() * (b - a), plekken = [[24, 88], [206, 58], [122, 206]].map(([x, y]) => [x + kies(-12, 12), y + kies(-12, 12)]);
+  // Een druppel: moleculen dicht tegen elkaar, op onregelmatige plekken.
+  const druppel = n => {
+    const l = Array.from({ length: n }, () => ({ x: kies(-40, 40), y: kies(-40, 40) }));
+    for (let r = 0; r < 400; r++) {
+      if (r < 340) for (const p of l) { p.x *= .985; p.y *= .985; }
+      for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) { const p = l[i], q = l[j], x = p.x - q.x, y = p.y - q.y, a = Math.hypot(x, y) || .01, s = Math.max(0, D - a) / 2 / a; p.x += x * s; p.y += y * s; q.x -= x * s; q.y -= y * s; }
+    }
+    return l.map(p => [p.x, p.y]);
+  };
+  const groepen = (k, vorm) => plekken.forEach(([x, y], g) => vorm(g).forEach(([a, b]) => d.push(inBeeld({ x: x + a, y: y + b, k, g }))));
+  // Korrels van een vaste stof: elk met een eigen vorm en grootte, en elk op een eigen manier gedraaid.
+  if (soort === 'suspensie' || soort === 'rook') (soort === 'rook' ? [...ROET.slice(0, 3), ZESTAL] : [SLIB[0], SLIB[1], ZESTAL, SLIB[3]]).forEach((vorm, g) => {
+    const [x, y] = [[20, 96], [206, 66], [122, 218], [288, 206]][g], n = vorm.length, mx = vorm.reduce((t, q) => t + q[0], 0) / n, my = vorm.reduce((t, q) => t + q[1], 0) / n, h = [.35, 1.25, -.5, 2.2][g] + kies(-.2, .2), c = Math.cos(h), s = Math.sin(h);
+    vorm.forEach(([a, b]) => d.push(inBeeld({ x: x + (a - mx) * c - (b - my) * s, y: y + (a - mx) * s + (b - my) * c, k: 'korrel', g })));
+  });
+  if (soort === 'nevel') groepen('water', g => druppel([13, 14, 12][g]));
+  if (soort === 'schuim') plekken.forEach(([x, y], i) => bellen.push({ x, y, r: [54, 62, 50][i] }));
+  // Een legering: 14 rijen van 14 in de vaste versprongen stapeling. Die sluit aan alle kanten op zichzelf aan. De tinatomen zitten op willekeurige plekken.
+  if (vast) {
+    for (let i = 0; i < 196; i++) { const rij = Math.floor(i / 14); d.push({ x: ROND.van + (i % 14 + (rij % 2 ? .75 : .25)) * W / 14, y: 3 + (rij + .5) * HOOG / 14, k: 'koper', g: -1 }); }
+    for (let t = 0; t < 50;) { const p = d[Math.floor(kans() * 196)]; if (p.k === 'koper') { p.k = 'tin'; t++; } }
+  }
+  // Drie gasdeeltjes in elke bel.
+  bellen.forEach((b, i) => {
+    const l = [], straal = b.r - R - 3;
+    for (let k = 0; k < 3; k++) { let p, t = 0; do { const h = kies(0, 2 * Math.PI), a = straal * Math.sqrt(kans()); p = { x: a * Math.cos(h), y: a * Math.sin(h) }; } while (t++ < 400 && l.some(q => Math.hypot(p.x - q.x, p.y - q.y) < D + 4)); l.push(p); }
+    l.forEach(p => d.push(inBeeld({ x: b.x + p.x, y: b.y + p.y, k: 'gas', g: -1, bel: i })));
+  });
+  // De losse deeltjes. In een vloeistof duwen ze elkaar weg tot alles dicht op elkaar past, in een gas liggen ze ver uit elkaar op willekeurige plekken.
+  const los = { zuiver: [['water', 126]], oplossing: [['stof', 14], ['water', 112]], suspensie: [['water', 98]], schuim: [['water', 81]], rook: [['gas', 12]], nevel: [['gas', 11]], gasmengsel: [['gas', 14], ['stof', 7]] }[soort] || [];
+  const vol = d.length, gas = ['rook', 'nevel', 'gasmengsel'].includes(soort), plek = keus => { let beste, ruim = -1e9; for (let t = 0; t < keus; t++) { const q = { x: kies(ROND.van, ROND.van + W), y: kies(3, 3 + HOOG) }, a = Math.min(90, ...d.map(p => ver(p, q)), ...bellen.map(b => ver(b, q) - b.r)); if (a > ruim) { ruim = a; beste = q; } } return beste; };
+  for (const [k, n] of los) for (let i = 0; i < n; i++) d.push({ ...plek(gas ? 5 : 14), k, g: -1 });
+  for (let r = 1, mis = true; mis && r < 1500; r++) {
+    mis = r < 120; const M = D + (mis ? 3 : .6);
+    for (let i = vol; i < d.length; i++) {
+      const p = d[i];
+      for (let j = 0; j < i; j++) { const q = d[j]; if ('bel' in q) continue; const x = kort(p.x - q.x), y = kortY(p.y - q.y), a = Math.hypot(x, y) || .01; if (a >= M) continue; const s = (M - a) / a, h = j < vol ? 1 : .5; p.x += x * s * h; p.y += y * s * h; if (j >= vol) { q.x -= x * s * .5; q.y -= y * s * .5; } if (a < D) { mis = true; if (r % 200 === 199) Object.assign(p, plek(14)); } }
+      for (const b of bellen) { const x = kort(p.x - b.x), y = kortY(p.y - b.y), a = Math.hypot(x, y) || .01, g = b.r + R + 3; if (a < g) { p.x += x / a * (g - a); p.y += y / a * (g - a); if (a < g - .8) mis = true; } }
+      inBeeld(p);
+    }
+  }
+  return { d, bellen };
+}
+// Tekent iets met straal r op elke kant waar het te zien is.
+const rondom = (p, r, teken) => [0, p.x < ROND.van + r ? ROND.breed : p.x > ROND.van + ROND.breed - r ? -ROND.breed : null].flatMap(a => [0, p.y < 3 + r ? HOOG : p.y > 3 + HOOG - r ? -HOOG : null].map(b => a === null || b === null ? '' : teken(p.x + a, p.y + b))).join('');
+const tekenPlaat = v => v.bellen.map(b => rondom(b, b.r + 2, (x, y) => `<circle class="bel" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b.r}"/>`)).join('') + v.d.map(p => rondom(p, VAK.R + 1, (x, y) => rondje({ ...p, x, y }))).join('');
+
 // Onder de microscoop: druppels olie in water. Met een emulgator zitten er stokjes met een bolletje om elke druppel.
 const OLIE = { deel: .3, los: 13 };                               // deel = hoeveel van het vak olie is, los = afstand tussen druppels met emulgator
 const omDruppel = r => { const n = Math.max(7, Math.round(r * .55)); return Array.from({ length: n }, (_, i) => { const h = 2 * Math.PI * i / n, c = Math.cos(h), s = Math.sin(h); return `<path class="staart" d="M${(c * (r - 6)).toFixed(1)} ${(s * (r - 6)).toFixed(1)}L${(c * (r + 2)).toFixed(1)} ${(s * (r + 2)).toFixed(1)}"/><circle class="kopje2" cx="${(c * (r + 3)).toFixed(1)}" cy="${(s * (r + 3)).toFixed(1)}" r="2.8"/>`; }).join(''); };
@@ -775,20 +837,38 @@ function druppels(n, kans, ruimte) {
   }
   return d;
 }
+// Een stilstaande uitsnede uit een emulsie: ook hier loopt het beeld aan vier kanten door.
+function uitsnedeDruppels(n, kans, ruimte) {
+  const d = [], opp = ROND.breed * HOOG * OLIE.deel, maat = Array.from({ length: n }, () => .6 + .8 * kans()), som = maat.reduce((a, b) => a + b, 0);
+  // Is er geen plek meer vrij, dan begint het verdelen opnieuw. Zo raken twee druppels elkaar nooit.
+  for (let poging = 0; poging < 60; poging++) {
+    d.length = 0;
+    for (const m of [...maat].sort((a, b) => b - a)) {
+      const r = Math.sqrt(opp * m / som / Math.PI);
+      for (let t = 0; t < 500; t++) { const x = ROND.van + kans() * ROND.breed, y = 3 + kans() * HOOG; if (d.every(p => Math.hypot(kort(p.x - x), kortY(p.y - y)) > p.r + r + ruimte)) { d.push({ x, y, r }); break; } }
+    }
+    if (d.length === n) break;
+  }
+  return d;
+}
+// Olie en water als twee lagen (daar ligt de olie bovenop), of olie als druppels in het water.
 function tekenEmulsie(soort, kans) {
-  const { b: B, h: H, rand } = VAK, laag = (H - 2 * rand) * OLIE.deel;
-  return `<rect class="waterlaag" x="4" y="4" width="${B - 8}" height="${H - 8}" rx="8"/>` + (soort === 'lagen' ? `<path class="olielaag" d="M4 12q0 -8 8 -8H${B - 12}q8 0 8 8V${rand + laag}H4z"/>`
-    : druppels(soort === 'emulgator' ? 24 : 20, kans, soort === 'emulgator' ? OLIE.los : 4).map(p => `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle class="olie" r="${p.r.toFixed(1)}"/>${soort === 'emulgator' ? omDruppel(p.r) : ''}</g>`).join(''));
+  const met = soort === 'emulgator';
+  return '<rect class="waterlaag" x="0" y="0" width="360" height="300"/>' + (soort === 'lagen' ? `<path class="olielaag" d="M-4 -4H364V${3 + HOOG * OLIE.deel}H-4z"/>`
+    : uitsnedeDruppels(met ? 24 : 20, kans, met ? OLIE.los : 4).map(p => rondom(p, p.r + 7, (x, y) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="olie" r="${p.r.toFixed(1)}"/>${met ? omDruppel(p.r) : ''}</g>`)).join(''));
 }
 const isEmulsie = s => ['lagen', 'druppels', 'emulgator'].includes(s);
 const LEGENDA = { water: 'vloeistof', gas: 'gas', korrel: 'korrel van een vaste stof', olie: 'olie', waterlaag: 'water', emul: 'emulgator' };
 const legenda = lijst => `<p class="kleuren">${lijst.map(([k, t]) => `<span><i class="${k}"></i> ${veilig(t)}</span>`).join('')}</p>`;
 
 // Stilstaande, genummerde plaatjes. Het toeval heeft een vast begin, dus elke leerling ziet hetzelfde plaatje.
+let plaatNr = 0;
 function platen(lijst) {
-  let z = 11; const kans = () => (z = (z * 16807) % 2147483647) / 2147483647;
-  const emulsie = lijst.some(isEmulsie);
-  return `<div class="platen n${lijst.length}">${lijst.map((s, i) => { z = 97 + 1234 * s.length + 77 * s.charCodeAt(0); return `<figure><svg viewBox="0 0 ${VAK.b} ${VAK.h}" role="img" aria-label="Plaatje ${i + 1}, sterk vergroot"><rect class="doos" x="3" y="3" width="354" height="294" rx="10"/>${isEmulsie(s) ? tekenEmulsie(s, kans) : tekenVulling(vulling(s, kans))}</svg><figcaption>plaatje ${i + 1}</figcaption></figure>`; }).join('')}</div>${emulsie ? legenda([['olie', 'olie'], ['waterlaag', 'water']]) : ''}`;
+  const plaat = (s, i) => {
+    let z = 97 + 1234 * s.length + 77 * s.charCodeAt(0); const kans = () => (z = (z * 16807) % 2147483647) / 2147483647, id = `plaatrand${++plaatNr}`, vak = 'x="3" y="3" width="354" height="294" rx="10"';
+    return `<svg viewBox="0 0 ${VAK.b} ${VAK.h}" role="img" aria-label="Plaatje ${i + 1}, sterk vergroot"><clipPath id="${id}"><rect ${vak}/></clipPath><rect class="doos" ${vak}/><g clip-path="url(#${id})">${isEmulsie(s) ? tekenEmulsie(s, kans) : tekenPlaat(uitsnede(s, kans))}</g><rect class="lijst" ${vak}/></svg>`;
+  };
+  return `<div class="platen n${lijst.length}">${lijst.map((s, i) => `<figure>${plaat(s, i)}<figcaption>plaatje ${i + 1}</figcaption></figure>`).join('')}</div>${lijst.some(isEmulsie) ? legenda([['olie', 'olie'], ['waterlaag', 'water']]) : ''}`;
 }
 
 // De oplosbaarheid in g/L bij 0, 20, 40, 60, 80 en 100 °C. Kopersulfaat is het blauwe zout met water in het rooster.
