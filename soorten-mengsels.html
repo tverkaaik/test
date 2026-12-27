@@ -697,6 +697,45 @@ const stapel = (rijen, kol, x0, y0) => Array.from({ length: rijen * kol }, (_, i
 const KORREL = stapel(3, 3, 0, VAK.D * .87);
 const DRUPPEL = [[0, 0], [26, 4], [-25, 6], [10, -25], [-15, -22], [13, 28], [-13, 29], [36, -20]];
 
+/* Water in een plaatje of simulatie. In een vloeistof zitten de deeltjes dicht op elkaar, op willekeurige plekken, zonder elkaar te raken.
+   opzij(p) schuift een punt uit de vaste stof. Daarna duwen de deeltjes elkaar weg tot alles past. */
+const WATER = { los: 108, korrels: 104, plaatje: 118 };            // het aantal watermoleculen bij een stof die oplost, bij korrels en in een plaatje met alleen water
+function dichtWater(n, opzij = () => {}, kans = Math.random) {
+  const { b: B, h: H, R, D, rand } = VAK, lo = rand + R + 1, w = [];
+  const nieuwePlek = p => { p.x = lo + kans() * (B - 2 * lo); p.y = lo + kans() * (H - 2 * lo); };      // voor een deeltje dat klem zit
+  while (w.length < n) {                                          // kies steeds de ruimste van een paar willekeurige plekken
+    let beste, ver = -1;
+    for (let i = 0; i < 12; i++) { const p = { x: lo + kans() * (B - 2 * lo), y: lo + kans() * (H - 2 * lo) }; opzij(p); const a = Math.min(99, ...w.map(q => Math.hypot(q.x - p.x, q.y - p.y))); if (a > ver) { ver = a; beste = p; } }
+    w.push(beste);
+  }
+  for (let ronde = 0, mis = true; mis && ronde < 1500; ronde++) {
+    mis = ronde < 60; const M = D + (mis ? 3 : .6);              // eerst wat ruimer, dan blijven er geen grote lege plekken over
+    for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) {
+      const p = w[i], q = w[j], dx = p.x - q.x, dy = p.y - q.y, a = Math.hypot(dx, dy) || .01; if (a >= M) continue;
+      const s = (M - a) / 2 / a; p.x += dx * s; p.y += dy * s; q.x -= dx * s; q.y -= dy * s; if (a < D) { mis = true; if (ronde % 100 === 99) nieuwePlek(p); }
+    }
+    for (const p of w) {
+      opzij(p); p.x = Math.min(B - lo, Math.max(lo, p.x)); p.y = Math.min(H - lo, Math.max(lo, p.y));
+      const q = { ...p }; opzij(q); if (Math.hypot(q.x - p.x, q.y - p.y) < .7) continue;
+      mis = true; if (ronde % 100 === 99) nieuwePlek(p);
+    }
+  }
+  return w;
+}
+
+/* Een vloeistof heeft geen lege plekken. Deeltjes die dichter bij elkaar zitten dan DRUK.ver duwen elkaar zachtjes weg, dus water stroomt vanzelf naar een open plek.
+   De snelheid komt in p.dx en p.dy. */
+const DRUK = { ver: 46, rust: .1, stroom: .45 };                  // rust en stroom = hoe hard, in stilstaand water en tijdens het roeren of vallen
+function druk(d, kracht) {
+  const { b: B, h: H, rand } = VAK, V = DRUK.ver, muur = a => Math.max(0, 1 - 2 * a / V) * kracht;
+  for (const p of d) { p.dx = muur(p.x - rand) - muur(B - rand - p.x); p.dy = muur(p.y - rand) - muur(H - rand - p.y); }
+  for (let i = 0; i < d.length; i++) for (let j = 0; j < i; j++) {
+    const p = d[i], q = d[j], x = p.x - q.x; if (x > V || x < -V) continue; const y = p.y - q.y; if (y > V || y < -V) continue;
+    const a = Math.hypot(x, y) || .01; if (a >= V) continue; const f = kracht * (1 - a / V) / a;
+    p.dx += f * x; p.dy += f * y; q.dx -= f * x; q.dy -= f * y;
+  }
+}
+
 // Maakt de deeltjes van een mengsel. kans is een toevalsgetal tussen 0 en 1.
 // d = losse deeltjes { x, y, k: kleur, g: groep }, g = -1 betekent los. bellen = gasbellen in een vloeistof.
 function vulling(soort, kans) {
@@ -705,14 +744,16 @@ function vulling(soort, kans) {
   const los = (n, k, mag = () => true) => { for (let t = 0; n && t < 9000; t++) { const x = lo + kans() * (B - 2 * lo), y = lo + kans() * (H - 2 * lo); if (vrij(x, y) && mag(x, y)) { d.push({ x, y, k, g: -1 }); n--; } } };
   const groep = (vorm, k, plekken) => plekken.forEach(([px, py], g) => { const x = px + (kans() - .5) * 24, y = py + (kans() - .5) * 24; vorm.forEach(([a, b]) => d.push({ x: x + a, y: y + b, k, g })); });
   const hier = [[78, 82], [272, 118], [150, 216]];
-  const buitenBel = (x, y) => bellen.every(b => Math.hypot(b.x - x, b.y - y) > b.r + R + 3);
-  if (soort === 'zuiver') los(84, 'water');
-  if (soort === 'oplossing') { los(13, 'stof'); los(76, 'water'); }
-  if (soort === 'suspensie') { groep(KORREL, 'korrel', hier); los(62, 'water'); }
+  // Water vult de ruimte om korrels, druppels en bellen. De eerste deeltjes van dichtWater liggen het verst uit elkaar: dat wordt de opgeloste stof.
+  const weg = (p, x, y, m) => { const dx = p.x - x, dy = p.y - y, a = Math.hypot(dx, dy) || .01; if (a < m) { p.x = x + dx / a * m; p.y = y + dy / a * m; } };
+  const dicht = (n, stof = 0) => { const klont = [0, 1, 2].map(g => d.filter(q => q.g === g && !('bel' in q))).filter(l => l.length).map(l => ({ l, x: l.reduce((s, q) => s + q.x, 0) / l.length, y: l.reduce((s, q) => s + q.y, 0) / l.length })); dichtWater(n, p => { klont.forEach(c => { while (c.l.some(q => Math.hypot(q.x - p.x, q.y - p.y) < D + .6)) weg(p, c.x, c.y, Math.hypot(p.x - c.x, p.y - c.y) + 2); }); bellen.forEach(b => weg(p, b.x, b.y, b.r + R + 4)); }, kans).forEach((p, i) => d.push({ ...p, k: i < stof ? 'stof' : 'water', g: -1 })); };
+  if (soort === 'zuiver') dicht(WATER.plaatje);
+  if (soort === 'oplossing') dicht(WATER.plaatje, 13);
+  if (soort === 'suspensie') { groep(KORREL, 'korrel', hier); dicht(90); }
   if (soort === 'rook') { groep(KORREL, 'korrel', hier); los(10, 'gas'); }
   if (soort === 'nevel') { groep(DRUPPEL, 'water', hier); los(10, 'gas'); }
   if (soort === 'gasmengsel') { los(11, 'gas'); los(6, 'stof'); }
-  if (soort === 'emulsie') { groep(DRUPPEL, 'olie', hier); los(62, 'water'); }
+  if (soort === 'emulsie') { groep(DRUPPEL, 'olie', hier); dicht(90); }
   // Vaste stoffen: hetzelfde rooster als altijd, met bellen, vocht of stukken van een andere stof erin.
   if (['vastschuim', 'natvast', 'vastvast'].includes(soort)) {
     const plek = [{ x: 88, y: 92, r: 50 }, { x: 262, y: 112, r: 58 }, { x: 146, y: 218, r: 46 }], ver = (p, b) => Math.hypot(p[0] - b.x, p[1] - b.y), vol = stapel(13, 13, B / 2, BODEM);
@@ -726,9 +767,9 @@ function vulling(soort, kans) {
   if (soort === 'schuim') {
     bellen.push({ x: 88, y: 88, r: 54 }, { x: 258, y: 104, r: 62 }, { x: 150, y: 222, r: 50 });
     bellen.forEach((b, i) => { for (let n = 0; n < 3;) { const x = b.x + (kans() - .5) * 2 * b.r, y = b.y + (kans() - .5) * 2 * b.r; if (Math.hypot(x - b.x, y - b.y) < b.r - R - 3 && vrij(x, y)) { d.push({ x, y, k: 'gas', g: -1, bel: i }); n++; } } });
-    los(48, 'water', buitenBel);
+    dicht(54);
   }
-  return { d, bellen };
+  return { d, bellen, vloeistof: ['zuiver', 'oplossing', 'suspensie', 'emulsie', 'schuim'].includes(soort) };
 }
 const rondje = p => `<circle class="dl ${p.k}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${VAK.R}"/>`;
 const tekenVulling = v => v.bellen.map(b => `<circle class="bel" cx="${b.x}" cy="${b.y}" r="${b.r}"/>`).join('') + v.d.map(rondje).join('');
@@ -1216,6 +1257,7 @@ function maakDeeltjes(vak, v, { vaart = VAART } = {}) {
   const uit = {
     d, groepen, stroom: null, kracht: null,                       // stroom = extra beweging bij het roeren, kracht(groep) = gewenste snelheid van een groep
     stap(dt) {
+      if (v.vloeistof && dt > 12) { const n = Math.ceil(dt / 12); for (let i = 0; i < n; i++) uit.stap(dt / n); return; }
       tijd += dt;
       for (const g of groepen) {
         if (g.leden[0].vast) continue;
@@ -1228,12 +1270,13 @@ function maakDeeltjes(vak, v, { vaart = VAART } = {}) {
         if (nx < b.r + rand || nx > B - b.r - rand || botst) b.v[0] *= -1; else { for (const p of b.leden) p.x += nx - b.x; b.x = nx; }
         if (ny < b.r + rand || ny > H - b.r - rand || botst) b.v[1] *= -1; else { for (const p of b.leden) p.y += ny - b.y; b.y = ny; }
       }
+      if (v.vloeistof) { druk(d.filter(p => !('bel' in p)), uit.pers || DRUK.rust); if (uit.onder) d.forEach(uit.onder); }
       for (const p of d) if (!p.vast && !p.groep) {
         const wil = (vaart[p.k] || .035) * p.s, h = (Math.random() - .5) * (p.k === 'gas' ? .04 : .5) * Math.sqrt(dt / 16), [a, b] = p.v, s = Math.hypot(a, b) || .001, f = 1 + (wil / s - 1) * Math.min(1, dt * .01);
         p.v = [(a * Math.cos(h) - b * Math.sin(h)) * f, (a * Math.sin(h) + b * Math.cos(h)) * f];
         const [sx, sy] = uit.stroom ? uit.stroom(p.x, p.y) : [0, 0];
         if (p.naar) { const ax = p.naar[0] - p.x, ay = p.naar[1] - p.y, ver = Math.hypot(ax, ay); if (ver < 14) p.naar = null; else { p.v[0] += ax / ver * .0012 * dt; p.v[1] += ay / ver * .0012 * dt; } }
-        p.x += (p.v[0] + sx) * dt; p.y += (p.v[1] + sy) * dt;
+        p.x += (p.v[0] + sx + (p.dx || 0)) * dt; p.y += (p.v[1] + sy + (p.dy || 0)) * dt;
       }
       for (let k = 0; k < 9; k++) scheid();
     },
@@ -1248,30 +1291,9 @@ function maakDeeltjes(vak, v, { vaart = VAART } = {}) {
   return uit;
 }
 
-/* Water in een simulatie. In een vloeistof zitten de deeltjes dicht op elkaar, op willekeurige plekken, zonder elkaar te raken.
-   opzij(p) schuift een punt uit de vaste stof. Daarna duwen de deeltjes elkaar weg tot alles past. */
-const WATER = { los: 108, korrels: 96 };                          // het aantal watermoleculen bij een stof die oplost en bij korrels
-function dichtWater(n, opzij = () => {}) {
-  const { b: B, h: H, R, D, rand } = VAK, lo = rand + R + 1, M = D + .6, w = [];
-  while (w.length < n) {                                          // kies steeds de ruimste van een paar willekeurige plekken
-    let beste, ver = -1;
-    for (let i = 0; i < 12; i++) { const p = { x: lo + Math.random() * (B - 2 * lo), y: lo + Math.random() * (H - 2 * lo) }; opzij(p); const a = Math.min(99, ...w.map(q => Math.hypot(q.x - p.x, q.y - p.y))); if (a > ver) { ver = a; beste = p; } }
-    w.push(beste);
-  }
-  for (let ronde = 0, mis = true; mis && ronde < 500; ronde++) {
-    mis = false;
-    for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) {
-      const p = w[i], q = w[j], dx = p.x - q.x, dy = p.y - q.y, a = Math.hypot(dx, dy) || .01; if (a >= M) continue;
-      const s = (M - a) / 2 / a; p.x += dx * s; p.y += dy * s; q.x -= dx * s; q.y -= dy * s; if (a < D) mis = true;
-    }
-    for (const p of w) { opzij(p); p.x = Math.min(B - lo, Math.max(lo, p.x)); p.y = Math.min(H - lo, Math.max(lo, p.y)); }
-  }
-  return w;
-}
-
 /* Een blokje vaste stof valt naar de bodem. Het water stroomt eronder opzij weg, langs de zijkanten omhoog en erboven weer naar elkaar toe.
    Geeft true als het blokje op de bodem ligt. */
-const VALLEN = { snel: .13, extra: .05, ver: 110 };               // snel = valsnelheid, extra = extra duwtje opzij, ver = tot hoe ver het water meestroomt
+const VALLEN = { snel: .13, extra: .1, ver: 110, vrij: 60 };               // snel = valsnelheid, extra = extra duwtje opzij, ver = tot hoe ver het water meestroomt, vrij = vanaf welke hoogte het water niet meer terugstroomt
 function laatVallen(m, dt) {
   const blok = m.d.filter(p => p.vast), onder = Math.max(...blok.map(p => p.y)), boven = Math.min(...blok.map(p => p.y)), ruim = BODEM - onder, half = 80, wand = VAK.b / 2 - VAK.rand, U = VALLEN.snel;
   const klem = m.d.some(p => !p.vast && p.y > onder && Math.abs(p.x - 180) < 66), stap = Math.min(ruim, dt * U, klem ? Math.max(0, ruim - 25) : ruim);
@@ -1283,8 +1305,10 @@ function laatVallen(m, dt) {
     const G = a < half ? a : half * Math.max(0, 1 - om * (a - half) / (wand - half)), vx = f <= 0 ? 0 : y > laag ? U * G / Z + (a < half ? VALLEN.extra : 0) : y < hoog ? -om * U * G / Q : 0;
     return [z * Math.min(.4, vx), a < half ? (y > laag || y < hoog ? U * f : 0) : -om * U * f * half / (wand - half)];
   };
-  if (ruim > .01) return false;
-  m.stroom = null; return true;
+  // Vlak onder het blokje duwt niets het water terug.
+  m.onder = p => { if (ruim < VALLEN.vrij && p.y > onder && Math.abs(p.x - 180) < half && p.dx * (p.x - 180) < 0) p.dx = 0; };
+  m.pers = DRUK.stroom; if (ruim > .01) return false;
+  m.stroom = m.onder = null; m.pers = DRUK.rust; return true;
 }
 
 /* Korrels van een vaste stof in water. Elke korrel is een stevig geheel dat kan schuiven, draaien en omvallen.
@@ -1297,7 +1321,7 @@ function maakKorrels(vak, kleur, aantalWater) {
   // De hoekpunten van de omtrek, op volgorde.
   const omtrek = punten => { const p = [...punten].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = l => l.reduce((r, q) => { while (r.length > 1 && kruis(r.at(-2), r.at(-1), q) <= .01) r.pop(); r.push(q); return r; }, []); return [...half(p).slice(0, -1), ...half([...p].reverse()).slice(0, -1)]; };
   const korrels = KORRELS.map(rijen => {
-    let l = rijen.flatMap((n, r) => Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * D, -r * D * .87]));
+    let l = rijen.flatMap((n, r) => Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2 + (n === rijen[r - 1] ? .5 : 0)) * D, -r * D * .87]));
     const mx = l.reduce((s, p) => s + p[0], 0) / l.length, my = l.reduce((s, p) => s + p[1], 0) / l.length; l = l.map(([x, y]) => [x - mx, y - my]);
     const traag = MASSA * (l.reduce((s, [x, y]) => s + x * x + y * y, 0) / l.length + R * R / 2);
     return { x: 0, y: Y2 - Math.max(...l.map(p => p[1])), h: 0, vx: 0, vy: 0, w: 0, l, rl: omtrek(l), traag, zwaar: .85 + .05 * l.length, rust: true };
@@ -1365,13 +1389,18 @@ function maakKorrels(vak, kleur, aantalWater) {
       const deel = g => Math.max(0, 1 - g / WEG); duw(k, 1, 0, deel(l[0] - lo)); duw(k, -1, 0, deel(X2 - r[0])); duw(k, 0, 1, deel(b[1] - lo)); duw(k, 0, -1, uit.roer ? deel(Y2 - o[1]) : 0);
       for (const q of korrels) if (q !== k) { let c = { d: 1e9 }; for (const h of k.r) { const e = naast(q, ...h); if (e.d < c.d) c = e; } const n = deel(c.d - KK - 20) * 1.3; if (n) { duw(k, c.nx, c.ny, n); duw(q, -c.nx, -c.ny, n); } }
     }
+    // Blijft een korrel vlak boven de bodem op water liggen, dan stroomt dat water steeds harder opzij weg.
+    for (const k of korrels) { const ruim = Y2 - Math.max(...k.r.map(r => r[1])); k.wacht = uit.zink && !k.rust && ruim < 40 ? (k.wacht || 0) + dt : 0; }
+    const pers = DRUK.rust + (DRUK.stroom - DRUK.rust) * Math.min(1, uit.roer / .05); druk(water, pers);
     for (const p of water) {
       const wil = .035 * p.s, h = (Math.random() - .5) * .5 * Math.sqrt(dt / 16), s = Math.hypot(p.vx, p.vy) || .001, f = 1 + (wil / s - 1) * Math.min(1, dt * .01), c = Math.cos(h) * f, q = Math.sin(h) * f;
-      [p.vx, p.vy] = [p.vx * c - p.vy * q, p.vx * q + p.vy * c]; [p.sx, p.sy] = stroom(p.x, p.y);
+      [p.vx, p.vy] = [p.vx * c - p.vy * q, p.vx * q + p.vy * c]; [p.sx, p.sy] = stroom(p.x, p.y); p.sx += p.dx; p.sy += p.dy;
+      for (const k of korrels) if (Math.hypot(p.x - k.x, p.y - k.y) < 90) { const c = naast(k, p.x, p.y), f = pers * 1.6 * Math.max(0, 1 - c.d / DRUK.ver); p.sx += f * c.nx; p.sy += f * c.ny; }
       for (const k of korrels) {                                   // water onder een korrel die zakt, wordt opzij geduwd
         const b = half(k) + 8, dx = p.x - k.x, dy = p.y - k.y; if (!uit.zink || dy < 0 || dy > 85 || Math.abs(dx) > b) continue;
         const ruim = Y2 - Math.max(...k.r.map(r => r[1])); if (ruim > 60 || k.rust) continue;
-        p.sx += (p.x < k.x ? -1 : 1) * .06 * (1 - ruim / 60);
+        const kant = p.x < k.x ? -1 : 1; if (p.dx * kant < 0) p.sx -= p.dx;             // vlak onder een korrel duwt niets het water terug
+        p.sx += kant * (.06 + Math.min(.3, k.wacht * 2e-4)) * (1 - ruim / 60);
       }
     }
     // Botsingen: eerst de stoten, dan wat nog overlapt uit elkaar schuiven.
@@ -1449,7 +1478,7 @@ const SIMS = {
       const l = $('.lepel', el); l.style.opacity = stand === 'roer' ? 1 : 0; zet(l, { transform: `translate(${(150 + 66 * Math.sin(t / 190)).toFixed(1)} 222) rotate(${(8 * Math.cos(t / 190)).toFixed(1)})` });
     };
     const kies = i => {
-      nr = i; t = 0; vuil = 0; op = 0; lossen = 0; na = 0; drukIn(rij, i); const s = stoffen[i], v = { d: [], bellen: [] };
+      nr = i; t = 0; vuil = 0; op = 0; lossen = 0; na = 0; drukIn(rij, i); const s = stoffen[i], v = { d: [], bellen: [], vloeistof: true };
       stand = s.los ? 'leeg' : 'begin';
       // Een stof die oplost, wacht nog boven het vak. De leerling voegt hem zelf toe.
       if (s.los) stapel(3, 5, 180, -30).forEach(([x, y]) => v.d.push({ x, y, k: s.k, g: -1, vast: true }));
@@ -1484,11 +1513,12 @@ const SIMS = {
       if (!s.los) {
         vuil += roert ? (1 - vuil) * Math.min(1, dt * .003) : stand === 'zak' && t > 3000 ? -dt * s.zak * .0045 : 0; vuil = Math.max(vuil, 0);
         // Na het roeren komt de stroming langzaam tot rust. Daarna zakken de korrels.
-        m.roer = roert ? .13 * Math.min(1, t / 700) : stand === 'zak' ? .13 * Math.exp(-t / 900) : 0; if (m.roer < .002) m.roer = 0;
+        m.roer = roert ? .11 * Math.min(1, t / 700) : stand === 'zak' ? .11 * Math.exp(-t / 900) : 0; if (m.roer < .002) m.roer = 0;
         m.zink = roert ? 0 : s.zak * (stand === 'zak' ? Math.min(1, Math.max(0, (t - 1200) / 1800)) : 1);
         if (roert && t > 4200) { stand = 'zak'; t = 0; zeg('Je kunt de tekst **niet meer lezen**. De korrels houden het licht tegen: het mengsel is **troebel**. Dit is een **suspensie**. Wacht even en blijf naar de tekst kijken…'); }
         if (stand === 'zak' && vuil <= 0 && t > 5000 && m.korrels.every(k => k.vast)) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Je kunt de tekst weer lezen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
       }
+      if (s.los && stand !== 'valt') m.pers = roert ? DRUK.stroom : DRUK.rust;
       m.stap(dt); m.teken(); beeldGlas();
     });
     rij.querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
