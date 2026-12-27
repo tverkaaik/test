@@ -66,7 +66,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6, 7],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'evenwichten-h4-v2'.
-  versie: 'evenwichten-h4-v2'
+  versie: 'evenwichten-h4-v3'
 };
 
 const ONDERDELEN = [
@@ -479,12 +479,12 @@ const ONDERDELEN = [
     uitleg: [
       'Haal je een stof weg uit een evenwicht, dan verschuift het naar de kant van die stof. **Voeg je een stof toe**, dan gebeurt het omgekeerde: het evenwicht verschuift van die stof af.',
       'In de natuur zijn evenwichten vaak **aan elkaar gekoppeld**. Een product van het ene evenwicht is dan een beginstof van het volgende. Verandert er iets aan het begin van de keten, dan schuift de hele keten mee.',
-      'Druipstenen in een grot zijn daar een voorbeeld van. Regenwater neemt in de bodem veel {CO2} op en lost kalk op:'
+      'De ziekte jicht is daar een voorbeeld van. Iemand met jicht krijgt plotseling veel pijn in een gewricht, vaak in de grote teen. Het begint met urinezuur, een afvalstof in het bloed. De formule is lang, dus we schrijven hier {HUr}. Een deel ervan staat {H^+} af en wordt een uraat-ion, {Ur^-}:'
     ],
-    eq: 'CaCO3 (s) + CO2 (aq) + H2O (l) <-> Ca^2+ (aq) + 2 HCO3^- (aq)',
-    uitlegNa: ['In de grot zit minder {CO2} in de lucht dan in de bodem. Uit de druppels ontsnapt daarom {CO2}. Er is dan minder {CO2} (aq), dus het evenwicht verschuift naar links. Er ontstaat weer vast {CaCO3}: de druipsteen groeit.'],
+    eq: 'HUr (aq) <-> H^+ (aq) + Ur^- (aq)',
+    uitlegNa: ['Het uraat-ion doet ook mee in een tweede evenwicht, met natrium-ionen uit het bloed: {Na^+} (aq) + {Ur^-} (aq) ⇄ {NaUr} (s).', 'Komt er meer {HUr} in het bloed, dan verschuift het eerste evenwicht naar rechts. Er is dan meer {Ur^-}, dus het tweede evenwicht verschuift ook naar rechts. Er ontstaan scherpe kristallen {NaUr} in het gewricht en dat doet pijn. Een medicijn verlaagt de hoeveelheid {HUr}. Dan verschuiven beide evenwichten naar links en lossen de kristallen langzaam weer op.'],
     regel: ['**Stof erbij:** het evenwicht verschuift van die stof af.', '**Stof eraf:** het evenwicht verschuift naar die stof toe.'],
-    sim: 'grot',
+    sim: 'jicht',
     voorbeeld: [
       { naam: 'zuurstof in je bloed', vraag: 'Hemoglobine (Hb) in je bloed bindt zuurstof: Hb + {O2} ⇄ {HbO2}. Waarom laat hemoglobine de zuurstof juist in je spieren los?', regels: ['In je longen is veel {O2}. Het evenwicht verschuift naar rechts en er ontstaat {HbO2}.', 'In een werkende spier wordt {O2} steeds verbruikt. Er is daar weinig {O2}, dus het evenwicht verschuift **naar links**. Er komt {O2} vrij, precies waar het nodig is.'] }
     ],
@@ -1667,23 +1667,36 @@ const SIMS = {
     start(); acties(el, [['Haal één keer al het water weg', () => doe('keer')], ['Haal steeds water weg', () => doe(3)], ['Haal steeds zuur weg', () => doe(0)], ['Begin opnieuw', start]]);
   },
 
-  // Onderdeel 7: een druipsteen groeit of lost op, afhankelijk van de CO2 in de lucht van de grot.
-  grot(el) {
-    const w = maakMoleculen([250, 14, 596, 296]), CO2 = [[-15, 0, 9, '#D9473B'], [0, 0, 10, '#4A5678'], [15, 0, 9, '#D9473B']], O = [['Laat de druipsteen groeien tot **40 cm**.', () => L >= 40, 'Weinig {CO2} in de lucht: {CO2} verlaat de druppels, het evenwicht verschuift naar links en er ontstaat vast {CaCO3}.'], ['Laat de druipsteen weer krimpen tot **25 cm**.', () => L <= 25, 'Veel {CO2} in de lucht: er lost {CO2} op in de druppels, het evenwicht verschuift naar rechts en {CaCO3} lost op.']];
-    el.innerHTML = `<h3>Groeit de druipsteen?</h3><p>Verander hoeveel <span class="f">CO<sub>2</sub></span> er in de lucht van de grot zit. Elke seconde in de animatie is in het echt honderden jaren.</p><svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Druipsteen aan het plafond van een grot met moleculen koolstofdioxide in de lucht"></svg><div class="uitk"></div>
+  // Onderdeel 7: kristallen natriumuraat groeien of lossen op, afhankelijk van het urinezuur in het bloed.
+  jicht(el) {
+    Object.assign(SOORT, { HUr: [23, '#FFE094', '#001343', 14], 'Ur^-': [20, '#E9962E', '#001343', 14], 'Na^+': [15, '#8A4FB0', '#fff', 12] });
+    const VAK = [312, 44, 588, 288], w = bak(VAK), O = [['Laat het aantal kristallen groeien tot **24**.', () => K >= 24, 'Veel {HUr} geeft veel {Ur^-}. Beide evenwichten verschuiven naar rechts en er ontstaat vast {NaUr}.'], ['De patiënt krijgt een medicijn. Laat het aantal kristallen dalen tot **4**.', () => K <= 4, 'Weinig {HUr} geeft weinig {Ur^-}. Beide evenwichten verschuiven naar links en het vaste {NaUr} lost op.']];
+    el.innerHTML = `<h3>Kristallen in een teen</h3><p>Verander hoeveel urinezuur er in het bloed zit. Links zie je het gewricht van de teen, rechts een klein beetje gewrichtsvloeistof met de deeltjes erin. In het echt duurt dit maanden.</p><svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Gewricht van een teen met kristallen, en de deeltjes in de gewrichtsvloeistof"></svg><p class="kleuren"></p><p class="klein">De ionen {H^+} en de watermoleculen zijn niet getekend.</p><div class="uitk"></div>
       <label class="schuif"><span></span><input type="range" min="0" max="12" step="1" value="6"></label><p class="opdr vraag"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const sch = $('input', el), zeg = zegIn(el); let L = 30, nr = 0, val = 0, klaar = false, kant = 9;
+    $('.klein', el).innerHTML = tekst($('.klein', el).textContent);
+    legendaF(el, [['#FFE094', 'urinezuur, {HUr}'], ['#E9962E', 'uraat-ion, {Ur^-}'], ['#8A4FB0', 'natrium-ion, {Na^+}']]);
+    const sch = $('input', el), zeg = zegIn(el); let K = 12, nr = 0, klaar = false, kant = 9;
+    // De plekken van de naalden, binnen het gewricht: om en om boven, onder en in de spleet tussen de botten.
+    const NAALD = [], KOL = [2, 4, 0, 5, 1, 3];
+    for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) {
+      const naast = [KOL[k], 5 - KOL[k]].map(c => 101 + c * 20.4), y = x => 92 * Math.sqrt(1 - ((x - 152) / 84) ** 2) - 17 - r * 18;
+      NAALD.push([naast[0], 150 - y(naast[0]), .5 + (k * 1.9) % 2.2, 11.5], [naast[1], 150 + y(naast[1]), .7 + (k * 1.3 + r) % 2, 11.5]);
+      if (k % 2) NAALD.push([152 + (k % 4 ? 5 : -5), 118 + (r * 3 + (k - 1) / 2) * 13, k % 4 ? .5 : -.5, 12]);
+    }
     const opdr = () => { klaar = false; $('.opdr', el).innerHTML = `Opdracht ${nr + 1}: ${tekst(O[nr][0])}`; zeg(''); $('.acties', el).innerHTML = ''; };
+    const houd = (s, n) => { const L = w.m.filter(m => m.soort === s); if (L.length > n) w.weg(L[0]); else if (L.length < n) w.erbij(s); };
     lus(el, dt => {
-      const n = Number(sch.value), v = 6 - n; while (w.m.length > n) w.weg(w.m[0]); if (w.m.length < n) w.strooi(1, CO2, [290, 40, 560, 270], { stand: 'gas', snel: .06 });
-      w.stap(dt / 2); w.stap(dt / 2); L = klem(L + v * .5 * dt / 1000, 15, 52); val = (val + dt / 1900) % 1;
-      if (Math.sign(v) !== kant) { kant = Math.sign(v); $('.uitk', el).innerHTML = `<p><b>${kant > 0 ? 'Het evenwicht verschuift naar links' : kant < 0 ? 'Het evenwicht verschuift naar rechts' : 'Evenwicht: er ontstaat evenveel kalk als er oplost'}</b></p>${vergelijking('CaCO3 (s) + CO2 (aq) + H2O (l) <-> Ca^2+ (aq) + 2 HCO3^- (aq)')}`; }
+      const n = Number(sch.value), v = n - 6; houd('HUr', Math.max(1, Math.round(n / 3))); houd('Ur^-', Math.max(1, Math.round(n * .6))); houd('Na^+', 5);
+      w.stap(dt / 2); w.stap(dt / 2); K = klem(K + v * .28 * dt / 1000, 0, 30);
+      if (Math.sign(v) !== kant) { kant = Math.sign(v); $('.uitk', el).innerHTML = `<p><b>${kant > 0 ? 'Beide evenwichten verschuiven naar rechts' : kant < 0 ? 'Beide evenwichten verschuiven naar links' : 'Evenwicht: er ontstaat evenveel vaste stof als er oplost'}</b></p>${vergelijking('HUr (aq) <-> H^+ (aq) + Ur^- (aq)')}${vergelijking('Na^+ (aq) + Ur^- (aq) <-> NaUr (s)')}`; }
       if (!klaar && O[nr][1]()) { klaar = true; zeg(`**Gelukt!** ${O[nr][2]}`); acties(el, [[nr ? 'Begin opnieuw' : 'Volgende opdracht', () => { nr = 1 - nr; opdr(); }]]); }
-      const y = 40 + L * 4, dy = val < .55 ? 0 : ((val - .55) / .45) ** 2 * (282 - y), g = val < .55 ? val / .55 : 1;
-      $('svg', el).innerHTML = `<rect x="3" y="3" width="594" height="294" rx="10" fill="#E9EDF3" stroke="var(--inkt)" stroke-width="3"/><path d="M5 5H595V24C520 40 470 20 400 30S260 44 200 38S60 22 5 36z" fill="#8B7B68"/><path d="M5 295V276C90 262 180 286 260 278S470 266 595 280V295z" fill="#8B7B68"/>
-        <path d="M84 34C104 ${(y * .5).toFixed(1)} 118 ${(y * .8).toFixed(1)} 124 ${y.toFixed(1)}q6 5 12 0C142 ${(y * .8).toFixed(1)} 156 ${(y * .5).toFixed(1)} 176 34z" fill="#E8D5B5" stroke="var(--inkt)" stroke-width="2.500"/><path d="M130 ${(y - 2 + dy).toFixed(1)}q${(-9 * g).toFixed(1)} ${(13 * g).toFixed(1)} 0 ${(16 * g).toFixed(1)}q${(9 * g).toFixed(1)} ${(-3 * g).toFixed(1)} 0 ${(-16 * g).toFixed(1)}z" fill="#5FA8DD" stroke="var(--inkt)" stroke-width="1.500"/>
-        <path d="M206 40V${y.toFixed(1)}M198 40H214M198 ${y.toFixed(1)}H214" stroke="var(--inkt)" stroke-width="2.500"/><text class="links" x="216" y="${(y / 2 + 26).toFixed(1)}" style="paint-order:stroke;stroke:#E9EDF3;stroke-width:5px">${cijf(L, 0)} cm</text>${w.teken()}`;
-      $('.schuif span', el).textContent = `CO₂ in de lucht: ${n < 4 ? 'weinig' : n < 9 ? 'gemiddeld' : 'veel'}`;
+      const naald = ([x, y, a, l], i) => { const g = klem(K - i, 0, 1) * l; return g < 1 ? '' : `<path d="M${-g} 0L0 -2.600L${g} 0L0 2.600z" transform="translate(${x} ${y}) rotate(${(a * 57.3).toFixed(0)})" fill="#fff" stroke="var(--inkt)" stroke-width="1.300"/>`; };
+      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="294" rx="10"/><text x="152" y="30">gewricht</text><text x="450" y="30">gewrichtsvloeistof</text>
+        <path d="M5 74C50 70 84 46 152 46S250 70 262 92C290 112 290 188 262 208C250 230 220 254 152 254S50 230 5 226z" fill="${mengKleur('#F6D9C6', '#E98B78', K / 30)}" stroke="var(--inkt)" stroke-width="2.500"/><ellipse cx="152" cy="150" rx="84" ry="92" fill="#FDF3DC" stroke="var(--inkt)" stroke-width="1.500"/>
+        ${NAALD.map(naald).join('')}<path d="M5 122H88C104 122 108 108 124 108C142 110 142 190 124 192C108 192 104 178 88 178H5z" fill="#fff" stroke="var(--inkt)" stroke-width="2.500"/><path d="M180 108C162 110 162 190 180 192C196 192 200 176 216 176H244C258 176 262 166 262 150S258 124 244 124H216C200 124 196 108 180 108z" fill="#fff" stroke="var(--inkt)" stroke-width="2.500"/>
+        <text x="52" y="156">bot</text><text x="220" y="156">bot</text><text x="152" y="282">kristallen: ${Math.round(K)}</text>
+        <rect x="312" y="44" width="276" height="244" rx="8" fill="#FDF3DC" stroke="var(--inkt)" stroke-width="2"/>${w.beeld()}`;
+      $('.schuif span', el).textContent = `urinezuur in het bloed: ${n < 4 ? 'weinig' : n < 9 ? 'gemiddeld' : 'veel'}`;
     });
     opdr();
   }
