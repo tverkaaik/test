@@ -727,8 +727,6 @@ zinnen: {
 "weinig": "少",
 "gemiddeld": "中等",
 "veel": "多",
-"CO₂ in de lucht: §": "空气中的 CO₂：§",
-"Verander hoeveel {CO2} er in de lucht van de grot zit. Elke seconde in de animatie is in het echt honderden jaren.": "改变洞穴空气中 {CO2} 的量。动画中的每一秒实际上是几百年。",
 "links": "左",
 "rechts": "右",
 "in het gas: **§** laatste 12 s: **§** eruit, **§** terug": "气体中：**§** 最近 12 s：离开 **§**，返回 **§**",
