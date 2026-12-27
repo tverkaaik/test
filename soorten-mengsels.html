@@ -658,6 +658,7 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .kvlak{stroke-width:30;stroke-linejoin:round;fill:#D9BC9C;stroke:#D9BC9C}.kvlak.krijt{fill:#F8F9FC;stroke:#F8F9FC}
 .film.lees .doos{fill:#DDEFF2}.film.lees .dl.suiker,.film.lees .dl.krijt{stroke-width:2.5}
 .film.lees .in{clip-path:url(#vakrand)}.lijst{fill:none;stroke:var(--inkt);stroke-width:3}
+.film.schud .in{clip-path:url(#schudrand)}
 </style>
 </head>
 <body>
@@ -1301,6 +1302,119 @@ function maakDeeltjes(vak, v, { vaart = VAART } = {}) {
   return uit;
 }
 
+/* Olie en water schudden. De olie is een laag met golven erop en losse druppels. De hoeveelheid olie in beeld blijft steeds gelijk.
+   Een druppel die uit de laag komt of erin opgaat, zit eerst met een halsje aan de laag vast. Ook twee druppels die samenkomen of splitsen, zitten zo aan elkaar.
+   Alles wat vastzit, tekent omtrek() als een vloeiende lijn. Losse druppels zijn gewone cirkels. Links en rechts loopt het beeld door. */
+const GOLF = { top: 4, bodem: 296, hals: 14, cel: 4, schud: 3600, rust: 1500, ontmeng: 13000 };      // hals = hoe dik een halsje is, cel = maaswijdte van de omtrek, de rest = tijden in ms
+function maakOlie(met) {
+  const W = ROND.breed, { top: T, bodem: O, hals: K, cel: C } = GOLF, VOL = W * (O - T) * OLIE.deel, P = 2 * Math.PI, GAT = met ? OLIE.los : 4, KANT = met ? 9 : 3;
+  const toeval = (a, b) => a + Math.random() * (b - a), opp = r => Math.PI * r * r;
+  let d = [], hoogte = VOL / W, tijd = 0, sterk = 0, straks = [];
+  // De golven: vijf golflengten die elk hun eigen tempo hebben en langzaam uitdempen.
+  const golven = [1, 2, 3, 4, 5].flatMap(n => [0, 1].map(s => ({ n, s, a: 0, v: 0, w: .0042 * Math.sqrt(n), f: toeval(0, P) })));
+  const golf = x => { let y = 0; for (const g of golven) y += g.a * (g.s ? Math.sin : Math.cos)(P * g.n * x / W); return y * Math.min(1, hoogte / 45); };
+  const grens = x => T + Math.max(0, hoogte + golf(x));            // de onderkant van de olielaag
+  const stoot = (x, kracht) => { for (const g of golven) g.v += kracht * (g.s ? Math.sin : Math.cos)(P * g.n * x / W) / g.n; };
+  // Zo groot moeten twee druppels op afstand s zijn, zodat ze samen evenveel olie bevatten als twee losse druppels.
+  const lens = (a, b, s) => { if (s >= a + b) return 0; if (s <= Math.abs(a - b)) return opp(Math.min(a, b)); const p = (s * s + a * a - b * b) / (2 * s), q = s - p; return a * a * Math.acos(p / a) - p * Math.sqrt(Math.max(0, a * a - p * p)) + b * b * Math.acos(q / b) - q * Math.sqrt(Math.max(0, b * b - q * q)); };
+  const groei = (a, b, s) => { let l = 1, h = 1.5; for (let i = 0; i < 12; i++) { const m = (l + h) / 2; if (opp(a * m) + opp(b * m) - lens(a * m, b * m, s) < opp(a) + opp(b)) l = m; else h = m; } return l; };
+  const nieuw = p => ({ vx: 0, vy: 0, aan: false, zus: null, stok: 0, raak: 0, draait: toeval(0, P), ...p, m: p.r });      // r = straal, m = getekende straal, aan = vast aan de laag, zus = vast aan een andere druppel
+  // Het water en de druppels kolken door elkaar tijdens het schudden.
+  const stroom = (x, y) => {
+    const psi = (x, y) => { const u = P * x / W, v = (y - T) / (O - T); return sterk * (O - T) * (.3 * Math.cos(tijd / 330) * v + .17 * Math.sin(Math.PI * v) * Math.sin(u - tijd / 600) + .08 * Math.sin(P * v) * Math.sin(2 * u + tijd / 450)); };
+    return [(psi(x, y + 1) - psi(x, y - 1)) / 2, (psi(x - 1, y) - psi(x + 1, y)) / 2];
+  };
+  // Zachte vereniging van twee vormen: waar ze dicht bij elkaar komen, ontstaat een halsje.
+  const zacht = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k / 4; };
+  const nx = Math.ceil((W + 16) / C) + 1, ny = Math.ceil((O - T + 16) / C) + 1, X0 = ROND.van - 8, Y0 = T - 6, veld = new Float32Array(nx * ny);
+  function vul() {
+    const rand = Array.from({ length: nx }, (_, i) => { const x = X0 + i * C, y = grens(x), helt = (grens(x + 2) - grens(x - 2)) / 4; return [y, 1 / Math.hypot(1, helt)]; });
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) veld[j * nx + i] = hoogte < .5 ? 50 : (Y0 + j * C - rand[i][0]) * rand[i][1];
+    const vlek = (p, k, doel) => { for (let i = 0; i < nx; i++) { const dx = kort(X0 + i * C - p.x); if (Math.abs(dx) > p.m + 24) continue; for (let j = Math.max(0, Math.floor((p.y - p.m - 24 - Y0) / C)); j < ny && Y0 + j * C < p.y + p.m + 24; j++) doel(j * nx + i, Math.hypot(dx, Y0 + j * C - p.y) - p.m, k); } };
+    for (const p of d) if (p.aan) vlek(p, K, (n, a, k) => { veld[n] = zacht(veld[n], a, k); });
+    let som = 0; for (let j = 0; j < ny; j++) { const y = Y0 + j * C; if (y < T || y > O) continue; for (let i = 0; i < nx; i++) { const x = X0 + i * C; if (x >= ROND.van && x < ROND.van + W) som += Math.min(1, Math.max(0, .5 - veld[j * nx + i] / C)); } }
+    return som * C * C * W / (C * Math.ceil(W / C));
+  }
+  function omtrek() {
+    const paar = new Map();
+    for (const p of d) if (p.zus && d.indexOf(p) < d.indexOf(p.zus)) for (const q of [p, p.zus]) for (let i = 0; i < nx; i++) {
+      const dx = kort(X0 + i * C - q.x); if (Math.abs(dx) > q.m + 16) continue;
+      for (let j = Math.max(0, Math.floor((q.y - q.m - 16 - Y0) / C)); j < ny && Y0 + j * C < q.y + q.m + 16; j++) { const n = j * nx + i; if (!paar.has(n)) paar.set(n, Math.min(...[p, p.zus].map(() => 99))); const e = [p, p.zus].map(z => Math.hypot(kort(X0 + i * C - z.x), Y0 + j * C - z.y) - z.m); paar.set(n, Math.min(paar.get(n), zacht(e[0], e[1], 10))); }
+    }
+    for (const [n, a] of paar) veld[n] = Math.min(veld[n], a);
+    // De rand van het rooster ligt buiten beeld en telt als water. Zo is elke lijn gesloten.
+    for (let i = 0; i < nx; i++) veld[i] = veld[(ny - 1) * nx + i] = 9; for (let j = 0; j < ny; j++) veld[j * nx] = veld[j * nx + nx - 1] = 9;
+    const punt = new Map(), naar = new Map(), snij = (n, m) => { const k = n < m ? n * 4 + (m - n === 1 ? 0 : 1) : m * 4 + (n - m === 1 ? 0 : 1); if (!punt.has(k)) { const f = veld[n] / (veld[n] - veld[m]), x = i => X0 + (i % nx) * C, y = i => Y0 + Math.floor(i / nx) * C; punt.set(k, `${(x(n) + f * (x(m) - x(n))).toFixed(1)} ${(y(n) + f * (y(m) - y(n))).toFixed(1)}`); } return k; };
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const n = j * nx + i, h = [n, n + 1, n + nx + 1, n + nx], b = h.map(q => veld[q] < 0); if (b.every(q => q === b[0])) continue;
+      // Loop om het vakje heen. Waar je de olie in gaat begint een lijnstuk, waar je eruit gaat eindigt het.
+      const inn = [], uit = []; for (let e = 0; e < 4; e++) { const f = (e + 1) % 4; if (!b[e] && b[f]) inn.push(e); if (b[e] && !b[f]) uit.push(e); }
+      for (const e of inn) { const u = uit.reduce((a, q) => (q - e + 4) % 4 < (a - e + 4) % 4 ? q : a); naar.set(snij(h[u], h[(u + 1) % 4]), snij(h[e], h[(e + 1) % 4])); }
+    }
+    let pad = ''; while (naar.size) { let k = naar.keys().next().value; const lijn = []; while (naar.has(k)) { lijn.push(punt.get(k)); const v = naar.get(k); naar.delete(k); k = v; } pad += `M${lijn.join('L')}z`; }
+    return pad;
+  }
+  function klein(dt, fase, ver, doel) {      // ver = hoeveel de druppels achterlopen op het tempo
+    tijd += dt; const schudt = fase === 'schud';
+    sterk += ((schudt ? .2 * Math.min(1, tijd / 1200) : 0) - sterk) * (1 - Math.exp(-dt / (schudt ? 250 : 500)));
+    for (const g of golven) {
+      g.v += (-g.w * g.w * g.a - g.v * (schudt ? .0012 : .0022)) * dt + (schudt ? .00022 * Math.sin(g.w * tijd + g.f) / Math.sqrt(g.n) * dt : 0); g.a += g.v * dt;
+    }
+    // Waar een golf diep in het water slaat, breekt een druppel af.
+    while (schudt && straks.length && tijd > straks[0].t) {
+      const { r } = straks.shift(); let x = 0, best = -1e9;
+      for (let i = 0; i < 30; i++) { const q = ROND.van + W * i / 30, a = grens(q) + toeval(0, 14) - (d.some(p => p.aan && Math.abs(kort(p.x - q)) < p.r + r + 6) ? 200 : 0); if (a > best) { best = a; x = q; } }
+      d.push(nieuw({ x, y: grens(x) - r, r, aan: true, vy: .1, uit: true, splits: 1 }));
+    }
+    for (const p of d) {
+      const [sx, sy] = stroom(p.x, p.y); let wx = sx, wy = sy;
+      p.draait += (Math.random() - .5) * .3 * Math.sqrt(dt / 16); const los = met ? .012 : .008; wx += los * Math.cos(p.draait); wy += los * Math.sin(p.draait);
+      if (p.aan) { wx *= .5; wy = p.uit ? .15 : -.035 - p.r * .0009; } else if (fase === 'ontmeng') wy -= (.006 + p.r * .0007) * Math.min(5, Math.max(.2, 1 + 5 * ver)) * (1 + 3 * Math.max(0, doel - .7) / .3);
+      const mee = 1 - Math.exp(-dt / 140); p.vx += (wx - p.vx) * mee; p.vy += (wy - p.vy) * mee; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.aan && p.uit && p.y - p.r > grens(p.x) + K * .6) { p.aan = p.uit = false; p.t = tijd; stoot(p.x, -.012); }
+      p.stok = Math.min(1, p.stok + (met && !p.aan && !p.zus && !p.splits ? dt / 500 : 0));
+    }
+    // Een grote druppel wordt door het kolken in tweeën getrokken.
+    for (const p of [...d]) if (p.splits && !p.aan && !p.zus && tijd > p.t + 160) { p.splits = 0; const h = Math.atan2(p.vy, p.vx), r = p.r / Math.SQRT2, q = nieuw({ ...p, r, x: p.x + .5 * Math.cos(h), y: p.y + .5 * Math.sin(h), stok: 0, draait: toeval(0, P) }); p.r = r; p.zus = q; q.zus = p; p.weg = q.weg = true; d.push(q); }
+    for (const p of [...d]) if (p.zus && d.includes(p) && d.indexOf(p) < d.indexOf(p.zus)) {
+      const q = p.zus, dx = kort(p.x - q.x) || .01, dy = p.y - q.y, s = Math.hypot(dx, dy) || .01, f = (p.weg ? .07 : -.05) * dt / 2, M = p.r * p.r + q.r * q.r;
+      const fp = 2 * f * q.r * q.r / M, fq = 2 * f * p.r * p.r / M; p.x += dx / s * fp; p.y += dy / s * fp; q.x -= dx / s * fq; q.y -= dy / s * fq;
+      if (p.weg && s > p.r + q.r + 6) p.zus = q.zus = null, p.m = p.r, q.m = q.r, p.weg = q.weg = false;
+      else if (!p.weg && s < Math.max(2, Math.abs(p.m - q.m))) { if (q.m > p.m) { p.x = q.x; p.y = q.y; } p.r = p.m = Math.sqrt(M); p.zus = null; d.splice(d.indexOf(q), 1); }
+      else { const g = groei(p.r, q.r, s); p.m = p.r * g; q.m = q.r * g; }
+    }
+    // Losse druppels raken elkaar en de laag niet. Liggen ze lang genoeg tegen elkaar aan, dan komen ze samen.
+    const duw = (p, x, y) => { p.x += x; p.y += y; if (p.zus && !p.weg) { p.zus.x += x; p.zus.y += y; } };      // twee druppels die samenkomen, schuiven samen op
+    for (let k = 0; k < 10; k++) {
+      for (let i = 0; i < d.length; i++) for (let j = 0; j < i; j++) {
+        const p = d[i], q = d[j]; if (p.zus === q) continue; const dx = kort(p.x - q.x), dy = p.y - q.y, a = Math.hypot(dx, dy) || .01, moet = p.m + q.m + GAT; if (a >= moet) continue;
+        if (!met && fase === 'ontmeng' && !k && !p.zus && !q.zus && !p.aan && !q.aan && doel < .75 && Math.hypot(p.r, q.r) < 36 && Math.random() < dt * .0008) { p.zus = q; q.zus = p; p.weg = q.weg = false; continue; }
+        const w = (moet - a) / a, wp = p.aan ? 0 : q.aan ? 1 : .5, wq = q.aan ? 0 : p.aan ? 1 : .5; duw(p, dx * w * wp, dy * w * wp); duw(q, -dx * w * wq, -dy * w * wq);
+      }
+      for (const p of d) {
+        p.x = wikkel(p.x); if (p.y > O - KANT - p.m) duw(p, 0, O - KANT - p.m - p.y); if (p.aan) continue;
+        const boven = Math.max(grens(p.x), hoogte > 1 ? Math.max(grens(p.x - p.m * .6), grens(p.x + p.m * .6)) - p.m * .2 : 0) + KANT; if (p.y - p.m >= boven) continue;
+        duw(p, 0, boven + p.m - p.y); if (p.vy < 0) p.vy = 0;
+        if (!met && fase === 'ontmeng' && !k && !p.zus && ver >= 0) { p.aan = true; stoot(p.x, .006); }
+      }
+    }
+    d = d.filter(p => !(p.aan && !p.uit && p.y + p.r < grens(p.x) - 1));      // helemaal in de laag opgegaan
+  }
+  const uit = {
+    schud() { d = []; tijd = 0; const n = met ? 12 : 11, maat = Array.from({ length: n }, () => toeval(.65, 1.35)), som = maat.reduce((a, b) => a + b); hoogte = VOL / W; straks = maat.map((m, i) => ({ r: Math.sqrt(VOL * m / som / Math.PI), t: 700 + 1900 * i / n })); },
+    // fase = 'schud', 'wacht' of 'ontmeng'. doel = het deel van de olie dat bij het ontmengen weer in de laag hoort te zitten.
+    stap(dt, fase, doel = 0) {
+      const n = Math.ceil(dt / 12); for (let i = 0; i < n; i++) klein(dt / n, fase, doel - uit.deel(), doel);
+      // De laag krijgt precies de olie die niet in losse druppels zit.
+      const moet = VOL - d.filter(p => !p.aan).reduce((s, p) => s + opp(p.r), 0); for (let k = 0; k < 3; k++) hoogte = Math.max(0, hoogte + (moet - vul()) / W);
+    },
+    deel: () => 1 - d.filter(p => !p.aan).reduce((s, p) => s + opp(p.r), 0) / VOL,
+    klaar: () => !d.length, heel: () => !straks.length && d.every(p => !p.aan && !p.zus && !p.splits),
+    druppels: () => d, laag: () => hoogte * W / VOL, omtrek() { vul(); return omtrek(); }, vul
+  };
+  return uit;
+}
+
 /* Een blokje vaste stof valt naar de bodem. Het water stroomt eronder opzij weg, ernaast omhoog en erboven weer naar elkaar toe.
    Geeft true als het blokje op de bodem ligt. */
 const VALLEN = { snel: .13, extra: .1, ver: 110, vrij: 60 };               // snel = valsnelheid, extra = extra duwtje opzij, ver = tot hoe ver het water meestroomt, vrij = vanaf welke hoogte het water niet meer terugstroomt
@@ -1585,29 +1699,34 @@ const SIMS = {
 
   // Onderdeel 2: schud twee vloeistoffen. De lichtste drijft. Met een emulgator blijven ze gemengd.
   schudden(el) {
-    const { b: B, h: H, rand } = VAK, OPP = (B - 2 * rand) * (H - 2 * rand) * OLIE.deel, VOL = (H - 2 * rand) * OLIE.deel;
+    const { h: H } = VAK;
     // kleur van de vloeistof, kleur van het troebele mengsel, zinkt = grotere dichtheid dan water
     const proeven = [{ naam: 'olijfolie', dicht: '0,92', kleur: '#F2C84B', wit: [250, 243, 214] }, { naam: 'tetra', dicht: '1,59', kleur: '#B79AD9', wit: [240, 234, 248], zinkt: true }, { naam: 'olijfolie', dicht: '0,92', kleur: '#F2C84B', wit: [250, 243, 214], met: true }];
-    let nr = 0, met = false, stand = 'begin', t = 0, d = [], laag = 1;
+    let nr = 0, met = false, stand = 'begin', t = 0, laag = 1, m;
     el.innerHTML = `<h3>Probeer het zelf</h3><p>Welke vloeistof ligt boven? Schud het potje en wacht even. Vergelijk daarna de drie proeven.</p>${knoppen(['olijfolie en water', 'tetra en water', 'olijfolie, water en emulgator'], 0)}
-      <div class="film"><figure><svg viewBox="0 0 200 300" role="img" aria-label="Potje met twee vloeistoffen"><g class="pot"><rect class="onder" x="42" y="80" width="116" height="174"/><rect class="boven" x="42" width="116"/><path class="glas" d="M40 62V246q0 10 10 10H150q10 0 10 -10V62"/><rect x="34" y="38" width="132" height="24" rx="5" fill="#8892AB" stroke="var(--inkt)" stroke-width="3"/><g class="nm2"><text class="n1" x="100"></text><text class="n2" x="100"></text></g></g></svg><figcaption>Wat je ziet</figcaption></figure>
-      <figure>${DOOS()}<figcaption>Onder de microscoop</figcaption></figure></div><div class="leg1"></div><p class="bekzeg" aria-live="polite"></p><button class="knop doe"></button>`;
+      <div class="film schud"><figure><svg viewBox="0 0 200 300" role="img" aria-label="Potje met twee vloeistoffen"><defs><clipPath id="schudrand"><rect x="3" y="3" width="354" height="294" rx="10"/></clipPath></defs><g class="pot"><rect class="onder" x="42" y="80" width="116" height="174"/><rect class="boven" x="42" width="116"/><path class="glas" d="M40 62V246q0 10 10 10H150q10 0 10 -10V62"/><rect x="34" y="38" width="132" height="24" rx="5" fill="#8892AB" stroke="var(--inkt)" stroke-width="3"/><g class="nm2"><text class="n1" x="100"></text><text class="n2" x="100"></text></g></g></svg><figcaption>Wat je ziet</figcaption></figure>
+      <figure>${DOOS().replace('</svg>', '<rect class="lijst" x="3" y="3" width="354" height="294" rx="10"/></svg>')}<figcaption>Onder de microscoop</figcaption></figure></div><div class="leg1"></div><p class="bekzeg" aria-live="polite"></p><button class="knop doe"></button>`;
     const knop = $('.doe', el), rij = $('.keer', el), vak = $('.in', el), zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); };
     // Bij een vloeistof die zinkt, staat het hele beeld op zijn kop. De rest van de animatie blijft gelijk.
-    vak.innerHTML = `<rect class="waterlaag" x="4" y="4" width="${B - 8}" height="${H - 8}" rx="8"/><g class="om"><path class="olielaag"/><g class="dr"></g></g>`;
+    vak.innerHTML = '<rect class="waterlaag" x="0" y="0" width="360" height="300"/><g class="om"><path class="olielaag"/><g class="dr"></g></g>';
     const groep = $('.dr', vak), olie = $('.olielaag', vak);
-    const maakEl = p => { p.el = document.createElementNS('http://www.w3.org/2000/svg', 'g'); p.el.innerHTML = `<circle class="olie" r="${p.r.toFixed(1)}"/>${met ? omDruppel(p.r) : ''}`; groep.append(p.el); };
-    const yLaag = () => rand + VOL * laag;
+    // Een druppel op de rand is aan beide kanten te zien, daarom bestaat elke druppel uit twee cirkels.
+    const maakEl = p => { p.el = document.createElementNS('http://www.w3.org/2000/svg', 'g'); const een = `<circle class="olie" r="${p.r.toFixed(1)}"/>${met ? `<g class="stok">${omDruppel(p.r)}</g>` : ''}`; p.el.innerHTML = `<g>${een}</g><g class="ander">${een}</g>`; p.elR = p.r; groep.append(p.el); };
     const teken = () => {
-      olie.setAttribute('d', `M4 12q0 -8 8 -8H${B - 12}q8 0 8 8V${Math.max(12, yLaag()).toFixed(1)}H4z`); olie.style.opacity = laag > .02 ? 1 : 0;
-      for (const p of d) p.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      olie.setAttribute('d', m.omtrek());
+      const los = new Set(m.druppels().filter(p => !p.aan && !p.zus)); [...groep.children].forEach(e => { if (!los.has(e.p)) { e.remove(); if (e.p.el === e) e.p.el = null; } });
+      for (const p of los) {
+        if (!p.el || p.elR !== p.r) { if (p.el) p.el.remove(); maakEl(p); p.el.p = p; }
+        p.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); $('.ander', p.el).setAttribute('transform', `translate(${p.x < 180 ? ROND.breed : -ROND.breed} 0)`);
+        if (met && p.stokT !== p.stok) { p.stokT = p.stok; p.el.querySelectorAll('.stok').forEach(e => { e.style.opacity = p.stok; }); }
+      }
       const s = proeven[nr], h = 52 * laag; zet($('.boven', el), { y: s.zinkt ? 254 - h : 80, height: h });
       const w = [159, 218, 222]; $('.onder', el).setAttribute('fill', `rgb(${s.wit.map((a, i) => Math.round(a + (w[i] - a) * laag)).join()})`);
       $('.nm2', el).style.opacity = laag > .97 && stand !== 'schud' ? 1 : 0;
       $('.pot', el).setAttribute('transform', stand === 'schud' ? `translate(${(9 * Math.sin(t / 38)).toFixed(1)} ${(12 * Math.sin(t / 55)).toFixed(1)}) rotate(${(7 * Math.sin(t / 47)).toFixed(1)} 100 160)` : '');
     };
     const begin = i => {
-      nr = i; const s = proeven[i]; met = !!s.met; stand = 'begin'; laag = 1; d = []; groep.innerHTML = ''; drukIn(rij, i); knop.textContent = 'Schud'; knop.disabled = false;
+      nr = i; const s = proeven[i]; met = !!s.met; stand = 'begin'; laag = 1; m = maakOlie(met); drukIn(rij, i); knop.textContent = 'Schud'; knop.disabled = false;
       $('.film', el).style.setProperty('--olie', s.kleur); $('.boven', el).setAttribute('fill', s.kleur);
       $('.om', vak).setAttribute('transform', s.zinkt ? `translate(0 ${H}) scale(1 -1)` : '');
       $('.n1', el).textContent = s.naam; $('.n1', el).setAttribute('y', s.zinkt ? 234 : 112); $('.n2', el).textContent = 'water'; $('.n2', el).setAttribute('y', s.zinkt ? 146 : 198);
@@ -1616,37 +1735,19 @@ const SIMS = {
     };
     knop.onclick = () => {
       if (stand === 'klaar' && met) return begin(2);
-      stand = 'schud'; t = 0; knop.disabled = true; laag = 0; groep.innerHTML = '';
-      d = druppels(met ? 24 : 22, Math.random, met ? OLIE.los : 5); d.forEach(p => { p.h = Math.random() * 6.28; maakEl(p); });
-      zeg(`De ${proeven[nr].naam} breekt in kleine druppels…`);
+      stand = 'schud'; t = 0; knop.disabled = true; m.schud();
+      zeg(`De ${proeven[nr].naam} golft steeds harder. Er breken druppels af…`);
     };
-    function stapD(dt) {
-      const wild = stand === 'schud' ? .12 : met ? .012 : .008, min = met ? OLIE.los : 0;
-      for (const p of d) {
-        p.h += (Math.random() - .5) * .3; p.x += Math.cos(p.h) * wild * dt; p.y += Math.sin(p.h) * wild * dt;
-        if (!met && stand === 'wacht' && t > 1500) p.y -= (.002 + p.r * .00045) * Math.min(4, 1 + t / 6000) * dt;
-      }
-      for (let k = 0; k < 6; k++) {
-        for (let i = 0; i < d.length; i++) for (let j = i + 1; j < d.length; j++) {
-          const p = d[i], q = d[j], dx = p.x - q.x, dy = p.y - q.y, a = Math.hypot(dx, dy) || .01, moet = p.r + q.r + (min || 3); if (a >= moet) continue;
-          if (!met && stand === 'wacht' && t > 2500 && k === 0 && Math.random() < dt * .0012) {                    // zonder emulgator worden twee druppels samen één grote druppel
-            const A = p.r * p.r, C = q.r * q.r; p.x = (p.x * A + q.x * C) / (A + C); p.y = (p.y * A + q.y * C) / (A + C); p.r = Math.sqrt(A + C);
-            $('circle', p.el).setAttribute('r', p.r.toFixed(1)); q.el.remove(); d.splice(j, 1); j--; continue;
-          }
-          const w = (moet - a) / 2 / a; p.x += dx * w; p.y += dy * w; q.x -= dx * w; q.y -= dy * w;
-        }
-        for (const p of d) { const g = rand + p.r + (met ? 6 : 0); p.x = Math.min(B - g, Math.max(g, p.x)); p.y = Math.min(H - g, Math.max(met || laag < .01 ? g : 0, p.y)); }
-      }
-      if (!met && stand === 'wacht' && t > 2500) d = d.filter(p => {      // een druppel die de laag bereikt, gaat daarin op
-        if (p.y - p.r > yLaag() + 1) return true;
-        laag = Math.min(1, laag + Math.PI * p.r * p.r / OPP); p.el.remove(); return false;
-      });
-    }
     lus($('.film', el), dt => {
-      if (stand === 'begin' || (stand === 'klaar' && (!met || rustig))) return;
-      t += dt; stapD(dt); const s = proeven[nr];
-      if (stand === 'schud' && t > 1700) { stand = 'wacht'; t = 0; zeg(`Het mengsel is **troebel**. Er zweven druppels ${s.naam} in het water. Dit is een **emulsie**.${met ? ' De emulgator zit om elke druppel heen.' : ''} Wacht even…`); }
-      if (stand === 'wacht' && !met && !d.length) { laag = 1; stand = 'klaar'; knop.disabled = false; knop.textContent = 'Schud nog een keer'; zeg(`Het mengsel is **ontmengd**. ${s.zinkt ? 'De tetra ligt weer onder, want tetra heeft de grootste dichtheid.' : 'De olijfolie ligt weer boven, want olijfolie heeft de kleinste dichtheid.'}`); }
+      if (stand === 'begin' || (stand === 'klaar' && rustig)) return;
+      t += dt; const s = proeven[nr];
+      if (stand === 'schud') { m.stap(dt, 'schud'); laag = Math.min(laag, laag + (m.deel() - laag) * Math.min(1, dt * .004)); }
+      else if (stand === 'wacht' && !met && t > GOLF.rust) {
+        // In het potje groeit de laag in een vast tempo. De druppels onder de microscoop houden dat tempo bij. Ze lopen iets voor, zodat de laatste druppel op tijd is.
+        laag = Math.min(1, (t - GOLF.rust) / GOLF.ontmeng); m.stap(dt, 'ontmeng', Math.min(1, laag * 1.1));
+      } else m.stap(dt, stand === 'klaar' && !met ? 'ontmeng' : 'wacht', 1);
+      if (stand === 'schud' && t > GOLF.schud && m.heel()) { stand = 'wacht'; t = 0; laag = 0; zeg(`Het mengsel is **troebel**. Er zweven druppels ${s.naam} in het water. Dit is een **emulsie**.${met ? ' De emulgator zit om elke druppel heen.' : ''} Wacht even…`); }
+      if (stand === 'wacht' && !met && laag === 1 && m.klaar()) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Schud nog een keer'; zeg(`Het mengsel is **ontmengd**. ${s.zinkt ? 'De tetra ligt weer onder, want tetra heeft de grootste dichtheid.' : 'De olijfolie ligt weer boven, want olijfolie heeft de kleinste dichtheid.'}`); }
       if (stand === 'wacht' && met && t > 9000) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Begin opnieuw'; zeg('De druppels zijn nog steeds verdeeld. Door de **emulgator** kunnen ze niet samenkomen. De emulsie ontmengt niet.'); }
       teken();
     });
