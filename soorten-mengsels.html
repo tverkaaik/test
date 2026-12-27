@@ -1426,9 +1426,9 @@ const UITSNEDE = {
   emulsie: { druppel: ['olie', [10, 11, 9]], vocht: 85 }, nevel: { druppel: ['water', [10, 11, 9]], gas: 12 }, natvast: { rooster: 'korrel', bel: ['water', [8, 11, 6]] },
   schuim: { bel: ['gas', [3, 3, 3]], vocht: 81 }, gasmengsel: { gas: 14, stof: 7 }, vastschuim: { rooster: 'korrel', bel: ['gas', [2, 2, 2]] }
 };
-// Vloeistof in een druppel of holte. stroom = hoe snel ze rondstroomt, draai = hoe snel de stroom van richting verandert, dwaal = eigen beweging van elk molecuul,
+// Hoe vloeistof beweegt. stroom = hoe snel ze in een druppel of holte rondstroomt, buiten = hetzelfde voor het water eromheen, draai = hoe snel de stroom van richting verandert, dwaal = eigen beweging van elk molecuul,
 // zacht = vanaf hoeveel ruimte moleculen elkaar gaan afremmen, duw = hoe hard, vul = hoe sterk ze zich over de lege plekken verdelen, rand = hoe sterk de rand ze naar binnen duwt, traag = hoe geleidelijk de snelheid verandert (ms).
-const KOLK = { stroom: .045, draai: .001, dwaal: .032, zacht: 11, duw: .09, vul: .05, rand: .03, traag: 220 };
+const KOLK = { stroom: .045, buiten: .014, draai: .001, dwaal: .032, zacht: 11, duw: .09, vul: .05, rand: .03, traag: 220 };
 function maakUitsnede(vak, soort) {
   const { h: H, R, D } = VAK, U = UITSNEDE[soort], X = ROND.van, W = ROND.breed, Y = 3, HO = H - 2 * Y, P = 2 * Math.PI, vast = !!U.rooster, nat = !!U.vocht, inhoud = U.bel || U.druppel;
   const kortY = d => d > HO / 2 ? d - HO : d < -HO / 2 ? d + HO : d, wikkelY = y => y < Y ? y + HO : y >= Y + HO ? y - HO : y;
@@ -1461,8 +1461,19 @@ function maakUitsnede(vak, soort) {
   // Vloeistof in een druppel of holte kolkt: in het midden stroomt ze de ene kant op, langs de rand weer terug. De richting verandert steeds.
   const kolk = p => { const b = p.bel, c = b.r - R - 3, x = kort(p.x - b.x) / c, y = kortY(p.y - b.y) / c, e = Math.cos(b.kolk), f = Math.sin(b.kolk), m = 1 - x * x - y * y, l = 2 * (y * e - x * f); return [KOLK.stroom * (m * e - y * l), KOLK.stroom * (m * f + x * l)]; };
   // In een vloeistof duwen deeltjes die dicht bij elkaar zitten elkaar zachtjes weg. Zo ontstaan er geen lege plekken.
+  // Het water om de korrels, druppels en bellen heen stroomt in grote, trage kolken die over de randen doorlopen.
+  const stroming = p => { const a = P * (p.x - X) / W, b = P * (p.y - Y) / HO, t = tijd / 2600, s = KOLK.buiten; return [s * (Math.sin(b + t) + .7 * Math.cos(a + 2 * b - t)), s * (Math.sin(a - 1.3 * t) - .35 * Math.cos(a + 2 * b - t) * HO / W)]; };
+  // Duwt een molecuul zacht weg van de randen van druppels, bellen en holtes.
+  const vanRand = p => {
+    let u = 0, v = 0;
+    for (const b of p.bel ? [p.bel] : bellen) {
+      const x = kort(p.x - b.x), y = kortY(p.y - b.y), a = Math.hypot(x, y) || .01, rand = straal(b, Math.atan2(y, x)), f = p.bel ? -zacht(rand - R - 3 - a) - KOLK.rand * Math.max(0, 1 - (rand - R - 3 - a) / 22) : zacht(a - rand - R - 3);
+      u += f * x / a; v += f * y / a;
+    }
+    return [u, v];
+  };
   // Hoe kleiner de ruimte, hoe sterker de afstoting. Zo glijden moleculen langs elkaar zonder te botsen.
-  const zacht = ruimte => { const z = Math.max(0, 1 - ruimte / KOLK.zacht); return KOLK.duw * z * z; }, glijdt = p => p.bel && p.k !== 'gas';
+  const zacht = ruimte => { const z = Math.max(0, 1 - ruimte / KOLK.zacht); return KOLK.duw * z * z; }, glijdt = p => !p.vast && !p.g && snel(p.k) === VAART.water;      // alleen vloeistof glijdt, gas botst
   function zoekParen(kracht) {
     paren = []; const V = DRUK.ver;
     for (const p of d) p.dx = p.dy = 0;
@@ -1470,7 +1481,7 @@ function maakUitsnede(vak, soort) {
       const p = d[i], q = d[j]; if ((p.vast && q.vast) || (p.g && p.g === q.g) || p.bel !== q.bel) continue;
       const y = kortY(p.y - q.y); if (y > V || y < -V) continue; const x = kort(p.x - q.x), a = Math.hypot(x, y) || .01; if (a > V + 6) continue;
       paren.push([p, q]); if (p.k === 'gas' || q.k === 'gas' || a > V || !(nat || inhoud)) continue;
-      const f = (p.bel ? zacht(a - D) + KOLK.vul * (1 - a / V) : kracht * (1 - a / V)) / a; p.dx += f * x; p.dy += f * y; q.dx -= f * x; q.dy -= f * y;
+      const f = (zacht(a - D) + (p.bel ? KOLK.vul : kracht) * (1 - a / V)) / a; p.dx += f * x; p.dy += f * y; q.dx -= f * x; q.dy -= f * y;
     }
   }
   const duw = (p, x, y) => { const q = p.g || p; q.x += x; q.y += y; if (p.g) for (const r of d) if (r.g === p.g) { r.x += x; r.y += y; } };
@@ -1481,7 +1492,7 @@ function maakUitsnede(vak, soort) {
       const gp = p.vast ? 0 : p.g ? .15 : 1, gq = q.vast ? 0 : q.g ? .15 : 1, w = (M - a) / (gp + gq), nx = x / a, ny = y / a; if (M === D) erg = Math.max(erg, M - a);
       if (gp) duw(p, nx * w * gp, ny * w * gp); if (gq) duw(q, -nx * w * gq, -ny * w * gq);
       if (p.g && q.g) { p.g.hoek = Math.atan2(ny, nx); q.g.hoek = Math.atan2(-ny, -nx); continue; }
-      if (glijdt(p)) continue;
+      if (glijdt(p) || glijdt(q)) continue;
       const vp = (p.g || p).v || [0, 0], vq = (q.g || q).v || [0, 0], naar = (vp[0] - vq[0]) * nx + (vp[1] - vq[1]) * ny; if (naar >= 0) continue;
       const zp = p.vast || p.g ? 0 : q.vast || q.g ? 2 : 1, zq = q.vast || q.g ? 0 : p.vast || p.g ? 2 : 1;      // botsen met iets zwaars: terugkaatsen
       if (zp) { vp[0] -= zp * naar * nx; vp[1] -= zp * naar * ny; } if (zq) { vq[0] += zq * naar * nx; vq[1] += zq * naar * ny; }
@@ -1542,8 +1553,8 @@ function maakUitsnede(vak, soort) {
     for (const p of d) if (glijdt(p)) {
       // Rustig meestromen: de snelheid verandert geleidelijk, zonder plotselinge knikken.
       p.dwaal = (p.dwaal || toeval(0, P)) + toeval(-.5, .5) * .25 * Math.sqrt(dt / 16);
-      const b = p.bel, x = kort(p.x - b.x), y = kortY(p.y - b.y), a = Math.hypot(x, y) || .01, ruim = straal(b, Math.atan2(y, x)) - R - 3 - a, muur = (zacht(ruim) + KOLK.rand * Math.max(0, 1 - ruim / 22)) / a, [sx, sy] = kolk(p), mee = 1 - Math.exp(-dt / KOLK.traag);
-      p.v[0] += (sx + KOLK.dwaal * Math.cos(p.dwaal) + p.dx - muur * x - p.v[0]) * mee; p.v[1] += (sy + KOLK.dwaal * Math.sin(p.dwaal) + p.dy - muur * y - p.v[1]) * mee;
+      const [sx, sy] = p.bel ? kolk(p) : stroming(p), [rx, ry] = vanRand(p), mee = 1 - Math.exp(-dt / KOLK.traag);
+      p.v[0] += (sx + rx + KOLK.dwaal * Math.cos(p.dwaal) + p.dx - p.v[0]) * mee; p.v[1] += (sy + ry + KOLK.dwaal * Math.sin(p.dwaal) + p.dy - p.v[1]) * mee;
       p.x = wikkel(p.x + p.v[0] * dt); p.y = wikkelY(p.y + p.v[1] * dt);
     } else if (!p.vast && !p.g) {
       const wil = snel(p.k) * p.s, h = (Math.random() - .5) * (snel(p.k) === VAART.gas ? .04 : .5) * Math.sqrt(dt / 16), [a, b] = p.v, f = 1 + (wil / (Math.hypot(a, b) || .001) - 1) * Math.min(1, dt * .01);
