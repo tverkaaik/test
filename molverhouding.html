@@ -75,15 +75,15 @@ const ONDERDELEN = [
     opgaven: [
       {
         id: '1.1', type: 'verhouding',
-        eq: '2 SO2 + O2 -> 2 SO3',
+        eq: '4 HCl + O2 -> 2 Cl2 + 2 H2O',
         vraag: 'Geef de molverhouding in deze reactie.',
-        stoffen: ['SO2', 'O2', 'SO3'], antwoord: '2:1:2',
+        stoffen: ['HCl', 'O2', 'Cl2', 'H2O'], antwoord: '4:1:2:2',
         hint: 'Kijk naar het getal vóór elke formule. Staat er niets, dan is het 1.',
-        uitwerking: 'De coëfficiënten zijn 2, 1 en 2. De molverhouding is dus 2 : 1 : 2.',
+        uitwerking: 'De coëfficiënten zijn 4, 1, 2 en 2. De molverhouding is dus 4 : 1 : 2 : 2.',
         fouten: [
-          ['2:2:3', 'Je hebt de kleine cijfers in de formules gebruikt. Die horen bij het molecuul zelf. Voor de molverhouding heb je de getallen vóór de formules nodig.'],
-          ['2:2:2', 'Voor {O2} staat geen getal. De kleine 2 hoort bij het molecuul.'],
-          ['2:0:2', 'Staat er geen getal voor een formule, dan is de coëfficiënt 1.']
+          ['4:2:2:2', 'Voor {O2} staat geen getal. De kleine 2 hoort bij het molecuul.'],
+          ['4:2:4:4', 'Je hebt de kleine cijfers in de formules meegeteld. Die horen bij het molecuul zelf.'],
+          ['4:0:2:2', 'Staat er geen getal voor een formule, dan is de coëfficiënt 1.']
         ]
       },
       {
