@@ -640,7 +640,7 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .greep svg{display:block;margin:auto}
 .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 /* soorten mengsels havo */
-.kleuren .blauw{background:#3F8FD0}.kleuren .krijt{background:#fff}.dl.blauw{fill:#3F8FD0}.dl.krijt{fill:#fff}.dl.olie{fill:var(--olie);stroke:var(--inkt)}
+.kleuren .blauw{background:#3F8FD0}.kleuren .krijt,.kleuren .suiker{background:#fff}.dl.blauw{fill:#3F8FD0}.dl.krijt,.dl.suiker{fill:#fff}.dl.olie{fill:var(--olie);stroke:var(--inkt)}
 .platen.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .opts.kiesplaat{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:680px}.opts.kiesplaat.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .opts.kiesplaat label{flex-direction:column;gap:8px;padding:8px}.opts.kiesplaat svg{display:block;width:100%;height:auto}.opts.kiesplaat span{display:flex;align-items:center;gap:8px;justify-content:center}.opts.kiesplaat input{margin:0}
@@ -655,6 +655,8 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .vk{min-width:104px;min-height:46px;border:2px dashed var(--zacht);border-radius:8px;background:#fff;font-weight:700;cursor:pointer;padding:4px 8px}.vk.nu{border:3px solid var(--teal-donker);background:var(--teal-licht)}.kaartjes{margin:12px 0}.vulv .vht tr:first-child td{background:var(--geel-licht);font-weight:700}
 @media(max-width:760px){.speur{grid-template-columns:minmax(0,1fr)}.speur figure{max-width:300px}.speur .wat{min-height:0}}
 @media(max-width:560px){.film.lees{grid-template-columns:minmax(0,1fr)}.film.lees figure{max-width:320px}.opts.kiesplaat{gap:6px}.opts.kiesplaat label{padding:4px}.opts.kiesplaat.n4,.platen.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.raster{font-size:.86rem}.raster th{padding:4px}.raster button{overflow-wrap:anywhere}.tak{font-size:.86rem;padding:5px 4px}.vk{min-width:78px;font-size:.88rem;padding:2px}.vulv .vht{font-size:.88rem}.vulv .vht th,.vulv .vht td{padding:5px}}
+.kvlak{stroke-width:30;stroke-linejoin:round;fill:#D9BC9C;stroke:#D9BC9C}.kvlak.krijt{fill:#F8F9FC;stroke:#F8F9FC}
+.film.lees .doos{fill:#DDEFF2}.film.lees .dl.suiker,.film.lees .dl.krijt{stroke-width:2.5}
 </style>
 </head>
 <body>
@@ -1246,16 +1248,134 @@ function maakDeeltjes(vak, v, { vaart = VAART } = {}) {
   return uit;
 }
 
+/* Korrels van een vaste stof in water. Elke korrel is een stevig geheel dat kan schuiven, draaien en omvallen.
+   Op een korrel werken de stroming van het water, de zwaartekracht, de weerstand van het water en botsingen, met de wetten van Newton.
+   De omtrek van een korrel is glad, zodat er geen watermolecuul in een hoekje blijft hangen. Water onder een zinkende korrel stroomt opzij weg. */
+const KORRELS = [[2, 3, 2], [3, 2], [2, 2]];                   // het aantal deeltjes per rij, van onder naar boven
+function maakKorrels(vak, kleur, aantalWater) {
+  const { b: B, h: H, R, D, rand } = VAK, lo = rand + R + 1, X2 = B - lo, Y2 = H - lo, WK = 2 * R + 3, KK = 2 * R + 5, MASSA = 10;      // WK = water tot korrel, KK = korrel tot korrel
+  const kruis = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  // De hoekpunten van de omtrek, op volgorde.
+  const omtrek = punten => { const p = [...punten].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = l => l.reduce((r, q) => { while (r.length > 1 && kruis(r.at(-2), r.at(-1), q) <= .01) r.pop(); r.push(q); return r; }, []); return [...half(p).slice(0, -1), ...half([...p].reverse()).slice(0, -1)]; };
+  const soorten = [...KORRELS].sort(() => Math.random() - .5);
+  const korrels = soorten.map((rijen, g) => {
+    let l = rijen.flatMap((n, r) => Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * D, -r * D * .87]));
+    const mx = l.reduce((s, p) => s + p[0], 0) / l.length, my = l.reduce((s, p) => s + p[1], 0) / l.length; l = l.map(([x, y]) => [x - mx, y - my]);
+    const traag = MASSA * (l.reduce((s, [x, y]) => s + x * x + y * y, 0) / l.length + R * R / 2);
+    return { x: B * (2 * g + 1) / 6, y: Y2 - Math.max(...l.map(p => p[1])), h: 0, vx: 0, vy: 0, w: 0, l, rl: omtrek(l), traag, zwaar: .85 + .05 * l.length, rust: true };
+  });
+  const zetK = k => { const c = Math.cos(k.h), s = Math.sin(k.h), f = ([x, y]) => [k.x + x * c - y * s, k.y + x * s + y * c]; k.p = k.l.map(f); k.r = k.rl.map(f); };
+  // Het punt van korrel k dat het dichtst bij (x, y) ligt, met de richting naar buiten en de afstand (negatief = binnen de omtrek).
+  const naast = (k, x, y) => {
+    let beste = 1e9, bx = 0, by = 0, binnen = true, diepst = -1e9, nx = 0, ny = 0; const r = k.r;
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], ex = b[0] - a[0], ey = b[1] - a[1], len = Math.hypot(ex, ey), t = Math.min(1, Math.max(0, ((x - a[0]) * ex + (y - a[1]) * ey) / len / len)), qx = a[0] + t * ex, qy = a[1] + t * ey, d = Math.hypot(x - qx, y - qy);
+      const uit = ((x - a[0]) * ey - (y - a[1]) * ex) / len; if (uit > 0) binnen = false; if (uit > diepst) { diepst = uit; nx = ey / len; ny = -ex / len; }
+      if (d < beste) { beste = d; bx = qx; by = qy; }
+    }
+    return binnen ? { d: diepst, x: x - nx * diepst, y: y - ny * diepst, nx, ny } : { d: beste, x: bx, y: by, nx: (x - bx) / (beste || 1), ny: (y - by) / (beste || 1) };
+  };
+  korrels.forEach(zetK);
+  const water = [];
+  for (let n = 0; water.length < aantalWater && n < 9000; n++) { const x = lo + Math.random() * (X2 - lo), y = lo + Math.random() * (Y2 - lo), h = Math.random() * 6.28; if (water.every(q => Math.hypot(q.x - x, q.y - y) >= D) && korrels.every(k => naast(k, x, y).d > WK)) water.push({ x, y, vx: .035 * Math.cos(h), vy: .035 * Math.sin(h), s: .7 + .6 * Math.random() }); }
+  vak.innerHTML = korrels.map(() => `<path class="kvlak ${kleur}"/>`).join('') + korrels.map(k => k.l.map(() => `<circle class="dl ${kleur}" r="${R}"/>`).join('')).join('') + water.map(() => `<circle class="dl water" r="${R}"/>`).join('');
+  const vlakEl = [...vak.querySelectorAll('.kvlak')], rond = [...vak.querySelectorAll('.dl')], fase = Math.random() * 6;
+  let tijd = fase * 1000;
+  const uit = {
+    korrels, water, roer: 0, zink: 0, naast, WK, lo, X2, Y2,        // roer = sterkte van de stroming, zink = snelheid waarmee een korrel zakt
+    stap(dt) { const n = Math.max(1, Math.ceil(dt / 9)); for (let i = 0; i < n; i++) klein(dt / n); },
+    teken() {
+      let i = 0; korrels.forEach((k, g) => { vlakEl[g].setAttribute('d', `M${k.r.map(p => p.map(q => q.toFixed(1)).join(' ')).join('L')}z`); k.p.forEach(p => zet(rond[i++], { cx: p[0], cy: p[1] })); });
+      water.forEach(p => zet(rond[i++], { cx: p.x, cy: p.y }));
+    }
+  };
+  // De stroming loopt in wervels die langzaam veranderen. Er stroomt niets door de wanden en nergens hoopt water zich op.
+  const P = Math.PI, stroom = (x, y) => {
+    const X = P * x / B, Y = P * y / H, a = uit.roer * Math.cos(tijd / 1500), b = uit.roer * .8 * Math.sin(tijd / 1100 + 1), sx = Math.sin(X), cx = Math.cos(X), sy = Math.sin(Y), cy = Math.cos(Y), s2 = Math.sin(2 * X), c2 = Math.cos(2 * X);
+    return [(a * sx + b * s2) * cy, -(a * cx + 2 * b * c2) * sy * H / B, (a * sx * 2 + b * s2 * 5) * sy * P / B / 2];
+  };
+  const tik = (k, px, py, nx, ny, wil, m2 = 0) => {               // stoot tegen korrel k in punt p, langs n. m2 = 1 / massa van het andere deeltje
+    const a = (px - k.x) * ny - (py - k.y) * nx, v = k.vx * nx + k.vy * ny + k.w * a, j = (wil - v) / (1 / MASSA + a * a / k.traag + m2);
+    if (j > 0) { k.vx += j * nx / MASSA; k.vy += j * ny / MASSA; k.w += j * a / k.traag; } return Math.max(j, 0);
+  };
+  const schuif = (k, px, py, nx, ny, diep) => { const a = (px - k.x) * ny - (py - k.y) * nx, j = diep / (1 / MASSA + a * a / k.traag); k.x += j * nx / MASSA; k.y += j * ny / MASSA; k.h += j * a / k.traag; zetK(k); };
+  function klein(dt) {
+    tijd += dt;
+    // Tijdens het zakken drijven de korrels rustig uit elkaar, zodat ze naast elkaar op de bodem komen.
+    const rij = [...korrels].sort((a, b) => a.x - b.x), half = k => Math.max(...k.p.map(p => Math.abs(p[0] - k.x))) + R, vrij = (B - 2 * rand - rij.reduce((s, k) => s + 2 * half(k), 0)) / 4;
+    let plek = rand; rij.forEach(k => { k.doel = plek + vrij + half(k); plek = k.doel + half(k); });
+    for (const k of korrels) {
+      const [sx, sy, sw] = stroom(k.x, k.y), mee = 1 - Math.exp(-dt / 260), kant = uit.zink ? Math.max(-.03, Math.min(.03, (k.doel - k.x) * .0016)) : 0;
+      k.vx += (sx + kant - k.vx) * mee; k.vy += (sy + uit.zink * k.zwaar - k.vy) * mee; k.w += (sw - k.w) * (1 - Math.exp(-dt / 500)) + (uit.zink && !k.rust ? (Math.random() - .5) * 6e-6 * dt : 0);
+    }
+    // Tijdens het roeren houden de korrels ruimte tussen elkaar en langs het glas, zodat er altijd water langs kan stromen.
+    const WEG = 34, duw = (k, nx, ny, kracht) => { k.vx += kracht * 5e-4 * dt * nx; k.vy += kracht * 5e-4 * dt * ny; };
+    if (!uit.zink) for (const k of korrels) {
+      let l = k.r[0], r = l, b = l, o = l; for (const q of k.r) { if (q[0] < l[0]) l = q; if (q[0] > r[0]) r = q; if (q[1] < b[1]) b = q; if (q[1] > o[1]) o = q; }
+      const deel = g => Math.max(0, 1 - g / WEG); duw(k, 1, 0, deel(l[0] - lo)); duw(k, -1, 0, deel(X2 - r[0])); duw(k, 0, 1, deel(b[1] - lo)); duw(k, 0, -1, uit.roer ? deel(Y2 - o[1]) : 0);
+      for (const q of korrels) if (q !== k) { let c = { d: 1e9 }; for (const h of k.r) { const e = naast(q, ...h); if (e.d < c.d) c = e; } const n = deel(c.d - KK - 20) * 1.3; if (n) { duw(k, c.nx, c.ny, n); duw(q, -c.nx, -c.ny, n); } }
+    }
+    for (const p of water) {
+      const wil = .035 * p.s, h = (Math.random() - .5) * .5 * Math.sqrt(dt / 16), s = Math.hypot(p.vx, p.vy) || .001, f = 1 + (wil / s - 1) * Math.min(1, dt * .01), c = Math.cos(h) * f, q = Math.sin(h) * f;
+      [p.vx, p.vy] = [p.vx * c - p.vy * q, p.vx * q + p.vy * c]; [p.sx, p.sy] = stroom(p.x, p.y);
+      for (const k of korrels) {                                   // water onder een korrel die zakt, wordt opzij geduwd
+        const b = half(k) + 8, dx = p.x - k.x, dy = p.y - k.y; if (!uit.zink || dy < 0 || dy > 85 || Math.abs(dx) > b) continue;
+        const ruim = Y2 - Math.max(...k.r.map(r => r[1])); if (ruim > 60 || k.rust) continue;
+        p.sx += (p.x < k.x ? -1 : 1) * .06 * (1 - ruim / 60);
+      }
+    }
+    // Botsingen: eerst de stoten, dan wat nog overlapt uit elkaar schuiven.
+    for (let ronde = 0; ronde < 5; ronde++) for (const k of korrels) {
+      for (const [x, y] of k.r) { if (x < lo + .5) tik(k, x, y, 1, 0, 0); if (x > X2 - .5) tik(k, x, y, -1, 0, 0); if (y < lo + .5) tik(k, x, y, 0, 1, 0); if (y > Y2 - .5) tik(k, x, y, 0, -1, 0); }
+      for (const q of korrels) if (q !== k && Math.hypot(q.x - k.x, q.y - k.y) < 130) for (const [x, y] of k.r) {
+        const c = naast(q, x, y); if (c.d > KK + .5) continue;
+        const a = (c.x - q.x) * c.ny - (c.y - q.y) * c.nx, j = tik(k, x, y, c.nx, c.ny, q.vx * c.nx + q.vy * c.ny + q.w * a, 1 / MASSA + a * a / q.traag);
+        q.vx -= j * c.nx / MASSA; q.vy -= j * c.ny / MASSA; q.w -= j * a / q.traag;
+      }
+    }
+    for (const k of korrels) { k.x += k.vx * dt; k.y += k.vy * dt; k.h += k.w * dt; zetK(k); }
+    for (const p of water) { p.x += (p.vx + p.sx) * dt; p.y += (p.vy + p.sy) * dt; }
+    for (let ronde = 0; ronde < 8; ronde++) {
+      for (const k of korrels) {
+        k.r.forEach((_, i) => { const [x, y] = k.r[i]; if (x < lo) schuif(k, x, y, 1, 0, (lo - x) * .6); else if (x > X2) schuif(k, x, y, -1, 0, (x - X2) * .6); if (y < lo) schuif(k, x, y, 0, 1, (lo - y) * .6); else if (y > Y2) schuif(k, x, y, 0, -1, (y - Y2) * .6); });
+        for (const q of korrels) if (q !== k && Math.hypot(q.x - k.x, q.y - k.y) < 130) k.r.forEach((_, i) => { const [x, y] = k.r[i], c = naast(q, x, y); if (c.d < KK) { schuif(k, x, y, c.nx, c.ny, (KK - c.d) * .3); schuif(q, c.x, c.y, -c.nx, -c.ny, (KK - c.d) * .3); } });
+      }
+      for (let i = 0; i < water.length; i++) {
+        const p = water[i];
+        for (let j = 0; j < i; j++) {
+          const q = water[j], dx = p.x - q.x, dy = p.y - q.y; if (dx > D || dx < -D || dy > D || dy < -D) continue;
+          const a = Math.hypot(dx, dy) || .01; if (a >= D) continue;
+          const nx = dx / a, ny = dy / a, w = (D - a) / 2; p.x += nx * w; p.y += ny * w; q.x -= nx * w; q.y -= ny * w;
+          const naar = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny; if (naar < 0) { p.vx -= naar * nx; p.vy -= naar * ny; q.vx += naar * nx; q.vy += naar * ny; }
+        }
+        for (const k of korrels) {
+          if (Math.hypot(p.x - k.x, p.y - k.y) > 80) continue;
+          const c = naast(k, p.x, p.y); if (c.d >= WK) continue;
+          p.x += c.nx * (WK - c.d) * .92; p.y += c.ny * (WK - c.d) * .92; schuif(k, c.x, c.y, -c.nx, -c.ny, (WK - c.d) * .08);
+          const a = (c.x - k.x) * c.ny - (c.y - k.y) * c.nx, naar = p.vx * c.nx + p.vy * c.ny - (k.vx * c.nx + k.vy * c.ny + k.w * a);
+          if (naar < 0) { p.vx -= 1.8 * naar * c.nx; p.vy -= 1.8 * naar * c.ny; if (!ronde) { k.vx += .1 * naar * c.nx / MASSA; k.vy += .1 * naar * c.ny / MASSA; k.w += .1 * naar * a / k.traag; } }
+        }
+        if (p.x < lo) { p.x = lo; p.vx = Math.abs(p.vx); } else if (p.x > X2) { p.x = X2; p.vx = -Math.abs(p.vx); }
+        if (p.y < lo) { p.y = lo; p.vy = Math.abs(p.vy); } else if (p.y > Y2) { p.y = Y2; p.vy = -Math.abs(p.vy); }
+      }
+    }
+    // Een korrel ligt stil als twee hoekpunten de bodem raken.
+    for (const k of korrels) k.rust = k.r.filter(r => r[1] > Y2 - 1.5).length > 1;
+  }
+  for (let i = 0; i < 20; i++) klein(1);
+  uit.teken(); return uit;
+}
+
 const SIMS = {
   // Onderdeel 1: roer een stof door water en kijk of je de tekst achter het glas nog kunt lezen.
   leesproef(el) {
-    // naam, lost op, kleur van het water, kleur van het hoopje, hoe snel de korrels zakken, klasse van de deeltjes
+    // naam, lost op, kleur van het water, kleur van het hoopje (dezelfde kleur als de deeltjes), hoe snel de korrels zakken, klasse van de deeltjes
     const stoffen = [
-      { naam: 'suiker', los: true, tint: '#DDF1F3', hoop: '#FFFFFF', k: 'stof' },
-      { naam: 'blauwe kleurstof', los: true, tint: '#3F8FD0', hoop: '#1F5F9E', k: 'blauw' },
+      { naam: 'suiker', los: true, tint: '#DDF1F3', hoop: '#FFFFFF', k: 'suiker' },
+      { naam: 'blauwe kleurstof', los: true, tint: '#3F8FD0', hoop: '#3F8FD0', k: 'blauw' },
       { naam: 'krijtpoeder', los: false, tint: '#F6F6F2', hoop: '#FFFFFF', zak: .02, k: 'krijt' },
-      { naam: 'klei', los: false, tint: '#B98A5E', hoop: '#94643A', zak: .035, k: 'korrel' }];
-    let nr = 0, stand = 'begin', t = 0, vuil = 0, op = 0, m, richt = [], plekken = [];
+      { naam: 'klei', los: false, tint: '#B98A5E', hoop: '#A8703A', zak: .035, k: 'korrel' }];
+    let nr = 0, stand = 'begin', t = 0, vuil = 0, op = 0, m, plekken = [];
     el.innerHTML = `<h3>Probeer het zelf</h3><p>Achter het bekerglas staat een kaart met tekst. Kies een stof en voorspel: kun je de tekst na het roeren nog lezen?</p>${knoppen(stoffen.map(s => s.naam), 0)}
       <div class="film lees"><figure><svg viewBox="0 0 300 260" role="img" aria-label="Een bekerglas met water voor een kaart met tekst">
         <defs><linearGradient id="troebel" x1="0" y1="0" x2="0" y2="1"><stop class="g0" offset="0"/><stop class="g1" offset=".25"/></linearGradient></defs>
@@ -1277,10 +1397,9 @@ const SIMS = {
     const kies = i => {
       nr = i; stand = 'begin'; t = 0; vuil = 0; op = 0; drukIn(rij, i); const s = stoffen[i], v = { d: [], bellen: [] };
       if (s.los) stapel(3, 5, 180, BODEM).forEach(([x, y]) => v.d.push({ x, y, k: s.k, g: -1, vast: true }));
-      else [75, 180, 285].forEach((x, g) => KORREL.forEach(([a, b]) => v.d.push({ x: x + a, y: BODEM - VAK.D * .87 + b, k: s.k, g, vast: true })));
       const lo = VAK.rand + VAK.R + 1;
-      for (let n = 0, p = 0; n < 60 && p < 9000; p++) { const x = lo + Math.random() * (VAK.b - 2 * lo), y = lo + Math.random() * (VAK.h - 2 * lo); if (v.d.every(q => Math.hypot(q.x - x, q.y - y) >= VAK.D)) { v.d.push({ x, y, k: 'water', g: -1 }); n++; } }
-      m = maakDeeltjes($('.in', el), v);
+      for (let n = 0, p = 0; s.los && n < 60 && p < 9000; p++) { const x = lo + Math.random() * (VAK.b - 2 * lo), y = lo + Math.random() * (VAK.h - 2 * lo); if (v.d.every(q => Math.hypot(q.x - x, q.y - y) >= VAK.D)) { v.d.push({ x, y, k: 'water', g: -1 }); n++; } }
+      m = s.los ? maakDeeltjes($('.in', el), v) : maakKorrels($('.in', el), s.k, 60);
       $('.leg1', el).innerHTML = legenda([['water', 'water'], [s.k, s.los ? s.naam : `${s.naam}: korrels`]]);
       knop.textContent = 'Roer'; knop.disabled = false; beeldGlas();
       zeg(`Er ligt een hoopje ${s.naam} op de bodem. Door het water heen kun je de tekst lezen.`);
@@ -1290,13 +1409,11 @@ const SIMS = {
       stand = 'roer'; t = 0; knop.disabled = true;
       // Elk opgelost deeltje krijgt een willekeurige plek in een eigen stuk van het vak. Zo raakt de stof goed verdeeld.
       plekken = Array.from({ length: 15 }, (_, i) => [54 + (i % 5) * 63 + (Math.random() - .5) * 46, 62 + Math.floor(i / 5) * 88 + (Math.random() - .5) * 56]).sort(() => Math.random() - .5);
-      if (!s.los) { m.d.forEach(p => { p.vast = false; }); richt = [[75, 130 + 30 * Math.random()], [180, 60 + 20 * Math.random()], [285, 130 + 30 * Math.random()]].sort(() => Math.random() - .5); }
       zeg(s.los ? 'De deeltjes laten los en gaan tussen de waterdeeltjes zitten…' : 'De korrels gaan door het water zweven. Ze vallen niet uit elkaar in losse deeltjes…');
     };
     lus($('.film', el), dt => {
       if (rustig && (stand === 'begin' || stand === 'klaar')) return;
       const s = stoffen[nr]; t += dt; const roert = stand === 'roer';
-      m.stroom = roert && !s.los ? (x, y) => [(y - 150) * -.0005, (x - 180) * .0005] : null;
       if (s.los && roert) {
         // Een voor een laten de deeltjes los, van boven naar beneden en van buiten naar binnen.
         const vast = m.d.filter(p => p.vast), weg = Math.min(15, Math.floor(t / 330));
@@ -1306,13 +1423,11 @@ const SIMS = {
       }
       if (!s.los) {
         vuil += roert ? (1 - vuil) * Math.min(1, dt * .003) : stand === 'zak' && t > 3000 ? -dt * s.zak * .0045 : 0; vuil = Math.max(vuil, 0);
-        m.kracht = g => {
-          const p = g.leden[4];
-          if (roert) { const [zx, zy] = richt[g.g], a = Math.hypot(zx - p.x, zy - p.y) || 1, v = Math.min(.13, a * .003); return [(zx - p.x) / a * v + .02 * Math.sin(t / 300 + g.g), (zy - p.y) / a * v]; }
-          return stand === 'zak' ? [(richt[g.g][0] - p.x) * .0006, t > 3000 ? s.zak : .003] : [0, .01];
-        };
+        // Na het roeren komt de stroming langzaam tot rust. Daarna zakken de korrels.
+        m.roer = roert ? .13 * Math.min(1, t / 700) : stand === 'zak' ? .13 * Math.exp(-t / 900) : 0; if (m.roer < .002) m.roer = 0;
+        m.zink = roert ? 0 : s.zak * (stand === 'zak' ? Math.min(1, Math.max(0, (t - 1200) / 1800)) : 1);
         if (roert && t > 4200) { stand = 'zak'; t = 0; zeg('Je kunt de tekst **niet meer lezen**. De korrels houden het licht tegen: het mengsel is **troebel**. Dit is een **suspensie**. Wacht even en blijf naar de tekst kijken…'); }
-        if (stand === 'zak' && vuil <= 0 && t > 5000) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Je kunt de tekst weer lezen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
+        if (stand === 'zak' && vuil <= 0 && t > 5000 && m.korrels.every(k => k.rust)) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De korrels ${s.naam} zijn **naar de bodem gezakt**. Je kunt de tekst weer lezen. Een opgeloste stof zakt nooit vanzelf naar de bodem.`); }
       }
       m.stap(dt); m.teken(); beeldGlas();
     });
