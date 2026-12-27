@@ -70,7 +70,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'kws-h4-v4'.
-  versie: 'kws-h4-v3'
+  versie: 'kws-h4-v4'
 };
 
 const ONDERDELEN = [
@@ -389,19 +389,19 @@ const ONDERDELEN = [
     opgaven: [
       {
         id: '3.1', type: 'stappen',
-        structuur: 'CCCC(=O)OCC', nummers: [4, 3, 2, 1, 0, 0, 1, 2],
-        vraag: 'Deze ester ruikt naar ananas. Van welke twee stoffen is hij gemaakt?',
+        structuur: 'CCC(=O)OCCCC', nummers: [3, 2, 1, 0, 0, 1, 2, 3, 4],
+        vraag: 'Een snoepfabriek gebruikt deze ester als smaakstof. Welke twee stoffen heeft de fabriek nodig om hem te maken?',
         hint: 'Zet een knip tussen de C=O en het O-atoom ernaast. Het deel met de C=O komt van het zuur.',
         stappen: [
-          { label: 'Hoeveel C-atomen heeft het deel dat van het zuur komt?', type: 'getal', antwoord: 4, eenheid: 'C-atomen',
-            uitwerking: 'Het deel met de C=O heeft 4 C-atomen.',
-            fouten: [[3, 'Het C-atoom van de C=O telt ook mee.'], [2, 'Dit is het deel van de alkanol. Het zuur is het deel met de C=O.'], [6, 'Dit zijn alle C-atomen. Zet eerst een knip naast de C=O.']] },
-          { label: 'Geef de naam van het alkaanzuur', type: 'naam', antwoord: 'butaanzuur',
-            uitwerking: '4 C-atomen: butaanzuur.',
-            fouten: [['propaanzuur', 'Het C-atoom van de C=O telt ook mee.'], ['butaan-1-ol', 'Het deel met de C=O komt van een zuur.'], ['butaan', 'Zet het achtervoegsel voor een zuur er nog achter.']] },
-          { label: 'Geef de naam van de alkanol', type: 'naam', antwoord: 'ethanol', ook: [['ethaan-1-ol', 'Het nummer is hier niet nodig. Schrijf ethanol.'], ['ethaanol', 'Je bedoelt het goede. Zonder nummer schrijf je ethanol.']],
-            uitwerking: 'Aan de andere kant van het O-atoom zitten 2 C-atomen: ethanol.',
-            fouten: [['ethaanzuur', 'Dit deel heeft geen C=O. Het komt van een alkanol.'], ['methanol', 'Tel de C-atomen rechts van het O-atoom nog eens.'], ['ethaan', 'Zet het achtervoegsel voor een alkanol er nog achter.']] }
+          { label: 'Hoeveel C-atomen heeft het deel dat van de alkanol komt?', type: 'getal', antwoord: 4, eenheid: 'C-atomen',
+            uitwerking: 'Het deel zonder de C=O heeft 4 C-atomen.',
+            fouten: [[3, 'Dit is het deel van het zuur. De alkanol is het deel zonder de C=O.'], [7, 'Dit zijn alle C-atomen. Zet eerst een knip naast de C=O.']] },
+          { label: 'Geef de naam van de alkanol', type: 'naam', antwoord: 'butaan-1-ol', ook: [['1-butanol', 'Goed. Volgens de regels hier schrijf je butaan-1-ol.'], ['butan-1-ol', 'Je bedoelt het goede. Schrijf butaan-1-ol.']],
+            uitwerking: '4 C-atomen, met het O-atoom aan nummer 1: butaan-1-ol.',
+            fouten: [['butanol', 'Zet het nummer erbij: aan welk C-atoom zit de OH-groep?'], ['butaan-2-ol', 'Het O-atoom zit aan het eind van de keten vast.'], ['propaan-1-ol', 'Tel de C-atomen rechts van het O-atoom nog eens.'], ['butaanzuur', 'Dit deel heeft geen C=O. Het komt van een alkanol.']] },
+          { label: 'Geef de naam van het alkaanzuur', type: 'naam', antwoord: 'propaanzuur',
+            uitwerking: 'Het deel met de C=O heeft 3 C-atomen: propaanzuur.',
+            fouten: [['ethaanzuur', 'Het C-atoom van de C=O telt ook mee.'], ['propaan-1-ol', 'Het deel met de C=O komt van een zuur.'], ['propaan', 'Zet het achtervoegsel voor een zuur er nog achter.']] }
         ]
       },
       {

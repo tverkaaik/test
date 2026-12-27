@@ -62,7 +62,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'basen-h4-v3'.
-  versie: 'basen-h4-v2'
+  versie: 'basen-h4-v3'
 };
 
 const ONDERDELEN = [
@@ -111,11 +111,11 @@ const ONDERDELEN = [
         uitwerking: 'Dit is natronloog, een oplossing van natriumhydroxide in water.'
       },
       {
-        id: '1.4', type: 'stappen', vraag: 'Kalkwater gebruik je om koolstofdioxide aan te tonen. Je maakt het door calciumhydroxide, {Ca(OH)2}, op te lossen in water.',
+        id: '1.4', type: 'stappen', vraag: 'Suikerfabrieken haalden vroeger de laatste suiker uit stroop met strontiumhydroxide, {Sr(OH)2}. Als je deze vaste stof in heet water doet, lost er een deel van op.',
         stappen: [
-          { type: 'vergelijking', label: 'a. Geef de oplosvergelijking van calciumhydroxide.', antwoord: 'Ca(OH)2 (s) -> Ca^2+ (aq) + 2 OH^- (aq)', vakken: [1, 2], fouten: [['OH2^-', 'De 2 is het aantal {OH^-}-ionen. Zet hem ervoor.'], ['(OH)2^-', 'De 2 is het aantal {OH^-}-ionen. Zet hem ervoor.'], ['(OH)2^2-', 'Er komen twee losse {OH^-}-ionen vrij. Zet de 2 ervoor.']], uitwerking: 'Uit {Ca(OH)2} komen één {Ca^2+}-ion en twee {OH^-}-ionen vrij.' },
-          { type: 'keuze', label: 'b. Waarom is de oplossing meteen basisch?', opties: [['Er komen {OH^-}-ionen vrij uit het zout.', 'De {OH^-}-ionen zaten al in het zout.'], ['De {Ca^2+}-ionen nemen {H^+} op.', 'Een positief ion trekt {H^+} niet aan.'], ['Calciumhydroxide staat {H^+} af.', 'Een deeltje dat {H^+} afstaat, is een zuur.']], antwoord: 'A', uitwerking: 'A: bij het oplossen komen de {OH^-}-ionen direct vrij.' },
-          { type: 'getal', label: 'c. Je lost 0,015 mol calciumhydroxide op. Hoeveel mol {OH^-}-ionen komt er vrij?', antwoord: 0.030, eenheid: 'mol', signif: 2, fouten: [[0.015, 'Kijk naar de coëfficiënt voor {OH^-}.'], [0.0075, 'Je hebt gedeeld door 2. Er komen juist meer {OH^-}-ionen vrij.']], uitwerking: 'Per mol {Ca(OH)2} komt 2 mol {OH^-} vrij: 2 × 0,015 = 0,030 mol.' }
+          { type: 'vergelijking', label: 'a. Geef de oplosvergelijking van strontiumhydroxide.', antwoord: 'Sr(OH)2 (s) -> Sr^2+ (aq) + 2 OH^- (aq)', vakken: [1, 2], fouten: [['OH2^-', 'De 2 is het aantal {OH^-}-ionen. Zet hem ervoor.'], ['(OH)2^-', 'De 2 is het aantal {OH^-}-ionen. Zet hem ervoor.'], ['(OH)2^2-', 'Er komen twee losse {OH^-}-ionen vrij. Zet de 2 ervoor.']], uitwerking: 'Uit {Sr(OH)2} komen één {Sr^2+}-ion en twee {OH^-}-ionen vrij.' },
+          { type: 'keuze', label: 'b. Broomthymolblauw kleurt blauw in deze oplossing. Welk deeltje zorgt daarvoor?', opties: [['het {Sr^2+}-ion', 'Dit ion heeft geen invloed op de pH.'], ['het {OH^-}-ion', 'Dit ion maakt een oplossing basisch.'], ['het {H^+}-ion', 'Dit ion hoort bij een zure oplossing. Dan is broomthymolblauw geel.']], antwoord: 'B', uitwerking: 'B: de {OH^-}-ionen zaten al in het zout en komen bij het oplossen vrij. De oplossing wordt daardoor basisch.' },
+          { type: 'getal', label: 'c. In een pan met de oplossing zit 0,048 mol {OH^-}. Hoeveel mol strontiumhydroxide is er opgelost?', antwoord: 0.024, eenheid: 'mol', signif: 2, fouten: [[0.048, 'Elke {Sr(OH)2} geeft twee {OH^-}-ionen.'], [0.096, 'Je hebt vermenigvuldigd met 2. Er is juist minder {Sr(OH)2} dan {OH^-}.']], uitwerking: 'Per 2 mol {OH^-} is er 1 mol {Sr(OH)2} opgelost: 0,048 : 2 = 0,024 mol.' }
         ],
         hint: 'De index 2 staat achter het haakje. Er zitten dus twee {OH^-}-ionen in.'
       },
@@ -186,10 +186,10 @@ const ONDERDELEN = [
         hint: 'Het {H^+}-ion komt aan een O-atoom met de negatieve lading.'
       },
       {
-        id: '2.5', type: 'stappen', vraag: 'De geur van vis wordt sterker als vis ouder wordt. Een van de stoffen die dan ontstaan is dimethylamine, {(CH3)2NH}. Dit is een base die lijkt op ammoniak.',
+        id: '2.5', type: 'stappen', vraag: 'Sommige fabrieken halen {CO2} uit hun rook met een oplossing van ethanolamine, {HOC2H4NH2}. Net als bij {NH3} kan het N-atoom een {H^+}-ion binden.',
         stappen: [
-          { type: 'formule', label: 'a. Geef de formule van het positieve ion dat ontstaat als dimethylamine met water reageert.', antwoord: '(CH3)2NH2^+', ook: [['C2H8N^+', 'Goed. Aan {(CH3)2NH2^+} zie je beter waar het {H^+}-ion zit.']], fouten: [['(CH3)2NH2', 'De atomen kloppen, maar er is een {H^+}-ion bij gekomen. Wat wordt de lading?'], ['(CH3)2NH^+', 'De lading klopt, maar de H is er nog niet bij.'], ['NH4^+', 'De twee {CH3}-groepen blijven aan het N-atoom zitten.']], uitwerking: 'Eén H erbij aan het N-atoom en lading 1+: {(CH3)2NH2^+}.' },
-          { type: 'keuze', label: 'b. Je druppelt citroensap op de vis en de geur verdwijnt. Hoe kan dat?', opties: [['Het zuur geeft {H^+} aan de base. Het ion dat ontstaat, verdampt niet.', 'Een ion blijft in de oplossing achter, dus je ruikt het niet.'], ['Het citroensap verdunt de geurstof met water.', 'Dan zou gewoon water net zo goed werken.'], ['De base geeft {H^+} aan het citroensap.', 'Een base neemt juist {H^+} op.']], antwoord: 'A', uitwerking: 'A: er ontstaat {(CH3)2NH2^+}. Een ion kan niet verdampen uit de oplossing.' }
+          { type: 'formule', label: 'a. Ethanolamine reageert met water. Geef de formule van het positieve ion.', antwoord: 'HOC2H4NH3^+', ook: [['C2H8NO^+', 'Goed. Aan {HOC2H4NH3^+} zie je beter waar het {H^+}-ion zit.']], fouten: [['HOC2H4NH3', 'De atomen kloppen, maar er is een {H^+}-ion bij gekomen. Wat wordt de lading?'], ['HOC2H4NH2^+', 'De lading klopt, maar de H is er nog niet bij.'], ['NH4^+', 'De groep {HOC2H4} blijft aan het N-atoom zitten.']], uitwerking: 'Eén H erbij aan het N-atoom en lading 1+: {HOC2H4NH3^+}.' },
+          { type: 'keuze', label: 'b. Wat weet je over de pH van de oplossing?', opties: [['De pH is lager dan 7, want er ontstaat een positief ion.', 'Kijk ook naar wat er van het watermolecuul overblijft.'], ['De pH is precies 7, want ethanolamine is een molecuul.', 'Ook een molecuul kan {H^+} opnemen.'], ['De pH is hoger dan 7, want uit water ontstaat {OH^-}.', 'Water staat {H^+} af aan ethanolamine.']], antwoord: 'C', uitwerking: 'C: water staat {H^+} af en wordt {OH^-}. De oplossing is dus basisch.' }
         ],
         hint: 'Doe hetzelfde als bij {NH3}: één H aan het N-atoom erbij, lading 1 hoger.'
       },

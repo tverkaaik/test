@@ -55,7 +55,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'reactiesnelheid-m3-v2'.
-  versie: 'reactiesnelheid-m3-v1'
+  versie: 'reactiesnelheid-m3-v2'
 };
 
 const ONDERDELEN = [
@@ -115,12 +115,12 @@ const ONDERDELEN = [
         uitwerking: 'Airbag: minder dan een seconde. Waxinelichtje: een paar uur. Koperen dak: vele jaren.'
       },
       {
-        id: '1.4', type: 'stappen', vraag: 'Magnesium is een grijs metaal. Als je het aansteekt, reageert het met zuurstof uit de lucht. Je ziet fel licht. Daarna ligt er een wit poeder: magnesiumoxide.',
+        id: '1.4', type: 'stappen', vraag: 'Een docent laat een reepje aluminium in een beetje bruin broom vallen. Er komen vonken en rook. Na afloop ligt er een lichte, brokkelige stof op de bodem: aluminiumbromide.',
         stappen: [
           { type: 'koppel', label: 'a. Beginstof of reactieproduct?', opties: ['beginstof', 'reactieproduct'],
-            rijen: [['magnesium', 'beginstof', 'Het magnesium is er al vóór de reactie.'], ['magnesiumoxide', 'reactieproduct', 'Dit witte poeder is er pas na de reactie.'], ['zuurstof', 'beginstof', 'De zuurstof zat al in de lucht.']],
-            uitwerking: 'Magnesium en zuurstof zijn beginstoffen. Magnesiumoxide is het reactieproduct.' },
-          { type: 'keuze', label: 'b. Waaraan zie je dat er een nieuwe stof is ontstaan?', opties: [['Het magnesium is in stukjes gevallen.', 'Kleine stukjes magnesium zijn nog steeds magnesium.'], ['Het grijze metaal is een wit poeder geworden.', 'De stofeigenschappen zijn veranderd.'], ['Het magnesium is gesmolten.', 'Smelten is een fase-overgang. Dan ontstaat er geen nieuwe stof.']], antwoord: 'B', uitwerking: 'B: de stof heeft andere eigenschappen gekregen.' }
+            rijen: [['aluminiumbromide', 'reactieproduct', 'Deze stof is er pas na de reactie.'], ['broom', 'beginstof', 'Het broom is er al vóór de reactie.'], ['aluminium', 'beginstof', 'Het reepje is er al vóór de reactie.']],
+            uitwerking: 'Aluminium en broom zijn beginstoffen. Aluminiumbromide is het reactieproduct.' },
+          { type: 'keuze', label: 'b. Waaraan zie je dat er een nieuwe stof is ontstaan?', opties: [['Het reepje aluminium is kleiner geworden.', 'Een kleiner reepje kan nog steeds aluminium zijn.'], ['Het broom is verdampt.', 'Verdampen is een fase-overgang. Dan ontstaat er geen nieuwe stof.'], ['De brokkelige stof lijkt niet op het metaal en niet op het bruine broom.', 'De stofeigenschappen zijn veranderd.']], antwoord: 'C', uitwerking: 'C: de stof heeft andere eigenschappen dan de beginstoffen.' }
         ],
         hint: 'Beginstoffen zijn er vóór de reactie. Reactieproducten zijn er pas erna.'
       },
@@ -245,11 +245,11 @@ const ONDERDELEN = [
         uitwerking: 'Glas 3 (poeder) is als eerste klaar, dan glas 1 (brokjes) en als laatste glas 2 (één stuk).'
       },
       {
-        id: '3.3', type: 'stappen', vraag: 'Je hebt last van brandend maagzuur en neemt een tablet. De stof in het tablet reageert met het zuur in je maag. Op de verpakking staat: goed kauwen.',
+        id: '3.3', type: 'stappen', vraag: 'Een hovenier maakt compost van takken. Een machine maakt van de takken eerst kleine snippers. In de composthoop reageren de stoffen uit het hout langzaam met zuurstof.',
         stappen: [
-          { type: 'keuze', label: 'a. Wat verandert er als je op het tablet kauwt?', opties: [['De verdelingsgraad wordt groter.', 'Je maakt van één stuk veel kleine stukjes.'], ['De verdelingsgraad wordt kleiner.', 'Kleine stukjes betekent juist een grote verdelingsgraad.'], ['Er komt meer stof in het tablet.', 'De hoeveelheid stof blijft gelijk.']], antwoord: 'A', uitwerking: 'A: kleine stukjes hebben een grotere verdelingsgraad.' },
-          { type: 'keuze', label: 'b. Waarom werkt het tablet dan sneller?', opties: [['De stof wordt warmer door het kauwen.', 'Dat speelt hier nauwelijks een rol. Kijk naar de buitenkant.'], ['Het zuur kan bij meer deeltjes tegelijk.', 'Er is meer buitenkant.'], ['Er ontstaat een ander reactieproduct.', 'De reactie is dezelfde. Hij gaat alleen sneller.']], antwoord: 'B', uitwerking: 'B: er is meer buitenkant, dus er reageren meer deeltjes tegelijk.' },
-          { type: 'keuze', label: 'c. Hoeveel zuur kan het gekauwde tablet weghalen?', opties: [['meer dan een heel tablet', 'Er zit nog evenveel stof in. Alleen de snelheid verandert.'], ['minder dan een heel tablet', 'Er gaat door het kauwen geen stof verloren.'], ['evenveel als een heel tablet', 'De hoeveelheid stof is niet veranderd.']], antwoord: 'C', uitwerking: 'C: de reactie gaat sneller, maar er is evenveel stof. Er reageert dus evenveel zuur.' }
+          { type: 'keuze', label: 'a. Wat doet de machine met het hout?', opties: [['De verdelingsgraad wordt groter.', 'Van één tak maak je veel kleine stukjes.'], ['De verdelingsgraad wordt kleiner.', 'Kleine stukjes betekent juist een grote verdelingsgraad.'], ['Er komt meer hout bij.', 'De hoeveelheid hout blijft gelijk.']], antwoord: 'A', uitwerking: 'A: snippers hebben een grotere verdelingsgraad dan hele takken.' },
+          { type: 'keuze', label: 'b. Waarom zijn de snippers eerder compost dan hele takken?', opties: [['Snippers zijn van een andere stof gemaakt.', 'Het is nog steeds hetzelfde hout.'], ['De zuurstof kan op meer plaatsen bij het hout.', 'Er is meer buitenkant.'], ['In snippers zit meer hout.', 'De hoeveelheid hout blijft gelijk.']], antwoord: 'B', uitwerking: 'B: er is meer buitenkant, dus er reageren meer deeltjes tegelijk.' },
+          { type: 'keuze', label: 'c. De hovenier maakt compost van 50 kg snippers en van 50 kg hele takken. Wat geeft uiteindelijk de meeste compost?', opties: [['de snippers', 'Met snippers gaat het sneller, maar er is niet meer hout.'], ['de hele takken', 'Bij takken duurt het langer, maar er is niet meer hout.'], ['Het is evenveel.', 'De hoeveelheid beginstof is gelijk.']], antwoord: 'C', uitwerking: 'C: er is evenveel hout. Alleen de snelheid is anders.' }
         ],
         hint: 'Bekijk in de animatie hoe groot de ballon aan het eind is bij één stuk en bij poeder.'
       },

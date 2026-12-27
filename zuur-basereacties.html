@@ -60,7 +60,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zuur-basereacties-h4-v2'.
-  versie: 'zuur-basereacties-h4-v1'
+  versie: 'zuur-basereacties-h4-v2'
 };
 
 const ONDERDELEN = [
@@ -166,28 +166,30 @@ const ONDERDELEN = [
         uitwerking: 'Salpeterzuur en het oxide-ion: enkele pijl. Ammoniak en koolzuur: dubbele pijl.'
       },
       {
-        id: '2.2', type: 'koppel', vraag: 'Je vergelijkt 100 mL salpeterzuur van 0,10 mol/L met 100 mL azijnzuur van 0,10 mol/L. Welke oplossing…',
-        opties: ['salpeterzuur', 'azijnzuur', 'geen verschil'],
-        rijen: [['… heeft de hoogste {[H^+]}?', 'salpeterzuur', 'Het sterke zuur staat al zijn {H^+} af.'], ['… heeft de hoogste pH?', 'azijnzuur', 'Minder {H^+} betekent een hogere pH.'], ['… geleidt de stroom het best?', 'salpeterzuur', 'Tel de ionen.'], ['… heeft de meeste natronloog nodig om alles te neutraliseren?', 'geen verschil', 'Tijdens het neutraliseren staat ook azijnzuur uiteindelijk al zijn {H^+} af. Het aantal mol zuur is gelijk.']],
-        hint: 'Kijk in de animatie hoeveel ionen er in elke oplossing zitten.',
-        uitwerking: 'Salpeterzuur heeft de hoogste {[H^+]} en geleidt het best. Azijnzuur heeft de hoogste pH. Er is evenveel natronloog nodig, want er is evenveel mol zuur.'
+        id: '2.2', type: 'koppel', vraag: 'Op drie flesjes zuur is het etiket verdwenen. Je weet alleen dat elk flesje 0,10 mol zuur per liter bevat. Je meet de pH. Welk flesje hoort erbij?',
+        tabel: [['flesje', 'pH'], ['K', '5,1'], ['L', '1,0'], ['M', '2,9']],
+        opties: ['K', 'L', 'M'],
+        rijen: [['Dit is een sterk zuur.', 'L', '{[H^+]} = {10^(-1,0)} = 0,10 mol/L. Alle moleculen hebben {H^+} afgestaan.'], ['Hierin is het grootste deel van de zuurmoleculen nog heel.', 'K', 'De pH is het hoogst, dus er is het minste {H^+} afgestaan.'], ['Dit zwakke zuur geleidt de stroom beter dan het andere zwakke zuur.', 'M', 'Een lagere pH betekent meer ionen.']],
+        hint: 'Bereken welke pH een sterk zuur van 0,10 mol/L heeft.',
+        uitwerking: 'Een sterk zuur van 0,10 mol/L heeft pH 1,0: flesje L. K heeft de hoogste pH, dus daar zijn de meeste moleculen nog heel. M bevat meer ionen dan K en geleidt dus beter.'
       },
       {
-        id: '2.3', type: 'stappen', vraag: 'Propaanzuur, {C2H5COOH}, houdt brood langer goed. Het is een zwak zuur. Een oplossing van 0,050 mol/L heeft een pH van 3,09.',
+        id: '2.3', type: 'stappen', vraag: 'In veenbessen zit benzoëzuur, {C6H5COOH}. Je maakt een oplossing van 0,020 mol/L. Daarin heeft 5,5% van de moleculen een {H^+}-ion afgestaan.',
         stappen: [
-          { type: 'vergelijking', label: 'a. Geef de vergelijking van het evenwicht dat ontstaat in water.', antwoord: 'C2H5COOH (aq) <-> H^+ (aq) + C2H5COO^- (aq)', vakken: [1, 2], fouten: [['OH^-', 'Een zuur staat {H^+} af.'], ['C2H5CO^-', 'Het zuur verliest alleen een {H^+}-ion. Beide O-atomen blijven.']], uitwerking: 'Het H-atoom van de COOH-groep wordt als {H^+} afgestaan. Er blijft {C2H5COO^-} over.' },
-          { type: 'getal', label: 'b. Bereken de {[H^+]}.', antwoord: 8.13e-4, eenheid: 'mol/L', signif: 2, fouten: [[1.23e-11, 'Dit is {[OH^-]}. Bij een zuur gebruik je de pH direct.']], uitwerking: '{[H^+]} = {10^(-3,09)} = {8,1·10^-4} mol/L.' },
-          { type: 'getal', label: 'c. Hoeveel procent van de moleculen heeft gereageerd?', antwoord: 1.63, eenheid: '%', signif: 2, fouten: [[0.0163, 'Vermenigvuldig nog met 100%.'], [6150, 'Je hebt andersom gedeeld.']], uitwerking: '{8,1·10^-4} : 0,050 × 100% = 1,6%.' }
+          { type: 'formule', label: 'a. Welk negatief ion zit er in de oplossing? Geef de formule van de zuurrest van benzoëzuur.', antwoord: 'C6H5COO^-', ook: [['C7H5O2^-', 'Goed. Aan {C6H5COO^-} zie je beter waar het {H^+}-ion vandaan komt.']], fouten: [['C6H5COO', 'De atomen kloppen. Vergeet de lading niet.'], ['C6H5CO^-', 'Het zuur verliest alleen een {H^+}-ion. Beide O-atomen blijven.'], ['OH^-', 'Een zuur staat {H^+} af. Wat blijft er van het zuur over?']], uitwerking: 'Het H-atoom van de COOH-groep wordt als {H^+} afgestaan. Er blijft {C6H5COO^-} over.' },
+          { type: 'getal', label: 'b. Bereken de {[H^+]}.', antwoord: 1.1e-3, eenheid: 'mol/L', signif: 2, fouten: [[0.11, 'Je hebt met 5,5 vermenigvuldigd. Procent betekent delen door 100.'], [0.020, 'Dan zou het een sterk zuur zijn.'], [0.0189, 'Dit is het deel dat níet heeft gereageerd.']], uitwerking: '5,5% van 0,020 mol/L is 0,055 × 0,020 = {1,1·10^-3} mol/L.' },
+          { type: 'getal', label: 'c. Bereken de pH.', antwoord: 2.96, eenheid: '', dec: 2, fouten: [[1.7, 'Zo reken je bij een sterk zuur. Gebruik de {[H^+]} van vraag b.'], [11.04, 'Dit is de pOH.'], [-2.96, 'Vergeet het minteken voor de log niet.']], uitwerking: 'pH = −log({1,1·10^-3}) = 2,96.' }
         ],
-        hint: 'Het zuur staat één {H^+} af, dat van de COOH-groep.'
+        hint: 'Elk molecuul dat reageert, geeft één {H^+}-ion.'
       },
       {
-        id: '2.4', type: 'stappen', vraag: 'Een oplossing van natriumcarbonaat van 0,10 mol/L heeft een pH van 11,65. Het carbonaat-ion is een zwakke base.',
+        id: '2.4', type: 'stappen', vraag: 'Je hebt een oplossing van natriumacetaat en een oplossing van natriumcarbonaat, allebei van 0,10 mol/L. De pH van de eerste is 8,88 en die van de tweede is 11,65.',
         stappen: [
-          { type: 'getal', label: 'a. Bereken de {[OH^-]}.', antwoord: 4.47e-3, eenheid: 'mol/L', signif: 2, fouten: [[2.24e-12, 'Dit is {[H^+]}. Bereken eerst de pOH.'], [2.35, 'Dit is de pOH.']], uitwerking: 'pOH = 2,35. {[OH^-]} = {10^(-2,35)} = {4,5·10^-3} mol/L.' },
-          { type: 'getal', label: 'b. Hoeveel procent van de carbonaat-ionen heeft gereageerd?', antwoord: 4.47, eenheid: '%', signif: 2, fouten: [[0.0447, 'Vermenigvuldig nog met 100%.'], [95.5, 'Dit is het deel dat níet heeft gereageerd.']], uitwerking: '{4,5·10^-3} : 0,10 × 100% = 4,5%.' }
+          { type: 'keuze', label: 'a. Welk ion is de sterkste base?', opties: [['het acetaat-ion', 'De pH is dichter bij 7, dus er is minder {OH^-} ontstaan.'], ['het carbonaat-ion', 'Bij gelijke molariteit ontstaat er meer {OH^-}.'], ['Ze zijn even sterk, want de molariteit is gelijk.', 'De molariteit zegt niets over de sterkte. Vergelijk de pH.']], antwoord: 'B', uitwerking: 'B: van de carbonaat-ionen neemt een groter deel {H^+} op. Daardoor is de pH hoger.' },
+          { type: 'getal', label: 'b. Bereken de {[OH^-]} in de oplossing van natriumacetaat.', antwoord: 7.59e-6, eenheid: 'mol/L', signif: 2, fouten: [[1.32e-9, 'Dit is {[H^+]}. Bereken eerst de pOH.'], [5.12, 'Dit is de pOH.'], [4.47e-3, 'Dit hoort bij natriumcarbonaat.']], uitwerking: 'pOH = 14,00 − 8,88 = 5,12. {[OH^-]} = {10^(-5,12)} = {7,6·10^-6} mol/L.' },
+          { type: 'getal', label: 'c. Hoeveel keer zo groot is de {[OH^-]} in de oplossing van natriumcarbonaat?', antwoord: 589, eenheid: 'keer', marge: 0.02, fouten: [[1.31, 'Je mag de pH-waarden niet op elkaar delen. Vergelijk de {[OH^-]}.'], [2.77, 'Dit is het verschil in pH. Elke stap van 1 is een factor 10.'], [0.0017, 'Je hebt andersom gedeeld.']], uitwerking: 'pOH = 2,35, dus {[OH^-]} = {4,5·10^-3} mol/L. {4,47·10^-3} : {7,59·10^-6} = ongeveer 590 keer zo groot.' }
         ],
-        hint: 'Voor elk {OH^-}-ion heeft één carbonaat-ion gereageerd.'
+        hint: 'Reken voor elke oplossing eerst de pOH uit.'
       },
       {
         id: '2.5', type: 'stappen', vraag: 'Je krijgt een onbekend zuur {HZ}. Elk molecuul kan één {H^+} afstaan. De oplossing is 0,020 mol/L en heeft een pH van 1,70.',

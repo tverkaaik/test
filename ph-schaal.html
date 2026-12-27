@@ -67,7 +67,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'ph-schaal-h4-v3'.
-  versie: 'ph-schaal-h4-v2'
+  versie: 'ph-schaal-h4-v3'
 };
 
 const ONDERDELEN = [
@@ -88,7 +88,7 @@ const ONDERDELEN = [
     regel: ['**Zoek bij elke indicator het pH-gebied dat bij de kleur hoort. De pH ligt waar alle gebieden overlappen.**'],
     sim: ['kleuren', 'speurder'],
     voorbeeld: [
-      { naam: 'twee indicatoren', vraag: 'In een oplossing kleurt broomkresolgroen blauw en broomthymolblauw geel. Tussen welke waarden ligt de pH?', regels: ['Broomkresolgroen is blauw: de pH is hoger dan 5,4.', 'Broomthymolblauw is geel: de pH is lager dan 6,0.', '**De pH ligt dus tussen 5,4 en 6,0.** De oplossing is een beetje zuur.'] }
+      { naam: 'twee indicatoren', vraag: 'Je druppelt indicator in regenwater. Broomkresolgroen wordt blauw en fenolftaleïen blijft kleurloos. Is het regenwater zuur?', regels: ['Broomkresolgroen is blauw: de pH is hoger dan 5,4.', 'Fenolftaleïen is kleurloos: de pH is lager dan 8,2.', 'De pH ligt tussen 5,4 en 8,2. **Dat kan zuur, neutraal of basisch zijn.** Je hebt nog een indicator nodig die daartussen omslaat, zoals broomthymolblauw.'] }
     ],
     opgaven: [
       {
@@ -101,13 +101,14 @@ const ONDERDELEN = [
         uitwerking: 'Blauw (boven 7,6), rood (onder 3,2), kleurloos (onder 8,2) en groen: 4,6 ligt in het omslagtraject, dus je ziet een mengkleur van geel en blauw.'
       },
       {
-        id: '1.2', type: 'stappen', vraag: 'In een monster slootwater kleurt broomthymolblauw blauw. Fenolftaleïen blijft in het slootwater kleurloos.',
-        indicator: ['broomthymolblauw', 'fenolftaleïen'],
+        id: '1.2', type: 'stappen', vraag: 'Een duiker neemt een flesje zeewater mee. In het lab krijgt elk beetje water een andere indicator.',
+        indicator: ['methyloranje', 'broomkresolgroen', 'broomthymolblauw', 'fenolftaleïen'],
+        tabel: [['indicator', 'kleur in zeewater'], ['methyloranje', 'oranjegeel'], ['broomkresolgroen', 'blauw'], ['broomthymolblauw', 'blauw'], ['fenolftaleïen', 'kleurloos']],
         stappen: [
-          { type: 'getal', label: 'a. Boven welke waarde ligt de pH?', eenheid: '', antwoord: 7.6, marge: 0.001, fouten: [[6, 'Bij pH 6,0 is broomthymolblauw nog geel.'], [8.2, 'Dit hoort bij fenolftaleïen.'], [10, 'Dit hoort bij fenolftaleïen.']], uitwerking: 'Broomthymolblauw is blauw boven pH 7,6.' },
-          { type: 'getal', label: 'b. Onder welke waarde ligt de pH?', eenheid: '', antwoord: 8.2, marge: 0.001, fouten: [[10, 'Boven 8,2 begint fenolftaleïen al te kleuren.'], [7.6, 'Dit is de ondergrens die je net hebt gevonden.']], uitwerking: 'Fenolftaleïen is kleurloos onder pH 8,2. De pH ligt dus tussen 7,6 en 8,2.' }
+          { type: 'keuze', label: 'a. Methyloranje, broomkresolgroen en broomthymolblauw geven alle drie een ondergrens. Aan welke heb je het meest?', opties: [['methyloranje', 'Hiermee weet je alleen dat de pH hoger is dan 4,4.'], ['broomkresolgroen', 'Hiermee weet je alleen dat de pH hoger is dan 5,4.'], ['broomthymolblauw', 'Hiermee weet je dat de pH hoger is dan 7,6. Dat is de hoogste ondergrens.']], antwoord: 'C', uitwerking: 'C: broomthymolblauw is blauw boven pH 7,6. De andere twee grenzen liggen lager en voegen niets toe.' },
+          { type: 'getal', label: 'b. Hoe hoog kan de pH van het zeewater hoogstens zijn?', eenheid: '', antwoord: 8.2, marge: 0.001, fouten: [[10, 'Boven 8,2 begint fenolftaleïen al te kleuren.'], [7.6, 'Dit is de ondergrens.']], uitwerking: 'Fenolftaleïen is kleurloos onder pH 8,2. De pH ligt dus tussen 7,6 en 8,2.' }
         ],
-        hint: 'Zoek in de tabel het pH-gebied dat bij de kleur hoort.'
+        hint: 'Zoek in de tabel het pH-gebied dat bij elke kleur hoort.'
       },
       {
         id: '1.3', type: 'keuze', vraag: 'Bij een oplossing met pH 4,1 zie je bij methyloranje een oranje kleur. Hoe kan dat?',

@@ -68,7 +68,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'ph-schaal-h3-v2'.
-  versie: 'ph-schaal-h3-v1'
+  versie: 'ph-schaal-h3-v2'
 };
 
 const ONDERDELEN = [
@@ -173,12 +173,12 @@ const ONDERDELEN = [
         uitwerking: 'C: P is sterk zuur en S is sterk basisch. Allebei kunnen ze je huid en ogen aantasten.'
       },
       {
-        id: '2.4', type: 'stappen', vraag: 'Je wilt kalk van een kraan halen. In de kast staan ontkalker (pH 1,5) en schoonmaakazijn (pH 2,4).',
+        id: '2.4', type: 'stappen', vraag: 'In een magazijn staan twee vaten met zuur afval. Vat P heeft een pH van 4,8 en vat Q een pH van 0,9.',
         stappen: [
-          { type: 'keuze', label: 'a. Met welk middel is de kalk waarschijnlijk het snelst weg?', opties: [['met ontkalker', 'De pH is het laagst, dus deze oplossing is het zuurst.'], ['met schoonmaakazijn', 'Deze oplossing is minder zuur dan de ontkalker.']], antwoord: 'A', uitwerking: 'A: ontkalker heeft de laagste pH en is dus het agressiefst.' },
-          { type: 'keuze', label: 'b. Wat kan een reden zijn om toch schoonmaakazijn te kiezen?', opties: [['Schoonmaakazijn is basisch.', 'De pH is 2,4. Dat is lager dan 7.'], ['Schoonmaakazijn tast je huid minder snel aan.', 'De oplossing is minder zuur en dus minder agressief.'], ['Schoonmaakazijn is neutraal.', 'Neutraal is pH 7.']], antwoord: 'B', uitwerking: 'B: schoonmaakazijn is minder zuur. Je moet langer wachten, maar het is veiliger.' }
+          { type: 'keuze', label: 'a. Bij welk vat heb je de beste handschoenen nodig?', opties: [['bij vat P', 'Deze oplossing is minder zuur dan die in vat Q.'], ['bij vat Q', 'De pH is het laagst, dus deze oplossing is het zuurst.']], antwoord: 'B', uitwerking: 'B: vat Q heeft de laagste pH. Deze oplossing tast je huid het snelst aan.' },
+          { type: 'keuze', label: 'b. Een medewerker verdunt een beetje uit vat Q met veel water. De pH wordt 3,0. Wat klopt?', opties: [['De oplossing is nu basisch.', 'Een pH van 3,0 is lager dan 7.'], ['De oplossing is nog steeds zuur, maar minder agressief.', 'De pH is gestegen, maar nog wel lager dan 7.'], ['De oplossing is agressiever geworden.', 'Een hogere pH onder de 7 betekent juist minder zuur.']], antwoord: 'B', uitwerking: 'B: 3,0 is hoger dan 0,9, dus de oplossing is minder zuur. Onder pH 7 blijft hij zuur.' }
         ],
-        hint: 'Een oplossing die beter tegen kalk werkt, is ook agressiever voor je huid.'
+        hint: 'Hoe lager de pH, hoe zuurder de oplossing.'
       },
       {
         id: '2.5', type: 'keuze', vraag: 'Mila leest op een fles: pH = 13. Mila zegt: ‘Dit is veilig, want er zit geen zuur in.’ Heeft Mila gelijk?',

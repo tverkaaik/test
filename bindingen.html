@@ -57,7 +57,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5, 6, 7, 8],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'bindingen-h4-v2'.
-  versie: 'bindingen-h4-v1'
+  versie: 'bindingen-h4-v2'
 };
 
 const ONDERDELEN = [
@@ -174,13 +174,12 @@ const ONDERDELEN = [
         uitwerking: 'C: verbranden is een chemische reactie. Daarbij worden atoombindingen verbroken.'
       },
       {
-        id: '2.3', type: 'stappen', vraag: 'Dichloormethaan, {CH2Cl2}, zit in sommige verfafbijtmiddelen. De stof smelt bij 176 K en kookt bij 313 K.',
+        id: '2.3', type: 'stappen', vraag: 'Met een gewone thermometer kun je geen strenge vorst meten, want kwik wordt dan vast. Een thermometer voor een poolreis bevat tolueen, {C7H8}. Tolueen smelt bij 178 K en kookt bij 384 K.',
         stappen: [
-          { type: 'getal', label: 'a. Bereken het kookpunt in graden Celsius.', eenheid: '°C', antwoord: 40, fouten: [[586, 'Je hebt 273 erbij opgeteld. Van kelvin naar Celsius trek je 273 af.'], [-40, 'Let op het minteken: 313 is meer dan 273.'], [-97, 'Dit is het smeltpunt.']], uitwerking: '313 − 273 = 40 °C.' },
-          { type: 'keuze', label: 'b. In welke fase is dichloormethaan bij 20 °C?', opties: [['vast', 'Dan zou 20 °C (293 K) onder het smeltpunt moeten liggen.'], ['vloeibaar', '293 K ligt tussen het smeltpunt en het kookpunt.'], ['gas', 'Dan zou 20 °C boven het kookpunt moeten liggen.']], antwoord: 'B', uitwerking: 'B: 20 °C is 293 K. Dat ligt tussen 176 K en 313 K.' },
-          { type: 'naam', label: 'c. Welke soort binding tussen de moleculen verbreek je als dichloormethaan kookt?', antwoord: 'vanderwaalsbinding', ook: [['vanderwaalsbindingen', ''], ['van der waalsbinding', ''], ['van der waalsbindingen', ''], ['vdw-binding', 'Schrijf op een toets het hele woord.'], ['vanderwaals', '']], fouten: [['atoombinding', 'Bij koken blijven de moleculen heel.'], ['atoombindingen', 'Bij koken blijven de moleculen heel.'], ['waterstofbrug', 'Die komt hier niet voor. Je leert erover bij onderdeel 4.']], uitwerking: 'Bij koken verbreek je de vanderwaalsbindingen.' }
+          { type: 'getal', label: 'a. De thermometer werkt alleen als tolueen vloeibaar is. Wat is de laagste temperatuur, in °C?', eenheid: '°C', antwoord: -95, fouten: [[95, 'Let op het minteken: 178 is minder dan 273.'], [451, 'Je hebt 273 erbij opgeteld. Van kelvin naar Celsius trek je 273 af.'], [111, 'Dit is het kookpunt.']], uitwerking: '178 − 273 = −95 °C. Bij een lagere temperatuur is tolueen vast.' },
+          { type: 'keuze', label: 'b. Je legt de thermometer per ongeluk in een oven van 150 °C. Wat gebeurt er met het tolueen?', opties: [['Het blijft vloeibaar.', '150 °C is 423 K. Vergelijk dat met het kookpunt.'], ['Het verdampt. De moleculen laten elkaar los, maar blijven zelf heel.', '423 K is hoger dan het kookpunt. Alleen de vanderwaalsbindingen verbreken.'], ['Het verdampt. De moleculen vallen uit elkaar in losse atomen.', 'Dan zouden de atoombindingen verbreken. Dat gebeurt niet bij koken.']], antwoord: 'B', uitwerking: 'B: 150 °C is 423 K. Dat ligt boven het kookpunt van 384 K. De vanderwaalsbindingen tussen de moleculen verbreken.' }
         ],
-        hint: 'K = °C + 273. Vergelijk daarna de temperaturen.'
+        hint: 'K = °C + 273. Een stof is vloeibaar tussen het smeltpunt en het kookpunt.'
       },
       {
         id: '2.4', type: 'koppel', vraag: 'Je lost jood op in wasbenzine. Juist of onjuist?',
@@ -554,10 +553,10 @@ const ONDERDELEN = [
         uitwerking: 'Juist. Onjuist: warme cola verliest zijn prik sneller. Onjuist: een gas lost juist slechter op in warm water.'
       },
       {
-        id: '8.5', type: 'keuze', vraag: 'Tijdens een hittegolf happen vissen in een ondiepe vijver naar adem aan het oppervlak. Wat is de beste verklaring?',
-        opties: [['Zuurstof is hydrofiel en verdampt.', 'Zuurstof heeft geen OH- of NH-groepen en is hydrofoob.'], ['In warm water zit meer zuurstof, dus de vissen krijgen te veel.', 'Voor gassen geldt het omgekeerde.'], ['Het warme water bevat minder zuurstof, want gassen lossen slechter op bij een hogere temperatuur.', 'De vissen krijgen daardoor te weinig zuurstof.'], ['Het water ontleedt en de zuurstof ontsnapt.', 'Water ontleedt niet bij deze temperatuur.']], antwoord: 'C',
-        hint: 'Zuurstof is een gas. Wat doet de temperatuur met de oplosbaarheid?',
-        uitwerking: 'C: hoe warmer het water, hoe minder zuurstof erin is opgelost.'
+        id: '8.5', type: 'keuze', vraag: 'Je zet een pan kraanwater op het vuur. Bij 50 °C zie je al kleine belletjes op de bodem. Wat is de beste verklaring?',
+        opties: [['Het water kookt al. De belletjes zijn waterdamp.', 'Water kookt pas bij 100 °C.'], ['Het water ontleedt in waterstof en zuurstof.', 'Water ontleedt niet bij deze temperatuur.'], ['Er zat lucht opgelost in het water. In warm water lost minder gas op.', 'De lucht die niet meer kan oplossen, zie je als belletjes.'], ['Warm water neemt extra lucht op uit de keuken.', 'Voor gassen geldt het omgekeerde.']], antwoord: 'C',
+        hint: 'Lucht is een mengsel van gassen. Wat doet de temperatuur met de oplosbaarheid?',
+        uitwerking: 'C: gassen lossen slechter op bij een hogere temperatuur. Een deel van de lucht komt daarom als belletjes uit het water.'
       }
     ]
   }
