@@ -361,6 +361,18 @@ svg text{font-size:15px;font-weight:600;fill:var(--inkt);text-anchor:middle}svg 
 .besluit .jo{background:#fff}
 @media(max-width:760px){.kaarten{grid-template-columns:repeat(2,minmax(0,1fr))}.etik,.brand{grid-template-columns:minmax(0,1fr)}.brand svg{max-width:260px;margin:auto}.proef{grid-template-columns:120px minmax(0,1fr);gap:12px}}
 @media(max-width:560px){.sch td:first-child{white-space:normal}.kaarten{grid-template-columns:minmax(0,1fr);gap:8px}.kaarten .pl{width:60px}.opts.kiesplaat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts.kiesplaat.n3,.opts.kiesplaat.n6{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.kiesplaat label{padding:6px}.vk{min-width:74px;font-size:.88rem;padding:2px}.vulv .vht{font-size:.86rem}.vulv .vht th,.vulv .vht td{padding:4px}.boek{font-size:.82rem;border-spacing:2px}.boek th,.boek td{padding:4px 2px}.lok{margin:14px -10px}.proef{grid-template-columns:minmax(0,1fr)}.proef svg{max-width:130px;margin:auto}}
+@media(max-width:480px){.boek tr>:first-child{width:27%;padding-left:0;padding-right:0}.boek th{font-size:.8rem}}
+/* naslagboek */
+.nsl{margin:14px 0 18px}.kaft{display:inline-flex;align-items:center;gap:12px;background:#001343;color:#fff;border:0;border-left:8px solid #FFDF94;border-radius:4px 10px 10px 4px;padding:10px 18px 10px 14px;font:inherit;font-weight:700;cursor:pointer}.kaft svg{width:40px;height:36px}
+.nsl .open{margin-top:12px}.keus{margin-top:10px}.jo.lang{display:block}.jo.lang>div{display:grid;gap:8px;margin-top:10px;justify-content:start}.linten{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px}.linten button{border:0;border-radius:8px 8px 0 0;background:#CFE3E4;color:#001343;font:inherit;font-size:.93rem;font-weight:700;padding:9px 14px;cursor:pointer}.linten button[aria-pressed=true]{background:#FFDF94}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:#001343;padding:8px;border-radius:10px}.blz{background:#FFFDF6;padding:18px 22px 34px;position:relative;min-width:0}.blz:first-child{border-radius:6px 0 0 6px;box-shadow:inset -18px 0 18px -16px rgba(0,19,67,.35)}.blz:last-child{border-radius:0 6px 6px 0;box-shadow:inset 18px 0 18px -16px rgba(0,19,67,.35)}
+.blz h4{margin:0 0 8px;font-size:1.2rem}.blz h5{margin:0 0 6px;font-size:1rem}.blz p{margin:0 0 10px}.blz ol{margin:0 0 14px;padding-left:1.3em}.blz table{margin:0 0 12px;width:100%}.blz dl{margin:0 0 14px}.blz dt{font-weight:700}.blz dd{margin:0 0 8px}.blz svg{display:block;width:100%;max-width:200px;margin:4px auto 8px}.blz small{position:absolute;bottom:10px;left:22px;color:var(--zacht)}.blz:last-child small{left:auto;right:22px}
+@media(max-width:620px){.linten{padding:0 8px;gap:4px}.linten button{padding:8px 9px;font-size:.87rem}.spread{grid-template-columns:1fr}.blz{padding:14px 16px 16px}.blz small{display:none}.blz:first-child{border-radius:6px 6px 0 0;box-shadow:none;padding-bottom:4px}.blz:last-child{border-radius:0 0 6px 6px;box-shadow:none}}
+@media(prefers-reduced-motion:no-preference){.blz:last-child{transform-origin:left;animation:blad .45s ease-out}@keyframes blad{from{transform:perspective(1100px) rotateY(-75deg)}to{transform:none}}}
+/* eenvoudig voorbeeld vooraf */
+.vbo{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px 26px;align-items:start}.vbo svg{display:block;width:100%}.vbo ol{margin:0 0 12px;padding-left:1.3em}.vbo li{margin-bottom:8px}.vbo .mg{transition:transform .6s ease}.vbo p{margin:0 0 10px}.vbo .uitkomst{margin-top:12px}
+@media(max-width:620px){.vbo{grid-template-columns:1fr}.vbo svg{max-width:220px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.vbo .mg{transition:none}}
 </style>
 </head>
 <body>
@@ -865,26 +877,91 @@ function lus(el, f) {
   requestAnimationFrame(ga);
 }
 
+// Het naslagboek bij de proef. Per stof: links wat het is, rechts wat je kunt zien en een voorbeeld met een tekening.
+const BUISJE = (x, k, extra = '') => `<path d="M${x} 14V66a13 13 0 0 0 26 0V14z" fill="${k}"/>${extra}<path d="M${x} 8V66a13 13 0 0 0 26 0V8M${x - 4} 8H${x + 30}" fill="none" stroke="#001343" stroke-width="2.500" stroke-linecap="round"/>`;
+const NASLAG = [
+  { naam: 'poeders', links: ['**Keukenzout** is de stof natriumchloride. Dit zout is geen zuur en geen base. Er zit geen zetmeel in.', '**Zuiveringszout** is de stof natriumwaterstofcarbonaat. Dit is een **base** met waterstofcarbonaat. Er zit geen zetmeel in.', '**Maizena** wordt gemaakt van maïskorrels. Het bestaat uit **zetmeel**. Zetmeel is geen zuur en geen base.'],
+    kop: 'Zo herken je een onbekend poeder', stappen: ['Lees op deze bladzijden wat voor stof elk poeder is.', 'Zoek op de andere bladzijden op hoe je een base en zetmeel aantoont.', 'Doe die proeven met het onbekende poeder.', 'Vergelijk wat je ziet met het naslagboek en trek je conclusie.'], bij: 'Twijfel je? Doe dezelfde proef met een poeder dat je wel kent en vergelijk.' },
+  { naam: 'water', links: ['Water is een **oplosmiddel**. Veel stoffen lossen erin op, maar niet allemaal.', 'Doe je een vaste stof bij water, dan zie je dus of de stof in water oplost.'],
+    zie: [['De vloeistof is helder.', 'De stof is opgelost.'], ['De vloeistof is troebel.', 'De stof is niet opgelost. Er zweven kleine korrels in het water.']],
+    beeld: BUISJE(42, '#CDEBF2') + BUISJE(112, '#F1F3F0', [[118, 30], [130, 38], [120, 47], [131, 56], [122, 64], [127, 72], [128, 24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.800" fill="#A9AFA6"/>`).join('')), bij: 'Suiker lost op in water (links). Krijtpoeder lost niet op (rechts).' },
+  { naam: 'azijn', links: ['Azijn is een oplossing van azijnzuur in water. Azijn is dus **zuur**.', 'Een zuur kan reageren met een **base**. Met azijn kun je dus onderzoeken of een poeder een base is. Op de volgende bladzijde lees je meer over basen.'],
+    zie: [['Het poeder bruist.', 'Het poeder reageert met het zuur en er ontstaat koolstofdioxide. Dat gebeurt alleen bij een base.'], ['Er komen geen bellen.', 'Je hebt geen base aangetoond.']],
+    beeld: `<path d="M22 74Q30 46 62 52Q92 34 122 50Q152 48 160 74z" fill="#EFEBDD" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><path d="M91 6C83 18 82 22 82 25a9 9 0 0 0 18 0C100 22 99 18 91 6z" fill="#E6EFD0" stroke="#001343" stroke-width="2"/>${[[74, 42, 4], [84, 38, 5], [95, 39, 6], [106, 41, 4], [66, 46, 3], [114, 45, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#5C84A8" stroke-width="1.500"/>`).join('')}`, bij: 'Kalkaanslag bruist met azijn. Kalk is een base.' },
+  { naam: 'basen', links: ['Een **base** is een stof die met een zuur kan reageren. Het mengsel wordt daardoor minder zuur.', 'Sommige basen bevatten **carbonaat** of waterstofcarbonaat. Als zo’n base met een zuur reageert, ontstaat het gas koolstofdioxide. Dat zie je als bruisen.', 'Andere basen reageren ook met een zuur, maar die bruisen niet.'],
+    tabel: [['base', 'met azijn'], ['kalk', 'bruist'], ['soda', 'bruist'], ['natriumhydroxide', 'geen bellen'], ['ammonia', 'geen bellen']],
+    kop: 'Zo redeneer je', stappen: ['Een wit poeder bruist met azijn.', 'Er ontstaat koolstofdioxide. In het poeder zit dus carbonaat of waterstofcarbonaat.', 'Conclusie: het poeder is een base.'], bij: 'Let op: ook sommige metalen geven bellen met een zuur. Dat is een ander gas, en een metaal is geen base.' },
+  { naam: 'joodoplossing', links: ['In een joodoplossing zit de stof jood. De oplossing is geelbruin.', 'Jood kleurt blauwzwart als er **zetmeel** bij komt. Je kunt er dus zetmeel mee aantonen. Een stof waarmee je een andere stof aantoont, heet een **reagens**.'],
+    zie: [['De kleur wordt blauwzwart.', 'Er zit zetmeel in.'], ['De kleur blijft geelbruin.', 'Er zit geen zetmeel in.']],
+    beeld: `<ellipse cx="91" cy="56" rx="62" ry="24" fill="#C79A5B" stroke="#001343" stroke-width="2.500"/><ellipse cx="91" cy="53" rx="56" ry="19" fill="#F6E7B0"/><path d="M70 52Q76 42 92 44Q112 42 112 53Q108 63 90 61Q72 63 70 52z" fill="#1E2140"/><path d="M91 4C84 14 83 18 83 21a8 8 0 0 0 16 0C99 18 98 14 91 4z" fill="#C98A3A" stroke="#001343" stroke-width="2"/>`, bij: 'Een schijfje aardappel met joodoplossing. In aardappels zit zetmeel.' }];
+
+// Een eenvoudig voorbeeld vooraf, stap voor stap: is dit blikje van staal of van aluminium?
+const BLIKSTAPPEN = [
+  ['Onderzoeksvraag', 'Is dit blikje van staal of van aluminium?'],
+  ['Opzoeken', 'Staal bestaat vooral uit ijzer. Een magneet trekt ijzer aan. Een magneet trekt aluminium niet aan.'],
+  ['Handeling', 'Ik houd een magneet tegen het blikje en laat los.'],
+  ['Waarneming', 'De magneet blijft aan het blikje hangen.'],
+  ['Conclusie', 'De magneet trekt het blikje aan, dus het blikje is van staal.']];
+function blikje(el) {
+  let stap = 1;
+  const blik = k => `<path d="M58 62L66 50H114L122 62V152L114 162H66L58 152z" fill="${k}" stroke="#001343" stroke-width="3" stroke-linejoin="round"/><path d="M58 62H122M58 152H122" stroke="#001343" stroke-width="2"/><ellipse cx="90" cy="50" rx="24" ry="5" fill="#D5DAE5" stroke="#001343" stroke-width="2.500"/><path d="M68 74V140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;
+  const magneet = '<path d="M0 -22H26A22 22 0 0 1 26 22H0V8H26A8 8 0 0 0 26 -8H0z" fill="#D9322B" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/><path d="M0 -22H11V-8H0zM0 8H11V22H0z" fill="#D5DAE5" stroke="#001343" stroke-width="2.500" stroke-linejoin="round"/>';
+  el.innerHTML = `<h3>Eerst een eenvoudig voorbeeld: het blikje</h3><p>Zo gaat een klein onderzoek van vraag naar conclusie.</p><div class="vbo"><svg viewBox="0 0 240 190" role="img"><rect width="240" height="190" rx="10" fill="#fff"/><path d="M0 163H240V180a10 10 0 0 1 -10 10H10a10 10 0 0 1 -10 -10z" fill="#C9D2DE"/><path d="M0 163H240" stroke="#001343" stroke-width="3"/><g class="bl"></g><g class="mg">${magneet}</g></svg><div><ol></ol><button class="knop vs">Volgende stap</button><div class="ander" hidden><p><b>Nu jij.</b> Je houdt de magneet tegen een ander blikje. De magneet valt op tafel. Wat is je conclusie?</p>${knoppen(['Het is van staal.', 'Het is van aluminium.'], -1)}<p class="uitkomst" aria-live="polite"></p></div></div></div>`;
+  const teken = () => {
+    const klaar = stap > BLIKSTAPPEN.length;
+    $('ol', el).innerHTML = BLIKSTAPPEN.slice(0, stap).map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join('');
+    $('.bl', el).innerHTML = blik(klaar ? '#3F9C7A' : '#E8A33D');
+    $('.mg', el).style.transform = klaar ? 'translate(160px,140px)' : stap > 2 ? 'translate(124px,106px)' : 'translate(176px,60px)';
+    $('svg', el).setAttribute('aria-label', klaar ? 'Een ander blikje. De magneet ligt op tafel.' : stap > 2 ? 'Een blikje met een magneet ertegenaan' : 'Een blikje en een magneet');
+    $('.vs', el).hidden = klaar; $('.vs', el).textContent = stap === BLIKSTAPPEN.length ? 'Nu jij: een ander blikje' : 'Volgende stap'; $('.ander', el).hidden = !klaar;
+  };
+  $('.vs', el).onclick = () => { stap++; teken(); };
+  const rij = $('.keer', el);
+  rij.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { drukIn(rij, i); $('.uitkomst', el).innerHTML = i ? '<b>Goed.</b> Een magneet trekt staal aan. Dat gebeurt hier niet, dus dit blikje is van aluminium.' : 'Nog niet goed. Kijk bij stap 2: wat doet een magneet met ijzer?'; }; });
+  teken();
+}
+
 const SIMS = {
-  // Onderdeel 1: zoek met drie proeven uit welk wit poeder in welk potje zit.
+  // Onderdeel 1: zoek met proeven en het naslagboek uit welk poeder in het potje zonder etiket zit.
   poeder(el) {
-    const stof = { zout: 'keukenzout', soda: 'zuiveringszout', zetmeel: 'maizena' }, potten = Object.keys(stof).sort(() => Math.random() - .5);
+    const vooraf = document.createElement('div'); vooraf.className = 'blok vb'; el.before(vooraf); blikje(vooraf);
+    const stof = { zout: 'keukenzout', soda: 'zuiveringszout', zetmeel: 'maizena' }, potten = [...Object.keys(stof), ''], namen = [...Object.values(stof), 'onbekend poeder'], ONB = 3;
+    const loot = () => { const k = Object.keys(stof).filter(x => x !== potten[ONB]); potten[ONB] = k[Math.floor(Math.random() * k.length)]; };
+    // reden = de uitleg die bij het poeder hoort, nodig = met welke vloeistoffen je het moet testen om het zeker te weten
+    const reden = { soda: 'Het bruist met azijn, dus het is een base.', zout: 'Het bruist niet met azijn en het wordt niet blauwzwart met joodoplossing.', zetmeel: 'Het wordt blauwzwart met joodoplossing, dus er zit zetmeel in.' }, nodig = { zout: [1, 2], soda: [1], zetmeel: [2] };
+    loot();
     const vloeistof = [{ naam: 'water', k: '#CDEBF2' }, { naam: 'azijn', k: '#E6EFD0' }, { naam: 'joodoplossing', k: '#C98A3A' }];
     // kort = in het logboek, lang = onder de proef, k = kleur na afloop, rest = het poeder blijft over, bel = bruist
     const UIT = {
       zout: [{ kort: 'helder', lang: 'Het poeder verdwijnt. De vloeistof is helder.' }, { kort: 'helder', lang: 'Het poeder verdwijnt. De vloeistof is helder en er zijn geen bellen.' }, { kort: 'blijft bruin', lang: 'De vloeistof blijft geelbruin.' }],
       soda: [{ kort: 'helder', lang: 'Het poeder verdwijnt. De vloeistof is helder.' }, { kort: 'bruist', lang: 'Het poeder bruist en er ontstaat schuim.', bel: true }, { kort: 'blijft bruin', lang: 'De vloeistof blijft geelbruin.' }],
       zetmeel: [{ kort: 'troebel', lang: 'De vloeistof wordt wit en troebel.', k: '#F4F4EE', rest: true }, { kort: 'troebel', lang: 'De vloeistof wordt wit en troebel. Er zijn geen bellen.', k: '#F1F3E2', rest: true }, { kort: 'blauwzwart', lang: 'De vloeistof wordt blauwzwart.', k: '#1E2140', rest: true }] };
-    const boek = [['', '', ''], ['', '', ''], ['', '', '']];
+    const boek = namen.map(() => ['', '', '']);
     let pot = 0, vl = 0, t = -1, u = null, klaarMet = false; const bellen = Array.from({ length: 14 }, (_, i) => ({ x: 63 + (i * 23) % 35, f: (i * .618) % 1, r: 2 + i % 3 }));
-    el.innerHTML = `<h3>Probeer het zelf: welk poeder is het?</h3><p>In potje 1, 2 en 3 zit keukenzout, zuiveringszout en maizena. Alle drie zijn wit en je mag niet proeven. <b>Onderzoeksvraag: welk poeder zit in welk potje?</b></p>
+    el.innerHTML = `<h3>Probeer het zelf: het onbekende poeder</h3><p>In een potje zonder etiket zit keukenzout, zuiveringszout of maizena. <b>Onderzoeksvraag: welk poeder zit in het potje?</b> In het naslagboek lees je wat voor stof elk poeder is en wat je met water, azijn en joodoplossing kunt aantonen.</p>
+      <div class="nsl"><button class="kaft" aria-expanded="false"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M22 8Q13 2 3 5V34Q13 31 22 37Q31 31 41 34V5Q31 2 22 8z" fill="#FFFDF6" stroke="#FFDF94" stroke-width="2.500" stroke-linejoin="round"/><path d="M22 8V36M8 12Q13 11 17 13M8 19Q13 18 17 20M36 12Q31 11 27 13M36 19Q31 18 27 20" fill="none" stroke="#001343" stroke-width="2" stroke-linecap="round"/></svg><span></span></button><div class="open" hidden><div class="linten" role="group" aria-label="Kies een bladzijde">${NASLAG.map((n, i) => `<button data-blz="${i}">${n.naam}</button>`).join('')}</div><div class="spread" aria-live="polite"></div></div></div>
       <div class="proef"><svg viewBox="0 0 160 250" role="img" aria-label="Reageerbuis met een wit poeder"><rect width="160" height="250" rx="10" fill="#E4E9F2"/><path d="M58 60V208a22 22 0 0 0 44 0V60z" fill="#F7F9FC"/><rect class="nat" x="59" width="42"/><path class="hoop" fill="#fff" stroke="#8892AB" stroke-width="1.500"/><g class="bub"></g><path d="M56 60V208a24 24 0 0 0 48 0V60" fill="none" stroke="#001343" stroke-width="4"/><path d="M50 60H110" stroke="#001343" stroke-width="4" stroke-linecap="round"/><g class="pip"><path d="M75 0V26L79 46H81L85 26V0z" fill="#EAF6F8" stroke="#001343" stroke-width="2.500"/><rect class="pk" x="76" y="4" width="8" height="24"/></g><circle class="drop" cx="80" r="4"/></svg>
-      <div><div class="groepje p1"><b>Poeder uit</b>${knoppen(['potje 1', 'potje 2', 'potje 3'], 0)}</div><div class="groepje p2"><b>Voeg toe</b>${knoppen(vloeistof.map(v => v.naam), 0)}</div><button class="knop doe">Voer de proef uit</button>
+      <div><div class="groepje p1"><b>Poeder</b>${knoppen(namen, 0)}</div><div class="groepje p2"><b>Voeg toe</b>${knoppen(vloeistof.map(v => v.naam), 0)}</div><button class="knop doe">Voer de proef uit</button>
       <p class="hand"></p><p class="waar" aria-live="polite"></p></div></div><h3>Logboek met je waarnemingen</h3><table class="boek"></table>
       <div class="besluit"><h3 style="margin-top:18px">Je conclusie</h3><div class="keus"></div><button class="knop na">Controleer je conclusie</button><p class="oordeel" aria-live="polite"></p></div>`;
+    // het naslagboek: open op de bladzijde waar je gebleven was
+    const boekOpen = $('.nsl .open', el), kaft = $('.kaft', el);
+    let blz = 0;
+    const slaOp = i => {
+      blz = i;
+      const n = NASLAG[i];
+      $('.spread', el).innerHTML = `<div class="blz"><h4>${n.naam}</h4>${n.links.map(z => `<p>${tekst(z)}</p>`).join('')}<small>${2 * i + 2}</small></div><div class="blz">${n.zie ? `<h5>Wat zie je en wat betekent dat?</h5><dl>${n.zie.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><h5>Voorbeeld</h5><svg viewBox="0 0 182 84" aria-hidden="true">${n.beeld}</svg>` : `<h5>${n.kop}</h5><ol>${n.stappen.map(z => `<li>${z}</li>`).join('')}</ol>${n.tabel ? `<h5>Voorbeelden van basen</h5>${tabel(n.tabel)}` : ''}`}<p>${n.bij}</p><small>${2 * i + 3}</small></div>`;
+      el.querySelectorAll('[data-blz]').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    };
+    const zetKaft = () => { kaft.setAttribute('aria-expanded', !boekOpen.hidden); $('span', kaft).textContent = boekOpen.hidden ? 'Open het naslagboek' : 'Sluit het naslagboek'; };
+    kaft.onclick = () => { boekOpen.hidden = !boekOpen.hidden; if (!boekOpen.hidden) slaOp(blz); zetKaft(); };
+    el.querySelectorAll('[data-blz]').forEach((b, i) => { b.onclick = () => slaOp(i); });
+    zetKaft();
     const doe = $('.doe', el), r1 = $('.p1 .keer', el), r2 = $('.p2 .keer', el);
-    $('.keus', el).innerHTML = [0, 1, 2].map(i => `<div class="jo" role="radiogroup" aria-label="potje ${i + 1}"><span>potje ${i + 1}</span><div>${Object.entries(stof).map(([k, n]) => `<label><input type="radio" name="potje${i}" value="${k}"><span>${n}</span></label>`).join('')}</div></div>`).join('');
-    const tekenBoek = () => { $('.boek', el).innerHTML = `<tr><th></th>${vloeistof.map(v => `<th>${v.naam}</th>`).join('')}</tr>${boek.map((r, i) => `<tr><th>potje ${i + 1}</th>${r.map(c => `<td class="${c ? 'af' : ''}">${c}</td>`).join('')}</tr>`).join('')}`; };
+    const kies = (naam, kop, opt) => `<div class="jo${naam === 'reden' ? ' lang' : ''}" role="radiogroup" aria-label="${kop}"><span>${kop}</span><div>${Object.entries(opt).map(([k, n]) => `<label><input type="radio" name="${naam}" value="${k}"><span>${n}</span></label>`).join('')}</div></div>`;
+    $('.keus', el).innerHTML = kies('wat', 'Het onbekende poeder is:', stof) + kies('reden', 'Dat weet ik, want:', reden);
+    const breek = s => s.replace('joodop', 'jood&shy;op').replace('szout', 's&shy;zout').replace('nzout', 'n&shy;zout');   // waar een lang woord op een telefoon mag worden afgebroken
+    const tekenBoek = () => { $('.boek', el).innerHTML = `<tr><th></th>${vloeistof.map(v => `<th>${breek(v.naam)}</th>`).join('')}</tr>${boek.map((r, i) => `<tr><th>${breek(namen[i])}</th>${r.map(c => `<td class="${c ? 'af' : ''}">${c}</td>`).join('')}</tr>`).join('')}`; };
     const meng = (a, b, f) => { const n = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = n(a), y = n(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join()})`; };
     const teken = () => {
       const giet = t < 0 ? 0 : Math.min(1, t / 2200), mix = t < 0 ? 0 : Math.max(0, Math.min(1, (t - 1500) / 2000)), v = vloeistof[vl], h = 92 * giet, nat = $('.nat', el);
@@ -902,17 +979,24 @@ const SIMS = {
     [[r1, i => { pot = i; }], [r2, i => { vl = i; }]].forEach(([r, f]) => r.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { f(i); drukIn(r, i); leeg(); }; }));
     doe.onclick = () => {
       t = 0; u = UIT[potten[pot]][vl]; klaarMet = false; doe.disabled = true;
-      $('.hand', el).innerHTML = tekst(`**Handeling:** ik doe ${vloeistof[vl].naam} bij het poeder uit potje ${pot + 1}.`); $('.waar', el).textContent = '';
+      $('.hand', el).innerHTML = tekst(`**Handeling:** ik doe ${vloeistof[vl].naam} bij ${pot === ONB ? 'het onbekende poeder' : namen[pot]}.`); $('.waar', el).textContent = '';
     };
+    let af = false;
     $('.na', el).onclick = () => {
-      const w = [0, 1, 2].map(i => ($(`[name=potje${i}]:checked`, el) || {}).value), o = $('.oordeel', el), n = boek.flat().filter(Boolean).length, zegO = s => { o.innerHTML = tekst(s); };
-      if (w.some(x => !x)) return zegO('Kies eerst bij elk potje een poeder.');
-      if (new Set(w).size < 3) return zegO('In elk potje zit een ander poeder.');
-      const goed = w.every((x, i) => x === potten[i]);
-      if (!n) return zegO('Je hebt nog geen proef gedaan. Een conclusie zonder waarnemingen is een gok.');
-      if (!goed) return zegO('Dit klopt nog niet met de proeven. Tip: zuiveringszout bruist met azijn. Zetmeel, de stof waar maizena uit bestaat, wordt blauwzwart met een joodoplossing.');
-      const uniek = potten.map((p, i) => boek[i]).every((r, i) => !Object.keys(stof).some(k => k !== potten[i] && r.every((c, j) => !c || c === UIT[k][j].kort)));
-      zegO(uniek ? '**Goed.** Je conclusie past bij je waarnemingen: alleen zuiveringszout bruist met azijn, en alleen maizena wordt blauwzwart met een joodoplossing.' : '**Het klopt**, maar je waarnemingen bewijzen het nog niet helemaal. Bij welk potje kan het nog een ander poeder zijn? Doe nog een proef.');
+      const o = $('.oordeel', el), zegO = x => { o.innerHTML = tekst(x); }, na = $('.na', el), rij = boek[ONB];
+      if (af) {   // een nieuw potje
+        af = false; loot(); boek[ONB] = ['', '', '']; el.querySelectorAll('.keus input').forEach(x => { x.checked = false; }); na.textContent = 'Controleer je conclusie';
+        pot = ONB; drukIn(r1, ONB); leeg(); tekenBoek(); return zegO('Er staat een nieuw potje klaar. Welk poeder is het nu?');
+      }
+      const [wat, want] = ['wat', 'reden'].map(n => ($(`[name=${n}]:checked`, el) || {}).value);
+      if (!rij.some(Boolean)) return zegO('Je hebt het onbekende poeder nog niet getest. Een conclusie zonder waarnemingen is een gok.');
+      if (!wat || !want) return zegO('Kies een poeder en kies ook de uitleg die erbij hoort.');
+      const bots = rij.findIndex((c, v) => c && c !== UIT[wat][v].kort), mist = nodig[wat].find(v => !rij[v]);
+      if (bots >= 0) return zegO(`Dit past niet bij je waarnemingen. Je zag bij het onbekende poeder met ${vloeistof[bots].naam}: **${rij[bots]}**. Zoek in het naslagboek op wat dat betekent.`);
+      if (mist !== undefined) return zegO(`Dit kan kloppen, maar je weet het nog niet zeker. Test het onbekende poeder ook met **${vloeistof[mist].naam}**.`);
+      if (want !== wat) return zegO(`Het poeder klopt, maar de uitleg niet. Lees in het naslagboek wat voor stof ${stof[wat]} is.`);
+      zegO({ soda: '**Goed.** Het poeder bruist met azijn. Er ontstaat koolstofdioxide, dus het is een base. Van de drie poeders is alleen zuiveringszout een base.', zetmeel: '**Goed.** Het poeder wordt blauwzwart met joodoplossing, dus er zit zetmeel in. Van de drie poeders bevat alleen maizena zetmeel.', zout: '**Goed.** Het poeder bruist niet met azijn, dus het is geen zuiveringszout. Het wordt ook niet blauwzwart met joodoplossing, dus het is geen maizena. Dan blijft keukenzout over.' }[wat]);
+      af = true; na.textContent = 'Onderzoek een nieuw potje';
     };
     tekenBoek(); teken();
     lus($('.proef', el), dt => {
