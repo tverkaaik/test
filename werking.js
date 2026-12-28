@@ -25,7 +25,7 @@ const hoortHier = o => klassenVan(o).some(k => heeft(k, niveau)) || !klassenVan(
 // Deze klassen krijgen altijd een knop, ook als er nog geen opdrachten voor zijn.
 const VASTEKLASSEN = ['3 mavo', '4 mavo', '3 havo', '4 havo', '5 havo', '3 vwo', '4 vwo', '5 vwo', '6 vwo'];
 // Bij deze klassen staat ook de stof van eerdere klassen, als voorkennis.
-const VOORKENNIS = { '4 mavo': ['3 mavo'], '5 havo': ['4 havo'] };
+const VOORKENNIS = { '4 mavo': ['3 mavo'], '5 havo': ['4 havo'], '5 vwo': ['4 vwo'], '6 vwo': ['4 vwo', '5 vwo'] };
 const inKlas = (o, k) => klassenVan(o).some(x => x === k || (VOORKENNIS[k] || []).includes(x));
 
 const lijst = OPDRACHTEN.filter(Boolean).filter(hoortHier);
