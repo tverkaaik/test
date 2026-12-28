@@ -53,16 +53,16 @@
 const INSTELLINGEN = {
   titel: 'Veiligheid',
   ondertitel: 'Havo 3 · Practicum en onderzoek',
-  intro: 'Bij scheikunde doe je zelf proeven, soms met gevaarlijke stoffen of met vuur. Dat kan veilig, als je weet waar je op moet letten. Je leert wat er op een etiket staat, hoe je veilig werkt, hoe je met een brander omgaat en hoe je een onderzoek opbouwt. Elk onderdeel heeft uitleg, iets om zelf te proberen, voorbeelden en opgaven.',
+  intro: 'Bij scheikunde doe je zelf proeven, soms met gevaarlijke stoffen of met vuur. Dat kan veilig, als je weet waar je op moet letten. Je leert wat er op een etiket staat, hoe je veilig werkt en hoe je met een brander omgaat. Elk onderdeel heeft uitleg, iets om zelf te proberen, voorbeelden en opgaven.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 4 weg om het laatste onderdeel te verbergen.
-  onderdelen: [1, 2, 3, 4],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 3 weg om het laatste onderdeel te verbergen.
+  onderdelen: [1, 2, 3],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'veiligheid-h3-v2'.
-  versie: 'veiligheid-h3-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'veiligheid-h3-v3'.
+  versie: 'veiligheid-h3-v2'
 };
 
 const ONDERDELEN = [
@@ -421,105 +421,6 @@ const ONDERDELEN = [
         hint: 'Wat blijft er achter als water verdampt?'
       }
     ]
-  },
-
-  /* ------------------------------ 4 ------------------------------ */
-  {
-    nr: 4,
-    kort: 'Onderzoek doen',
-    titel: 'Onderzoek doen',
-    leerdoel: 'Je kunt de stappen van een onderzoek noemen en handelingen, waarnemingen en conclusies uit elkaar houden.',
-    uitleg: [
-      'Een **onderzoek** begint met een **onderzoeksvraag**: een duidelijke vraag die je met een proef kunt beantwoorden. Daarna bedenk je een **experiment** en schrijf je een **werkplan**. Daarin staat precies wat je gaat doen en wat je nodig hebt. Dan voer je het experiment uit.',
-      'Tijdens het experiment schrijf je alles op in een **logboek**. Zo kun je later nagaan wat er gebeurde, en kan iemand anders jouw proef herhalen. Houd drie dingen goed uit elkaar:'
-    ],
-    tabellen: [
-      { kop: 'Wat schrijf je op?', rijen: [
-        ['soort zin', 'vraag die je stelt', 'voorbeeld'],
-        ['handeling', 'Wat doe ik?', 'Ik leg een ei in een glas water.'],
-        ['waarneming', 'Wat zie, hoor, ruik, voel of meet ik?', 'Het ei zakt naar de bodem.'],
-        ['conclusie', 'Wat weet ik nu?', 'Het ei heeft een grotere dichtheid dan water.']
-      ] }
-    ],
-    uitlegNa: ['Een **waarneming** is voor iedereen hetzelfde. Een **conclusie** bedenk je zelf, met behulp van je waarnemingen. De conclusie geeft antwoord op de onderzoeksvraag.'],
-    regel: ['**Doen: handeling. Merken of meten: waarneming. Bedenken: conclusie.**', 'Proeven met je tong is bij scheikunde nooit een manier om iets waar te nemen.'],
-    sim: 'poeder',
-    voorbeeld: [
-      {
-        naam: 'roest', vraag: 'Joris wil weten of ijzer sneller roest in zout water. Hij legt een spijker in kraanwater en een spijker in zout water. Na drie dagen zit er op de spijker in het zoute water meer bruin poeder. Wat is de handeling, wat is de waarneming en wat is de conclusie?',
-        regels: ['**Handeling:** Joris legt de spijkers in kraanwater en in zout water.', '**Waarneming:** op de spijker in zout water zit meer bruin poeder.', '**Conclusie:** ijzer roest sneller in zout water dan in kraanwater. Dit is het antwoord op zijn vraag.']
-      }
-    ],
-    opgaven: [
-      {
-        id: '4.1', type: 'koppel', vraag: 'Amir onderzoekt wat een vlam nodig heeft. Hij gebruikt een waxinelichtje en twee glazen potten. Welke soort zin is dit?',
-        opties: ['handeling', 'waarneming', 'conclusie'],
-        rijen: [
-          ['Ik zet een kleine pot over het brandende waxinelichtje.', 'handeling', 'Dit is iets wat Amir doet.'],
-          ['De vlam wordt kleiner en gaat uit.', 'waarneming', 'Dit kan iedereen zien.'],
-          ['Ik doe hetzelfde met een grote pot.', 'handeling', 'Dit is iets wat Amir doet.'],
-          ['In de grote pot brandt het lichtje 21 seconden langer.', 'waarneming', 'Dit heeft Amir gemeten.'],
-          ['Een vlam heeft lucht nodig om te blijven branden.', 'conclusie', 'Dit kun je niet zien. Amir heeft het bedacht met zijn waarnemingen.']
-        ],
-        hint: 'Kan iedereen het zien of meten? Dan is het een waarneming.',
-        uitwerking: 'Potten neerzetten zijn handelingen. Dat de vlam uitgaat en de gemeten tijd zijn waarnemingen. Dat een vlam lucht nodig heeft, is de conclusie.'
-      },
-      {
-        id: '4.2', type: 'koppel', slepen: true, vraag: 'Sleep de stappen van een onderzoek in de goede volgorde.',
-        opties: ['stap 1', 'stap 2', 'stap 3', 'stap 4', 'stap 5'],
-        rijen: [
-          ['Je schrijft een werkplan.', 'stap 3'],
-          ['Je trekt een conclusie.', 'stap 5'],
-          ['Je stelt een onderzoeksvraag op.', 'stap 1'],
-          ['Je voert de proef uit en houdt een logboek bij.', 'stap 4'],
-          ['Je bedenkt een experiment dat bij de vraag past.', 'stap 2']
-        ],
-        hint: 'Waar begint een onderzoek mee? En waar geef je antwoord op?',
-        uitwerking: 'Onderzoeksvraag, experiment bedenken, werkplan schrijven, uitvoeren met logboek en conclusie trekken.'
-      },
-      {
-        id: '4.3', type: 'keuze', vraag: 'Je doet een bruistablet in een glas water. Welke zin is een waarneming?',
-        opties: [
-          ['Er ontstaat koolstofdioxide.', 'Je ziet wel bellen, maar niet welk gas erin zit.'],
-          ['Er komen bellen omhoog en je hoort gesis.', 'Dit zie en hoor je.'],
-          ['Ik wacht tot het tablet weg is.', 'Dit is iets wat je doet.'],
-          ['Bruistabletten werken het best in koud water.', 'Dit is een conclusie, en je hebt er te weinig voor onderzocht.']
-        ],
-        antwoord: 'B',
-        hint: 'Welke zin kun je opschrijven zonder iets te bedenken?',
-        uitwerking: 'B: de bellen zie je en het gesis hoor je. Dat het gas koolstofdioxide is, kun je niet zien.'
-      },
-      {
-        id: '4.4', type: 'keuze', vraag: 'Welke onderzoeksvraag kun je het best beantwoorden met één experiment?',
-        opties: [
-          ['Hoe werkt een batterij?', 'Deze vraag is te groot voor één experiment.'],
-          ['Is schoonmaken belangrijk?', 'Dit is een mening. Die kun je niet meten.'],
-          ['Welke stoffen bestaan er allemaal?', 'Hier ben je met één experiment nooit mee klaar.'],
-          ['Smelt een ijsblokje sneller in zout water dan in kraanwater?', 'Je weet precies wat je moet doen en wat je moet meten.']
-        ],
-        antwoord: 'D',
-        hint: 'Bij welke vraag weet je meteen wat je moet meten?',
-        uitwerking: 'D: je legt twee ijsblokjes in de twee soorten water en meet de tijd.'
-      },
-      {
-        id: '4.5', type: 'stappen', vraag: 'Mila onderzoekt of een suikerklontje sneller oplost in warmer water. Ze gebruikt elke keer 150 mL water en roert niet.',
-        tabel: [['temperatuur van het water', 'tijd tot het klontje weg is'], ['20 °C', '310 s'], ['40 °C', '165 s'], ['60 °C', '80 s']],
-        stappen: [
-          { type: 'keuze', label: 'a. Welke zin is een goede conclusie?', opties: [['Bij 60 °C duurde het 80 s.', 'Dit is een waarneming uit de tabel.'], ['Een suikerklontje lost sneller op als het water warmer is.', 'Dit geeft antwoord op de onderzoeksvraag.'], ['Alle vaste stoffen lossen sneller op in warm water.', 'Mila heeft alleen suiker onderzocht.'], ['Ik deed drie keer 150 mL water in een glas.', 'Dit is een handeling.']], antwoord: 'B', uitwerking: 'B: dit antwoord past bij haar vraag en bij haar metingen, en gaat alleen over suiker.' },
-          { type: 'keuze', label: 'b. Waarom gebruikt Mila elke keer evenveel water?', opties: [['Anders loopt het glas over.', 'Dat is niet de reden. Denk aan een eerlijke vergelijking.'], ['Dan lost het klontje sneller op.', 'Ze wil niet dat het zo snel mogelijk gaat. Ze wil eerlijk vergelijken.'], ['Dan weet ze zeker dat het verschil door de temperatuur komt.', 'Ze verandert maar één ding tegelijk.']], antwoord: 'C', uitwerking: 'C: als ze ook de hoeveelheid water verandert, weet ze niet waardoor het verschil komt.' }
-        ],
-        hint: 'De onderzoeksvraag is: lost een suikerklontje sneller op in warmer water?'
-      },
-      {
-        id: '4.6', type: 'stappen', vraag: 'In het lab staat een flesje zonder etiket met een kleurloze vloeistof. Het is een van de vier vloeistoffen uit de tabel. De TOA wuift wat damp naar zich toe en ruikt niets. Daarna laat de TOA een paar druppels verdampen. Er blijft een witte vaste stof achter.',
-        tabel: [['vloeistof', 'geur', 'na verdampen'], ['alcohol', 'ja', 'niets'], ['gedestilleerd water', 'nee', 'niets'], ['schoonmaakazijn', 'ja', 'niets'], ['zout water', 'nee', 'witte vaste stof']],
-        stappen: [
-          { type: 'keuze', label: 'a. Welke vloeistof zit er in het flesje?', opties: [['alcohol', 'Alcohol heeft een geur.'], ['gedestilleerd water', 'Dan blijft er niets achter na het verdampen.'], ['schoonmaakazijn', 'Azijn ruik je meteen.'], ['zout water', 'Geen geur en wel een witte vaste stof: dat past allebei.']], antwoord: 'D', uitwerking: 'D: alleen bij zout water passen beide waarnemingen.' },
-          { type: 'keuze', label: 'b. Een leerling zegt: ‘Even proeven gaat sneller.’ Wat is het beste antwoord?', opties: [['Dat mag, want zout water is niet gevaarlijk.', 'Dat weet je pas na het onderzoek. Vooraf kon er van alles in het flesje zitten.'], ['Dat mag niet, want je weet niet wat er in het flesje zit.', 'Een onbekende stof kan giftig of bijtend zijn.'], ['Dat mag, als je maar één druppel neemt.', 'Ook één druppel kan gevaarlijk zijn.']], antwoord: 'B', uitwerking: 'B: je proeft nooit van een stof in het lab. Zeker niet als er geen etiket op zit.' }
-        ],
-        hint: 'Streep in de tabel de vloeistoffen weg die niet bij de waarnemingen passen.'
-      }
-    ]
   }
 ];
 
@@ -530,9 +431,7 @@ const EXITTICKET = [
   { id: 'E4', bij: 2, type: 'keuze', vraag: 'Je bent klaar met de proef, maar je buurman verwarmt nog een vloeistof. Mag jij je bril al afzetten?', opties: [['Ja, want jouw proef is klaar.'], ['Ja, als je ver genoeg van je eigen tafel gaat zitten.'], ['Nee, want ook bij zijn proef kan er iets in jouw ogen spatten.'], ['Nee, want zonder bril kun je de vloeistof niet goed zien.']] },
   { id: 'E5', bij: 3, type: 'keuze', vraag: 'Je wilt een schaaltje van 300 °C verplaatsen. Welk hulpmiddel kies je? Klik het aan.', platen: ['houder', 'spuitfles', 'driepoot', 'kroezentang'], opties: [[''], [''], [''], ['']] },
   { id: 'E6', bij: 3, type: 'koppel', slepen: true, vraag: 'Je werkt met een ruisende vlam en wilt de brander uitzetten. Sleep de handelingen in de goede volgorde.', opties: ['stap 1', 'stap 2', 'stap 3'], rijen: [['Je draait het gas op de brander dicht.'], ['Je sluit de luchttoevoer, zodat de vlam geel wordt.'], ['Je sluit de gaskraan op tafel.']] },
-  { id: 'E7', bij: 3, type: 'keuze', vraag: 'Je moet een klein beetje oplossing in een reageerbuis voorzichtig verwarmen. Hoe zet je de luchttoevoer?', opties: [['Dicht, voor een gele vlam.'], ['Een beetje open, voor een kleurloze vlam.'], ['Ver open, voor een ruisende vlam.'], ['Dat maakt niet uit, als het gas maar ver open staat.']] },
-  { id: 'E8', bij: 4, type: 'koppel', vraag: 'Een leerling onderzoekt een stukje kalksteen. Welke soort zin is dit?', opties: ['handeling', 'waarneming', 'conclusie'], rijen: [['De massa van het stukje is 4,2 g.'], ['Ik druppel zoutzuur op het stukje.'], ['Kalksteen reageert met zoutzuur.'], ['Het stukje bruist en wordt kleiner.']] },
-  { id: 'E9', bij: 4, type: 'keuze', vraag: 'Je vergelijkt twee wasmiddelen. Wasmiddel 1 gebruik je bij 30 °C en wasmiddel 2 bij 60 °C. De was met wasmiddel 2 is schoner. Welke conclusie kun je trekken?', opties: [['Wasmiddel 2 werkt beter dan wasmiddel 1.'], ['Wassen bij 60 °C werkt beter dan wassen bij 30 °C.'], ['Geen van beide, want er zijn twee dingen tegelijk veranderd.'], ['Wasmiddel 1 werkt niet.']] }
+  { id: 'E7', bij: 3, type: 'keuze', vraag: 'Je moet een klein beetje oplossing in een reageerbuis voorzichtig verwarmen. Hoe zet je de luchttoevoer?', opties: [['Dicht, voor een gele vlam.'], ['Een beetje open, voor een kleurloze vlam.'], ['Ver open, voor een ruisende vlam.'], ['Dat maakt niet uit, als het gas maar ver open staat.']] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1392,61 +1291,6 @@ const SIMS = {
       if (stroomt() && !brandt && lucifer <= 0) { weg += dt; if (weg > 500) zeg('**Er stroomt gas het lokaal in!** Draai het gas dicht. Steek eerst een lucifer aan en open dan pas het gas.'); } else if (!stroomt() && weg > 0) { weg = 0; kijk(); }
       if (rustig && !brandt && lucifer <= 0 && !weg) return;
       teken();
-    });
-  },
-
-  // Onderdeel 4: zoek met drie proeven uit welk wit poeder in welk potje zit.
-  poeder(el) {
-    const stof = { zout: 'keukenzout', soda: 'zuiveringszout', zetmeel: 'maizena' }, potten = Object.keys(stof).sort(() => Math.random() - .5);
-    const vloeistof = [{ naam: 'water', k: '#CDEBF2' }, { naam: 'azijn', k: '#E6EFD0' }, { naam: 'joodoplossing', k: '#C98A3A' }];
-    // kort = in het logboek, lang = onder de proef, k = kleur na afloop, rest = het poeder blijft over, bel = bruist
-    const UIT = {
-      zout: [{ kort: 'helder', lang: 'Het poeder verdwijnt. De vloeistof is helder.' }, { kort: 'helder', lang: 'Het poeder verdwijnt. De vloeistof is helder en er zijn geen bellen.' }, { kort: 'blijft bruin', lang: 'De vloeistof blijft geelbruin.' }],
-      soda: [{ kort: 'helder', lang: 'Het poeder verdwijnt. De vloeistof is helder.' }, { kort: 'bruist', lang: 'Het poeder bruist en er ontstaat schuim.', bel: true }, { kort: 'blijft bruin', lang: 'De vloeistof blijft geelbruin.' }],
-      zetmeel: [{ kort: 'troebel', lang: 'De vloeistof wordt wit en troebel.', k: '#F4F4EE', rest: true }, { kort: 'troebel', lang: 'De vloeistof wordt wit en troebel. Er zijn geen bellen.', k: '#F1F3E2', rest: true }, { kort: 'blauwzwart', lang: 'De vloeistof wordt blauwzwart.', k: '#1E2140', rest: true }] };
-    const boek = [['', '', ''], ['', '', ''], ['', '', '']];
-    let pot = 0, vl = 0, t = -1, u = null, klaarMet = false; const bellen = Array.from({ length: 14 }, (_, i) => ({ x: 63 + (i * 23) % 35, f: (i * .618) % 1, r: 2 + i % 3 }));
-    el.innerHTML = `<h3>Probeer het zelf: welk poeder is het?</h3><p>In potje 1, 2 en 3 zit keukenzout, zuiveringszout en maizena. Alle drie zijn wit en je mag niet proeven. <b>Onderzoeksvraag: welk poeder zit in welk potje?</b></p>
-      <div class="proef"><svg viewBox="0 0 160 250" role="img" aria-label="Reageerbuis met een wit poeder"><rect width="160" height="250" rx="10" fill="#E4E9F2"/><path d="M58 60V208a22 22 0 0 0 44 0V60z" fill="#F7F9FC"/><rect class="nat" x="59" width="42"/><path class="hoop" fill="#fff" stroke="#8892AB" stroke-width="1.500"/><g class="bub"></g><path d="M56 60V208a24 24 0 0 0 48 0V60" fill="none" stroke="#001343" stroke-width="4"/><path d="M50 60H110" stroke="#001343" stroke-width="4" stroke-linecap="round"/><g class="pip"><path d="M75 0V26L79 46H81L85 26V0z" fill="#EAF6F8" stroke="#001343" stroke-width="2.500"/><rect class="pk" x="76" y="4" width="8" height="24"/></g><circle class="drop" cx="80" r="4"/></svg>
-      <div><div class="groepje p1"><b>Poeder uit</b>${knoppen(['potje 1', 'potje 2', 'potje 3'], 0)}</div><div class="groepje p2"><b>Voeg toe</b>${knoppen(vloeistof.map(v => v.naam), 0)}</div><button class="knop doe">Voer de proef uit</button>
-      <p class="hand"></p><p class="waar" aria-live="polite"></p></div></div><h3>Logboek met je waarnemingen</h3><table class="boek"></table>
-      <div class="besluit"><h3 style="margin-top:18px">Je conclusie</h3><div class="keus"></div><button class="knop na">Controleer je conclusie</button><p class="oordeel" aria-live="polite"></p></div>`;
-    const doe = $('.doe', el), r1 = $('.p1 .keer', el), r2 = $('.p2 .keer', el);
-    $('.keus', el).innerHTML = [0, 1, 2].map(i => `<div class="jo" role="radiogroup" aria-label="potje ${i + 1}"><span>potje ${i + 1}</span><div>${Object.entries(stof).map(([k, n]) => `<label><input type="radio" name="potje${i}" value="${k}"><span>${n}</span></label>`).join('')}</div></div>`).join('');
-    const tekenBoek = () => { $('.boek', el).innerHTML = `<tr><th></th>${vloeistof.map(v => `<th>${v.naam}</th>`).join('')}</tr>${boek.map((r, i) => `<tr><th>potje ${i + 1}</th>${r.map(c => `<td class="${c ? 'af' : ''}">${c}</td>`).join('')}</tr>`).join('')}`; };
-    const meng = (a, b, f) => { const n = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = n(a), y = n(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join()})`; };
-    const teken = () => {
-      const giet = t < 0 ? 0 : Math.min(1, t / 2200), mix = t < 0 ? 0 : Math.max(0, Math.min(1, (t - 1500) / 2000)), v = vloeistof[vl], h = 92 * giet, nat = $('.nat', el);
-      zet(nat, { y: 230 - h, height: h, fill: u && u.k ? meng(v.k, u.k, mix) : v.k }); nat.style.clipPath = 'none';
-      const over = u ? (u.rest ? 1 - .55 * mix : 1 - mix) : 1, b = 21 * Math.sqrt(over), hh = 11 * over; const hoop = $('.hoop', el); zet(hoop, { d: `M${80 - b} ${216 + 12 * (1 - over)}Q${80 - b * .5} ${230 - 2 * hh} 80 ${230 - 2 * hh}T${80 + b} ${216 + 12 * (1 - over)}V232H${80 - b}z` }); hoop.style.opacity = over > .04 && !(u && u.k === '#1E2140' && mix > .6) ? 1 : 0;
-      const loopt = t >= 0 && t < 2200; $('.pip', el).style.opacity = t >= 0 && t < 2400 ? 1 : 0; $('.pk', el).setAttribute('fill', v.k);
-      const d = $('.drop', el), f = (t % 320) / 320; d.style.opacity = loopt ? 1 : 0; zet(d, { cy: 48 + f * (182 - 48 - 92 * giet * .8), fill: v.k });
-      const bruis = u && u.bel && t > 700 && t < 6500 ? Math.min(1, (6500 - t) / 1200) : 0, top = 230 - h;
-      $('.bub', el).innerHTML = bruis ? bellen.map((q, i) => { const g = (q.f + t / 900) % 1; return i / 14 < bruis ? `<circle cx="${q.x}" cy="${(224 - g * (h + 6)).toFixed(1)}" r="${q.r}" fill="#fff" stroke="#5C84A8" stroke-width="1.200"/>` : ''; }).join('') + `<g opacity="${bruis.toFixed(2)}">${[64, 72, 80, 88, 96].map((x, i) => `<circle cx="${x}" cy="${(top - 3 - 3 * Math.abs(Math.sin(t / 160 + i))).toFixed(1)}" r="6" fill="#fff" stroke="#5C84A8" stroke-width="1.200"/>`).join('')}</g>` : '';
-    };
-    // de vloeistof volgt de ronde bodem van de buis
-    const NS = 'http://www.w3.org/2000/svg', knip = document.createElementNS(NS, 'clipPath'); knip.id = 'buisknip'; knip.innerHTML = '<path d="M58 60V208a22 22 0 0 0 44 0V60z"/>'; $('.proef svg', el).prepend(knip);
-    const g = document.createElementNS(NS, 'g'); g.setAttribute('clip-path', 'url(#buisknip)'); $('.nat', el).before(g); g.append($('.nat', el), $('.hoop', el), $('.bub', el));
-    const leeg = () => { t = -1; u = null; doe.disabled = false; doe.textContent = 'Voer de proef uit'; $('.hand', el).textContent = ''; $('.waar', el).textContent = ''; teken(); };
-    [[r1, i => { pot = i; }], [r2, i => { vl = i; }]].forEach(([r, f]) => r.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { f(i); drukIn(r, i); leeg(); }; }));
-    doe.onclick = () => {
-      t = 0; u = UIT[potten[pot]][vl]; klaarMet = false; doe.disabled = true;
-      $('.hand', el).innerHTML = tekst(`**Handeling:** ik doe ${vloeistof[vl].naam} bij het poeder uit potje ${pot + 1}.`); $('.waar', el).textContent = '';
-    };
-    $('.na', el).onclick = () => {
-      const w = [0, 1, 2].map(i => ($(`[name=potje${i}]:checked`, el) || {}).value), o = $('.oordeel', el), n = boek.flat().filter(Boolean).length, zegO = s => { o.innerHTML = tekst(s); };
-      if (w.some(x => !x)) return zegO('Kies eerst bij elk potje een poeder.');
-      if (new Set(w).size < 3) return zegO('In elk potje zit een ander poeder.');
-      const goed = w.every((x, i) => x === potten[i]);
-      if (!n) return zegO('Je hebt nog geen proef gedaan. Een conclusie zonder waarnemingen is een gok.');
-      if (!goed) return zegO('Dit klopt nog niet met de proeven. Tip: zuiveringszout bruist met azijn. Zetmeel, de stof waar maizena uit bestaat, wordt blauwzwart met een joodoplossing.');
-      const uniek = potten.map((p, i) => boek[i]).every((r, i) => !Object.keys(stof).some(k => k !== potten[i] && r.every((c, j) => !c || c === UIT[k][j].kort)));
-      zegO(uniek ? '**Goed.** Je conclusie past bij je waarnemingen: alleen zuiveringszout bruist met azijn, en alleen maizena wordt blauwzwart met een joodoplossing.' : '**Het klopt**, maar je waarnemingen bewijzen het nog niet helemaal. Bij welk potje kan het nog een ander poeder zijn? Doe nog een proef.');
-    };
-    tekenBoek(); teken();
-    lus($('.proef', el), dt => {
-      if (t < 0 || t > 7000) return; t += dt; teken();
-      if (t > 4000 && !klaarMet) { klaarMet = true; boek[pot][vl] = u.kort; tekenBoek(); $('.waar', el).innerHTML = tekst(`**Waarneming:** ${u.lang.charAt(0).toLowerCase() + u.lang.slice(1)}`); doe.disabled = false; doe.textContent = 'Doe de proef nog eens'; }
     });
   }
 };
