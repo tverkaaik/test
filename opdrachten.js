@@ -551,4 +551,12 @@ const OPDRACHTEN = [
     omschrijving: 'Herken zouten, geef namen en formules, laat zouten oplossen en neerslaan, maak zelf een zout, toon ionen aan en maak hard water zachter. Met exitticket.'
   },
 
+  {
+    titel: 'Zuren en basen',
+    bestand: 'zuren-basen-mavo.html',
+    onderwerp: 'Zuren en basen',
+    klas: '4 mavo',
+    omschrijving: 'Verdun oplossingen, laat indicatoren van kleur veranderen, neutraliseer een zuur met opgeloste en vaste basen, breng afvalwater op de goede pH en voer zelf een titratie uit. Met exitticket.'
+  },
+
 ];
