@@ -543,4 +543,12 @@ const OPDRACHTEN = [
     omschrijving: 'Bereken molecuulmassa’s, maak van een vergelijking een massaverhouding en reken met een vast stappenplan uit hoeveel stof je nodig hebt, hoeveel er ontstaat en wat er overblijft. Met exitticket.'
   },
 
+  {
+    titel: 'Zouten',
+    bestand: 'zouten-mavo.html',
+    onderwerp: 'Zouten',
+    klas: '4 mavo',
+    omschrijving: 'Herken zouten, geef namen en formules, laat zouten oplossen en neerslaan, maak zelf een zout, toon ionen aan en maak hard water zachter. Met exitticket.'
+  },
+
 ];
