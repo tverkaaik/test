@@ -780,10 +780,10 @@ const ruisen = lucht => vloei(lucht, .38, 1);
 function vlamTek(lucht, gas = .8, t = 0) {
   if (gas < .04) return '';
   // geel: hoeveel er nog van de gele vlam over is, r: hoe blauw en ruisend de vlam al is
-  const geel = 1 - vloei(lucht, 0, .34), r = ruisen(lucht), f = (n, a) => a * Math.sin(t / n), z = .25 + .75 * geel;
+  const geel = 1 - vloei(lucht, 0, .34), r = ruisen(lucht), f = (n, a) => a * Math.sin(t / n), z = .25 + .75 * geel - .2 * r;   // z: hoeveel de vlam beweegt, een blauwe vlam staat bijna stil
   const H = (84 + 14 * geel + 8 * r) * (.35 + .65 * gas), w = 11 + 4 * geel + r;
   const kegel = (b, h, zw) => `M-7 0C${(-b).toFixed(1)} ${(-h * .3).toFixed(1)} ${(-b * .7 + zw).toFixed(1)} ${(-h * .65).toFixed(1)} ${zw.toFixed(1)} ${(-h).toFixed(1)}C${(b * .7 + zw).toFixed(1)} ${(-h * .65).toFixed(1)} ${b.toFixed(1)} ${(-h * .3).toFixed(1)} 7 0z`;
-  const zw = z * (f(170, 5) + f(71, 2)) + r * f(23, .8), h = H + f(90, 3 * z) + r * f(31, 1.5);
+  const zw = z * (f(170, 5) + f(71, 2)), h = H + f(90, 3 * z);
   let uit = '';
   if (geel < 1) uit += `<path d="${kegel(w, h, zw)}" fill="${mengKleur('#9DB9F2', '#3E6FE0', r)}" fill-opacity="${((1 - geel) * (.28 + .32 * r)).toFixed(3)}" stroke="${mengKleur('#C6D7FA', '#7FA4F5', r)}" stroke-opacity="${((1 - geel) * (.28 + .32 * r)).toFixed(3)}" stroke-width="1.500"/>`;
   if (geel > 0) uit += `<g opacity="${geel.toFixed(3)}"><path d="${kegel(w, h, zw)}" fill="#F59A1B"/><path d="${kegel(w * .72, h * .74, zw * .7)}" fill="#FFD84D"/><path d="${kegel(w * .4, h * .3, zw * .2)}" fill="#FFF3C4"/></g>`;
@@ -1372,7 +1372,7 @@ const SIMS = {
       zeg(lucifer > 0 ? 'De lucifer brandt. ' + (kraan ? 'Draai nu het gas op de brander open.' : 'Er komt nog geen gas, want de kraan op tafel is dicht.') : kraan ? 'De kraan op tafel is open. Er stroomt nog geen gas, want de brander is dicht.' : 'De brander is uit.');
     };
     // boogjes naast de vlam: hoe meer lucht, hoe harder de vlam ruist
-    const geluid = () => { const r = ruisen(lucht); return r > 0 ? [0, 1, 2].map(i => { const b = 22 + 9 * i, o = Math.min(1, Math.max(0, r * 3 - i)) * (.75 + .25 * Math.sin(t / 110 - i * 1.5)); return `<path d="M${b} ${-34 - 5 * i}Q${b + 7} -24 ${b} ${-14 + 5 * i}M${-b} ${-34 - 5 * i}Q${-b - 7} -24 ${-b} ${-14 + 5 * i}" fill="none" stroke="#C6D7FA" stroke-width="2" stroke-linecap="round" opacity="${o.toFixed(3)}"/>`; }).join('') : ''; };
+    const geluid = () => { const r = ruisen(lucht); return r > 0 ? [0, 1, 2].map(i => { const b = 22 + 9 * i, o = Math.min(1, Math.max(0, r * 3 - i)) * (.85 + .15 * Math.sin(t / 400 - i * 1.5)); return `<path d="M${b} ${-34 - 5 * i}Q${b + 7} -24 ${b} ${-14 + 5 * i}M${-b} ${-34 - 5 * i}Q${-b - 7} -24 ${-b} ${-14 + 5 * i}" fill="none" stroke="#C6D7FA" stroke-width="2" stroke-linecap="round" opacity="${o.toFixed(3)}"/>`; }).join('') : ''; };
     const teken = () => {
       $('.vuurtje', el).innerHTML = brandt ? vlamTek(lucht, gas, t) + geluid() : '';
       schijf.setAttribute('transform', `translate(0 ${schijfZak(lucht)})`);
