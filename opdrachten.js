@@ -527,4 +527,12 @@ const OPDRACHTEN = [
     omschrijving: 'Ontdek welke stoffen er uit een schoorsteen komen, red een meer van zure regen, maak smog boven een stad en zet een deken van broeikasgassen om de aarde. Met exitticket.'
   },
 
+  {
+    titel: 'Rekenen aan reacties',
+    bestand: 'rekenen-aan-reacties.html',
+    onderwerp: 'Rekenen aan hoeveelheden',
+    klas: '4 mavo',
+    omschrijving: 'Bereken molecuulmassa’s, maak van een vergelijking een massaverhouding en reken met een vast stappenplan uit hoeveel stof je nodig hebt, hoeveel er ontstaat en wat er overblijft. Met exitticket.'
+  },
+
 ];
