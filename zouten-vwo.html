@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icoon-180.png?v=2">
 <script src="taal.js?v=2"></script>
 <!--
-  Oefenpagina zouten: formules, dubbelzouten en hydraten (vwo 4) voor leerlingen. Dit bestand mag online.
+  Oefenpagina zouten: formules en dubbelzouten (vwo 4) voor leerlingen. Dit bestand mag online.
     DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
     DEEL 2   de motor                   nakijken, bewaren, resultaatcode
   De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
@@ -55,16 +55,16 @@
 const INSTELLINGEN = {
   titel: 'Zouten',
   ondertitel: 'Vwo 4 · Zouten',
-  intro: 'Je leert wat ionen zijn en hoe je formules en namen van zouten opstelt. Daarna zoek je met de lading uit hoe dubbelzouten en onbekende ionen in elkaar zitten, en bereken je hoeveel water er in een zoutkristal zit. De onderdelen bouwen op elkaar voort, dus werk ze op volgorde door.',
+  intro: 'Je leert wat ionen zijn en hoe je formules en namen van zouten opstelt. Daarna zoek je met de lading uit hoe dubbelzouten en onbekende ionen in elkaar zitten. De onderdelen bouwen op elkaar voort, dus werk ze op volgorde door.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 7 weg om het rekenen met kristalwater te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6, 7],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om de onbekende ionen te verbergen.
+  onderdelen: [1, 2, 3, 4, 5],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-v4-v2'.
-  versie: 'zouten-v4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-v4-v3'.
+  versie: 'zouten-v4-v2'
 };
 
 const ONDERDELEN = [
@@ -588,211 +588,6 @@ const ONDERDELEN = [
         ]
       }
     ]
-  },
-
-  /* ------------------------------ 6 ------------------------------ */
-  {
-    nr: 6,
-    kort: 'Zouthydraten',
-    titel: 'Zouthydraten',
-    leerdoel: 'Je kunt uitleggen wat kristalwater is, formules van zouthydraten opstellen en vergelijkingen geven voor het opnemen en afstaan van kristalwater.',
-    uitleg: [
-      'In het rooster van sommige zouten is plaats voor watermoleculen. Ze zitten dan op vaste plekken tussen de ionen. Dit ingebouwde water heet **kristalwater** en het zout met water heet een **zouthydraat**.',
-      'Het water zit er dus niet los in, zoals bij een natte spons, maar in een **vaste verhouding** tot de ionen. Een zouthydraat voelt droog aan en heeft de toestandsaanduiding (s).',
-      'In de formule staat het water achter een punt: {FeSO4·7H2O}. Per {FeSO4} zijn er 7 watermoleculen. In de naam zet je een telwoord met -hydraat achter het zout: ijzer(II)sulfaatheptahydraat.',
-      '**Water opnemen.** Voor de pijl staan het watervrije zout (s) en water (l), erna het hydraat (s).',
-      '**Water afstaan.** Verwarm je een hydraat, dan komt het kristalwater vrij als waterdamp, {H2O} (g). Dat kan in stappen gaan: eerst ontstaat er een hydraat met minder water, en pas bij een hogere temperatuur het watervrije zout.',
-      'Bij sommige zouten hebben het watervrije zout en het hydraat een andere **kleur**. Dan kun je zien of er water is opgenomen.'
-    ],
-    tabellen: [
-      { kop: 'Telwoorden', rijen: [['aantal', 'telwoord'], ['1, 2, 3', 'mono, di, tri'], ['4, 5, 6', 'tetra, penta, hexa'], ['7, 8, 9', 'hepta, octa, nona'], ['10, 12', 'deca, dodeca']] },
-      { kop: 'Kleuren', rijen: [['watervrij', 'met kristalwater'], ['{CuSO4}: wit', '{CuSO4·5H2O}: blauw'], ['{FeSO4}: wit', '{FeSO4·7H2O}: groen']] }
-    ],
-    regel: ['**Het getal achter de punt is het aantal watermoleculen per formule van het zout.** Het wordt de coëfficiënt voor {H2O} als al het water vrijkomt.'],
-    regelVoorbeeld: {
-      naam: 'mangaan(II)chloridetetrahydraat',
-      eq: 'MnCl2·4H2O (s) -> MnCl2 (s) + 4 H2O (g)',
-      regels: ['Tetra is vier. Uit 1 mol van dit hydraat komt dus 4 mol waterdamp vrij.']
-    },
-    kristal: {
-      tekst: 'Voeg water toe aan het watervrije zout en verwarm het daarna weer. Je ziet steeds twee keer de formule van het zout.',
-      formules: ['FeSO4', 'CuSO4', 'LiI'],
-      keuzes: [
-        ['ijzer(II)sulfaat', 'Fe^2+', 'SO4^2-', 7, 'wit', 'groen'],
-        ['koper(II)sulfaat', 'Cu^2+', 'SO4^2-', 5, 'wit', 'blauw'],
-        ['lithiumjodide', 'Li^+', 'I^-', 3, 'wit', 'wit']
-      ]
-    },
-    voorbeeld: {
-      naam: 'van aantallen naar formule',
-      vraag: 'In een stukje van een kristal zitten 8 lithium-ionen, 8 perchloraat-ionen, {ClO4^-}, en 24 watermoleculen. Geef de verhoudingsformule en de naam.',
-      groot: 'LiClO4·3H2O',
-      regels: [
-        'De verhouding is 8 : 8 : 24, dus 1 : 1 : 3. Per {LiClO4} zijn er 3 watermoleculen.',
-        'De formule is **{LiClO4·3H2O}** en de naam is lithiumperchloraattrihydraat.'
-      ]
-    },
-    opgaven: [
-      {
-        id: '6.1', type: 'formule',
-        vraag: 'In een stukje van een lichtpaars kristal zitten 6 ijzer(III)-ionen, 18 nitraat-ionen en 54 watermoleculen. Geef de verhoudingsformule van dit zouthydraat.',
-        antwoord: 'Fe(NO3)3·9H2O', ionen: ['Fe^3+', 'NO3^-'], kristalwater: true,
-        hint: 'Deel alle aantallen door het aantal ijzer-ionen.',
-        uitwerking: '6 : 18 : 54 is 1 : 3 : 9. De formule is {Fe(NO3)3·9H2O}.'
-      },
-      {
-        id: '6.2', type: 'formule',
-        vraag: 'Geef de verhoudingsformule van zinkacetaatdihydraat.',
-        antwoord: 'Zn(CH3COO)2·2H2O', ionen: ['Zn^2+', 'CH3COO^-'], kristalwater: true,
-        hint: 'Stel eerst de formule van zinkacetaat op. Welk getal hoort bij di?',
-        uitwerking: '{Zn^2+} heeft 2 acetaat-ionen nodig en di betekent 2 watermoleculen: {Zn(CH3COO)2·2H2O}.'
-      },
-      {
-        id: '6.3', type: 'vergelijking', vakken: [2, 1], water: true, kristalwater: true, ionen: ['Ca^2+', 'NO3^-'],
-        vraag: 'Watervrij calciumnitraat trekt water uit zijn omgeving aan. Er ontstaat calciumnitraattetrahydraat. Geef de vergelijking voor de opname van vloeibaar water.',
-        antwoord: 'Ca(NO3)2 (s) + 4 H2O (l) -> Ca(NO3)2·4H2O (s)',
-        hint: 'Tetra is vier. Voor de pijl staan het watervrije zout en water.',
-        uitwerking: '{Ca(NO3)2} (s) + 4 {H2O} (l) → {Ca(NO3)2·4H2O} (s)'
-      },
-      {
-        id: '6.4', type: 'vergelijking', vakken: [1, 2], water: true, kristalwater: true, ionen: ['Ba^2+', 'OH^-'],
-        vraag: 'Je verwarmt bariumhydroxide-octahydraat voorzichtig, tot al het kristalwater als waterdamp is verdwenen. Geef de vergelijking.',
-        antwoord: 'Ba(OH)2·8H2O (s) -> Ba(OH)2 (s) + 8 H2O (g)',
-        hint: 'Octa is acht. Stel eerst de formule van het hydraat op.',
-        uitwerking: '{Ba(OH)2·8H2O} (s) → {Ba(OH)2} (s) + 8 {H2O} (g)'
-      },
-      {
-        id: '6.5', type: 'stappen',
-        vraag: 'Verwarm je {CuSO4·5H2O} langzaam, dan ontstaat eerst koper(II)sulfaatmonohydraat. Pas bij een veel hogere temperatuur ontstaat het watervrije zout.',
-        hint: 'Mono is één. Tel hoeveel watermoleculen er per formule vrijkomen.',
-        stappen: [
-          {
-            label: 'Geef de formule van koper(II)sulfaatmonohydraat.',
-            type: 'formule', antwoord: 'CuSO4·H2O', ionen: ['Cu^2+', 'SO4^2-'], kristalwater: true,
-            uitwerking: 'Per {CuSO4} is er nog 1 watermolecuul. De 1 schrijf je niet op: {CuSO4·H2O}.',
-            fouten: [['CuSO4·1H2O', 'Bijna goed. Een aantal van 1 schrijf je niet op.']]
-          },
-          {
-            label: 'Hoeveel mol waterdamp komt er vrij als 1 mol {CuSO4·5H2O} in het monohydraat verandert?',
-            type: 'getal', antwoord: 4, eenheid: 'mol',
-            uitwerking: 'Van de 5 mol water blijft er 1 mol achter in het rooster. Er komt dus 4 mol vrij.',
-            fouten: [[5, 'In het monohydraat zit nog kristalwater.'], [1, 'Dit is wat er achterblijft in het rooster.']]
-          }
-        ]
-      },
-      {
-        id: '6.6', type: 'keuze',
-        vraag: 'Je laat 2,0 g wit {CuSO4} een nacht op een schaaltje liggen. De volgende ochtend is het poeder lichtblauw en weegt het 2,3 g. Als al het zout in {CuSO4·5H2O} was veranderd, had het 3,1 g gewogen. Wat is er gebeurd?',
-        opties: [
-          ['Een deel van het zout heeft water uit de lucht in het rooster opgenomen.', 'Klopt. De massa is toegenomen, maar niet tot 3,1 g. Er is dus nog watervrij zout over.'],
-          ['Al het zout heeft water uit de lucht in het rooster opgenomen.', 'Vergelijk de massa van 2,3 g met de massa die je dan zou verwachten.'],
-          ['Een deel van het zout is water kwijtgeraakt.', 'Wit {CuSO4} bevat geen kristalwater. En de massa is toegenomen, niet afgenomen.'],
-          ['Het zout is opgelost in water uit de lucht.', 'Het is nog steeds een poeder, dus een vaste stof.']
-        ],
-        antwoord: 'A',
-        hint: 'Kijk eerst wat de kleur je vertelt, en daarna wat de massa je vertelt.',
-        uitwerking: 'De blauwe kleur hoort bij het hydraat, dus er is water opgenomen. De massa is lager dan 3,1 g, dus niet al het zout is veranderd.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 7 ------------------------------ */
-  {
-    nr: 7,
-    kort: 'Rekenen met kristalwater',
-    titel: 'Rekenen met kristalwater',
-    leerdoel: 'Je kunt het massapercentage kristalwater berekenen en uit metingen de formule van een zouthydraat bepalen.',
-    uitleg: [
-      'Bij rekenen met een hydraat telt het kristalwater mee in de **molaire massa**. Voor {FeSO4·7H2O} is dat 151,91 + 7 × 18,015 = 278,02 g/mol.',
-      '**Massapercentage kristalwater.** Reken met 1 mol: deel de massa van het water door de massa van het hele hydraat en vermenigvuldig met 100%.',
-      '**Het aantal watermoleculen bepalen.** Weet je niet hoeveel kristalwater er in een zout zit, dan verwarm je een afgewogen hoeveelheid tot de massa niet meer verandert. Al het water is dan weg.',
-      '**Stap 1** De massa die verdwenen is, is de massa van het water. Reken die om naar mol.',
-      '**Stap 2** De massa die overblijft, is de massa van het watervrije zout. Reken die ook om naar mol.',
-      '**Stap 3** Deel het aantal mol water door het aantal mol zout en rond af op een heel getal. Dat is n in de formule.'
-    ],
-    regel: ['**n = «mol water|mol watervrij zout»**'],
-    regelVoorbeeld: {
-      naam: 'ijzer(II)sulfaatheptahydraat',
-      breuk: ['massapercentage water', '7 × 18,015', '278,02', '× 100% = 45,4%'],
-      regels: ['Bijna de helft van de massa van dit zout is dus water.']
-    },
-    sim: ['oven'],
-    voorbeeld: {
-      naam: 'de formule van een hydraat',
-      vraag: 'Je verwarmt 5,00 g {Na2SO4·nH2O} tot de massa constant is. Er blijft 2,20 g over. Bereken n. Molaire massa: {Na2SO4} 142,04 g/mol en {H2O} 18,015 g/mol.',
-      regels: [
-        'Water: 5,00 – 2,20 = 2,80 g. Dat is «2,80|18,015» = 0,155 mol.',
-        'Watervrij zout: «2,20|142,04» = 0,0155 mol.',
-        'n = «0,155|0,0155» = 10,0. De formule is **{Na2SO4·10H2O}**.'
-      ]
-    },
-    opgaven: [
-      {
-        id: '7.1', type: 'getal',
-        vraag: 'Bereken het massapercentage kristalwater in {Al(NO3)3·9H2O}.',
-        geg: 'Molaire massa: {Al(NO3)3} 213,00 g/mol en {H2O} 18,015 g/mol.',
-        antwoord: 43.22, eenheid: '%', signif: 3, marge: .006,
-        hint: 'Bereken eerst de molaire massa van het hele hydraat.',
-        uitwerking: '9 × 18,015 = 162,14 g water per mol. Het hydraat is 213,00 + 162,14 = 375,14 g/mol. «162,14|375,14» × 100% = 43,2%.',
-        fouten: [[76.12, 'Je hebt gedeeld door de massa van het watervrije zout. Deel door de massa van het hele hydraat.'], [56.78, 'Dit is het massapercentage van het zout zonder water.'], [7.8, 'Er zijn 9 watermoleculen per formule.'], [4.802, 'Er zijn 9 watermoleculen per formule.']]
-      },
-      {
-        id: '7.2', type: 'getal',
-        vraag: 'In een practicumkast staat alleen tin(II)chloridedihydraat, {SnCl2·2H2O}. Voor een proef is 0,0500 mol tin(II)chloride nodig. Hoeveel gram van het hydraat moet je afwegen?',
-        geg: 'Molaire massa: {SnCl2} 189,62 g/mol en {H2O} 18,015 g/mol.',
-        antwoord: 11.2825, eenheid: 'g', signif: 3, marge: .006,
-        hint: '1 mol hydraat bevat 1 mol {SnCl2}. Welke molaire massa heb je nodig?',
-        uitwerking: 'Het hydraat is 189,62 + 2 × 18,015 = 225,65 g/mol. 0,0500 × 225,65 = 11,3 g.',
-        fouten: [[9.481, 'Dit is de massa van het watervrije zout. Je weegt het hydraat af, dus het water telt mee.'], [10.3818, 'Er zijn 2 watermoleculen per formule.']]
-      },
-      {
-        id: '7.3', type: 'getal',
-        vraag: 'Hoeveel gram water komt er vrij als je 25,0 g {Ba(OH)2·8H2O} verwarmt tot al het kristalwater weg is?',
-        geg: 'Molaire massa: {Ba(OH)2} 171,34 g/mol en {H2O} 18,015 g/mol.',
-        antwoord: 11.4215, eenheid: 'g', signif: 3, marge: .006,
-        hint: 'Reken 25,0 g hydraat om naar mol. Uit 1 mol hydraat komt 8 mol water.',
-        uitwerking: 'Het hydraat is 171,34 + 8 × 18,015 = 315,46 g/mol. «25,0|315,46» = 0,07925 mol. Er komt 8 × 0,07925 = 0,6340 mol water vrij. 0,6340 × 18,015 = 11,4 g.',
-        fouten: [[1.4277, 'Uit 1 mol hydraat komt 8 mol water, niet 1 mol.'], [21.028, 'Je hebt de molaire massa van het watervrije zout gebruikt. 25,0 g is de massa van het hydraat.'], [13.5785, 'Dit is de massa van het zout dat overblijft.']]
-      },
-      {
-        id: '7.4', type: 'stappen',
-        vraag: 'Een schoonmaakmiddel bevat {Na3PO4·nH2O}. Je verwarmt 3,61 g van dit zout tot de massa niet meer verandert. Er blijft 1,56 g over.',
-        geg: 'Molaire massa: {Na3PO4} 163,94 g/mol en {H2O} 18,015 g/mol.',
-        hint: 'De massa die verdwijnt, is water.',
-        stappen: [
-          {
-            label: 'Hoeveel mol water is er vrijgekomen?',
-            type: 'getal', antwoord: .113794, eenheid: 'mol', signif: 3, marge: .008,
-            uitwerking: '3,61 – 1,56 = 2,05 g water. «2,05|18,015» = 0,114 mol.',
-            fouten: [[.200389, 'Je hebt de massa van het hele hydraat gebruikt. Alleen het verschil in massa is water.'], [.086595, 'Dit is de massa die overblijft. Water is juist wat verdwijnt.'], [2.05, 'Dit is de massa in gram. Reken nog om naar mol.']]
-          },
-          {
-            label: 'Hoeveel mol watervrij {Na3PO4} is er over?',
-            type: 'getal', antwoord: .0095157, eenheid: 'mol', signif: 3, marge: .008,
-            uitwerking: '«1,56|163,94» = 0,00952 mol.',
-            fouten: [[.02202, 'Je hebt de massa van het hydraat gebruikt. Er blijft 1,56 g watervrij zout over.']]
-          },
-          {
-            label: 'Bepaal n. Rond af op een heel getal.',
-            type: 'getal', antwoord: 12, eenheid: '',
-            uitwerking: '«0,114|0,00952» = 12,0. De formule is {Na3PO4·12H2O}.'
-          }
-        ]
-      },
-      {
-        id: '7.5', type: 'keuze',
-        vraag: 'Je bepaalt n van een hydraat, maar je stopt te vroeg met verwarmen. Er zit nog wat kristalwater in het zout. Wat is het gevolg voor je uitkomst van n?',
-        opties: [
-          ['n wordt te groot, want je meet te veel water.', 'Er is juist minder water verdwenen dan zou moeten.'],
-          ['n wordt te klein, want je meet te weinig water en te veel watervrij zout.', 'Klopt. De teller is te klein en de noemer te groot, dus n komt te laag uit.'],
-          ['n verandert niet, want de verhouding blijft gelijk.', 'De verhouding verandert wel: een deel van het water tel je mee als zout.'],
-          ['n wordt te groot, want er blijft te veel watervrij zout over.', 'Het aantal mol watervrij zout staat onder de deelstreep. Wat gebeurt er met n als dat groter wordt?']
-        ],
-        antwoord: 'B',
-        hint: 'Kijk naar de breuk voor n. Wat gebeurt er met de teller, en wat met de noemer?',
-        uitwerking: 'Het achtergebleven water ontbreekt bij het aantal mol water en telt mee bij de massa van het zout. Beide fouten maken n kleiner.'
-      }
-    ]
   }
 ];
 
@@ -805,8 +600,8 @@ const EXITTICKET = [
   { id: 'E6', bij: 4, type: 'formule', vraag: 'Een dubbelzout bestaat uit natrium-ionen, calcium-ionen en carbonaat-ionen. Er zijn twee keer zoveel natrium-ionen als calcium-ionen. Geef de verhoudingsformule.' },
   { id: 'E7', bij: 5, type: 'formule', ion: true, vraag: 'Een zout heeft de formule {Fe2(WO4)3} en bevat ijzer(III)-ionen. Geef de formule van het negatieve ion, met de lading.' },
   { id: 'E8', bij: 5, type: 'getal', eenheid: '', vraag: 'In het zout {Mn3O4} zitten {Mn^2+}-ionen en {Mn^3+}-ionen. Hoeveel {Mn^3+}-ionen zijn er per formule {Mn3O4}?' },
-  { id: 'E9', bij: 6, type: 'formule', kristalwater: true, vraag: 'Geef de verhoudingsformule van kobalt(II)nitraathexahydraat.' },
-  { id: 'E10', bij: 7, type: 'getal', eenheid: '', vraag: 'Je verwarmt 2,63 g {NiSO4·nH2O} tot de massa constant is. Er blijft 1,55 g over. Bepaal n en rond af op een heel getal.', geg: 'Molaire massa: {NiSO4} 154,75 g/mol en {H2O} 18,015 g/mol.' }
+  { id: 'E9', bij: 1, type: 'formule', ion: true, vraag: 'Een ion bestaat uit 1 Se-atoom en 4 O-atomen en heeft 68 elektronen. Seleen heeft atoomnummer 34 en zuurstof atoomnummer 8. Geef de formule van dit ion, met de lading.' },
+  { id: 'E10', bij: 2, type: 'formule', vraag: 'Een metaal X vormt maar één soort ion. De formule van het fosfaat is {X3(PO4)2}. Geef de verhoudingsformule van het nitraat van X. Gebruik X als symbool.' }
 ];
 
 
@@ -1661,61 +1456,6 @@ SIMS.wissel = (el, _, kies = 0, hoog = null) => {
     : meld('goed', `<p><b>✓ Neutraal.</b> In ${veilig(naam)} zitten per ${formule(f)} <b>${n - aantal} × ${formule(ion(false))}</b> en <b>${aantal} × ${formule(ion(true))}</b>.</p>`)}</div>`;
   el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { SIMS.wissel(el, _, Number(b.dataset.k)); $(`[data-k="${b.dataset.k}"]`, el).focus(); }; });
   el.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => { const i = Number(b.dataset.m); SIMS.wissel(el, _, kies, hoog.map((h, j) => j === i ? !h : h)); $(`[data-m="${i}"]`, el).focus(); }; });
-};
-
-// Een hydraat op een balans verwarmen tot de massa constant is, en daarmee n berekenen.
-let ovenKlok = 0;
-SIMS.oven = (el, _, kies = 0) => {
-  cancelAnimationFrame(ovenKlok);
-  const ZOUTEN = [['ZnSO4', 7, 161.44], ['BaCl2', 2, 208.23], ['MnSO4', 4, 151.00]], [f, n, M] = ZOUTEN[kies];
-  const begin = Math.round((4 + 3 * Math.random()) * 100) / 100, eind = Math.round(begin * M / (M + n * 18.015) * 100) / 100, DUUR = 9, g2 = x => komma(x.toFixed(2));
-  const massa = t => t >= DUUR ? eind : eind + (begin - eind) * (Math.exp(-3.2 * t / DUUR) - Math.exp(-3.2)) / (1 - Math.exp(-3.2));
-  // grafiek: links de opstelling, rechts massa tegen tijd
-  const X = t => 330 + t / 12 * 230, Y = m => 200 - m / 8 * 160;
-  let t = 0, vorige = 0, aan = false;
-  el.innerHTML = `<h3>Probeer het zelf</h3><p>Hoeveel kristalwater zit er in dit hydraat? Verwarm het op de balans tot de massa niet meer verandert. Bereken daarna n.</p>
-    <div class="keer">${ZOUTEN.map((z, i) => `<button class="knop licht klein" data-k="${i}" aria-pressed="${i === kies}">${formule(z[0] + '·nH2O')}</button>`).join('')}</div>
-    <svg class="beker opstelling" viewBox="0 0 600 250" role="img" aria-label="Een kroesje met een zouthydraat op een balans, met een grafiek van de massa tegen de tijd">
-      <g class="wolkjes"></g>
-      <path class="zoutje" fill="#F6F7FB" stroke="#4A5678" stroke-width="1.5"/>
-      <path class="glas" d="M88 92l12 62h70l12-62"/><path class="glas" d="M75 160h120M135 160v14"/>
-      <rect x="45" y="174" width="180" height="58" rx="10" fill="#001343"/><rect x="72" y="186" width="126" height="34" rx="5" fill="#E4F4F5"/><text class="stand" x="135" y="210" style="font-size:20px">${g2(begin)} g</text>
-      <path d="M330 36V200H568" fill="none" stroke="#001343" stroke-width="2"/>${[0, 2, 4, 6, 8].map(m => `<path d="M325 ${Y(m)}h5" stroke="#001343" stroke-width="2"/><text x="318" y="${Y(m) + 5}" style="font-size:14px;text-anchor:end">${m}</text>`).join('')}
-      <text x="330" y="24" style="font-size:14px">massa (g)</text><text x="568" y="222" style="font-size:14px;text-anchor:end">tijd</text>
-      <path class="lijntje" fill="none" stroke="#0A6468" stroke-width="3.5" stroke-linejoin="round"/></svg>
-    <div class="rij"><button class="knop" data-o="aan">Verwarm</button><button class="knop licht" data-o="weer">Nieuw monster</button></div>
-    <p class="bekzeg" aria-live="polite"></p>
-    <p class="geg">Molaire massa: ${formule(f)} ${komma(M.toFixed(2))} g/mol en ${formule('H2O')} 18,015 g/mol.</p>
-    <div class="rij"><label class="rij"><b><i>n</i> =</b> <input type="text" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="waarde van n" style="width:5em"></label><button class="knop" data-o="kijk">Controleer</button></div><div aria-live="polite" class="mld"></div>`;
-  const punten = [[X(0), Y(begin)]], zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, aanknop = $('[data-o=aan]', el);
-  const teken = () => {
-    const m = massa(t), h = 14 + 24 * m / begin; $('.stand', el).textContent = g2(m) + ' g';
-    $('.zoutje', el).setAttribute('d', `M101.500 152.500L${(101.5 - h * .15).toFixed(1)} ${152 - h * .8}Q135 ${152 - h * 1.5} ${(168.5 + h * .15).toFixed(1)} ${152 - h * .8}L168.500 152.500z`);
-    $('.lijntje', el).setAttribute('d', 'M' + punten.map(p => p.map(z => z.toFixed(1)).join(' ')).join('L'));
-    $('.wolkjes', el).innerHTML = aan && t < DUUR ? [0, 1, 2].map(i => { const d = (t * .55 + i / 3) % 1; return `<g class="h2o" style="transition:none" transform="translate(${135 + (i - 1) * 30 + 6 * Math.sin(6 * d + i)} ${84 - 58 * d})" opacity="${Math.min(1, 3 * d, 2.2 * (1 - d)).toFixed(2)}"><circle r="13"/><text y="3">H<tspan dy="3" font-size="7">2</tspan><tspan dy="-3">O</tspan></text></g>`; }).join('') : '';
-  };
-  const stap = nu => {
-    if (!el.isConnected || !aan) return;
-    const dt = Math.min((nu - (vorige || nu)) / 1000, .1); vorige = nu; t = Math.min(t + dt, 12); punten.push([X(t), Y(massa(t))]); teken();
-    if (t >= 12) { aan = false; aanknop.disabled = true; aanknop.textContent = 'Klaar'; zeg(`De massa is constant: **${g2(eind)} g**. Al het kristalwater is weg. De beginmassa was ${g2(begin)} g.`); return; }
-    ovenKlok = requestAnimationFrame(stap);
-  };
-  aanknop.onclick = () => {
-    aan = !aan; aanknop.textContent = aan ? 'Stop' : 'Verwarm verder'; vorige = 0;
-    if (aan) { zeg(`Beginmassa: **${g2(begin)} g**. Er komt waterdamp vrij…`); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { for (; t < 11.9; t += .1) punten.push([X(t), Y(massa(t))]); t = 12; } ovenKlok = requestAnimationFrame(stap); }
-    else { zeg(`Je bent gestopt bij **${g2(massa(t))} g**. De beginmassa was ${g2(begin)} g. ${t < DUUR ? 'De massa daalde nog. Is al het water al weg?' : 'De massa veranderde niet meer.'}`); teken(); }
-  };
-  const kijk = () => {
-    const g = leesGetal($('input', el).value), mld = $('.mld', el), w = begin - eind;
-    if (!g) { mld.innerHTML = meld('let', '<p>Vul een getal in.</p>'); return; }
-    if (g.waarde === n) { mld.innerHTML = meld('goed', `<p><b>✓ Goed: ${formule(`${f}·${n}H2O`)}</b></p><p>${tekst(`Water: ${g2(begin)} – ${g2(eind)} = ${g2(w)} g, dat is «${g2(w)}|18,015» = ${komma((w / 18.015).toPrecision(3))} mol.`)}</p><p>${tekst(`Zout: «${g2(eind)}|${komma(M.toFixed(2))}» = ${komma((eind / M).toPrecision(3))} mol. Dus n = «${komma((w / 18.015).toPrecision(3))}|${komma((eind / M).toPrecision(3))}» ≈ ${n}.`)}</p>`); return; }
-    const tip = t < DUUR ? 'Verwarm eerst tot de massa niet meer verandert.' : ongeveer(g.waarde, n, .06) ? 'Rond n af op een heel getal.' : g.waarde === Math.round(begin / 18.015 / (eind / M)) ? 'Je hebt de beginmassa gebruikt als massa van het water. Neem het verschil.' : g.waarde === Math.round(w / eind) || ongeveer(g.waarde, w / eind, .02) ? 'Je hebt de massa’s gedeeld. Reken ze eerst om naar mol.' : 'Reken het massaverlies om naar mol water en de eindmassa naar mol zout. Deel daarna mol water door mol zout.';
-    mld.innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${tip}</p>`);
-  };
-  $('[data-o=kijk]', el).onclick = kijk; $('input', el).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); kijk(); } };
-  $('[data-o=weer]', el).onclick = () => { SIMS.oven(el, _, kies); $('[data-o=aan]', el).focus(); };
-  el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { SIMS.oven(el, _, Number(b.dataset.k)); $(`[data-k="${b.dataset.k}"]`, el).focus(); }; });
-  zeg('Het monster ligt klaar op de balans.'); teken();
 };
 
 function paginaExit(m) {

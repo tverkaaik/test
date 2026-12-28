@@ -250,7 +250,15 @@ const OPDRACHTEN = [
     bestand: 'zouten-vwo.html',
     onderwerp: 'Zouten',
     klas: '4 vwo',
-    omschrijving: 'Stel formules en namen van zouten op, los dubbelzouten en onbekende ionen op met een ladingsbalans en verwarm een hydraat op de balans om het kristalwater te berekenen. Met exitticket.'
+    omschrijving: 'Stel formules en namen van zouten op, los dubbelzouten en onbekende ionen op met een ladingsbalans. Met exitticket.'
+  },
+
+  {
+    titel: 'Kristalwater',
+    bestand: 'kristalwater-vwo.html',
+    onderwerp: 'Zouten',
+    klas: '4 vwo',
+    omschrijving: 'Geef zouthydraten een formule en een naam, volg hoe ze water opnemen en afstaan en verwarm een hydraat op de balans om het aantal watermoleculen te berekenen. Met exitticket.'
   },
 
   {
