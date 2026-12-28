@@ -84,6 +84,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Verbrandingen',
+    bestand: 'verbrandingen.html',
+    onderwerp: 'Chemische reacties',
+    klas: '3 havo',
+    omschrijving: 'Steek een vuur aan en doof het weer, kies het juiste blusmiddel, toon verbrandingsproducten aan en stel vergelijkingen op van volledige en onvolledige verbrandingen. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen 1',
     bestand: 'naamgeving-koolwaterstoffen-havo3.html',
     onderwerp: 'Koolstofchemie',
