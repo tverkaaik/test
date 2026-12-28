@@ -235,6 +235,16 @@ const OPDRACHTEN = [
     omschrijving: 'Voer zelf een titratie uit met buret en indicator en bereken de molariteit of het gehalte. Met exitticket.'
   },
 
+  /* ----- vwo ----- */
+
+  {
+    titel: 'Naamgeving koolwaterstoffen',
+    bestand: 'naamgeving-koolwaterstoffen-vwo.html',
+    onderwerp: 'Koolstofchemie',
+    klas: '4 vwo',
+    omschrijving: 'Teken zelf structuurformules, ga op isomerenjacht en geef een systematische naam aan ringen, aromaten, esters en stoffen met meer karakteristieke groepen. Met exitticket.'
+  },
+
   /* ----- mavo ----- */
 
   {
