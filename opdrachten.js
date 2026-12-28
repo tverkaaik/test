@@ -343,10 +343,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Zuren en zure oplossingen',
-    bestand: '',
+    bestand: 'zuren-vwo.html',
     onderwerp: 'Zuren en Basen',
     klas: '5 vwo',
-    omschrijving: ''
+    omschrijving: 'Sluit een onbekende pH in met indicatoren, zie het verschil tussen sterke en zwakke zuren, stel vergelijkingen op met water en ontdek welke ionen een zuur zijn. Met exitticket.'
   },
 
   {
