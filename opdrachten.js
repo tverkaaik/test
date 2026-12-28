@@ -513,10 +513,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Branden blussen',
-    bestand: '',
+    bestand: 'branden-blussen.html',
     onderwerp: 'Verbrandingen',
     klas: '4 mavo',
-    omschrijving: ''
+    omschrijving: 'Steek stoffen aan in een oven, doof een kaars op vier manieren, kies het juiste blusmiddel en zoek uit wanneer aardgas ontploft. Met exitticket.'
   },
 
   {
