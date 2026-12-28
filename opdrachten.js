@@ -318,11 +318,27 @@ const OPDRACHTEN = [
   },
 
   {
-    titel: 'Evenwichtsreacties',
+    titel: 'Evenwichten',
     bestand: 'evenwichten-vwo.html',
     onderwerp: 'Evenwichten',
     klas: '4 vwo',
-    omschrijving: 'Stel evenwichtsvoorwaarden op, bereken K en reken met oplosbaarheidsproducten en de abc-formule. Verstoor daarna zelf een evenwicht en voorspel met Q en K welke kant het op schuift. Met exitticket.'
+    omschrijving: 'Zie hoe een evenwicht ontstaat, onderzoek oplosevenwichten en verdelingsevenwichten en stel zelf een evenwichtsvoorwaarde op. Met exitticket.'
+  },
+
+  {
+    titel: 'Rekenen aan evenwichten',
+    bestand: 'evenwichten-rekenen-vwo.html',
+    onderwerp: 'Evenwichten',
+    klas: '4 vwo',
+    omschrijving: 'Bereken K met een tabel en bereken concentraties met K, ook met oplosbaarheidsproducten en de abc-formule. Met exitticket.'
+  },
+
+  {
+    titel: 'Evenwichten verstoren',
+    bestand: 'evenwichten-verstoren-vwo.html',
+    onderwerp: 'Evenwichten',
+    klas: '4 vwo',
+    omschrijving: 'Verander een concentratie, het volume of de temperatuur, voorspel welke kant het evenwicht op schuift en kies de beste omstandigheden voor een fabriek. Met exitticket.'
   },
 
   /* ----- mavo ----- */

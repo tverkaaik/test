@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evenwichtsreacties</title>
+<title>Evenwichten</title>
 <link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icoon-180.png?v=2">
 <script src="taal.js?v=2"></script>
 <!--
-  Oefenpagina evenwichtsreacties (vwo 4) voor leerlingen. Dit bestand mag online.
+  Oefenpagina evenwichten (vwo 4) voor leerlingen. Dit bestand mag online.
     DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
     DEEL 2   de motor                   nakijken, bewaren, resultaatcode
   De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
@@ -52,18 +52,18 @@
    ===================================================================== */
 
 const INSTELLINGEN = {
-  titel: 'Evenwichtsreacties',
+  titel: 'Evenwichten',
   ondertitel: 'Vwo 4 · Evenwichten',
-  intro: 'Bij sommige reacties raken de beginstoffen nooit helemaal op. Je leert hier hoe zo’n evenwicht ontstaat, hoe je het vastlegt in een evenwichtsconstante en hoe je daarmee rekent. Daarna voorspel je welke kant een evenwicht op schuift als je er iets aan verandert. Je moet al weten hoe je een reactievergelijking opstelt en hoe je rekent met molverhoudingen en molariteit.',
+  intro: 'Bij sommige reacties raken de beginstoffen nooit helemaal op. Je leert hier hoe zo’n evenwicht ontstaat, welke soorten evenwicht er zijn en hoe je een evenwicht vastlegt in een evenwichtsvoorwaarde. Je moet al weten hoe je een reactievergelijking opstelt en wat molariteit is.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
   // Welke onderdelen zien de leerlingen? Haal een nummer weg om dat onderdeel te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6, 7],
+  onderdelen: [1, 2, 3],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'evenwichten-v4-v2'.
-  versie: 'evenwichten-v4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'evenwichten-v4-v3'.
+  versie: 'evenwichten-v4-v2'
 };
 
 const ONDERDELEN = [
@@ -272,331 +272,6 @@ const ONDERDELEN = [
         uitwerking: 'Onjuist, juist, juist, juist, onjuist.'
       }
     ]
-  },
-
-  /* ------------------------------ 4 ------------------------------ */
-  {
-    nr: 4,
-    kort: 'K berekenen',
-    titel: 'De evenwichtsconstante berekenen',
-    leerdoel: 'Je kunt met een tabel de concentraties bij evenwicht bepalen en daaruit K berekenen.',
-    uitleg: [
-      'Meestal weet je hoeveel stof je in het vat deed en meet je bij evenwicht maar één stof. De rest reken je uit met een tabel met drie rijen: **begin**, **omgezet** en **evenwicht**.',
-      '**Stap 1.** Reken alles om naar mol/L. Deel dus door het volume van het vat.',
-      '**Stap 2.** Vul in wat je weet. Bepaal bij één stof hoeveel er is omgezet.',
-      '**Stap 3.** Vul de rij ‘omgezet’ aan met de **molverhouding**. Wat verdwijnt krijgt een min, wat ontstaat een plus.',
-      '**Stap 4.** Tel per kolom op. Zo krijg je de concentraties bij evenwicht.',
-      '**Stap 5.** Vul alleen de rij ‘evenwicht’ in de evenwichtsvoorwaarde in.'
-    ],
-    regel: ['**De molverhouding geldt alleen voor de rij ‘omgezet’.** In de rijen ‘begin’ en ‘evenwicht’ kan elke verhouding voorkomen.'],
-    sim: 'boek',
-    voorbeeld: [
-      { naam: 'broomchloride', vraag: 'In een vat van 2,0 L zit 0,80 mol {Br2} en 0,80 mol {Cl2}. Bij evenwicht is er nog 0,34 mol {Br2}. Bereken K.', eq: 'Br2 (g) + Cl2 (g) <-> 2 BrCl (g)', tabel: [['mol/L', '{[Br2]}', '{[Cl2]}', '{[BrCl]}'], ['begin', '0,40', '0,40', '0'], ['omgezet', '−0,23', '−0,23', '+0,46'], ['evenwicht', '0,17', '0,17', '0,46']], regels: ['Eerst delen door 2,0 L: begin 0,40 mol/L en bij evenwicht 0,17 mol/L {Br2}. Er is dus 0,23 mol/L {Br2} omgezet.', 'De molverhouding is 1 : 1 : 2, dus er is 2 × 0,23 = 0,46 mol/L {BrCl} ontstaan.', 'K = «{(0,46)^2}|0,17 × 0,17» = 7,3'] }
-    ],
-    opgaven: [
-      {
-        id: '4.1', type: 'stappen', vraag: 'Je verhit fosgeen, {COCl2}. In het begin is {[COCl2]} = 0,50 mol/L. Bij evenwicht is dat nog 0,20 mol/L.',
-        eq: 'COCl2 (g) <-> CO (g) + Cl2 (g)',
-        stappen: [
-          { type: 'invultabel', label: 'a. Maak de tabel af.', kop: ['mol/L', '{[COCl2]}', '{[CO]}', '{[Cl2]}'], velden: [['begin', '0,50', '0', '0'], ['omgezet', null, null, null], ['evenwicht', '0,20', null, null]], antwoord: [-.3, .3, .3, .3, .3], uitwerking: 'Er is 0,50 − 0,20 = 0,30 mol/L {COCl2} omgezet. De molverhouding is 1 : 1 : 1, dus er ontstaat 0,30 mol/L {CO} en 0,30 mol/L {Cl2}.' },
-          { type: 'getal', label: 'b. Bereken K.', antwoord: .45, eenheid: '', signif: 2, fouten: [[2.22, 'Je hebt de breuk omgedraaid.'], [.18, 'Gebruik de concentraties bij evenwicht, niet die van het begin.'], [3, 'In de teller vermenigvuldig je {[CO]} en {[Cl2]}, je telt ze niet op.']], uitwerking: 'K = «0,30 × 0,30|0,20» = 0,45' }
-        ],
-        hint: 'Van {COCl2} weet je het begin en het eind. Daaruit volgt hoeveel er is omgezet.'
-      },
-      {
-        id: '4.2', type: 'stappen', vraag: 'In een vat van 5,0 L breng je 1,00 mol {NOCl}. Bij evenwicht is {[Cl2]} = 0,030 mol/L.',
-        eq: '2 NOCl (g) <-> 2 NO (g) + Cl2 (g)',
-        stappen: [
-          { type: 'invultabel', label: 'a. Maak de tabel af.', kop: ['mol/L', '{[NOCl]}', '{[NO]}', '{[Cl2]}'], velden: [['begin', null, '0', '0'], ['omgezet', null, null, null], ['evenwicht', null, null, '0,030']], antwoord: [.2, -.06, .06, .03, .14, .06], uitwerking: '1,00 mol : 5,0 L = 0,20 mol/L. Er ontstaat 0,030 mol/L {Cl2}. De molverhouding is 2 : 2 : 1, dus er ontstaat 0,060 mol/L {NO} en er verdwijnt 0,060 mol/L {NOCl}. Er blijft 0,14 mol/L {NOCl} over.' },
-          { type: 'getal', label: 'b. Bereken K.', antwoord: .0055102, eenheid: '', signif: 2, fouten: [[.012857, 'Denk aan de machten: {[NOCl]} en {[NO]} staan in het kwadraat.'], [181.5, 'Je hebt de breuk omgedraaid.'], [.0027, 'Vul voor {[NOCl]} de concentratie bij evenwicht in.']], uitwerking: 'K = «{(0,060)^2} × 0,030|{(0,14)^2}» = {5,5·10^-3}' }
-        ],
-        hint: 'Reken eerst 1,00 mol om naar mol/L. Begin in de rij ‘omgezet’ bij {Cl2}.'
-      },
-      {
-        id: '4.3', type: 'stappen', vraag: 'Styreen, {C8H8}, is de grondstof voor piepschuim. Een fabriek maakt het uit ethylbenzeen, {C8H10}. In het begin is {[C8H10]} = 0,025 mol/L. Bij evenwicht is 40% daarvan omgezet.',
-        eq: 'C8H10 (g) <-> C8H8 (g) + H2 (g)',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken {[C8H8]} bij evenwicht.', antwoord: .01, eenheid: 'mol/L', signif: 2, fouten: [[.015, 'Dit is wat er van {C8H10} over is.'], [.4, 'Neem 40% van de beginconcentratie.']], uitwerking: '0,40 × 0,025 = 0,010 mol/L.' },
-          { type: 'getal', label: 'b. Bereken {[C8H10]} bij evenwicht.', antwoord: .015, eenheid: 'mol/L', signif: 2, fouten: [[.01, 'Dit is wat er is omgezet.'], [.025, 'Dit is de beginconcentratie.']], uitwerking: '0,025 − 0,010 = 0,015 mol/L.' },
-          { type: 'getal', label: 'c. Bereken K.', antwoord: .0066667, eenheid: '', signif: 2, fouten: [[.6667, 'Vergeet {[H2]} niet. Die is even groot als {[C8H8]}.'], [.004, 'Vul voor {[C8H10]} de concentratie bij evenwicht in.'], [150, 'Je hebt de breuk omgedraaid.']], uitwerking: 'K = «0,010 × 0,010|0,015» = {6,7·10^-3}' }
-        ],
-        hint: 'Er ontstaat evenveel {H2} als {C8H8}.'
-      },
-      {
-        id: '4.4', type: 'stappen', vraag: 'Een vat bevat in het begin 0,30 mol/L methanoldamp en ook al 0,10 mol/L waterdamp. Bij evenwicht is {[CH3OH]} = 0,10 mol/L.',
-        eq: '2 CH3OH (g) <-> CH3OCH3 (g) + H2O (g)',
-        stappen: [
-          { type: 'invultabel', label: 'a. Maak de tabel af.', kop: ['mol/L', '{[CH3OH]}', '{[CH3OCH3]}', '{[H2O]}'], velden: [['begin', '0,30', '0', '0,10'], ['omgezet', null, null, null], ['evenwicht', '0,10', null, null]], antwoord: [-.2, .1, .1, .1, .2], uitwerking: 'Er is 0,20 mol/L methanol omgezet. De molverhouding is 2 : 1 : 1, dus er ontstaat 0,10 mol/L van beide producten. Water had al 0,10 mol/L en komt dus op 0,20 mol/L.' },
-          { type: 'getal', label: 'b. Bereken K.', antwoord: 2, eenheid: '', signif: 2, fouten: [[.2, 'Vergeet het kwadraat van {[CH3OH]} niet.'], [1, 'Er was in het begin al water. Tel dat mee.'], [.5, 'Je hebt de breuk omgedraaid.']], uitwerking: 'K = «0,10 × 0,20|{(0,10)^2}» = 2,0' }
-        ],
-        hint: 'Er ontstaat half zoveel van elk product als er methanol verdwijnt. Tel het water van het begin mee.'
-      },
-      {
-        id: '4.5', type: 'keuze', vraag: 'Yara vergeet te delen door het volume van haar vat van 4,0 L. Ze vult in haar evenwichtsvoorwaarde dus mol in, en geen mol/L. Bij welk evenwicht komt er toch de goede K uit?',
-        opties: [['{COCl2} (g) ⇄ {CO} (g) + {Cl2} (g)', 'Boven staan twee concentraties en onder één. Het volume valt niet weg.'], ['{C2H4} (g) + {H2} (g) ⇄ {C2H6} (g)', 'Onder staan twee concentraties en boven één. Het volume valt niet weg.'], ['{H2} (g) + {I2} (g) ⇄ 2 {HI} (g)', 'Boven en onder deel je even vaak door 4,0.'], ['2 {NOCl} (g) ⇄ 2 {NO} (g) + {Cl2} (g)', 'De machten zijn boven samen 3 en onder 2.']], antwoord: 'C',
-        hint: 'Hoe vaak deel je in de teller door het volume? En in de noemer?',
-        uitwerking: 'C: teller en noemer worden allebei twee keer door 4,0 gedeeld. Dat valt tegen elkaar weg. Dit gebeurt als er links en rechts evenveel gasdeeltjes staan.'
-      },
-      {
-        id: '4.6', type: 'stappen', vraag: 'Bij de temperatuur van opgave 4.1 is K = 0,45. In een ander vat, bij dezelfde temperatuur, is {[COCl2]} = 0,30 mol/L, {[CO]} = 0,60 mol/L en {[Cl2]} = 0,15 mol/L.',
-        eq: 'COCl2 (g) <-> CO (g) + Cl2 (g)',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken Q.', antwoord: .3, eenheid: '', signif: 2, fouten: [[3.33, 'Je hebt de breuk omgedraaid.'], [2.5, 'Vermenigvuldig {[CO]} met {[Cl2]}.']], uitwerking: 'Q = «0,60 × 0,15|0,30» = 0,30' },
-          { type: 'keuze', label: 'b. Hoe zie je aan de gegevens dat er in dit vat niet alleen {COCl2} zat?', opties: [['Q is niet gelijk aan K.', 'Dat zegt dat er nog geen evenwicht is, niet waarmee je begon.'], ['{[CO]} en {[Cl2]} zijn niet gelijk.', 'Uit {COCl2} ontstaan CO en {Cl2} altijd in de verhouding 1 : 1.'], ['{[COCl2]} is kleiner dan {[CO]}.', 'Dat kan ook als je met alleen {COCl2} begint.']], antwoord: 'B', uitwerking: 'B: er was in het begin al extra CO aanwezig.' },
-          { type: 'keuze', label: 'c. Wat gebeurt er nu?', opties: [['{[Cl2]} stijgt tot Q = 0,45.', 'Q is te klein, dus er ontstaat meer product.'], ['{[Cl2]} daalt tot Q = 0,45.', 'Dan wordt Q juist kleiner.'], ['K daalt tot 0,30.', 'K verandert niet zolang de temperatuur gelijk blijft.']], antwoord: 'A', uitwerking: 'A: Q is kleiner dan K. De reactie naar rechts heeft de overhand.' }
-        ],
-        hint: 'Vergelijk Q met K. En bedenk hoeveel CO en {Cl2} er uit {COCl2} ontstaan.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 5 ------------------------------ */
-  {
-    nr: 5,
-    kort: 'Rekenen met K',
-    titel: 'Concentraties berekenen met K',
-    leerdoel: 'Je kunt met een gegeven evenwichtsconstante de concentraties bij evenwicht berekenen.',
-    uitleg: [
-      'Is K bekend, dan kun je de andere kant op rekenen. Weet je niet hoeveel er is omgezet, noem dat dan **x**. Druk alle concentraties uit in x en vul ze in de evenwichtsvoorwaarde in. Er blijft één vergelijking over met één onbekende.',
-      '**Oplosevenwicht.** Uit de vergelijking lees je hoeveel ionen er per mol zout vrijkomen. Bij een verhouding 1 : 1 zijn beide concentraties x en is {K_s} = {x^2}. Bij 1 : 2 zijn ze x en 2x en is {K_s} = x · {(2x)^2} = {4x^3}.',
-      '**Verdelingsevenwicht.** {K_v} is de verhouding tussen twee concentraties. Reken eerst uit hoe de aantallen mol zich verhouden, en let daarbij op het volume van elke laag.',
-      '**Reactie met x.** Soms kun je aan beide kanten de wortel nemen. Lukt dat niet, dan werk je de vergelijking om naar {ax^2} + bx + c = 0 en gebruik je de **abc-formule**. Je krijgt twee oplossingen. Er kan er maar één kloppen: een concentratie is nooit negatief.'
-    ],
-    breuk: ['x', '−b ± √({b^2} − 4ac)', '2a'],
-    regel: ['**Controleer je antwoord:** vul de concentraties die je hebt gevonden nog eens in de breuk in. Komt K eruit?'],
-    sim: 'metk',
-    voorbeeld: [
-      { naam: 'een verzadigde oplossing', vraag: 'Het oplosbaarheidsproduct van lood(II)bromide is {6,6·10^-6}. Bereken {[Br^-]} in een verzadigde oplossing.', eq: 'PbBr2 (s) <-> Pb^2+ (aq) + 2 Br^- (aq)', regels: ['Stel {[Pb^2+]} = x. Dan is {[Br^-]} = 2x.', '{K_s} = {[Pb^2+]} {[Br^-]^2} = x · {(2x)^2} = {4x^3} = {6,6·10^-6}', '{x^3} = {1,65·10^-6}, dus x = {1,18·10^-2}', '{[Br^-]} = 2x = **{2,4·10^-2} mol/L**'] },
-      { naam: 'met de abc-formule', vraag: 'Bij een bepaalde temperatuur is K = 0,20 voor de ontleding van fosgeen. Je begint met 0,40 mol/L {COCl2}. Bereken {[CO]} bij evenwicht.', eq: 'COCl2 (g) <-> CO (g) + Cl2 (g)', tabel: [['mol/L', '{[COCl2]}', '{[CO]}', '{[Cl2]}'], ['begin', '0,40', '0', '0'], ['omgezet', '−x', '+x', '+x'], ['evenwicht', '0,40 − x', 'x', 'x']], regels: ['K = «{x^2}|0,40 − x» = 0,20', '{x^2} = 0,20 · (0,40 − x), dus {x^2} + 0,20x − 0,080 = 0', 'x = «−0,20 ± √({0,20^2} + 4 × 0,080)|2» = «−0,20 ± 0,60|2»', 'x = 0,20 of x = −0,40. Een negatieve concentratie bestaat niet, dus {[CO]} = **0,20 mol/L**.'] }
-    ],
-    opgaven: [
-      {
-        id: '5.1', type: 'stappen', vraag: 'Voor een röntgenfoto van de darmen drinkt een patiënt een papje van bariumsulfaat. {Ba^2+}-ionen zijn giftig, maar er lost heel weinig zout op. {K_s} = {1,1·10^-10}.',
-        eq: 'BaSO4 (s) <-> Ba^2+ (aq) + SO4^2- (aq)',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken {[Ba^2+]} in een verzadigde oplossing.', antwoord: 1.0488e-5, eenheid: 'mol/L', signif: 2, marge: 6e-7, fouten: [[1.1e-10, 'Dit is {K_s}. Neem nog de wortel.'], [5.5e-11, 'Je moet de wortel nemen, niet delen door 2.']], uitwerking: '{[Ba^2+]} = {[SO4^2-]} = x. {x^2} = {1,1·10^-10}, dus x = {1,0·10^-5} mol/L.' },
-          { type: 'getal', label: 'b. Hoeveel mg bariumsulfaat (233,4 g/mol) lost er op in 1,0 L water?', antwoord: 2.448, eenheid: 'mg', signif: 2, marge: .13, fouten: [[.002448, 'Dit is in gram.'], [.002334, 'Dit is in gram.']], uitwerking: '{1,05·10^-5} × 233,4 = {2,4·10^-3} g. Dat is 2,4 mg.' }
-        ],
-        hint: 'De twee concentraties zijn even groot. Noem ze allebei x.'
-      },
-      {
-        id: '5.2', type: 'stappen', vraag: 'Tandartsen gebruiken calciumfluoride omdat het langzaam fluoride-ionen afgeeft. {K_s} = {3,5·10^-11}. Stel {[Ca^2+]} = x.',
-        eq: 'CaF2 (s) <-> Ca^2+ (aq) + 2 F^- (aq)',
-        stappen: [
-          { type: 'keuze', label: 'a. Welke uitdrukking is goed?', opties: [['{K_s} = {x^2}', 'Er ontstaan twee {F^-}-ionen per {Ca^2+}-ion.'], ['{K_s} = {2x^3}', '{[F^-]} is 2x. Het kwadraat geldt ook voor de 2.'], ['{K_s} = {4x^3}', 'x · {(2x)^2} = {4x^3}'], ['{K_s} = {x^3}', '{[F^-]} is niet x, maar 2x.']], antwoord: 'C', uitwerking: 'C: {K_s} = {[Ca^2+]} {[F^-]^2} = x · {(2x)^2} = {4x^3}.' },
-          { type: 'getal', label: 'b. Bereken {[F^-]} in een verzadigde oplossing.', antwoord: 4.1213e-4, eenheid: 'mol/L', signif: 2, fouten: [[2.0606e-4, 'Dit is x, dus {[Ca^2+]}. Hoeveel is {[F^-]}?'], [5.916e-6, 'Je hebt de wortel genomen. Hier heb je een derdemachtswortel nodig.'], [3.271e-4, 'Deel eerst {K_s} door 4.'], [6.542e-4, 'Deel eerst {K_s} door 4.']], uitwerking: '{x^3} = {3,5·10^-11} : 4 = {8,75·10^-12}, dus x = {2,06·10^-4}. {[F^-]} = 2x = {4,1·10^-4} mol/L.' },
-          { type: 'getal', label: 'c. Hoeveel mg fluoride (19,00 g/mol) zit er dan in 1,0 L?', antwoord: 7.83, eenheid: 'mg', signif: 2, fouten: [[.00783, 'Dit is in gram.'], [3.915, 'Gebruik {[F^-]}, niet {[Ca^2+]}.']], uitwerking: '{4,12·10^-4} × 19,00 = {7,8·10^-3} g. Dat is 7,8 mg.' }
-        ],
-        hint: 'Een derdemachtswortel is hetzelfde als tot de macht 1/3.'
-      },
-      {
-        id: '5.3', type: 'stappen', vraag: 'Bij een bepaalde temperatuur is K = 0,020 voor het evenwicht hieronder. In het vat ligt een laag koolstof. Bij evenwicht is {[CO2]} = 0,050 mol/L.',
-        eq: 'C (s) + CO2 (g) <-> 2 CO (g)',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken {[CO]}.', antwoord: .031623, eenheid: 'mol/L', signif: 2, fouten: [[.001, 'Neem nog de wortel, want {[CO]} staat in het kwadraat.'], [.6325, 'Vermenigvuldig K met {[CO2]} in plaats van te delen.'], [.0005, 'Je moet de wortel nemen, niet delen door 2.']], uitwerking: '{[CO]^2} = 0,020 × 0,050 = {1,0·10^-3}. {[CO]} = {3,2·10^-2} mol/L.' },
-          { type: 'keuze', label: 'b. Je legt twee keer zoveel koolstof in het vat. Wat gebeurt er met {[CO]} bij evenwicht?', opties: [['Die wordt twee keer zo groot.', 'Staat koolstof in de evenwichtsvoorwaarde?'], ['Die blijft gelijk.', 'Koolstof is een vaste stof en telt niet mee.'], ['Die wordt √2 keer zo groot.', 'Koolstof staat niet in de evenwichtsvoorwaarde.']], antwoord: 'B', uitwerking: 'B: koolstof (s) staat niet in de evenwichtsvoorwaarde. De ligging verandert niet.' }
-        ],
-        hint: 'K = «{[CO]^2}|{[CO2]}»'
-      },
-      {
-        id: '5.4', type: 'stappen', vraag: 'Een laborant wil een geneesmiddel M uit water halen met een olie: M (aq) ⇄ M (olie). {K_v} = 4,0. Er is 100 mL water met M.',
-        stappen: [
-          { type: 'getal', label: 'a. Ze schudt met 100 mL olie. Hoeveel procent van M zit bij evenwicht in de olie?', antwoord: 80, eenheid: '%', signif: 2, fouten: [[75, 'De verhouding is 4 : 1. Dat zijn samen 5 delen.'], [25, 'De verhouding is 4 : 1. Dat zijn samen 5 delen, en 4 daarvan zitten in de olie.'], [20, 'Dit is wat er in het water zit.']], uitwerking: 'De volumes zijn gelijk, dus de aantallen mol verhouden zich als 4 : 1. In de olie zit 4 : 5 = 80%.' },
-          { type: 'getal', label: 'b. Ze begint opnieuw en schudt nu met 50 mL olie. Hoeveel procent zit er bij evenwicht in de olie?', antwoord: 66.67, eenheid: '%', signif: 2, fouten: [[80, 'Er is nu half zoveel olie.'], [40, 'Het is niet precies de helft. Reken de verhouding van de aantallen mol uit.'], [33.33, 'Dit is wat er in het water zit.']], uitwerking: 'Noem de concentratie in water c. In water zit 100 × c, in olie 50 × 4c = 200 × c. In de olie zit 200 : 300 = 67%.' },
-          { type: 'getal', label: 'c. Ze tapt de olie af en schudt het water nog een keer met 50 mL verse olie. Hoeveel procent van M heeft ze er nu in totaal uit gehaald?', antwoord: 88.89, eenheid: '%', signif: 2, fouten: [[66.67, 'Er komt nog iets bij van de tweede keer.'], [133.3, 'De tweede keer haalt ze 67% uit wat er nog over was.'], [22.22, 'Dit komt er alleen de tweede keer uit.'], [11.11, 'Dit zit er nog in het water.']], uitwerking: 'Na één keer is er 1/3 over. Daarvan blijft weer 1/3 over: 1/9 = 11%. Er is 89% uit. Twee keer met 50 mL werkt dus beter dan één keer met 100 mL.' }
-        ],
-        hint: 'aantal mol = concentratie × volume. Reken de verhouding uit tussen de mol in olie en de mol in water.'
-      },
-      {
-        id: '5.5', type: 'stappen', vraag: 'Butaan kan veranderen in zijn isomeer methylpropaan. Bij een bepaalde temperatuur is K = 2,5. Je begint met 0,70 mol/L butaan en geen methylpropaan.',
-        eq: 'C4H10 (butaan) <-> C4H10 (methylpropaan)',
-        stappen: [
-          { type: 'keuze', label: 'a. Er wordt x mol/L butaan omgezet. Welke vergelijking is goed?', opties: [['«x|0,70» = 2,5', 'Bij evenwicht is er minder butaan dan 0,70 mol/L.'], ['«0,70 − x|x» = 2,5', 'Het product staat in de teller.'], ['«x|0,70 − x» = 2,5', 'Teller: methylpropaan. Noemer: wat er van butaan over is.'], ['«x|0,70 + x» = 2,5', 'Butaan verdwijnt, dus daar gaat x vanaf.']], antwoord: 'C', uitwerking: 'C: bij evenwicht is er x mol/L methylpropaan en 0,70 − x mol/L butaan.' },
-          { type: 'getal', label: 'b. Bereken de concentratie methylpropaan bij evenwicht.', antwoord: .5, eenheid: 'mol/L', signif: 2, fouten: [[.2, 'Dit is de concentratie butaan.'], [1.75, 'Er kan niet meer ontstaan dan 0,70 mol/L.']], uitwerking: 'x = 2,5 · (0,70 − x) = 1,75 − 2,5x. Dus 3,5x = 1,75 en x = 0,50 mol/L.' }
-        ],
-        hint: 'Maak een tabel met begin, omgezet en evenwicht. Zet x in de rij ‘omgezet’.'
-      },
-      {
-        id: '5.6', type: 'stappen', vraag: 'Bij 750 K is K = 70 voor de vorming van {HI}. Je begint met 0,50 mol/L {H2} en 0,50 mol/L {I2}. Er wordt x mol/L {H2} omgezet.',
-        eq: 'H2 (g) + I2 (g) <-> 2 HI (g)',
-        stappen: [
-          { type: 'keuze', label: 'a. Wat zijn de concentraties bij evenwicht?', opties: [['{[H2]} = {[I2]} = 0,50 − x en {[HI]} = x', 'Per molecuul {H2} ontstaan er twee moleculen {HI}.'], ['{[H2]} = {[I2]} = 0,50 − x en {[HI]} = 2x', 'De molverhouding is 1 : 1 : 2.'], ['{[H2]} = {[I2]} = 0,50 − 2x en {[HI]} = x', 'x was de hoeveelheid {H2} die is omgezet.'], ['{[H2]} = {[I2]} = x en {[HI]} = 0,50 − x', 'In het begin was er juist geen {HI}.']], antwoord: 'B', uitwerking: 'B: er verdwijnt x van {H2} en van {I2}, en er ontstaat 2x {HI}.' },
-          { type: 'getal', label: 'b. Bereken x. Tip: neem aan beide kanten de wortel.', antwoord: .40354, eenheid: 'mol/L', signif: 2, fouten: [[.4467, 'De teller is 2x, niet x.'], [.807, 'Dit is 2x.'], [.4861, 'Neem ook de wortel van 70.']], uitwerking: '«{(2x)^2}|{(0,50 − x)^2}» = 70. De wortel geeft «2x|0,50 − x» = 8,37. Dan is 2x = 4,18 − 8,37x, dus x = 0,40 mol/L.' },
-          { type: 'getal', label: 'c. Bereken {[HI]} bij evenwicht.', antwoord: .80708, eenheid: 'mol/L', signif: 2, fouten: [[.40354, 'Dit is x. {[HI]} is 2x.'], [.0965, 'Dit is {[H2]}.']], uitwerking: '{[HI]} = 2x = 0,81 mol/L.' }
-        ],
-        hint: 'De noemer is (0,50 − x) keer (0,50 − x). Dat is een kwadraat.'
-      },
-      {
-        id: '5.7', type: 'stappen', vraag: 'Bij hoge temperatuur valt ethaan voor een deel uiteen. Neem K = 0,10. Je begint met 0,30 mol/L ethaan. Er wordt x mol/L omgezet.',
-        eq: 'C2H6 (g) <-> C2H4 (g) + H2 (g)',
-        stappen: [
-          { type: 'keuze', label: 'a. Welke vergelijking moet je oplossen?', opties: [['{x^2} + 0,10x − 0,030 = 0', '{x^2} = 0,10 · (0,30 − x)'], ['{x^2} − 0,10x + 0,030 = 0', 'Let op de tekens als je alles naar links haalt.'], ['{x^2} + 0,30x − 0,10 = 0', 'Vermenigvuldig K met de hele noemer: 0,10 · (0,30 − x).'], ['{2x} + 0,10x − 0,030 = 0', '{[C2H4]} en {[H2]} vermenigvuldig je met elkaar: x · x.']], antwoord: 'A', uitwerking: 'A: «{x^2}|0,30 − x» = 0,10 geeft {x^2} = 0,030 − 0,10x.' },
-          { type: 'getal', label: 'b. Bereken {[C2H4]} bij evenwicht.', antwoord: .130278, eenheid: 'mol/L', signif: 2, fouten: [[-.230278, 'Een concentratie kan niet negatief zijn. Neem de andere oplossing.'], [.230278, 'Let op het teken van b in de abc-formule.'], [.173205, 'Je hebt x in de noemer weggelaten.'], [.260555, 'Deel nog door 2a.']], uitwerking: 'D = {0,10^2} + 4 × 0,030 = 0,13. x = «−0,10 + √0,13|2» = 0,13 mol/L.' },
-          { type: 'getal', label: 'c. Hoeveel procent van het ethaan is omgezet?', antwoord: 43.426, eenheid: '%', signif: 2, fouten: [[56.574, 'Dit is het deel dat over is.'], [13.03, 'Deel door de beginconcentratie van ethaan.']], uitwerking: '0,130 : 0,30 × 100% = 43%.' }
-        ],
-        hint: 'K = «x · x|0,30 − x». Vermenigvuldig beide kanten met de noemer.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 6 ------------------------------ */
-  {
-    nr: 6,
-    kort: 'Concentratie en volume',
-    titel: 'Een evenwicht verstoren: concentratie en volume',
-    leerdoel: 'Je kunt met Q en K voorspellen welke kant een evenwicht op schuift als je een concentratie of het volume verandert.',
-    uitleg: [
-      'Voeg je iets toe, haal je iets weg of verander je het volume, dan kloppen de concentraties niet meer met K. Zo’n ingreep heet een **verstoring**. Q is ineens te groot of te klein. Een van de twee reacties wint dan, tot Q = K weer klopt. Je zegt dat het evenwicht is **verschoven**. K zelf verandert hierbij niet.',
-      '**Concentratie.** Doe je er beginstof bij, dan wordt de noemer groter en Q te klein. Het evenwicht schuift naar rechts. Haal je product weg, dan wordt de teller kleiner. Ook dan is Q te klein en schuift het naar rechts.',
-      '**Aflopend.** Haal je een product steeds weg, dan komt Q nooit bij K. De reactie naar rechts gaat door tot een beginstof op is. Het evenwicht is een **aflopende reactie** geworden.',
-      '**Volume.** Pers je een gasmengsel samen, dan worden alle concentraties tegelijk groter. Staan er links en rechts niet evenveel gasdeeltjes, dan verandert Q. Neem {C2H4} (g) + {H2} (g) ⇄ {C2H6} (g). Halveer je het volume, dan verdubbelen alle concentraties:'
-    ],
-    breuk: ['Q', '2 × {[C2H6]}', '2 × {[C2H4]} · 2 × {[H2]}', '= ½ K'],
-    uitlegNa: ['Q is nu te klein, dus er ontstaat meer {C2H6}. Dat is de kant met **minder gasdeeltjes**. Maak je het volume groter, dan gebeurt het omgekeerde. Voor opgeloste deeltjes geldt hetzelfde: verdunnen werkt als volume vergroten.'],
-    tabellen: [
-      { kop: 'Wat gebeurt er?', rijen: [['verandering', 'het evenwicht schuift'], ['stof erbij', 'van die stof af'], ['stof eraf', 'naar die stof toe'], ['volume kleiner', 'naar de kant met minder gasdeeltjes'], ['volume groter', 'naar de kant met meer gasdeeltjes'], ['volume anders, links en rechts evenveel gasdeeltjes', 'niet']] }
-    ],
-    sim: 'zuiger',
-    voorbeeld: [
-      { naam: 'een kraakreactie onder druk', vraag: 'Bij het kraken van propaan kan dit evenwicht ontstaan. Is een groot of een klein volume gunstig voor de opbrengst aan propeen?', eq: 'C3H8 (g) <-> C3H6 (g) + H2 (g)', regels: ['Links staat 1 gasdeeltje, rechts staan er 2.', 'Bij een groter volume worden alle concentraties kleiner. In de teller staan twee concentraties en in de noemer één, dus Q wordt kleiner dan K.', 'Het evenwicht schuift naar rechts. Een **groot volume** (een lage druk) geeft meer propeen.'] }
-    ],
-    opgaven: [
-      {
-        id: '6.1', type: 'koppel', vraag: 'Dit evenwicht heeft zich ingesteld. Welke kant schuift het op?',
-        eq: 'CH4 (g) + 2 H2S (g) <-> CS2 (g) + 4 H2 (g)',
-        opties: ['naar links', 'naar rechts', 'verschuift niet'],
-        rijen: [['Je voegt {H2S} toe.', 'naar rechts', 'De noemer wordt groter, dus Q is te klein.'], ['Je haalt {CH4} weg.', 'naar links', 'De noemer wordt kleiner, dus Q is te groot.'], ['Je haalt {H2} weg.', 'naar rechts', 'De teller wordt kleiner, dus Q is te klein.'], ['Je maakt het volume kleiner.', 'naar links', 'Links staan 3 gasdeeltjes, rechts 5.'], ['Je voegt {CS2} toe.', 'naar links', 'De teller wordt groter, dus Q is te groot.']],
-        hint: 'Bedenk steeds of Q groter of kleiner wordt dan K.',
-        uitwerking: '{H2S} erbij: rechts. {CH4} eraf: links. {H2} eraf: rechts. Volume kleiner: links, want daar staan minder gasdeeltjes. {CS2} erbij: links.'
-      },
-      {
-        id: '6.2', type: 'stappen', vraag: 'In een vat met een zuiger is evenwicht: {[COCl2]} = 0,20 mol/L, {[CO]} = 0,30 mol/L en {[Cl2]} = 0,30 mol/L. K = 0,45. Je maakt het volume in één keer drie keer zo groot.',
-        eq: 'COCl2 (g) <-> CO (g) + Cl2 (g)',
-        stappen: [
-          { type: 'getal', label: 'a. Bereken Q direct na het vergroten van het volume.', antwoord: .15, eenheid: '', signif: 2, fouten: [[.45, 'Alle concentraties worden drie keer zo klein. Vul die nieuwe waarden in.'], [1.35, 'Bij een groter volume worden de concentraties kleiner.'], [.05, 'Ook {[COCl2]} wordt drie keer zo klein.']], uitwerking: 'Q = «0,10 × 0,10|0,0667» = 0,15' },
-          { type: 'koppel', label: 'b. Wat gebeurt er daarna, tot er weer evenwicht is?', opties: ['wordt groter', 'wordt kleiner', 'blijft gelijk'], rijen: [['het aantal mol CO', 'wordt groter', 'Q is kleiner dan K.'], ['het aantal mol {COCl2}', 'wordt kleiner', '{COCl2} wordt omgezet.'], ['de waarde van Q', 'wordt groter', 'Q stijgt tot K.'], ['de waarde van K', 'blijft gelijk', 'De temperatuur is niet veranderd.']], uitwerking: 'Q is kleiner dan K, dus het evenwicht schuift naar rechts. Er ontstaat CO en {COCl2} verdwijnt. Q stijgt tot 0,45. K blijft 0,45.' }
-        ],
-        hint: 'Drie keer zoveel volume: alle concentraties worden drie keer zo klein.'
-      },
-      {
-        id: '6.3', type: 'koppel', vraag: 'Je perst het mengsel samen tot een kleiner volume. Welke kant schuift het evenwicht op?',
-        opties: ['naar links', 'naar rechts', 'verschuift niet'],
-        rijen: [['4 {HCl} (g) + {O2} (g) ⇄ 2 {Cl2} (g) + 2 {H2O} (g)', 'naar rechts', 'Links staan 5 gasdeeltjes, rechts 4.'], ['{C} (s) + {CO2} (g) ⇄ 2 {CO} (g)', 'naar links', 'Tel alleen de gasdeeltjes. Koolstof is vast.'], ['{Br2} (g) + {Cl2} (g) ⇄ 2 {BrCl} (g)', 'verschuift niet', 'Links en rechts staan 2 gasdeeltjes.'], ['{FeO} (s) + {CO} (g) ⇄ {Fe} (s) + {CO2} (g)', 'verschuift niet', 'Links en rechts staat 1 gasdeeltje. De vaste stoffen tellen niet mee.']],
-        hint: 'Tel links en rechts alleen de deeltjes met (g).',
-        uitwerking: 'Het evenwicht schuift naar de kant met minder gasdeeltjes: van 5 naar 4 is rechts, van 2 naar 1 is links. Bij de andere twee zijn de aantallen gelijk.'
-      },
-      {
-        id: '6.4', type: 'stappen', vraag: 'Een oplossing met dichromaat is oranje, een oplossing met chromaat is geel. In water is er een evenwicht tussen de twee.',
-        eq: 'Cr2O7^2- (aq) + H2O (l) <-> 2 CrO4^2- (aq) + 2 H^+ (aq)',
-        stappen: [
-          { type: 'keuze', label: 'a. Je druppelt zwavelzuur bij een gele oplossing. Wat zie je?', opties: [['De oplossing wordt oranje.', 'Er komt {H^+} bij, dus het evenwicht schuift naar links.'], ['De oplossing blijft geel.', 'Er komt {H^+} bij. Dat staat rechts in het evenwicht.'], ['De oplossing wordt kleurloos.', 'Er is altijd dichromaat of chromaat.']], antwoord: 'A', uitwerking: 'A: {H^+} erbij maakt Q te groot. Het evenwicht schuift naar links en er ontstaat dichromaat.' },
-          { type: 'keuze', label: 'b. Daarna voeg je veel natronloog toe. {OH^-} reageert met {H^+} tot water. Wat gebeurt er?', opties: [['Niets, want {OH^-} staat niet in het evenwicht.', '{OH^-} haalt wel een stof uit het evenwicht weg.'], ['Het evenwicht schuift naar links en de oplossing blijft oranje.', '{H^+} verdwijnt. Het evenwicht schuift naar de stof die verdwijnt.'], ['Het evenwicht schuift naar rechts en de oplossing wordt geel.', '{H^+} verdwijnt, dus Q wordt te klein.']], antwoord: 'C', uitwerking: 'C: {H^+} wordt weggehaald. Q is te klein, dus er ontstaat chromaat.' },
-          { type: 'keuze', label: 'c. Je verdunt een oplossing die in evenwicht is met veel water. Welke kant schuift het evenwicht op?', opties: [['naar links', 'Vergelijk het aantal opgeloste deeltjes links en rechts.'], ['naar rechts', 'Rechts staan 4 opgeloste deeltjes, links 1.'], ['het verschuift niet', 'De aantallen opgeloste deeltjes links en rechts zijn niet gelijk.']], antwoord: 'B', uitwerking: 'B: alle concentraties worden kleiner. De teller telt vier concentraties en de noemer één, dus Q wordt te klein.' }
-        ],
-        hint: 'Bepaal eerst welke kant het evenwicht op schuift en dan pas de kleur.'
-      },
-      {
-        id: '6.5', type: 'stappen', vraag: 'In een verzadigde oplossing van zilverchloride is {[Ag^+]} = {1,3·10^-5} mol/L. {K_s} = {1,8·10^-10}. Je lost er keukenzout in op tot {[Cl^-]} = 0,10 mol/L.',
-        eq: 'AgCl (s) <-> Ag^+ (aq) + Cl^- (aq)',
-        stappen: [
-          { type: 'keuze', label: 'a. Wat zie je gebeuren?', opties: [['Er lost extra zilverchloride op.', 'Er komt een stof bij die rechts staat.'], ['Er slaat extra zilverchloride neer.', 'Q wordt groter dan {K_s}, dus het evenwicht schuift naar links.'], ['Er verandert niets, want {K_s} blijft gelijk.', '{K_s} blijft gelijk, maar Q verandert wel.']], antwoord: 'B', uitwerking: 'B: {[Cl^-]} stijgt. Q wordt te groot en het evenwicht schuift naar links.' },
-          { type: 'getal', label: 'b. Bereken {[Ag^+]} bij het nieuwe evenwicht. Neem aan dat {[Cl^-]} = 0,10 mol/L blijft.', antwoord: 1.8e-9, eenheid: 'mol/L', signif: 2, fouten: [[1.34e-5, 'Dit was de concentratie in zuiver water. {[Cl^-]} is nu 0,10 mol/L.'], [1.8e-11, 'Deel {K_s} door {[Cl^-]}, vermenigvuldig niet.']], uitwerking: '{[Ag^+]} = {1,8·10^-10} : 0,10 = {1,8·10^-9} mol/L. Dat is ruim zevenduizend keer zo klein als eerst.' }
-        ],
-        hint: 'Bij evenwicht geldt nog steeds {[Ag^+]} · {[Cl^-]} = {K_s}.'
-      },
-      {
-        id: '6.6', type: 'stappen', vraag: 'In een reactor ontstaat etheen uit ethaan. De wand van de reactor laat waterstof door, maar ethaan en etheen niet.',
-        eq: 'C2H6 (g) <-> C2H4 (g) + H2 (g)',
-        stappen: [
-          { type: 'keuze', label: 'a. De waterstof wordt aan de buitenkant steeds weggezogen. Waarom reageert dan bijna al het ethaan?', opties: [['Q blijft kleiner dan K, dus de reactie naar rechts houdt de overhand.', 'De teller blijft klein doordat {H2} verdwijnt.'], ['K wordt groter doordat er waterstof verdwijnt.', 'K verandert alleen met de temperatuur.'], ['De reactie naar rechts wordt sneller doordat er waterstof verdwijnt.', 'De reactie naar rechts heeft geen waterstof nodig. Het is de reactie naar links die wegvalt.']], antwoord: 'A', uitwerking: 'A: zonder {H2} kan de reactie naar links nauwelijks verlopen. Het evenwicht wordt een aflopende reactie.' },
-          { type: 'getal', label: 'b. In de reactor zit 6,00 kg ethaan (30,07 g/mol). Alles wordt omgezet. Hoeveel kg etheen (28,05 g/mol) ontstaat er?', antwoord: 5.597, eenheid: 'kg', signif: 3, fouten: [[6, 'Er verdwijnt ook massa als waterstof.'], [6.432, 'Je hebt de molaire massa’s omgewisseld.']], uitwerking: '6000 g : 30,07 = 199,5 mol. De molverhouding is 1 : 1. 199,5 × 28,05 = 5597 g = 5,60 kg.' }
-        ],
-        hint: 'Kijk bij a naar de teller van de concentratiebreuk.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 7 ------------------------------ */
-  {
-    nr: 7,
-    kort: 'Temperatuur en katalysator',
-    titel: 'Temperatuur, katalysator en de beste omstandigheden',
-    leerdoel: 'Je kunt voorspellen wat temperatuur en katalysator doen met K, de ligging en de insteltijd, en je kunt daarmee productieomstandigheden kiezen.',
-    uitleg: [
-      '**Temperatuur** is het enige waardoor K zelf verandert. Is de reactie naar rechts exotherm, dan is de reactie naar links endotherm, en omgekeerd. Bij verwarmen gaan beide reacties sneller, maar de endotherme reactie wint het meest. Het evenwicht schuift dus bij **verwarmen naar de endotherme kant** en bij **afkoelen naar de exotherme kant**.',
-      'Uit een tabel met K-waarden kun je dit ook omgekeerd halen. Wordt K groter bij een hogere temperatuur, dan is de reactie naar rechts endotherm.',
-      '**Een katalysator** verlaagt de activeringsenergie van de heenreactie én van de terugreactie. Beide gaan evenveel keer zo snel. De insteltijd wordt korter, maar K en de ligging blijven hetzelfde.',
-      '**In de fabriek** botsen deze effecten soms. Bij een exotherme reactie geeft een lage temperatuur de meeste opbrengst bij evenwicht, maar dan duurt het heel lang voordat dat evenwicht er is. Een fabriek kiest dan een temperatuur ertussenin en gebruikt een katalysator.'
-    ],
-    tabellen: [
-      { kop: 'Alles op een rij', rijen: [['verandering', 'K', 'ligging', 'insteltijd'], ['hogere concentratie', 'blijft gelijk', 'schuift van die stof af', 'korter'], ['kleiner volume (gassen)', 'blijft gelijk', 'naar minder gasdeeltjes', 'korter'], ['hogere temperatuur', 'verandert', 'naar de endotherme kant', 'korter'], ['katalysator', 'blijft gelijk', 'verandert niet', 'korter']] }
-    ],
-    regel: ['**Alleen de temperatuur verandert K.**', 'Verwarmen: K wordt groter als de reactie naar rechts endotherm is, en kleiner als die exotherm is.'],
-    sim: ['kobalt', 'reactor'],
-    voorbeeld: [
-      { naam: 'endotherm of exotherm?', vraag: 'De tabel geeft K bij vier temperaturen voor {H2} (g) + {I2} (g) ⇄ 2 {HI} (g). Is de vorming van {HI} endotherm of exotherm?', tabel: [['T (K)', '298', '500', '750', '1000'], ['K', '{8,7·10^2}', '{1,6·10^2}', '70', '46']], regels: ['Bij een hogere temperatuur wordt K kleiner. Het evenwicht schuift dan naar links.', 'Bij verwarmen schuift een evenwicht naar de endotherme kant. De reactie naar links is dus endotherm. De vorming van {HI} is **exotherm**.'] }
-    ],
-    opgaven: [
-      {
-        id: '7.1', type: 'stappen', vraag: 'In een houtskoolvuur speelt dit evenwicht een rol. De tabel geeft K bij verschillende temperaturen.',
-        eq: 'C (s) + CO2 (g) <-> 2 CO (g)',
-        tabel: [['T (K)', '298', '500', '750', '1000'], ['K', '{1,0·10^-21}', '{1,6·10^-9}', '{1,6·10^-3}', '1,6']],
-        stappen: [
-          { type: 'keuze', label: 'a. Is de reactie naar rechts endotherm of exotherm?', opties: [['endotherm, want K stijgt met de temperatuur', 'Bij verwarmen schuift het evenwicht naar rechts.'], ['endotherm, want K is kleiner dan 1', 'Kijk hoe K verandert, niet hoe groot K is.'], ['exotherm, want een vuur geeft warmte', 'Die warmte komt van een andere reactie. Gebruik de tabel.'], ['exotherm, want K stijgt met de temperatuur', 'Naar welke kant schuift het evenwicht bij verwarmen?']], antwoord: 'A', uitwerking: 'A: K wordt groter, dus het evenwicht schuift bij verwarmen naar rechts. Dat is dan de endotherme kant.' },
-          { type: 'keuze', label: 'b. Uit een heet vuur zonder genoeg zuurstof komt giftig CO. Past dat bij de tabel?', opties: [['Ja, want bij hoge temperatuur ligt het evenwicht meer naar rechts.', 'Er is dan meer CO.'], ['Nee, want bij hoge temperatuur is er vooral {CO2}.', 'K is bij 1000 K juist veel groter dan bij 298 K.'], ['Nee, want een vaste stof telt niet mee.', 'Koolstof staat niet in de breuk, maar er ontstaat wel CO.']], antwoord: 'A', uitwerking: 'A: hoe heter, hoe groter K en hoe meer CO.' }
-        ],
-        hint: 'Bij verwarmen schuift een evenwicht naar de endotherme kant.'
-      },
-      {
-        id: '7.2', type: 'stappen', vraag: 'De reactie-energie kun je berekenen met vormingswarmten: die van de producten min die van de beginstoffen.',
-        eq: 'C2H4 (g) + H2 (g) <-> C2H6 (g)',
-        tabel: [['stof', 'vormingswarmte (J/mol)'], ['etheen, {C2H4} (g)', '{+0,52·10^5}'], ['ethaan, {C2H6} (g)', '{−0,84·10^5}'], ['waterstof, {H2} (g)', '0']],
-        stappen: [
-          { type: 'getal', label: 'a. Bereken de reactie-energie per mol ethaan. Zet er een min voor als dat nodig is.', antwoord: -136000, marge: 500, eenheid: 'J/mol', fouten: [[136000, 'Doe producten min beginstoffen. Het teken is belangrijk.'], [-32000, 'De vormingswarmte van etheen is positief. Die trek je eraf.'], [32000, 'De vormingswarmte van etheen is positief. Die trek je eraf.']], uitwerking: '{−0,84·10^5} − {0,52·10^5} = {−1,36·10^5} J/mol.' },
-          { type: 'koppel', label: 'b. Wat gebeurt er bij evenwicht als je verwarmt?', opties: ['wordt groter', 'wordt kleiner', 'blijft gelijk'], rijen: [['de waarde van K', 'wordt kleiner', 'De reactie naar rechts is exotherm.'], ['{[C2H4]}', 'wordt groter', 'Het evenwicht schuift naar links.'], ['de snelheid van de reactie naar rechts', 'wordt groter', 'Bij een hogere temperatuur gaan beide reacties sneller.']], uitwerking: 'De reactie naar rechts is exotherm. Bij verwarmen schuift het evenwicht naar links: K daalt en {[C2H4]} stijgt. Beide reacties worden sneller.' }
-        ],
-        hint: 'Een negatieve reactie-energie betekent exotherm.'
-      },
-      {
-        id: '7.3', type: 'stappen', vraag: 'Een oplossing met kobalt(II)-ionen en veel chloride-ionen is bij kamertemperatuur paars. In ijswater wordt hij roze, in kokend water blauw.',
-        eq: 'Co(H2O)6^2+ (aq) + 4 Cl^- (aq) <-> CoCl4^2- (aq) + 6 H2O (l)',
-        stappen: [
-          { type: 'keuze', label: 'a. {Co(H2O)6^2+} is roze en {CoCl4^2-} is blauw. Wat volgt uit de proef?', opties: [['De reactie naar rechts is exotherm.', 'Bij verwarmen ontstaat er meer van het blauwe ion.'], ['De reactie naar rechts is endotherm.', 'Bij verwarmen schuift het evenwicht naar de blauwe kant.'], ['Beide reacties zijn endotherm.', 'De heenreactie en de terugreactie hebben tegengestelde energie-effecten.']], antwoord: 'B', uitwerking: 'B: in kokend water is er meer blauw {CoCl4^2-}. Het evenwicht is naar rechts geschoven, dus dat is de endotherme kant.' },
-          { type: 'voorwaarde', label: 'b. Geef de evenwichtsvoorwaarde.', deeltjes: ['Co(H2O)6^2+', 'Cl^-', 'CoCl4^2-', 'H2O'], antwoord: 'N1 N4 T1 X0', uitwerking: 'Water is een vloeistof en valt weg.' },
-          { type: 'keuze', label: 'c. Hoe maak je de paarse oplossing blauw zonder te verwarmen?', opties: [['Voeg water toe.', 'Dan wordt de oplossing verdund en juist rozer.'], ['Voeg een oplossing van zilvernitraat toe.', '{Ag^+} haalt {Cl^-} weg. Het evenwicht schuift dan naar links.'], ['Los er extra keukenzout in op.', '{[Cl^-]} stijgt, dus het evenwicht schuift naar rechts.']], antwoord: 'C', uitwerking: 'C: met extra {Cl^-} is Q te klein. Er ontstaat meer blauw {CoCl4^2-}.' }
-        ],
-        hint: 'De kleur vertelt welk ion er het meest is.'
-      },
-      {
-        id: '7.4', type: 'stappen', vraag: 'Zo zuiver je nikkel: je leidt koolstofmono-oxide over onzuiver nikkel. Bij 50 °C ontstaat het gas {Ni(CO)4}. De verontreinigingen blijven liggen. In een tweede ruimte van 230 °C valt het gas weer uiteen in zuiver nikkel en CO.',
-        eq: 'Ni (s) + 4 CO (g) <-> Ni(CO)4 (g)',
-        stappen: [
-          { type: 'voorwaarde', label: 'a. Geef de evenwichtsvoorwaarde.', deeltjes: ['Ni', 'CO', 'Ni(CO)4'], antwoord: 'X0 N4 T1', uitwerking: 'Nikkel is een vaste stof en valt weg.' },
-          { type: 'keuze', label: 'b. Wat volgt uit de twee temperaturen?', opties: [['K is bij 230 °C groter dan bij 50 °C, dus de vorming van {Ni(CO)4} is endotherm.', 'Bij 230 °C valt {Ni(CO)4} juist uiteen.'], ['K is bij 230 °C kleiner dan bij 50 °C, dus de vorming van {Ni(CO)4} is exotherm.', 'Verwarmen schuift het evenwicht naar links.'], ['K is bij beide temperaturen gelijk, want het is hetzelfde evenwicht.', 'K hangt af van de temperatuur.']], antwoord: 'B', uitwerking: 'B: bij hoge temperatuur ligt het evenwicht links. De reactie naar links is endotherm, dus de vorming is exotherm.' },
-          { type: 'keuze', label: 'c. Welke druk past het best bij de eerste ruimte, waar {Ni(CO)4} moet ontstaan?', opties: [['een hoge druk', 'Links staan 4 gasdeeltjes, rechts 1.'], ['een lage druk', 'Dan schuift het evenwicht naar de kant met meer gasdeeltjes, dus naar CO.'], ['dat maakt niet uit', 'De aantallen gasdeeltjes zijn niet gelijk.']], antwoord: 'A', uitwerking: 'A: bij een hoge druk (klein volume) schuift het evenwicht naar de kant met de minste gasdeeltjes.' }
-        ],
-        hint: 'Bij verwarmen schuift een evenwicht naar de endotherme kant. Tel bij c alleen de gasdeeltjes.'
-      },
-      {
-        id: '7.5', type: 'koppel', vraag: 'Je doet een katalysator bij een gasmengsel dat al in evenwicht is. Wat gebeurt er?',
-        opties: ['wordt groter', 'wordt kleiner', 'blijft gelijk'],
-        rijen: [['de snelheid van de heenreactie', 'wordt groter', 'De activeringsenergie wordt lager.'], ['de snelheid van de terugreactie', 'wordt groter', 'De activeringsenergie van de terugreactie wordt ook lager.'], ['de concentraties van de producten', 'blijft gelijk', 'Beide reacties worden evenveel keer zo snel.'], ['de waarde van K', 'blijft gelijk', 'K verandert alleen met de temperatuur.']],
-        hint: 'Teken een energiediagram met en zonder katalysator. Kijk van links naar rechts en van rechts naar links.',
-        uitwerking: 'Beide reacties worden evenveel keer zo snel. De concentraties en K blijven gelijk.'
-      },
-      {
-        id: '7.6', type: 'stappen', vraag: 'Een fabriek maakt van afvalgas met {HCl} weer bruikbaar chloor. Elke lading bevat 100 mol {HCl}. Zodra het evenwicht er is, gaat de volgende lading de reactor in. De getallen in de tabel komen uit een eenvoudig model.',
-        eq: '4 HCl (g) + O2 (g) <-> 2 Cl2 (g) + 2 H2O (g)',
-        tabel: [['temperatuur', '{HCl} omgezet bij evenwicht', 'insteltijd'], ['300 °C', '90%', '8,0 uur'], ['400 °C', '80%', '2,0 uur'], ['500 °C', '40%', '1,5 uur']],
-        stappen: [
-          { type: 'keuze', label: 'a. Is de reactie naar rechts endotherm of exotherm?', opties: [['endotherm', 'Bij een hogere temperatuur wordt er minder {HCl} omgezet.'], ['exotherm', 'Bij verwarmen schuift het evenwicht naar links, naar de endotherme kant.']], antwoord: 'B', uitwerking: 'B: bij verwarmen wordt er minder omgezet. Het evenwicht schuift naar links, dus die kant is endotherm.' },
-          { type: 'getal', label: 'b. Hoeveel mol {Cl2} maakt de fabriek per 24 uur bij 400 °C?', antwoord: 480, marge: 5, eenheid: 'mol', fouten: [[960, 'Dit is de omgezette {HCl}. Gebruik de molverhouding 4 : 2.'], [40, 'Dit is de opbrengst van één lading.'], [600, 'Niet alle {HCl} wordt omgezet.'], [1920, 'De molverhouding {HCl} : {Cl2} is 4 : 2, dus je deelt door 2.']], uitwerking: 'In 24 uur gaan er 24 : 2,0 = 12 ladingen door de reactor. Per lading wordt 80 mol {HCl} omgezet, dat geeft 40 mol {Cl2}. 12 × 40 = {4,8·10^2} mol.' },
-          { type: 'keuze', label: 'c. Bij welke temperatuur maakt de fabriek per dag het meeste chloor?', opties: [['300 °C', 'De omzetting is het hoogst, maar er passen maar 3 ladingen in een dag.'], ['400 °C', '480 mol per dag. Bij 300 °C is het 135 mol en bij 500 °C 320 mol.'], ['500 °C', 'Er passen 16 ladingen in een dag, maar per lading ontstaat maar 20 mol {Cl2}.']], antwoord: 'B', uitwerking: 'B: 300 °C geeft 3 × 45 = 135 mol, 400 °C geeft 480 mol en 500 °C geeft 16 × 20 = 320 mol.' },
-          { type: 'keuze', label: 'd. Hoe kan de fabriek bij 400 °C méér dan 80% van de {HCl} omzetten?', opties: [['met een betere katalysator', 'Die verkort de insteltijd, maar verandert de ligging niet.'], ['met een groter vat', 'Bij een groter volume schuift het evenwicht naar links, naar 5 gasdeeltjes.'], ['met extra zuurstof', 'Een hogere {[O2]} maakt Q te klein.']], antwoord: 'C', uitwerking: 'C: met extra {O2} schuift het evenwicht naar rechts. Er blijft minder {HCl} over.' }
-        ],
-        hint: 'Bereken bij b eerst hoeveel ladingen er in 24 uur passen.'
-      }
-    ]
   }
 ];
 
@@ -605,12 +280,7 @@ const EXITTICKET = [
   { id: 'E2', bij: 1, type: 'koppel', vraag: 'Een gasreactie is in evenwicht. Juist of onjuist?', opties: ['juist', 'onjuist'], rijen: [['De concentraties van alle stoffen zijn gelijk.'], ['Er worden nog steeds beginstoffen omgezet.'], ['De heenreactie en de terugreactie verlopen even snel.'], ['Met een katalysator was dit evenwicht verder naar rechts gekomen.']] },
   { id: 'E3', bij: 2, type: 'vergelijking', vraag: 'Magnesiumhydroxide, {Mg(OH)2}, is slecht oplosbaar. Geef de vergelijking van het oplosevenwicht in water.', vakken: [1, 2], pijl: '<->' },
   { id: 'E4', bij: 3, type: 'voorwaarde', vraag: 'Geef de evenwichtsvoorwaarde van {CH4} (g) + 2 {H2S} (g) ⇄ {CS2} (g) + 4 {H2} (g).', deeltjes: ['CH4', 'H2S', 'CS2', 'H2'] },
-  { id: 'E5', bij: 3, type: 'voorwaarde', vraag: 'Geef de evenwichtsvoorwaarde van {C} (s) + {H2O} (g) ⇄ {CO} (g) + {H2} (g).', deeltjes: ['C', 'H2O', 'CO', 'H2'] },
-  { id: 'E6', bij: 4, type: 'invultabel', vraag: 'In een vat van 2,0 L zit 1,80 mol {HI}. Er stelt zich een evenwicht in. Dan is {[H2]} = 0,10 mol/L. Maak de tabel af.', eq: '2 HI (g) <-> H2 (g) + I2 (g)', kop: ['mol/L', '{[HI]}', '{[H2]}', '{[I2]}'], velden: [['begin', null, '0', '0'], ['omgezet', null, null, null], ['evenwicht', null, '0,10', null]] },
-  { id: 'E7', bij: 4, type: 'getal', vraag: 'Bereken K voor het evenwicht uit de vorige vraag.', eenheid: '' },
-  { id: 'E8', bij: 5, type: 'getal', vraag: 'Het oplosbaarheidsproduct van {Mg(OH)2} is {5,6·10^-12}. Bereken {[OH^-]} in een verzadigde oplossing.', eenheid: 'mol/L' },
-  { id: 'E9', bij: 6, type: 'koppel', vraag: 'Dit evenwicht heeft zich ingesteld. Welke kant schuift het op?', eq: 'C2H4 (g) + H2O (g) <-> C2H5OH (g)', opties: ['naar links', 'naar rechts', 'verschuift niet'], rijen: [['Je maakt het volume groter.'], ['Je voegt waterdamp toe.'], ['Je voegt een katalysator toe.'], ['Je haalt {C2H4} weg.']] },
-  { id: 'E10', bij: 7, type: 'keuze', vraag: 'Voor een evenwicht is K = 95 bij 400 K en K = 3,0 bij 600 K. Welke uitspraak is juist?', opties: [['De reactie naar rechts is endotherm. Een hoge temperatuur geeft de meeste opbrengst bij evenwicht.'], ['De reactie naar rechts is exotherm. Een hoge temperatuur geeft de meeste opbrengst bij evenwicht.'], ['De reactie naar rechts is endotherm. Een lage temperatuur geeft de meeste opbrengst bij evenwicht.'], ['De reactie naar rechts is exotherm. Een lage temperatuur geeft de meeste opbrengst bij evenwicht.']] }
+  { id: 'E5', bij: 3, type: 'voorwaarde', vraag: 'Geef de evenwichtsvoorwaarde van {C} (s) + {H2O} (g) ⇄ {CO} (g) + {H2} (g).', deeltjes: ['C', 'H2O', 'CO', 'H2'] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1601,7 +1271,7 @@ function meetgrafiek(svg, titel, tMax, yMax, lijnen, t0 = 0) {
 function naamhoogtes(L) { L.sort((a, b) => a[2] - b[2]); for (let i = 1; i < L.length; i++) L[i][2] = Math.max(L[i][2], L[i - 1][2] + 17); const te = L.length ? L[L.length - 1][2] - 170 : 0; if (te > 0) for (let i = L.length - 1; i >= 0; i--) L[i][2] = Math.min(L[i][2], 170 - 17 * (L.length - 1 - i)); return L; }
 
 const SIMS = {
-  // Onderdeel 1: H2 + I2 <-> 2 HI, met de grafieken van hoeveelheid en snelheid.
+  // H2 + I2 <-> 2 HI, met de grafieken van hoeveelheid en snelheid.
   instellen(el) {
     const rH = 9, rI = 14, V = { H2: [[-8, 0, rH, '#fff'], [8, 0, rH, '#fff']], I2: [[-12, 0, rI, JOOD], [12, 0, rI, JOOD]], HI: [[-9, 0, rI, JOOD], [10, 0, rH, '#fff']] }, w = maakMoleculen([3, 3, 597, 297]), k1 = .012, k2 = .012 / 16, EIND = 32;
     el.innerHTML = `<h3>Zie het evenwicht ontstaan</h3><p>Elke botsing met genoeg energie kan een reactie geven. Een lichtflits laat zien waar er een reactie is: <b style="color:#0A6468">groen</b> naar rechts en <b style="color:#B4531A">oranje</b> naar links. Kies een begin en klik op de knop als je denkt dat er evenwicht is.</p>${knoppen(['begin met {H2} en {I2}', 'begin met {HI}'], 0)}
@@ -1633,7 +1303,7 @@ const SIMS = {
     start();
   },
 
-  // Onderdeel 2: een verzadigde oplossing van SrSO4. Ionen laten los en hechten zich weer.
+  // Een verzadigde oplossing van SrSO4. Ionen laten los en hechten zich weer.
   kristal(el) {
     Object.assign(SOORT, { 'Sr^2+': [16, '#8A4FB0', '#fff', 11], 'SO4^2-': [16, '#FFE094', '#001343', 10] });
     const R = 16, A = 2 * R * Math.SQRT2, L = 20, B = 290, KOL = 6, VAK = [L, 140, 580, B], w = bak(VAK), zeg = zegIn(el), PAAR = 4;
@@ -1669,7 +1339,7 @@ const SIMS = {
     start();
   },
 
-  // Onderdeel 2: een stof verdeelt zich over water en hexaan.
+  // Een stof verdeelt zich over water en hexaan.
   verdeling(el) {
     Object.assign(SOORT, { S: [13, '#C2262E', '#fff', 15] });
     const N = 20, G = 158, BOVEN = [150, 34, 580, G - 1], ONDER = [150, G + 1, 580, 286], ALLES = [150, 34, 580, 286], KV = [.25, 1, 4], w = bak(ALLES), zeg = zegIn(el);
@@ -1692,7 +1362,7 @@ const SIMS = {
     start();
   },
 
-  // Onderdeel 3: Q gaat altijd naar K toe, van welk mengsel je ook begint.
+  // Q gaat altijd naar K toe, van welk mengsel je ook begint.
   qk(el) {
     const K = 2.5, KL = ['#0A6468', '#8A4FB0'], zeg = zegIn(el);
     el.innerHTML = `<h3>Q op weg naar K</h3><p>${tekst('Butaan ⇄ methylpropaan, met K = 2,5 in dit model. Stel een beginmengsel in en voorspel wat er gaat gebeuren.')}</p><label class="schuif"><span></span><input type="range" min="0.05" max="1" step="0.05" value="0.8"></label><label class="schuif"><span></span><input type="range" min="0.05" max="1" step="0.05" value="0.4"></label><svg class="breedbeeld" viewBox="0 0 600 280" role="img" aria-label="Staven met de concentraties en een getallenlijn met Q en K"></svg><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
@@ -1713,127 +1383,6 @@ const SIMS = {
       S.forEach((i, n) => { i.previousElementSibling.textContent = `begin ${n ? 'methylpropaan' : 'butaan'}: ${cijf(Number(i.value), 2)} mol/L`; });
     });
     stelIn();
-  },
-
-  // Onderdeel 4: oefenmachine voor K uit een tabel.
-  boek(el) {
-    trainer(el, 'Oefenmachine: K berekenen', 'Maak op papier een tabel met begin, omgezet en evenwicht. Reken bij het tweede niveau eerst om naar mol/L.', ['in mol/L', 'in mol, met een volume'], nr => {
-      const g = x => cijf(x, 2), T = kiesUit([
-        { eq: 'COCl2 (g) <-> CO (g) + Cl2 (g)', a: 'COCl2', b: 'CO', f: 1, m: 1, k: (a, x) => x * x / (a - x), s: (a, x) => `«${g(x)} × ${g(x)}|${g(a - x)}»` },
-        { eq: 'C2H6 (g) <-> C2H4 (g) + H2 (g)', a: 'C2H6', b: 'H2', f: 1, m: 1, k: (a, x) => x * x / (a - x), s: (a, x) => `«${g(x)} × ${g(x)}|${g(a - x)}»` },
-        { eq: '2 HI (g) <-> H2 (g) + I2 (g)', a: 'HI', b: 'H2', f: 2, m: 2, k: (a, x) => x * x / (a - 2 * x) ** 2, s: (a, x) => `«${g(x)} × ${g(x)}|{(${g(a - 2 * x)})^2}»` },
-        { eq: '2 CH3OH (g) <-> CH3OCH3 (g) + H2O (g)', a: 'CH3OH', b: 'H2O', f: 2, m: 2, k: (a, x) => x * x / (a - 2 * x) ** 2, s: (a, x) => `«${g(x)} × ${g(x)}|{(${g(a - 2 * x)})^2}»` }]);
-      const a = kiesUit([.4, .5, .6, .8, 1]), x = Number((a * kiesUit([.2, .3, .35, .4]) / (T.f === 2 ? 1 : .6)).toFixed(2)), V = nr ? kiesUit([2, 4, 5, 10]) : 1, over = a - T.f * x, K = T.k(a, x);
-      const getal = (label, antwoord, eenheid, uitwerking, fouten = [], marge = .0051) => ({ type: 'getal', label, eenheid, antwoord: Number(antwoord.toPrecision(6)), marge, uitwerking, fouten: fouten.filter(f => Math.abs(f[0] - antwoord) > marge * 1.5) });
-      return { vraag: nr ? `Een vat van ${V},0 L bevat in het begin ${g(a * V)} mol {${T.a}}. Bij evenwicht is er ${g(x * V)} mol {${T.b}}.` : `In het begin is {[${T.a}]} = ${g(a)} mol/L. Bij evenwicht is {[${T.b}]} = ${g(x)} mol/L.`, eq: T.eq, stappen: [
-        getal(`Hoeveel mol/L {${T.a}} is er omgezet?`, T.f * x, 'mol/L', `${nr ? `{[${T.b}]} = ${g(x * V)} : ${V},0 = ${g(x)} mol/L. ` : ''}{${T.a}} : {${T.b}} = ${T.f} : 1, dus **${g(T.f * x)} mol/L**.`, [...(T.f === 2 ? [[x, 'Let op de molverhouding 2 : 1.']] : []), ...(nr ? [[T.f * x * V, 'Dit is in mol. Deel nog door het volume.']] : [])]),
-        getal(`Hoe groot is {[${T.a}]} bij evenwicht?`, over, 'mol/L', `${g(a)} − ${g(T.f * x)} = **${g(over)} mol/L**`, [[T.f * x, 'Dit is wat er is omgezet.'], ...(nr ? [[over * V, 'Dit is in mol. Deel nog door het volume.']] : [])]),
-        getal('Bereken K.', K, '', `K = ${T.s(a, x)} = **${tekstGetal(K)}**`, [[1 / K, 'Je hebt de breuk omgedraaid.'], ...(T.f === 2 ? [[x * x / over, `Vergeet het kwadraat van {[${T.a}]} niet.`]] : [[x / over, 'In de teller staan twee concentraties.']])], K * .03)] };
-    });
-  },
-
-  // Onderdeel 5: oefenmachine voor rekenen met K.
-  metk(el) {
-    const EEN = [['AgBr', 'Ag^+', 'Br^-', 5.4e-13], ['AgCl', 'Ag^+', 'Cl^-', 1.8e-10], ['CaSO4', 'Ca^2+', 'SO4^2-', 4.9e-5], ['SrSO4', 'Sr^2+', 'SO4^2-', 3.4e-7], ['PbSO4', 'Pb^2+', 'SO4^2-', 2.5e-8], ['ZnCO3', 'Zn^2+', 'CO3^2-', 1.5e-10]];
-    const TWEE = [['PbCl2', 'Pb^2+', 'Cl^-', 1.7e-5], ['PbI2', 'Pb^2+', 'I^-', 9.8e-9], ['Fe(OH)2', 'Fe^2+', 'OH^-', 4.9e-17], ['PbBr2', 'Pb^2+', 'Br^-', 6.6e-6], ['CaF2', 'Ca^2+', 'F^-', 3.5e-11]];
-    trainer(el, 'Oefenmachine: rekenen met K', 'Kies een soort som. Schrijf eerst de evenwichtsvoorwaarde op en druk de concentraties uit in x.', ['zout 1 : 1', 'zout 1 : 2', 'verdeling', 'abc-formule'], nr => {
-      const getal = (label, antwoord, eenheid, uitwerking, fouten = [], signif = 2) => ({ type: 'getal', label, eenheid, antwoord, marge: Math.abs(antwoord) * .025, signif, uitwerking, fouten: fouten.filter(f => Math.abs(f[0] / antwoord - 1) > .04) });
-      if (nr === 0) { const [z, p, m, K] = kiesUit(EEN), x = Math.sqrt(K); return { vraag: `{K_s} van {${z}} is ${tekstGetal(K)}. De oplossing is verzadigd.`, eq: `${z} (s) <-> ${p} (aq) + ${m} (aq)`, stappen: [getal(`Bereken {[${p}]}.`, x, 'mol/L', `{x^2} = ${tekstGetal(K)}, dus x = **${tekstGetal(x)} mol/L**`, [[K / 2, 'Je moet de wortel nemen, niet delen door 2.']])] }; }
-      if (nr === 1) { const [z, p, m, K] = kiesUit(TWEE), x = Math.cbrt(K / 4); return { vraag: `{K_s} van {${z}} is ${tekstGetal(K)}. De oplossing is verzadigd.`, eq: `${z} (s) <-> ${p} (aq) + 2 ${m} (aq)`, stappen: [getal(`Bereken {[${p}]}.`, x, 'mol/L', `{4x^3} = ${tekstGetal(K)}, dus x = **${tekstGetal(x)} mol/L**`, [[Math.cbrt(K), 'Deel {K_s} eerst door 4.'], [Math.sqrt(K), 'Hier heb je een derdemachtswortel nodig.'], [2 * x, `Dit is {[${m}]}.`]]), getal(`Bereken {[${m}]}.`, 2 * x, 'mol/L', `2x = **${tekstGetal(2 * x)} mol/L**`, [[x, `Er zijn twee keer zoveel {${m}}-ionen.`]])] }; }
-      if (nr === 2) { const K = kiesUit([2, 3, 5, 8, 10]), Vw = kiesUit([100, 200]), Vo = kiesUit([25, 50, 100, 200]), r = K * Vo / Vw, p = 100 * r / (1 + r); return { vraag: `Je schudt ${Vw} mL water, waarin een stof S is opgelost, met ${Vo} mL hexaan: S (aq) ⇄ S (hexaan). {K_v} = ${K},0.`, stappen: [getal('Hoeveel keer zoveel mol S zit er bij evenwicht in het hexaan als in het water?', r, 'keer', `${K},0 × ${Vo} : ${Vw} = **${cijf(Number(r.toPrecision(3)))} keer** zoveel`, [[K, 'De volumes zijn niet gelijk.'], [1 / r, 'Je hebt de verhouding omgedraaid.']], undefined), getal('Hoeveel procent van S zit er in het hexaan?', p, '%', `${cijf(Number(r.toPrecision(3)))} : ${cijf(Number((1 + r).toPrecision(3)))} × 100% = **${cijf(p, 0)}%**`, [[100 - p, 'Dit zit er nog in het water.'], [100 / r, 'Deel het hexaan-deel door het totaal.']], undefined)] }; }
-      const a = kiesUit([.2, .3, .4, .5, .6, .8]), K = kiesUit([.05, .1, .15, .25, .3, .5]), D = K * K + 4 * K * a, x = (-K + Math.sqrt(D)) / 2;
-      return { vraag: `K = ${cijf(K, 2)}. In het begin is {[COCl2]} = ${cijf(a, 2)} mol/L en zijn er geen producten.`, eq: 'COCl2 (g) <-> CO (g) + Cl2 (g)', stappen: [getal('Bereken {[CO]} bij evenwicht.', x, 'mol/L', `{x^2} + ${cijf(K, 2)}x − ${cijf(Number((K * a).toPrecision(4)))} = 0. D = ${cijf(Number(D.toPrecision(4)))}, dus x = «−${cijf(K, 2)} + ${cijf(Math.sqrt(D), 3)}|2» = **${cijf(x, x < .1 ? 3 : 2)} mol/L**`, [[Math.sqrt(K * a), 'Je hebt x in de noemer weggelaten.'], [(K + Math.sqrt(D)) / 2, 'Let op het teken van b in de abc-formule.'], [-(K + Math.sqrt(D)) / 2, 'Een concentratie kan niet negatief zijn. Neem de andere oplossing.']])] };
-    });
-  },
-
-  // Onderdeel 6: een vat met een zuiger. Verander een concentratie of het volume.
-  zuiger(el) {
-    Object.assign(SOORT, { C2H4: [17, '#CFE0FA', '#001343', 12], H2: [12, '#fff', '#001343', 12], C2H6: [18, '#68C1C5', '#001343', 12], Br2: [16, '#C46A3A', '#fff', 13], Cl2: [15, '#CDE58A', '#001343', 13], BrCl: [17, '#F2C063', '#001343', 12] });
-    const R = [{ s: ['C2H4', 'H2', 'C2H6'], kl: ['#2F6FDE', '#4A5678', '#0A6468'], n: [5, 5, 5], K: 2, m: 1, eq: 'C2H4 (g) + H2 (g) <-> C2H6 (g)', top: 1.7 }, { s: ['Br2', 'Cl2', 'BrCl'], kl: ['#A8481B', '#5C7D00', '#B06A00'], n: [5, 5, 10], K: 4, m: 2, eq: 'Br2 (g) + Cl2 (g) <-> 2 BrCl (g)', top: 2.2 }];
-    const X0 = 10, L1 = 285, W = [X0, 10, X0 + L1, 250], w = bak(W), zeg = zegIn(el), gas = { stand: 'gas', snel: .09 };
-    el.innerHTML = `<h3>Verstoor het evenwicht</h3><p>Dit mengsel is in evenwicht. Voeg een stof toe, haal een stof weg of verschuif de zuiger. Kijk wat Q doet en welke kant het evenwicht op schuift. De getallen komen uit een model.</p>${knoppen(['2 gasdeeltjes ⇄ 1 gasdeeltje', '2 gasdeeltjes ⇄ 2 gasdeeltjes'], 0)}<div class="vgk"></div><svg class="breedbeeld" viewBox="0 0 600 260" role="img" aria-label="Vat met een zuiger en gasmoleculen"></svg><label class="schuif"><span></span><input type="range" min="0.6" max="2" step="0.1" value="1"></label><p class="tel"></p><div class="titr" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))"><svg class="g1" viewBox="0 0 330 220" role="img" aria-label="Grafiek van de concentraties"></svg><svg class="g2" viewBox="0 0 330 220" role="img" aria-label="Q vergeleken met K"></svg></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const sch = $('input', el); let nr = 0, r, n, p, q, t, V, G, volgend, flits, wacht, gezegd;
-    const conc = () => n.map(x => .1 * x / V), Qnu = () => { const c = conc(); return c[2] ** r.m / (c[0] * c[1]); };
-    const meld2 = wat => { const Q = Qnu(), f = Q / r.K; gezegd = Math.abs(f - 1) <= .04; wacht = 1800; zeg(`${wat} ${f < .96 ? `Q = ${cijf(Q, 1)} en dat is kleiner dan K. **Het evenwicht schuift naar rechts.**` : f > 1.04 ? `Q = ${cijf(Q, 1)} en dat is groter dan K. **Het evenwicht schuift naar links.**` : `Q is nog steeds ${cijf(r.K, 1)}, dus **het evenwicht verschuift niet**. Alle concentraties zijn wel evenveel veranderd.`}`); };
-    const stof = i => { if (w.m.length > 31) return zeg('Het vat zit vol. Haal eerst een stof weg of begin opnieuw.'); let k = 0; for (let j = 0; j < 4; j++) if (w.erbij(r.s[i], W, gas)) k++; if (!k) return zeg('Er is nu geen plaats meer in het vat. Maak eerst het volume groter.'); n[i] += k; meld2(`Er is {${r.s[i]}} bij gekomen.`); };
-    const weg = i => { w.m.filter(m => m.soort === r.s[i]).forEach(w.weg); n[i] = 0; p = q = 0; meld2(`Al het {${r.s[i]}} is weggehaald.`); };
-    const start = () => { r = R[nr]; $('.vgk', el).innerHTML = vergelijking(r.eq); w.leeg(); V = 1; sch.value = 1; W[2] = X0 + L1; n = [...r.n]; r.s.forEach((s, i) => { for (let k = 0; k < n[i]; k++) w.erbij(s, W, gas); }); r.s.forEach((s, i) => { n[i] = w.tel(s); }); p = q = t = volgend = 0; G = []; flits = []; wacht = 0; gezegd = true; zeg(`Er is evenwicht: Q = K = ${cijf(r.K, 1)}.`); acties(el, [[`Voeg ${gewoon(`{${r.s[1]}}`)} toe`, () => stof(1)], [`Haal ${gewoon(`{${r.s[2]}}`)} weg`, () => weg(2)], [`Voeg ${gewoon(`{${r.s[2]}}`)} toe`, () => stof(2)], ['Begin opnieuw', start]]); };
-    sch.onchange = () => { sch.klaar = 1; };
-    lus(el, dt => {
-      const doel = Number(sch.value), oud = V; t += dt / 1000; V += klem(doel - V, -dt * .0014, dt * .0014); W[2] = X0 + L1 * V;
-      const c = conc(), kf = r.m > 1 ? .14 : .25, stil = Math.abs(doel - V) > .01, v = kf * c[0] * c[1] * (stil ? 0 : 1), z = kf / r.K * c[2] ** r.m * (stil ? 0 : 1), dn = (v - z) * V * 10 * dt / 1000;
-      n[0] -= dn; n[1] -= dn; n[2] += r.m * dn; p += v * V * 10 * dt / 1000; q += z * V * 10 * dt / 1000;
-      if (oud !== V && Math.abs(doel - V) < .001) meld2(doel > oud - .001 && sch.van < doel ? 'Het volume is groter, dus alle concentraties zijn kleiner.' : 'Het volume is kleiner, dus alle concentraties zijn groter.');
-      if (oud === V) sch.van = V;
-      const L = s => w.m.filter(m => m.soort === s), flitsBij = (m, k) => flits.push([m, 450, k]);
-      if (p >= 1) { const P = dichtst(L(r.s[0]), L(r.s[1])); if (P) { p--; if (r.m > 1) { w.word(P[0], r.s[2]); w.word(P[1], r.s[2]); } else { w.weg(P[1]); w.word(P[0], r.s[2]); } flitsBij(P[0], '#12A08F'); } }
-      if (q >= 1) { const C = L(r.s[2]); if (r.m > 1) { let beste = 1e9, P = null; for (const a of C) for (const b of C) if (a !== b) { const d = Math.hypot(a.b[0].x - b.b[0].x, a.b[0].y - b.b[0].y); if (d < beste) { beste = d; P = [a, b]; } } if (P) { q--; w.word(P[0], r.s[0]); w.word(P[1], r.s[1]); flitsBij(P[0], '#E8893A'); } } else if (C.length) { const m = kiesUit(C); w.word(m, r.s[0]); const h = w.naast(r.s[1], m); if (h) { Object.assign(h, gas); q--; flitsBij(m, '#E8893A'); } else w.word(m, r.s[2]); } }
-      p = Math.min(p, 2); q = Math.min(q, 2);
-      w.stap(dt / 2); w.stap(dt / 2); flits.forEach(f => { f[1] -= dt; }); flits = flits.filter(f => f[1] > 0);
-      const Q = Qnu(); wacht -= dt;
-      if (!gezegd && !stil && wacht < 0 && Math.abs(Q / r.K - 1) < .025) { gezegd = true; $('.bekzeg', el).innerHTML += ` ${tekst('Er is nu een **nieuw evenwicht**: Q = K.')}`; }
-      if (t >= volgend) { volgend = t + .12; G.push([t, ...conc()]); while (G[0][0] < t - 20) G.shift(); meetgrafiek($('.g1', el), 'concentratie', 20, r.top, r.s.map((s, i) => [gewoon(`{${s}}`), r.kl[i], G.map(g => [g[0], Math.min(g[i + 1], r.top)])]), Math.max(0, t - 20)); }
-      const H = x => 185 - 130 * klem(Math.log2(x / r.K) / 4 + .5, 0, 1);
-      $('.g2', el).innerHTML = `<rect class="doos" x="2" y="2" width="326" height="216" rx="10"/><text class="links" x="14" y="26">Q en K</text><rect x="70" y="${H(Q).toFixed(1)}" width="70" height="${(192 - H(Q)).toFixed(1)}" fill="#C2262E"/><rect x="190" y="${H(r.K)}" width="70" height="${192 - H(r.K)}" fill="#0A6468"/><path d="M50 ${H(r.K)}H280" stroke="#0A6468" stroke-width="2" stroke-dasharray="6 5"/><path class="asl" d="M50 192H280"/><text x="105" y="212">Q = ${Q > 99 ? '>99' : cijf(Q, 1)}</text><text x="225" y="212">K = ${cijf(r.K, 1)}</text>`;
-      const zx = W[2];
-      $('.breedbeeld', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="254" rx="10"/><rect x="${X0}" y="10" width="${(zx - X0).toFixed(1)}" height="240" fill="#fff"/><path d="M${X0} 10H594M${X0} 250H594M${X0} 10V250" stroke="var(--inkt)" stroke-width="4" fill="none"/>${flits.filter(f => w.m.includes(f[0])).map(([m, d, k]) => `<circle cx="${m.b[0].x.toFixed(1)}" cy="${m.b[0].y.toFixed(1)}" r="${(38 - d / 40).toFixed(1)}" fill="${k}" opacity="${(d / 800).toFixed(2)}"/>`).join('')}${w.beeld()}<rect x="${zx.toFixed(1)}" y="12" width="12" height="236" fill="#8A93AB" stroke="var(--inkt)" stroke-width="2"/>${zx < 578 ? `<rect x="${(zx + 12).toFixed(1)}" y="122" width="${(597 - zx - 12).toFixed(1)}" height="16" fill="#C5CAD8" stroke="var(--inkt)" stroke-width="2"/>` : ''}`;
-      $('.schuif span', el).textContent = `volume: ${cijf(doel, 1)} L`;
-      $('.tel', el).innerHTML = r.s.map(s => `<span class="f">${formule(s)}</span>: <b>${w.tel(s)}</b>`).join(' &emsp; ') + ` &emsp; totaal: <b>${w.m.length}</b>`;
-    });
-    el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); start(); }; });
-    start();
-  },
-
-  // Onderdeel 7: roze en blauw kobalt. De temperatuur en extra chloride verschuiven het evenwicht.
-  kobalt(el) {
-    Object.assign(SOORT, { 'Co^2+': [21, '#F19AB6', '#001343', 14], 'CoCl4^2-': [28, '#2F5FD0', '#fff', 13], 'Cl^-': [13, '#CDE58A', '#001343', 12] });
-    const N = 6, w = bak([170, 3, 597, 297]), zeg = zegIn(el), O = [['Maak de oplossing **zo blauw** mogelijk door te verwarmen.', T => T >= 60 && w.tel('CoCl4^2-') >= N - 1, 'Verwarmen schuift het evenwicht naar rechts. Dat is dus de endotherme kant.'], ['Houd de temperatuur op **20 °C of lager** en zorg toch voor minstens 4 blauwe ionen.', T => T <= 20 && w.tel('CoCl4^2-') >= 4, 'Met extra {Cl^-} is Q te klein. Het evenwicht schuift naar rechts, terwijl K gelijk blijft.']];
-    el.innerHTML = `<h3>Van roze naar blauw</h3><p>${tekst('Het roze ion is {Co(H2O)6^2+}. Met vier {Cl^-}-ionen verandert het in het blauwe {CoCl4^2-}. Verander de temperatuur van het waterbad of voeg {Cl^-} toe.')}</p><svg class="breedbeeld" viewBox="0 0 600 300" role="img" aria-label="Reageerbuis met een oplossing van kobaltionen en de deeltjes daarin"></svg><p class="kleuren"></p><p class="tel"></p><label class="schuif"><span></span><input type="range" min="5" max="90" step="1" value="25"></label><p class="opdr vraag"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div><p class="klein">De watermoleculen zijn niet getekend, ook niet die om het roze ion zitten.</p>`;
-    legendaF(el, [['#F19AB6', '{Co(H2O)6^2+}'], ['#2F5FD0', '{CoCl4^2-}'], ['#CDE58A', '{Cl^-}']]);
-    const sch = $('input', el); let nr = 0, extra = 0, bezig = null, wacht = 0, kl = .3;
-    const doel = () => Math.round(N / (1 + Math.exp(-((Number(sch.value) - 34) / 10 + extra))));
-    const begin = () => { w.leeg(); extra = 0; bezig = null; const d = doel(); for (let i = 0; i < N; i++) w.erbij(i < d ? 'CoCl4^2-' : 'Co^2+'); for (let i = 0; i < 4 * (N - d) + 6; i++) w.erbij('Cl^-'); };
-    const los = () => { const m = kiesUit(w.m.filter(x => x.soort === 'CoCl4^2-')); if (!m) return; w.word(m, 'Co^2+'); for (let i = 0; i < 4; i++) if (!w.naast('Cl^-', m)) w.erbij('Cl^-'); };
-    const opdr = () => { $('.opdr', el).innerHTML = `Opdracht ${nr + 1}: ${tekst(O[nr][0])}`; zeg(''); knop(); };
-    const knop = klaar => acties(el, [klaar ? [nr ? 'Begin opnieuw' : 'Volgende opdracht', () => { nr = 1 - nr; if (!nr) { sch.value = 25; begin(); } opdr(); }] : ['Controleer', () => { if (O[nr][1](Number(sch.value))) { zeg(`**Goed!** ${O[nr][2]}`); knop(1); } else zeg(nr ? (Number(sch.value) > 20 ? 'De temperatuur is nog te hoog.' : `Er zijn nu ${w.tel('CoCl4^2-')} blauwe ionen. Welke stof uit het evenwicht kun je toevoegen? Wacht ook tot het nieuwe evenwicht er is.`) : 'Nog niet. Verwarm verder en wacht tot het nieuwe evenwicht er is.'); }], [gewoon('Voeg {Cl^-} toe'), () => { if (extra >= 4) return zeg('Er is al heel veel {Cl^-}. Meer lost er niet op.'); extra++; w.erbij('Cl^-'); w.erbij('Cl^-'); }]]);
-    begin();
-    lus(el, dt => {
-      wacht -= dt; const n = w.tel('CoCl4^2-'), D = doel();
-      if (bezig) {
-        const [m, L] = bezig; let bij = 0; for (const c of L) if (w.naar(c, m, .0013)) bij++; bezig[2] -= dt;
-        if (bij === 4 || bezig[2] < 0) { L.forEach(c => { c.duw = null; }); L.forEach(w.weg); w.word(m, 'CoCl4^2-'); bezig = null; wacht = n + 1 < D ? 200 : 1500; }
-      } else if (wacht < 0) {
-        if (n > D) { los(); wacht = 450; }
-        else if (n === D && n && Math.random() < .5) { los(); wacht = 700; }
-        else if (n < D || n < N) { const M = w.m.filter(m => m.soort === 'Co^2+'), m = M.length && kiesUit(M); if (m && n < D) { const C = w.m.filter(x => x.soort === 'Cl^-').sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y)).slice(0, 4); if (C.length === 4) bezig = [m, C, 2600]; } else wacht = 900; }
-      }
-      w.stap(dt / 2); w.stap(dt / 2); kl += (n / N - kl) * (1 - Math.pow(.998, dt)); const T = Number(sch.value), k = mengKleur('#F7B3C8', '#3F6FE0', kl);
-      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="294" rx="10"/><path d="M164 4V296" stroke="var(--inkt)" stroke-width="3"/><path d="M22 120H146V268a10 10 0 0 1 -10 10H32a10 10 0 0 1 -10 -10z" fill="${mengKleur('#CFE6F7', '#F9CDB8', (T - 5) / 85)}"/><path d="M62 92H106V228a22 22 0 0 1 -44 0z" fill="${k}"/><path d="M58 44H110M62 44V228a22 22 0 0 0 44 0V44" fill="none" stroke="var(--inkt)" stroke-width="3.500" stroke-linecap="round"/><path d="M22 100V268a10 10 0 0 0 10 10H136a10 10 0 0 0 10 -10V100" fill="none" stroke="var(--inkt)" stroke-width="3.500" stroke-linecap="round"/><text x="84" y="30">${T} °C</text>${w.beeld()}`;
-      $('.schuif span', el).textContent = `temperatuur: ${T} °C`;
-      $('.tel', el).innerHTML = `roze: <b>${w.tel('Co^2+')}</b> &emsp; blauw: <b>${n}</b> &emsp; <span class="f">Cl<sup>−</sup></span>: <b>${w.tel('Cl^-')}</b>`;
-    });
-    opdr();
-  },
-
-  // Onderdeel 7: omzetting tegen de tijd bij een exotherme reactie.
-  reactor(el) {
-    const ligt = T => 100 / (1 + Math.exp((T - 430) / 45)), snel = (T, k) => .035 * Math.exp((T - 300) / 38) * (k ? 12 : 1), op = (T, k, u) => ligt(T) * (1 - Math.exp(-snel(T, k) * u)), zeg = zegIn(el);
-    const O = [['Zorg dat er **na 4 uur** minstens 85% is omgezet.', (T, k) => op(T, k, 4) >= 85, 'Je kiest een temperatuur ertussenin, met een katalysator. Kouder kan het evenwicht nog hoger liggen, maar dan ben je na 4 uur nog lang niet klaar.'], ['Zorg voor een evenwicht waarbij **meer dan 97%** wordt omgezet.', T => ligt(T) > 97, 'Hoe kouder, hoe verder dit evenwicht naar rechts ligt. Maar kijk naar de insteltijd: daar heeft een fabriek niets aan.'], ['Zorg voor een **insteltijd korter dan 2 uur** zonder katalysator.', (T, k) => !k && 4.6 / snel(T, k) < 2, 'Dat lukt alleen als het heel heet is. Er is dan nog maar weinig omgezet.']];
-    el.innerHTML = `<h3>Hoe heet moet de reactor?</h3><p>In deze reactor verloopt een evenwichtsreactie die naar rechts exotherm is. De grafiek toont hoeveel procent van de beginstof is omgezet. De getallen komen uit een model.</p><svg class="breedbeeld" viewBox="0 0 600 290" role="img" aria-label="Grafiek van het percentage omgezet tegen de tijd"></svg><p class="tel"></p><label class="schuif"><span></span><input type="range" min="250" max="500" step="5" value="450"></label><label class="schuif" style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" style="width:24px;height:24px;margin:0"> katalysator in de reactor</label><p class="opdr vraag"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    const [tS, kS] = el.querySelectorAll('input'); let nr = 0, oud = null;
-    const X = u => 60 + u / 24 * 500, Y = p => 240 - p * 2.1, pad = (T, k) => 'M' + Array.from({ length: 161 }, (_, i) => { const u = 24 * (i / 160) ** 2; return `${X(u).toFixed(1)} ${Y(op(T, k, u)).toFixed(1)}`; }).join('L');
-    const teken = () => {
-      const T = Number(tS.value), k = kS.checked, e = ligt(T), i = 4.6 / snel(T, k); let s = '';
-      for (let p = 0; p <= 100; p += 20) s += `<path class="ruit" d="M60 ${Y(p)}H560"/><text class="as rechts" x="52" y="${Y(p) + 5}">${p}</text>`;
-      for (let u = 0; u <= 24; u += 4) s += `<path class="ruit" d="M${X(u)} 30V240"/><text class="as" x="${X(u)}" y="260">${u}</text>`;
-      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="284" rx="10"/>${s}<path class="asl" d="M60 24V240H570"/>${oud ? `<path d="${pad(...oud)}" fill="none" stroke="#9AA3BA" stroke-width="3.500"/>` : ''}<path d="M60 ${Y(e).toFixed(1)}H560" stroke="#0A6468" stroke-width="2.500" stroke-dasharray="7 6"/>${i < 24 ? `<path d="M${X(i).toFixed(1)} 240V${Y(e).toFixed(1)}" stroke="#B06A00" stroke-width="2.500" stroke-dasharray="4 5"/>` : ''}<path class="kromme" d="${pad(T, k)}"/><text class="as links" x="14" y="20">omgezet (%)</text><text class="as rechts" x="560" y="279">tijd (uur)</text>`;
-      $('.schuif span', el).textContent = `temperatuur: ${T} °C`;
-      $('.tel', el).innerHTML = `omgezet bij evenwicht: <b>${cijf(e, 0)}%</b> &emsp; insteltijd: <b>${i > 24 ? 'langer dan een dag' : cijf(i, 1) + ' uur'}</b> &emsp; omgezet na 4 uur: <b>${cijf(Math.floor(op(T, k, 4)))}%</b>`;
-    };
-    const opdr = () => { $('.opdr', el).innerHTML = `Opdracht ${nr + 1}: ${tekst(O[nr][0])}`; zeg(''); knop(); };
-    const knop = klaar => acties(el, [klaar ? [nr < 2 ? 'Volgende opdracht' : 'Begin opnieuw', () => { nr = (nr + 1) % 3; opdr(); }] : ['Controleer', () => { if (O[nr][1](Number(tS.value), kS.checked)) { zeg(`**Goed!** ${O[nr][2]}`); knop(1); } else zeg(['Nog niet. Let op twee dingen: hoe hoog de stippellijn ligt en hoe snel de rode lijn daar komt.', 'Nog niet. De stippellijn geeft aan waar het evenwicht ligt. Hoe krijg je die omhoog?', kS.checked ? 'Haal eerst de katalysator uit de reactor.' : 'Nog niet. Hoe maak je de reactie sneller zonder katalysator?'][nr]); }], ['Laat deze lijn grijs staan', () => { oud = [Number(tS.value), kS.checked]; teken(); }]]);
-    tS.oninput = teken; kS.onchange = () => { teken(); zeg(kS.checked ? 'Met katalysator is het evenwicht er eerder. **De stippellijn blijft op dezelfde hoogte.**' : 'Zonder katalysator duurt het langer. **De stippellijn blijft op dezelfde hoogte.**'); };
-    teken(); opdr();
   }
 };
 // Een getal met 2 significante cijfers, klein of groot in de vorm a·10^b.
