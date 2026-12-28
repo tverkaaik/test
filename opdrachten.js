@@ -272,7 +272,7 @@ const OPDRACHTEN = [
   {
     titel: 'Reagentia',
     bestand: '',
-    onderwerp: 'Chemische reacties',
+    onderwerp: 'Analyse',
     klas: '3 vwo',
     omschrijving: ''
   },
