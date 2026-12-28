@@ -367,10 +367,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Zuur-basereacties',
-    bestand: '',
+    bestand: 'zuur-basereacties-vwo.html',
     onderwerp: 'Zuren en Basen',
     klas: '5 vwo',
-    omschrijving: ''
+    omschrijving: 'Volg een proton van zuur naar base, voorspel met de tabel of een reactie verloopt en stel vergelijkingen op, ook met vaste stoffen, gassen en meerwaardige zuren en basen. Met verdieping en exitticket.'
   },
 
   /* ----- mavo ----- */
