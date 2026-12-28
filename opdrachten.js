@@ -521,10 +521,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Milieu-effecten',
-    bestand: '',
+    bestand: 'milieu-effecten.html',
     onderwerp: 'Verbrandingen',
     klas: '4 mavo',
-    omschrijving: ''
+    omschrijving: 'Ontdek welke stoffen er uit een schoorsteen komen, red een meer van zure regen, maak smog boven een stad en zet een deken van broeikasgassen om de aarde. Met exitticket.'
   },
 
 ];
