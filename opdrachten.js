@@ -32,7 +32,15 @@ const OPDRACHTEN = [
     bestand: 'veiligheid.html',
     onderwerp: 'Practicum en onderzoek',
     klas: '3 havo',
-    omschrijving: 'Maak etiketten met gevarenpictogrammen, zoek de fouten in een practicumlokaal, bedien een brander en onderzoek witte poeders. Met exitticket.'
+    omschrijving: 'Maak etiketten met gevarenpictogrammen, zoek de fouten in een practicumlokaal en bedien zelf een brander. Met exitticket.'
+  },
+
+  {
+    titel: 'Onderzoek doen',
+    bestand: 'onderzoek-doen.html',
+    onderwerp: 'Practicum en onderzoek',
+    klas: '3 havo',
+    omschrijving: 'Leer de stappen van een onderzoek, houd handelingen, waarnemingen en conclusies uit elkaar en zoek uit welk wit poeder in welk potje zit. Met exitticket.'
   },
 
   {
