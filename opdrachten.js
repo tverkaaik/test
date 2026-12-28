@@ -92,6 +92,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Ontledingsreacties',
+    bestand: 'ontledingsreacties.html',
+    onderwerp: 'Chemische reacties',
+    klas: '3 havo',
+    omschrijving: 'Laat moleculen uiteenvallen met warmte, stroom of licht, onderzoek of dat energie kost of oplevert, zoek uit welk gas er ontstaat en stel de vergelijking op. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen 1',
     bestand: 'naamgeving-koolwaterstoffen-havo3.html',
     onderwerp: 'Koolstofchemie',
