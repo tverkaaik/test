@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zouten</title>
+<link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icoon-180.png?v=2">
+<script src="taal.js?v=2"></script>
+<!--
+  Oefenpagina zouten: formules, dubbelzouten en hydraten (vwo 4) voor leerlingen. Dit bestand mag online.
+    DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
+    DEEL 2   de motor                   nakijken, bewaren, resultaatcode
+  De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
+  Onderaan staat het lettertype: een heel lange regel, niet aankomen.
+-->
+<script>
+/* =====================================================================
+   DEEL 1  -  DIT DEEL PAS JE ZELF AAN
+   =====================================================================
+   Zo schrijf je tekst:
+     {H2O}           wordt een formule met kleine cijfers (H₂O)
+     {SO4^2-}        wat achter ^ staat is de lading en komt rechtsboven (SO₄²⁻)
+     {Cu2CO3(OH)_n}  _n wordt een kleine letter n
+     «a|b»           wordt een breuk met a boven en b onder de streep
+     **woord**       wordt vetgedrukt
+
+   Plaatjes bij een vraag of voorbeeld:
+     eq: 'FeSO4·7H2O (s) -> FeSO4 (s) + 7 H2O (g)'  een vergelijking
+     groot: 'SO4^2-'                             een grote formule
+     blokken: '2 Al^3+ + 3 SO4^2-'               ladingsblokken: een ion met lading 3+ is 3 vakjes breed
+     breuk: ['links', 'teller', 'noemer', 'uitkomst']   een berekening met een breuk; de uitkomst mag weg
+     geg: 'Molaire massa: ...'                   een regel met gegevens onder de vraag
+
+   Soorten vragen (type):
+     formule      antwoord: 'Al2(SO4)3', ionen: ['Al^3+', 'SO4^2-']
+                  De pagina ziet dan zelf of haakjes missen, de lading niet nul is of de verhouding kleiner kan.
+                  Met ion: true is het antwoord een ion, bijvoorbeeld 'SO4^2-'.
+                  Een zouthydraat is ook goed: antwoord: 'CuSO4·5H2O', met de ionen van het zout.
+     vergelijking antwoord: 'CuSO4 (s) + 5 H2O (l) -> CuSO4·5H2O (s)', vakken: [2, 1], water: true, kristalwater: true, ionen: ['Cu^2+', 'SO4^2-']
+                  vakken = aantal formules voor en na de pijl
+     naam         antwoord: 'natriumsulfaat', ook: [ ['andere goede naam', 'opmerking'], ... ]
+     getal        antwoord: 0.25, eenheid: 'mol/L', signif: 2
+                  Met signif krijgt de leerling een opmerking als het aantal significante cijfers niet klopt.
+     koppel       rijen: [ ['tekst', 'tip bij fout'], ... ], opties: ['...', '...'], antwoord: 'ABA'  (per rij de letter van de goede optie)
+     keuze        opties: [ ['tekst', 'feedback'], ... ], antwoord: 'B'
+     stappen      stappen: [ ...losse vragen van bovenstaande typen... ]
+
+   fouten: [ [fout antwoord, 'feedback die de leerling dan krijgt'], ... ]
+
+   Dit deel staat precies hetzelfde in de leerlingpagina en in het docentbestand.
+   Pas je hier iets aan, kopieer dan heel DEEL 1 ook naar het andere bestand.
+   ===================================================================== */
+
+const INSTELLINGEN = {
+  titel: 'Zouten',
+  ondertitel: 'Vwo 4 · Zouten',
+  intro: 'Je leert wat ionen zijn en hoe je formules en namen van zouten opstelt. Daarna zoek je met de lading uit hoe dubbelzouten en onbekende ionen in elkaar zitten, en bereken je hoeveel water er in een zoutkristal zit. De onderdelen bouwen op elkaar voort, dus werk ze op volgorde door.',
+
+  // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
+  formulierLink: '',
+
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 7 weg om het rekenen met kristalwater te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6, 7],
+
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'zouten-v4-v2'.
+  versie: 'zouten-v4-v1'
+};
+
+const ONDERDELEN = [
+
+  /* ------------------------------ 1 ------------------------------ */
+  {
+    nr: 1,
+    kort: 'Ionen',
+    titel: 'Ionen: naam, formule en lading',
+    leerdoel: 'Je kent de namen en formules van veelvoorkomende ionen en kunt uitrekenen hoeveel protonen en elektronen een ion heeft.',
+    uitleg: [
+      'Een zout is opgebouwd uit **ionen**: deeltjes met een lading. Die lading ontstaat doordat het aantal elektronen niet gelijk is aan het aantal protonen.',
+      'Een **enkelvoudig ion** is één atoom met een lading. Metaalatomen raken elektronen kwijt en worden positief. Niet-metaalatomen nemen elektronen op en worden negatief. Hun naam krijgt de uitgang -ide.',
+      'Een **samengesteld ion** is een groepje atomen met samen één lading. Binnen het groepje houden **atoombindingen** de atomen bij elkaar. Tussen de ionen in het zout zit een ander type binding: de **ionbinding**.',
+      'Veel metalen kunnen verschillende ionen vormen. Dan staat de lading als **Romeins cijfer** in de naam: {Co^2+} is het kobalt(II)-ion en {Co^3+} het kobalt(III)-ion.',
+      'Zo tel je de elektronen van een ion, ook van een samengesteld ion:',
+      '**Stap 1** Tel de protonen van alle atomen in het ion op. De atoomnummers vind je in het periodiek systeem.',
+      '**Stap 2** Trek een positieve lading daarvan af, of tel een negatieve lading erbij op. Je hebt dan het aantal elektronen.'
+    ],
+    tabellen: [
+      { kop: 'Positieve ionen', rijen: [
+        ['naam', 'formule'],
+        ['natrium-ion', '{Na^+}'], ['kalium-ion', '{K^+}'], ['zilver-ion', '{Ag^+}'], ['ammonium-ion', '{NH4^+}'],
+        ['magnesium-ion', '{Mg^2+}'], ['calcium-ion', '{Ca^2+}'], ['barium-ion', '{Ba^2+}'], ['zink-ion', '{Zn^2+}'],
+        ['aluminium-ion', '{Al^3+}'],
+        ['koper(I)-ion, koper(II)-ion', '{Cu^+}, {Cu^2+}'], ['ijzer(II)-ion, ijzer(III)-ion', '{Fe^2+}, {Fe^3+}'],
+        ['tin(II)-ion, tin(IV)-ion', '{Sn^2+}, {Sn^4+}'], ['lood(II)-ion, lood(IV)-ion', '{Pb^2+}, {Pb^4+}']
+      ] },
+      { kop: 'Negatieve ionen', rijen: [
+        ['naam', 'formule'],
+        ['fluoride, chloride', '{F^-}, {Cl^-}'], ['bromide, jodide', '{Br^-}, {I^-}'], ['oxide, sulfide', '{O^2-}, {S^2-}'],
+        ['hydroxide', '{OH^-}'], ['nitraat, nitriet', '{NO3^-}, {NO2^-}'], ['acetaat', '{CH3COO^-}'], ['permanganaat', '{MnO4^-}'],
+        ['waterstofcarbonaat', '{HCO3^-}'], ['carbonaat', '{CO3^2-}'], ['sulfaat, sulfiet', '{SO4^2-}, {SO3^2-}'], ['thiosulfaat', '{S2O3^2-}'],
+        ['chromaat', '{CrO4^2-}'], ['oxalaat', '{C2O4^2-}'], ['fosfaat', '{PO4^3-}']
+      ] }
+    ],
+    regel: ['**Aantal elektronen = aantal protonen min de lading.** Reken met het teken mee: bij een lading van 2– komen er twee elektronen bij.'],
+    regelVoorbeeld: {
+      naam: 'waterstofcarbonaat-ion',
+      groot: 'HCO3^-',
+      regels: [
+        'Protonen: 1 (H) + 6 (C) + 3 × 8 (O) = 31.',
+        'De lading is 1–, dus er is één elektron meer dan er protonen zijn: **32 elektronen**.'
+      ]
+    },
+    verken: {
+      tekst: 'Kies een ion en tel zelf eerst de protonen en elektronen. Klopt het?',
+      keuzes: [
+        ['Sn^4+', 'tin(IV)-ion', '50 protonen en 46 elektronen. Het atoom heeft er 4 afgestaan.'],
+        ['S^2-', 'sulfide-ion', '16 protonen en 18 elektronen. Het atoom heeft er 2 opgenomen.'],
+        ['OH^-', 'hydroxide-ion', '8 + 1 = 9 protonen en 10 elektronen. De naam eindigt op -ide, maar het is toch een samengesteld ion.'],
+        ['CO3^2-', 'carbonaat-ion', '6 + 3 × 8 = 30 protonen en 32 elektronen.'],
+        ['C2O4^2-', 'oxalaat-ion', '2 × 6 + 4 × 8 = 44 protonen en 46 elektronen.']
+      ]
+    },
+    voorbeeld: {
+      naam: 'een onbekende lading',
+      vraag: 'Een samengesteld ion bestaat uit 1 Cl-atoom en 4 O-atomen en heeft 50 elektronen. Geef de formule van dit ion.',
+      groot: 'ClO4^-',
+      regels: [
+        'Protonen: 17 + 4 × 8 = 49.',
+        'Er is één elektron meer dan er protonen zijn, dus de lading is 1–. De formule is **{ClO4^-}**. Dit ion heet perchloraat.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '1.1', type: 'formule', ion: true,
+        vraag: 'In sommige batterijen zitten mangaan(IV)-ionen. Geef de formule van dit ion.',
+        antwoord: 'Mn^4+',
+        hint: 'Het Romeinse cijfer vertelt je de lading.',
+        uitwerking: 'Het symbool van mangaan is Mn en IV betekent lading 4+: {Mn^4+}.',
+        fouten: [['Mg^4+', 'Mg is magnesium. Zoek het symbool van mangaan op.'], ['Ma^4+', 'Ma is geen symbool. Zoek mangaan op in het periodiek systeem.'], ['Mn^6+', 'IV is 4. Het cijfer VI is 6.']]
+      },
+      {
+        id: '1.2', type: 'naam',
+        groot: 'Cr^2+',
+        vraag: 'Chroom, Cr, vormt twee soorten ionen. Geef de naam van dit ion.',
+        antwoord: 'chroom(II)-ion', ook: [['chroom(II)', 'Volledig is het: chroom(II)-ion.'], ['chroomII-ion', 'Zet het Romeinse cijfer tussen haakjes: chroom(II)-ion.']],
+        hint: 'De lading hoort in de naam, als Romeins cijfer.',
+        uitwerking: 'De lading is 2+, dus het Romeinse cijfer is II: chroom(II)-ion.',
+        fouten: [['chroom-ion', 'Chroom vormt twee soorten ionen. De lading moet dus in de naam.'], ['chroom(III)-ion', 'Dat is {Cr^3+}. Hier is de lading 2+.'], ['chroom(2)-ion', 'Gebruik een Romeins cijfer.'], ['chromaat-ion', 'Een chromaat-ion bevat ook O-atomen.']]
+      },
+      {
+        id: '1.3', type: 'koppel',
+        vraag: 'Deze vier ionen bevatten allemaal zwavel. Kies bij elk ion de goede naam.',
+        rijen: [
+          ['{SO3^2-}', 'Dit ion heeft één O-atoom minder dan het bekendste ion van zwavel en zuurstof.'],
+          ['{S^2-}', 'Dit is een enkelvoudig ion.'],
+          ['{S2O3^2-}', 'Er zitten twee S-atomen in dit ion.'],
+          ['{SO4^2-}', 'Kijk naar het aantal O-atomen.']
+        ],
+        opties: ['sulfaat-ion', 'sulfide-ion', 'sulfiet-ion', 'thiosulfaat-ion'],
+        antwoord: 'CBDA',
+        hint: 'De uitgang -ide hoort bij een ion zonder O-atomen. De uitgang -iet hoort bij het ion met één O-atoom minder dan het ion op -aat.',
+        uitwerking: '{SO3^2-} is sulfiet, {S^2-} is sulfide, {S2O3^2-} is thiosulfaat en {SO4^2-} is sulfaat.'
+      },
+      {
+        id: '1.4', type: 'stappen',
+        vraag: 'Bekijk het chromaat-ion, {CrO4^2-}. Chroom heeft atoomnummer 24 en zuurstof atoomnummer 8.',
+        hint: 'Tel eerst alle protonen in het ion bij elkaar op.',
+        stappen: [
+          {
+            label: 'Hoeveel protonen heeft dit ion?',
+            type: 'getal', antwoord: 56, eenheid: '',
+            uitwerking: '24 + 4 × 8 = 56 protonen.',
+            fouten: [[32, 'Er zitten 4 O-atomen in het ion, niet 1.'], [58, 'Dit is het aantal elektronen. De lading verandert niets aan het aantal protonen.'], [54, 'De lading verandert niets aan het aantal protonen.']]
+          },
+          {
+            label: 'Hoeveel elektronen heeft dit ion?',
+            type: 'getal', antwoord: 58, eenheid: '',
+            uitwerking: 'De lading is 2–, dus er zijn 2 elektronen meer dan protonen: 56 + 2 = 58.',
+            fouten: [[54, 'Bij een negatieve lading zijn er juist meer elektronen dan protonen.'], [56, 'Dan zou het deeltje neutraal zijn.']]
+          }
+        ]
+      },
+      {
+        id: '1.5', type: 'formule', ion: true,
+        vraag: 'Een ion bestaat uit 1 B-atoom en 3 O-atomen en heeft 32 elektronen. Boor heeft atoomnummer 5 en zuurstof atoomnummer 8. Geef de formule van dit ion, met de lading.',
+        antwoord: 'BO3^3-',
+        hint: 'Bereken het aantal protonen en vergelijk dat met 32.',
+        uitwerking: 'Er zijn 5 + 3 × 8 = 29 protonen. Met 32 elektronen is de lading 29 – 32 = 3–. De formule is {BO3^3-}. Dit is het boraat-ion.',
+        fouten: [['BO3^3+', 'Er zijn meer elektronen dan protonen. Welk teken heeft de lading dan?']]
+      },
+      {
+        id: '1.6', type: 'koppel',
+        vraag: 'Ammoniumnitraat is het zout {NH4NO3}. Welk type binding zit er tussen deze deeltjes in het vaste zout?',
+        rijen: [
+          ['tussen een N-atoom en een O-atoom in een nitraat-ion', 'Deze twee atomen zitten in hetzelfde samengestelde ion.'],
+          ['tussen een ammonium-ion en een nitraat-ion', 'Dit zijn twee deeltjes met een tegengestelde lading.'],
+          ['tussen een N-atoom en een H-atoom in een ammonium-ion', 'Deze twee atomen zitten in hetzelfde samengestelde ion.']
+        ],
+        opties: ['atoombinding', 'ionbinding', 'metaalbinding'],
+        antwoord: 'ABA',
+        hint: 'Kijk of het om atomen binnen één ion gaat, of om twee ionen.',
+        uitwerking: 'Binnen een samengesteld ion zitten atoombindingen. Tussen een positief en een negatief ion zit een ionbinding. Metaalbindingen zitten alleen in metalen.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 2 ------------------------------ */
+  {
+    nr: 2,
+    kort: 'Formules',
+    titel: 'Verhoudingsformules van zouten',
+    leerdoel: 'Je kunt de verhoudingsformule van een zout opstellen en met een formule de lading van een onbekend metaalion bepalen.',
+    uitleg: [
+      'Ionen met een tegengestelde lading trekken elkaar in alle richtingen aan. Daardoor ontstaat geen los groepje, maar een **ionrooster**: een regelmatige stapeling van heel veel ionen. Een zout bestaat dus niet uit moleculen.',
+      'De formule van een zout vertelt daarom alleen in welke **verhouding** de ionen voorkomen. Zo’n formule heet een **verhoudingsformule**.',
+      '**Stap 1** Schrijf beide ionen op, met hun lading.',
+      '**Stap 2** Kies de kleinste aantallen waarbij alle ladingen samen nul zijn.',
+      '**Stap 3** Zet het positieve ion vooraan en schrijf de aantallen als index. Laat ladingen en een index 1 weg.',
+      '**Stap 4** Komt een samengesteld ion vaker dan één keer voor? Zet er dan haakjes omheen, met de index erachter.'
+    ],
+    regel: ['**In elk zout is de totale lading nul.** Daarmee vind je de formule, maar ook een onbekende lading.'],
+    regelVoorbeeld: {
+      naam: 'chroom(III)oxalaat',
+      blokken: '2 Cr^3+ + 3 C2O4^2-',
+      regels: ['2 × 3+ = 6+ en 3 × 2– = 6–.', 'Oxalaat is samengesteld en komt 3 keer voor, dus met haakjes: **{Cr2(C2O4)3}**.']
+    },
+    bouwen: {
+      tekst: 'Maak het zout neutraal met zo klein mogelijke aantallen.',
+      keuzes: [
+        ['calciumacetaat', ['Ca^2+', 'CH3COO^-']],
+        ['lood(IV)oxide', ['Pb^4+', 'O^2-']],
+        ['ammoniumfosfaat', ['NH4^+', 'PO4^3-']],
+        ['mangaan(III)sulfaat', ['Mn^3+', 'SO4^2-']],
+        ['tin(IV)fosfide', ['Sn^4+', 'P^3-']]
+      ]
+    },
+    sim: ['trainer', 'formule'],
+    voorbeeld: {
+      naam: 'een onbekend metaal',
+      vraag: 'Een metaal Q vormt maar één soort ion. De formule van het chloride is {QCl2}. Wat is de formule van het fosfaat van Q?',
+      blokken: '3 Q^2+ + 2 PO4^3-',
+      regels: [
+        'Uit {QCl2} volgt de lading: 2 chloride-ionen zijn samen 2–, dus het ion is {Q^2+}.',
+        'Met fosfaat, {PO4^3-}, wordt de verhouding 3 : 2. De formule is **{Q3(PO4)2}**.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '2.1', type: 'formule',
+        vraag: 'Gallium, Ga, staat in het periodiek systeem recht onder aluminium en vormt ionen met dezelfde lading. Geef de verhoudingsformule van galliumbromide.',
+        antwoord: 'GaBr3', ionen: ['Ga^3+', 'Br^-'],
+        hint: 'Welke lading heeft een aluminium-ion?',
+        uitwerking: 'Net als {Al^3+} is het gallium-ion {Ga^3+}. Er zijn 3 bromide-ionen nodig: {GaBr3}.'
+      },
+      {
+        id: '2.2', type: 'formule',
+        vraag: 'Geef de verhoudingsformule van ammoniumoxalaat.',
+        antwoord: '(NH4)2C2O4', ionen: ['NH4^+', 'C2O4^2-'],
+        hint: 'Beide ionen zijn samengesteld. Bij welk ion heb je haakjes nodig?',
+        uitwerking: '{C2O4^2-} heeft 2 {NH4^+}-ionen nodig. Alleen ammonium komt vaker voor: {(NH4)2C2O4}.'
+      },
+      {
+        id: '2.3', type: 'formule',
+        vraag: 'Geef de verhoudingsformule van kobalt(III)sulfiet.',
+        antwoord: 'Co2(SO3)3', ionen: ['Co^3+', 'SO3^2-'],
+        hint: 'Zoek het kleinste getal dat deelbaar is door 2 en door 3.',
+        uitwerking: '2 × 3+ = 6+ en 3 × 2– = 6–: {Co2(SO3)3}.',
+        fouten: [['Co2(SO4)3', 'Dit is kobalt(III)sulfaat. Een sulfiet-ion heeft één O-atoom minder.'], ['Co2S3', 'Dit is kobalt(III)sulfide. Een sulfiet-ion bevat ook O-atomen.'], ['Cu2(SO3)3', 'Cu is koper. Het symbool van kobalt is Co.']]
+      },
+      {
+        id: '2.4', type: 'formule',
+        vraag: 'Geef de verhoudingsformule van lood(IV)acetaat.',
+        antwoord: 'Pb(CH3COO)4', ionen: ['Pb^4+', 'CH3COO^-'],
+        hint: 'Het acetaat-ion heeft lading 1–. Hoeveel heb je er nodig bij een lading van 4+?',
+        uitwerking: '{Pb^4+} heeft 4 {CH3COO^-}-ionen nodig: {Pb(CH3COO)4}.',
+        fouten: [['Pb(CH3COO)2', 'Dit is lood(II)acetaat. Het lood-ion heeft hier lading 4+.']]
+      },
+      {
+        id: '2.5', type: 'keuze',
+        vraag: 'Welke verhoudingsformule is goed?',
+        opties: [
+          ['{NH4SO4}', 'Dit is niet neutraal: 1+ en 2–.'],
+          ['{Zn(CO3)}', 'De verhouding klopt, maar bij één carbonaat-ion schrijf je geen haakjes.'],
+          ['{Al3OH}', 'De index staat bij het verkeerde ion. Reken de lading na.'],
+          ['{Fe(CH3COO)3}', 'Klopt. {Fe^3+} en 3 acetaat-ionen, met haakjes om het samengestelde ion.']
+        ],
+        antwoord: 'D',
+        hint: 'Controleer bij elke formule eerst de lading en daarna de haakjes.',
+        uitwerking: 'Alleen {Fe(CH3COO)3} is goed. De andere moeten zijn: {(NH4)2SO4}, {ZnCO3} en {Al(OH)3}.'
+      },
+      {
+        id: '2.6', type: 'formule',
+        vraag: 'Een metaal X vormt maar één soort ion. De formule van het sulfide is {X2S3}. Geef de verhoudingsformule van het nitraat van X. Gebruik X als symbool.',
+        antwoord: 'X(NO3)3', ionen: ['X^3+', 'NO3^-'],
+        hint: 'Bereken eerst met {X2S3} welke lading het ion van X heeft.',
+        uitwerking: '3 sulfide-ionen zijn samen 6–, dus elk ion van X is 3+. Daarbij horen 3 nitraat-ionen: {X(NO3)3}.',
+        fouten: [['X(NO3)2', 'De 2 in {X2S3} is een aantal. Reken de lading van X uit.']]
+      }
+    ]
+  },
+
+  /* ------------------------------ 3 ------------------------------ */
+  {
+    nr: 3,
+    kort: 'Namen',
+    titel: 'Namen van zouten',
+    leerdoel: 'Je kunt een zout een systematische naam geven en een zout onderscheiden van een moleculaire stof.',
+    uitleg: [
+      'De **systematische naam** van een zout bestaat uit de naam van het positieve ion, met daarachter die van het negatieve ion: {BaI2} is bariumjodide.',
+      'Kan het metaal verschillende ladingen hebben, dan hoort er een **Romeins cijfer** bij. Die lading lees je niet af uit de formule, die reken je uit:',
+      '**Stap 1** Bereken de totale lading van de negatieve ionen.',
+      '**Stap 2** Deel door het aantal metaalionen. Je hebt nu de lading van één metaalion.',
+      '**Zout of moleculaire stof?** Dat moet je eerst weten, want de naamgeving verschilt. Staat er een metaal of ammonium in de formule, dan is het een zout. Bevat de stof alleen niet-metalen, dan bestaat hij uit moleculen. Dan geven telwoorden de aantallen aan: {N2O5} is distikstofpentaoxide.',
+      'Sommige zouten hebben ook een naam uit het dagelijks leven, een **triviale naam**. Een paar voorbeelden:'
+    ],
+    tabellen: [
+      { kop: 'Triviale namen', rijen: [
+        ['triviale naam', 'systematische naam'],
+        ['steenzout', 'natriumchloride'], ['marmer', 'calciumcarbonaat'], ['ongebluste kalk', 'calciumoxide'], ['gebluste kalk', 'calciumhydroxide'],
+        ['caustische soda', 'natriumhydroxide'], ['salmiak', 'ammoniumchloride']
+      ] }
+    ],
+    regel: ['**Het Romeinse cijfer is de lading van één metaalion, niet het aantal ionen.**'],
+    regelVoorbeeld: {
+      naam: 'tin(IV)sulfaat',
+      blokken: '1 Sn^4+ + 2 SO4^2-',
+      regels: ['In {Sn(SO4)2} zijn 2 sulfaat-ionen samen 4–.', 'Het ene tin-ion is dus 4+. De naam is **tin(IV)sulfaat**.']
+    },
+    sim: ['trainer', 'naam'],
+    voorbeeld: {
+      naam: 'meer dan één metaalion',
+      vraag: 'Geef de systematische naam van {Cr2(CO3)3}.',
+      blokken: '2 Cr^3+ + 3 CO3^2-',
+      regels: [
+        '3 carbonaat-ionen zijn samen 6–. De 2 chroom-ionen zijn dus samen 6+.',
+        'Eén chroom-ion is 6 : 2 = 3+. De naam is **chroom(III)carbonaat**.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '3.1', type: 'naam',
+        groot: 'VCl3',
+        vraag: 'V is het symbool van vanadium. Dit metaal kan verschillende ladingen hebben. Geef de systematische naam van dit zout.',
+        antwoord: 'vanadium(III)chloride',
+        ook: [['vanadiumIIIchloride', 'Zet het Romeinse cijfer tussen haakjes: vanadium(III)chloride.'], ['vanadiumtrichloride', 'Zo’n naam met een telwoord mag ook. Gebruikelijker is vanadium(III)chloride.']],
+        hint: 'Reken eerst uit welke lading het vanadium-ion heeft.',
+        uitwerking: '3 chloride-ionen zijn samen 3–, dus het vanadium-ion is 3+: vanadium(III)chloride.',
+        fouten: [['vanadiumchloride', 'Vanadium kan verschillende ladingen hebben. Zet de lading als Romeins cijfer in de naam.'], ['vanadium(I)chloride', 'Er zijn 3 chloride-ionen. Hoeveel minlading is dat samen?'], ['vanadium(3)chloride', 'Gebruik een Romeins cijfer.']]
+      },
+      {
+        id: '3.2', type: 'naam',
+        groot: 'SnO2',
+        vraag: 'Dit zout is het belangrijkste bestanddeel van tinerts. Geef de systematische naam.',
+        antwoord: 'tin(IV)oxide',
+        ook: [['tindioxide', 'Dit mag ook. Gebruikelijker is tin(IV)oxide.'], ['tinIVoxide', 'Zet het Romeinse cijfer tussen haakjes: tin(IV)oxide.']],
+        hint: 'Een oxide-ion heeft lading 2–.',
+        uitwerking: '2 oxide-ionen zijn samen 4–, dus het tin-ion is 4+: tin(IV)oxide.',
+        fouten: [['tin(II)oxide', 'De 2 is het aantal oxide-ionen. Reken de lading van het tin-ion uit.'], ['tinoxide', 'Tin vormt twee soorten ionen. Zet de lading als Romeins cijfer in de naam.'], ['tin(VI)oxide', 'VI is 6. De lading is 4+.']]
+      },
+      {
+        id: '3.3', type: 'naam',
+        groot: 'Fe2(C2O4)3',
+        vraag: 'Geef de systematische naam van dit zout.',
+        antwoord: 'ijzer(III)oxalaat',
+        ook: [['ijzerIIIoxalaat', 'Zet het Romeinse cijfer tussen haakjes: ijzer(III)oxalaat.']],
+        hint: 'De formule van het negatieve ion staat in de tabel bij onderdeel 1. Let op de haakjes.',
+        uitwerking: '3 oxalaat-ionen zijn samen 6–. De 2 ijzer-ionen zijn samen 6+, dus elk ijzer-ion is 3+: ijzer(III)oxalaat.',
+        fouten: [['ijzer(II)oxalaat', 'De 2 is het aantal ijzer-ionen. Reken de lading van één ijzer-ion uit.'], ['ijzeroxalaat', 'IJzer vormt twee soorten ionen. Zet de lading als Romeins cijfer in de naam.'], ['ijzer(VI)oxalaat', 'De twee ijzer-ionen zijn samen 6+. Deel nog door 2.'], ['ijzer(III)carbonaat', 'Een carbonaat-ion is {CO3^2-}. Hier staat {C2O4}.']]
+      },
+      {
+        id: '3.4', type: 'koppel',
+        vraag: 'Bestaat de stof uit ionen of uit moleculen? Kies bij elke stof.',
+        rijen: [
+          ['{PF3}', 'Fosfor en fluor zijn allebei niet-metalen.'],
+          ['{NH4Br}', 'Er staat geen metaal in de formule, maar kijk goed naar het eerste groepje.'],
+          ['{SnI2}', 'Sn is het symbool van tin.'],
+          ['{N2O}', 'Bevat deze stof een metaal?'],
+          ['{K2CrO4}', 'K is het symbool van kalium.']
+        ],
+        opties: ['zout', 'moleculaire stof'],
+        antwoord: 'BAABA',
+        hint: 'Zoek naar een metaal of naar ammonium.',
+        uitwerking: '{SnI2} en {K2CrO4} bevatten een metaal en {NH4Br} bevat het ammonium-ion. Dat zijn zouten. {PF3} en {N2O} bevatten alleen niet-metalen.'
+      },
+      {
+        id: '3.5', type: 'formule',
+        vraag: 'Boeren strooien soms gebluste kalk als de grond te zuur is. Geef de verhoudingsformule van gebluste kalk.',
+        antwoord: 'Ca(OH)2', ionen: ['Ca^2+', 'OH^-'],
+        hint: 'Zoek de systematische naam op in de tabel bij de uitleg.',
+        uitwerking: 'Gebluste kalk is calciumhydroxide. {Ca^2+} heeft 2 {OH^-}-ionen nodig: {Ca(OH)2}.',
+        fouten: [['CaO', 'Dit is ongebluste kalk.'], ['CaCO3', 'Dit is calciumcarbonaat, dus marmer.']]
+      },
+      {
+        id: '3.6', type: 'keuze',
+        groot: 'K2S2O3',
+        vraag: 'Wat is de systematische naam van dit zout?',
+        opties: [
+          ['kaliumsulfiet', 'Een sulfiet-ion is {SO3^2-}, met maar één S-atoom.'],
+          ['kaliumthiosulfaat', 'Klopt. {S2O3^2-} is het thiosulfaat-ion.'],
+          ['kalium(II)thiosulfaat', 'De 2 is het aantal kalium-ionen. Kalium vormt maar één soort ion, dus er hoort geen Romeins cijfer bij.'],
+          ['dikaliumdizwaveltrioxide', 'Zo noem je een moleculaire stof. Kalium is een metaal, dus dit is een zout.']
+        ],
+        antwoord: 'B',
+        hint: 'Splits de formule in ionen. Welk samengesteld ion herken je?',
+        uitwerking: 'De ionen zijn {K^+} en {S2O3^2-}, het thiosulfaat-ion. De naam is kaliumthiosulfaat.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 4 ------------------------------ */
+  {
+    nr: 4,
+    kort: 'Dubbelzouten',
+    titel: 'Dubbelzouten',
+    leerdoel: 'Je kunt met een ladingsbalans een onbekende index in de formule van een dubbelzout berekenen en de formule van een dubbelzout opstellen.',
+    uitleg: [
+      'In een **dubbelzout** zitten **drie of meer soorten ionen**. Veel mineralen zijn dubbelzouten.',
+      'Met alleen de ladingen vind je de formule van een dubbelzout niet, want er zijn vaak meerdere verhoudingen die op nul uitkomen. Er is dus extra informatie nodig, bijvoorbeeld een deel van de formule.',
+      'De aanpak is steeds een **ladingsbalans**:',
+      '**Stap 1** Vermenigvuldig bij elk bekend ion de lading met de index.',
+      '**Stap 2** Tel de plusladingen op, en apart daarvan de minladingen.',
+      '**Stap 3** Het verschil is de lading die nog ontbreekt.',
+      '**Stap 4** Deel die lading door de lading van één onbekend ion. Dat is de index.'
+    ],
+    regel: ['**Alle plusladingen samen zijn even groot als alle minladingen samen.** Elk ion telt mee, zo vaak als de index aangeeft.'],
+    regelVoorbeeld: {
+      naam: 'elpasoliet',
+      blokken: '2 K^+ + 1 Na^+ + 1 Al^3+ + 6 F^-',
+      regels: ['Elpasoliet heeft de formule {K2NaAlF6}. Er zitten vier soorten ionen in.', 'Plus: 2 × 1+, 1+ en 3+ is samen **6+**. Min: 6 × 1– is **6–**.']
+    },
+    bouwen: {
+      tekst: 'Zoek de index n in deze mineralen. Verander het aantal tot de twee rijen even lang zijn.',
+      keuzes: [
+        ['huntiet', ['Ca^2+', 'Mg^2+', 'CO3^2-'], [1, 0, 4], 'CaMg_n(CO3)4'],
+        ['polyhaliet', ['K^+', 'Ca^2+', 'Mg^2+', 'SO4^2-'], [0, 2, 1, 4], 'K_nCa2Mg(SO4)4'],
+        ['atacamiet', ['Cu^2+', 'Cl^-', 'OH^-'], [2, 1, 0], 'Cu2Cl(OH)_n']
+      ]
+    },
+    voorbeeld: {
+      naam: 'een formule opstellen',
+      vraag: 'Een dubbelzout bestaat uit natrium-ionen, titaan(IV)-ionen en fluoride-ionen. Op elk titaan-ion zijn er twee natrium-ionen. Geef de verhoudingsformule.',
+      blokken: '2 Na^+ + 1 Ti^4+ + 6 F^-',
+      regels: [
+        'De extra informatie is de verhouding tussen de positieve ionen. Begin met 2 {Na^+} en 1 {Ti^4+}.',
+        'Plus: 2 × 1+ en 4+ is samen 6+. Daarbij horen 6 fluoride-ionen.',
+        'Zet de positieve ionen vooraan: **{Na2TiF6}**.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '4.1', type: 'keuze',
+        vraag: 'Drie van deze formules kunnen kloppen. Welke formule is onmogelijk?',
+        opties: [
+          ['{CaFe(CO3)2}, met ijzer(II)-ionen', 'Plus: 2+ en 2+ is 4+. Min: 2 × 2– is 4–. Dit zout is neutraal.'],
+          ['{K2Zn(SO4)3}', 'Klopt, deze kan niet. Plus: 2 × 1+ en 2+ is 4+. Min: 3 × 2– is 6–.'],
+          ['{NaCaPO4}', 'Plus: 1+ en 2+ is 3+. Min: 3–. Dit zout is neutraal.'],
+          ['{Mg2Cl(OH)3}', 'Plus: 2 × 2+ is 4+. Min: 1– en 3 × 1– is 4–. Dit zout is neutraal.']
+        ],
+        antwoord: 'B',
+        hint: 'Maak van elke formule een ladingsbalans.',
+        uitwerking: 'Bij {K2Zn(SO4)3} is de pluslading 4+ en de minlading 6–. Dat zout is niet neutraal en kan dus niet bestaan.'
+      },
+      {
+        id: '4.2', type: 'getal',
+        vraag: 'Bij oude mijnen ontstaat vaak het geelbruine mineraal jarosiet, {KFe3(SO4)2(OH)_n}. Het bevat ijzer(III)-ionen. Bepaal de waarde van n.',
+        antwoord: 6, eenheid: '',
+        hint: 'Bereken eerst de totale pluslading van het kalium-ion en de drie ijzer-ionen.',
+        uitwerking: 'Plus: 1+ en 3 × 3+ is samen 10+. De sulfaat-ionen geven 2 × 2– = 4–. Er ontbreekt nog 6–, dus n = 6.',
+        fouten: [[10, 'Tel de sulfaat-ionen ook mee.'], [8, 'Er zijn 2 sulfaat-ionen, elk met lading 2–.'], [3, 'De III is de lading van één ijzer-ion. Hoeveel ijzer-ionen zijn er?'], [5, 'Vergeet het kalium-ion niet.']]
+      },
+      {
+        id: '4.3', type: 'getal',
+        vraag: 'Het mineraal chondrodiet heeft de formule {Mg5(SiO4)2F_n}. Het bevat silicaat-ionen, {SiO4^4-}. Bepaal de waarde van n.',
+        antwoord: 2, eenheid: '',
+        hint: 'Er zijn 2 silicaat-ionen, elk met lading 4–.',
+        uitwerking: 'Plus: 5 × 2+ = 10+. De silicaat-ionen geven 2 × 4– = 8–. Er ontbreekt nog 2–, dus n = 2.',
+        fouten: [[10, 'Tel de silicaat-ionen ook mee.'], [6, 'Er zijn 2 silicaat-ionen.'], [1, 'Reken na: de plusladingen zijn samen 10+ en de silicaat-ionen samen 8–.']]
+      },
+      {
+        id: '4.4', type: 'formule',
+        vraag: 'Een groen dubbelzout bestaat uit ammonium-ionen, nikkel(II)-ionen en sulfaat-ionen. Er zijn twee keer zoveel ammonium-ionen als nikkel-ionen. Geef de verhoudingsformule.',
+        antwoord: '(NH4)2Ni(SO4)2', ionen: ['NH4^+', 'Ni^2+', 'SO4^2-'],
+        hint: 'Begin met 2 ammonium-ionen en 1 nikkel(II)-ion. Hoeveel pluslading is dat?',
+        uitwerking: '2 × 1+ en 2+ is samen 4+. Daarbij horen 2 sulfaat-ionen: {(NH4)2Ni(SO4)2}.'
+      },
+      {
+        id: '4.5', type: 'formule',
+        vraag: 'Het mineraal parisiet bestaat uit calcium-ionen, cerium(III)-ionen, {Ce^3+}, carbonaat-ionen en fluoride-ionen. De verhouding calcium : cerium : carbonaat is 1 : 2 : 3. Geef de verhoudingsformule.',
+        antwoord: 'CaCe2(CO3)3F2', ionen: ['Ca^2+', 'Ce^3+', 'CO3^2-', 'F^-'],
+        hint: 'Drie van de vier aantallen weet je. Hoeveel minlading ontbreekt er nog?',
+        uitwerking: 'Plus: 2+ en 2 × 3+ is samen 8+. De carbonaat-ionen geven 3 × 2– = 6–. Er zijn dus nog 2 fluoride-ionen nodig: {CaCe2(CO3)3F2}.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 5 ------------------------------ */
+  {
+    nr: 5,
+    kort: 'Onbekende ionen',
+    titel: 'Onbekende ionen en gemengde ladingen',
+    leerdoel: 'Je kunt uit de formule van een zout de formule van een onbekend ion afleiden, en uitzoeken hoe een metaal met twee ladingen verdeeld is.',
+    uitleg: [
+      'Je hoeft niet elk ion te kennen. Ken je de lading van de andere ionen in de formule, dan kun je de lading van het onbekende ion **afleiden**.',
+      '**Een onbekend ion.** Bereken met de ladingsbalans hoeveel lading er ontbreekt. Deel dat door het **aantal** onbekende ionen. Je hebt dan de lading van één zo’n ion.',
+      'Pas op het verschil met onderdeel 4. Daar zocht je een aantal en deelde je door een lading. Hier zoek je een lading en deel je door een aantal.',
+      '**Neutrale deeltjes in een ion.** In sommige ionen zit een metaalion met daaromheen moleculen, zoals {NH3} of {H2O}. Die moleculen hebben geen lading. De lading van het hele ion komt dan van het metaalion.',
+      '**Gemengde ladingen.** Soms zit één metaal met twee verschillende ladingen in hetzelfde zout. Bereken dan eerst de lading van alle metaalionen samen. Zoek daarna welke verdeling daarbij past.'
+    ],
+    regel: ['**Onbekende lading = ontbrekende lading gedeeld door het aantal onbekende ionen.**'],
+    regelVoorbeeld: {
+      naam: 'menie',
+      blokken: '2 Pb^2+ + 1 Pb^4+ + 4 O^2-',
+      regels: [
+        'Menie, {Pb3O4}, is een roestwerende verfstof met lood(II)-ionen én lood(IV)-ionen.',
+        '4 oxide-ionen zijn samen 8–. Drie lood-ionen moeten dus samen 8+ zijn. Dat lukt alleen met **2 × {Pb^2+} en 1 × {Pb^4+}**.'
+      ]
+    },
+    sim: ['wissel'],
+    voorbeeld: {
+      naam: 'een onbekend negatief ion',
+      vraag: 'Adamiet is een geelgroen mineraal met de formule {Zn2AsO4OH}. Het bestaat uit zink-ionen, hydroxide-ionen en arsenaat-ionen. In een arsenaat-ion zitten As en O. Geef de formule van het arsenaat-ion.',
+      groot: 'AsO4^3-',
+      regels: [
+        'Plus: 2 × 2+ = 4+. Het hydroxide-ion geeft 1–.',
+        'Er ontbreekt nog 3–. Er is één arsenaat-ion, dus de formule is **{AsO4^3-}**.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '5.1', type: 'formule', ion: true,
+        vraag: 'Een veelgebruikte kunstmest is {Ca(H2PO4)2}. Geef de formule van het negatieve ion in dit zout, met de lading.',
+        antwoord: 'H2PO4^-',
+        hint: 'Het groepje tussen haakjes is één ion. Er zijn er twee van.',
+        uitwerking: '{Ca^2+} geeft 2+. De twee negatieve ionen zijn samen 2–, dus elk ion is 1–: {H2PO4^-}.',
+        fouten: [['H2PO4^2-', 'Dit is de lading van twee ionen samen. Deel nog door het aantal.'], ['PO4^3-', 'De twee H-atomen horen ook bij het ion.'], ['H2PO4^3-', 'Een fosfaat-ion heeft lading 3–, maar hier zitten ook H-atomen in het ion. Gebruik de ladingsbalans.']]
+      },
+      {
+        id: '5.2', type: 'formule', ion: true,
+        vraag: 'Turaniet, {Cu5(VO4)2(OH)4}, is een olijfgroen mineraal. Het bestaat uit koper(II)-ionen, hydroxide-ionen en vanadaat-ionen. Geef de formule van het vanadaat-ion, met de lading.',
+        antwoord: 'VO4^3-',
+        hint: 'De twee vanadaat-ionen en de vier hydroxide-ionen heffen samen de lading van vijf koper(II)-ionen op.',
+        uitwerking: 'Plus: 5 × 2+ = 10+. De hydroxide-ionen geven 4 × 1– = 4–, dus de twee vanadaat-ionen zijn samen 6–. Elk vanadaat-ion is 3–: {VO4^3-}.',
+        fouten: [['VO4^6-', 'Dit is de lading van twee vanadaat-ionen samen.'], ['VO4^5-', 'Trek de lading van de hydroxide-ionen er eerst van af.'], ['VO4^2-', 'De index is een aantal. Gebruik de ladingsbalans.']]
+      },
+      {
+        id: '5.3', type: 'stappen',
+        vraag: 'Het gele zout {Cr(NH3)6Cl3} bestaat uit chloride-ionen en één soort positief ion. In dat positieve ion zitten zes ammoniakmoleculen om een chroom-ion heen.',
+        hint: 'Begin bij de chloride-ionen. Een ammoniakmolecuul heeft geen lading.',
+        stappen: [
+          {
+            label: 'Geef de formule van het hele positieve ion, met de lading.',
+            type: 'formule', ion: true, antwoord: 'Cr(NH3)6^3+',
+            uitwerking: '3 chloride-ionen zijn samen 3–, dus het positieve ion is 3+: {Cr(NH3)6^3+}.'
+          },
+          {
+            label: 'Geef de formule van het chroom-ion dat daarin zit, met de lading.',
+            type: 'formule', ion: true, antwoord: 'Cr^3+',
+            uitwerking: 'De ammoniakmoleculen zijn neutraal, dus de hele lading komt van het chroom-ion: {Cr^3+}.',
+            fouten: [['Cr^9+', 'Ammoniakmoleculen hebben geen lading.'], ['Cr^6+', 'De 6 is het aantal ammoniakmoleculen.']]
+          }
+        ]
+      },
+      {
+        id: '5.4', type: 'formule',
+        vraag: 'Een metaal X vormt maar één soort ion. De formule van een dubbelzout is {CsX(SO4)2}. Cesium vormt {Cs^+}-ionen. Geef de verhoudingsformule van het oxide van X. Gebruik X als symbool.',
+        antwoord: 'X2O3', ionen: ['X^3+', 'O^2-'],
+        hint: 'Bepaal eerst de lading van het ion van X in het dubbelzout.',
+        uitwerking: 'Min: 2 × 2– = 4–. Cesium geeft 1+, dus het ion van X is 3+. Met {O^2-} wordt de verhouding 2 : 3. De formule is {X2O3}.',
+        fouten: [['XO2', 'Vergeet de lading van het cesium-ion niet.'], ['X3O2', 'De aantallen zijn omgedraaid. Reken de lading na.']]
+      },
+      {
+        id: '5.5', type: 'stappen',
+        vraag: 'De stof {YBa2Cu3O7} geleidt bij lage temperatuur stroom zonder weerstand. Je kunt je de stof voorstellen als een rooster van yttrium-ionen, {Y^3+}, barium-ionen, oxide-ionen en koper-ionen. Van koper zijn er {Cu^2+}-ionen en {Cu^3+}-ionen.',
+        hint: 'Bereken eerst de minlading van alle oxide-ionen samen. Trek daar de lading van yttrium en barium van af.',
+        stappen: [
+          {
+            label: 'Hoe groot is de lading van de drie koper-ionen samen?',
+            type: 'getal', antwoord: 7, eenheid: '+',
+            uitwerking: 'Min: 7 × 2– = 14–. Yttrium en barium geven 3+ en 2 × 2+, samen 7+. Voor koper blijft 14 – 7 = 7+ over.',
+            fouten: [[9, 'Er zijn 2 barium-ionen.'], [14, 'Trek de lading van de yttrium-ionen en de barium-ionen er nog van af.'], [11, 'Trek ook de lading van de barium-ionen eraf.'], [0, 'Een oxide-ion heeft lading 2–, niet 1–.']]
+          },
+          {
+            label: 'Hoeveel van de drie koper-ionen zijn {Cu^3+}?',
+            type: 'getal', antwoord: 1, eenheid: '',
+            uitwerking: '2 × 2+ en 1 × 3+ is samen 7+. Er is dus 1 {Cu^3+}-ion op elke 2 {Cu^2+}-ionen.',
+            fouten: [[2, 'Dan is de lading samen 2 × 3+ en 1 × 2+, dus 8+.'], [3, 'Dan is de lading samen 9+.']]
+          }
+        ]
+      }
+    ]
+  },
+
+  /* ------------------------------ 6 ------------------------------ */
+  {
+    nr: 6,
+    kort: 'Zouthydraten',
+    titel: 'Zouthydraten',
+    leerdoel: 'Je kunt uitleggen wat kristalwater is, formules van zouthydraten opstellen en vergelijkingen geven voor het opnemen en afstaan van kristalwater.',
+    uitleg: [
+      'In het rooster van sommige zouten is plaats voor watermoleculen. Ze zitten dan op vaste plekken tussen de ionen. Dit ingebouwde water heet **kristalwater** en het zout met water heet een **zouthydraat**.',
+      'Het water zit er dus niet los in, zoals bij een natte spons, maar in een **vaste verhouding** tot de ionen. Een zouthydraat voelt droog aan en heeft de toestandsaanduiding (s).',
+      'In de formule staat het water achter een punt: {FeSO4·7H2O}. Per {FeSO4} zijn er 7 watermoleculen. In de naam zet je een telwoord met -hydraat achter het zout: ijzer(II)sulfaatheptahydraat.',
+      '**Water opnemen.** Voor de pijl staan het watervrije zout (s) en water (l), erna het hydraat (s).',
+      '**Water afstaan.** Verwarm je een hydraat, dan komt het kristalwater vrij als waterdamp, {H2O} (g). Dat kan in stappen gaan: eerst ontstaat er een hydraat met minder water, en pas bij een hogere temperatuur het watervrije zout.',
+      'Bij sommige zouten hebben het watervrije zout en het hydraat een andere **kleur**. Dan kun je zien of er water is opgenomen.'
+    ],
+    tabellen: [
+      { kop: 'Telwoorden', rijen: [['aantal', 'telwoord'], ['1, 2, 3', 'mono, di, tri'], ['4, 5, 6', 'tetra, penta, hexa'], ['7, 8, 9', 'hepta, octa, nona'], ['10, 12', 'deca, dodeca']] },
+      { kop: 'Kleuren', rijen: [['watervrij', 'met kristalwater'], ['{CuSO4}: wit', '{CuSO4·5H2O}: blauw'], ['{FeSO4}: wit', '{FeSO4·7H2O}: groen']] }
+    ],
+    regel: ['**Het getal achter de punt is het aantal watermoleculen per formule van het zout.** Het wordt de coëfficiënt voor {H2O} als al het water vrijkomt.'],
+    regelVoorbeeld: {
+      naam: 'mangaan(II)chloridetetrahydraat',
+      eq: 'MnCl2·4H2O (s) -> MnCl2 (s) + 4 H2O (g)',
+      regels: ['Tetra is vier. Uit 1 mol van dit hydraat komt dus 4 mol waterdamp vrij.']
+    },
+    kristal: {
+      tekst: 'Voeg water toe aan het watervrije zout en verwarm het daarna weer. Je ziet steeds twee keer de formule van het zout.',
+      formules: ['FeSO4', 'CuSO4', 'LiI'],
+      keuzes: [
+        ['ijzer(II)sulfaat', 'Fe^2+', 'SO4^2-', 7, 'wit', 'groen'],
+        ['koper(II)sulfaat', 'Cu^2+', 'SO4^2-', 5, 'wit', 'blauw'],
+        ['lithiumjodide', 'Li^+', 'I^-', 3, 'wit', 'wit']
+      ]
+    },
+    voorbeeld: {
+      naam: 'van aantallen naar formule',
+      vraag: 'In een stukje van een kristal zitten 8 lithium-ionen, 8 perchloraat-ionen, {ClO4^-}, en 24 watermoleculen. Geef de verhoudingsformule en de naam.',
+      groot: 'LiClO4·3H2O',
+      regels: [
+        'De verhouding is 8 : 8 : 24, dus 1 : 1 : 3. Per {LiClO4} zijn er 3 watermoleculen.',
+        'De formule is **{LiClO4·3H2O}** en de naam is lithiumperchloraattrihydraat.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '6.1', type: 'formule',
+        vraag: 'In een stukje van een lichtpaars kristal zitten 6 ijzer(III)-ionen, 18 nitraat-ionen en 54 watermoleculen. Geef de verhoudingsformule van dit zouthydraat.',
+        antwoord: 'Fe(NO3)3·9H2O', ionen: ['Fe^3+', 'NO3^-'], kristalwater: true,
+        hint: 'Deel alle aantallen door het aantal ijzer-ionen.',
+        uitwerking: '6 : 18 : 54 is 1 : 3 : 9. De formule is {Fe(NO3)3·9H2O}.'
+      },
+      {
+        id: '6.2', type: 'formule',
+        vraag: 'Geef de verhoudingsformule van zinkacetaatdihydraat.',
+        antwoord: 'Zn(CH3COO)2·2H2O', ionen: ['Zn^2+', 'CH3COO^-'], kristalwater: true,
+        hint: 'Stel eerst de formule van zinkacetaat op. Welk getal hoort bij di?',
+        uitwerking: '{Zn^2+} heeft 2 acetaat-ionen nodig en di betekent 2 watermoleculen: {Zn(CH3COO)2·2H2O}.'
+      },
+      {
+        id: '6.3', type: 'vergelijking', vakken: [2, 1], water: true, kristalwater: true, ionen: ['Ca^2+', 'NO3^-'],
+        vraag: 'Watervrij calciumnitraat trekt water uit zijn omgeving aan. Er ontstaat calciumnitraattetrahydraat. Geef de vergelijking voor de opname van vloeibaar water.',
+        antwoord: 'Ca(NO3)2 (s) + 4 H2O (l) -> Ca(NO3)2·4H2O (s)',
+        hint: 'Tetra is vier. Voor de pijl staan het watervrije zout en water.',
+        uitwerking: '{Ca(NO3)2} (s) + 4 {H2O} (l) → {Ca(NO3)2·4H2O} (s)'
+      },
+      {
+        id: '6.4', type: 'vergelijking', vakken: [1, 2], water: true, kristalwater: true, ionen: ['Ba^2+', 'OH^-'],
+        vraag: 'Je verwarmt bariumhydroxide-octahydraat voorzichtig, tot al het kristalwater als waterdamp is verdwenen. Geef de vergelijking.',
+        antwoord: 'Ba(OH)2·8H2O (s) -> Ba(OH)2 (s) + 8 H2O (g)',
+        hint: 'Octa is acht. Stel eerst de formule van het hydraat op.',
+        uitwerking: '{Ba(OH)2·8H2O} (s) → {Ba(OH)2} (s) + 8 {H2O} (g)'
+      },
+      {
+        id: '6.5', type: 'stappen',
+        vraag: 'Verwarm je {CuSO4·5H2O} langzaam, dan ontstaat eerst koper(II)sulfaatmonohydraat. Pas bij een veel hogere temperatuur ontstaat het watervrije zout.',
+        hint: 'Mono is één. Tel hoeveel watermoleculen er per formule vrijkomen.',
+        stappen: [
+          {
+            label: 'Geef de formule van koper(II)sulfaatmonohydraat.',
+            type: 'formule', antwoord: 'CuSO4·H2O', ionen: ['Cu^2+', 'SO4^2-'], kristalwater: true,
+            uitwerking: 'Per {CuSO4} is er nog 1 watermolecuul. De 1 schrijf je niet op: {CuSO4·H2O}.',
+            fouten: [['CuSO4·1H2O', 'Bijna goed. Een aantal van 1 schrijf je niet op.']]
+          },
+          {
+            label: 'Hoeveel mol waterdamp komt er vrij als 1 mol {CuSO4·5H2O} in het monohydraat verandert?',
+            type: 'getal', antwoord: 4, eenheid: 'mol',
+            uitwerking: 'Van de 5 mol water blijft er 1 mol achter in het rooster. Er komt dus 4 mol vrij.',
+            fouten: [[5, 'In het monohydraat zit nog kristalwater.'], [1, 'Dit is wat er achterblijft in het rooster.']]
+          }
+        ]
+      },
+      {
+        id: '6.6', type: 'keuze',
+        vraag: 'Je laat 2,0 g wit {CuSO4} een nacht op een schaaltje liggen. De volgende ochtend is het poeder lichtblauw en weegt het 2,3 g. Als al het zout in {CuSO4·5H2O} was veranderd, had het 3,1 g gewogen. Wat is er gebeurd?',
+        opties: [
+          ['Een deel van het zout heeft water uit de lucht in het rooster opgenomen.', 'Klopt. De massa is toegenomen, maar niet tot 3,1 g. Er is dus nog watervrij zout over.'],
+          ['Al het zout heeft water uit de lucht in het rooster opgenomen.', 'Vergelijk de massa van 2,3 g met de massa die je dan zou verwachten.'],
+          ['Een deel van het zout is water kwijtgeraakt.', 'Wit {CuSO4} bevat geen kristalwater. En de massa is toegenomen, niet afgenomen.'],
+          ['Het zout is opgelost in water uit de lucht.', 'Het is nog steeds een poeder, dus een vaste stof.']
+        ],
+        antwoord: 'A',
+        hint: 'Kijk eerst wat de kleur je vertelt, en daarna wat de massa je vertelt.',
+        uitwerking: 'De blauwe kleur hoort bij het hydraat, dus er is water opgenomen. De massa is lager dan 3,1 g, dus niet al het zout is veranderd.'
+      }
+    ]
+  },
+
+  /* ------------------------------ 7 ------------------------------ */
+  {
+    nr: 7,
+    kort: 'Rekenen met kristalwater',
+    titel: 'Rekenen met kristalwater',
+    leerdoel: 'Je kunt het massapercentage kristalwater berekenen en uit metingen de formule van een zouthydraat bepalen.',
+    uitleg: [
+      'Bij rekenen met een hydraat telt het kristalwater mee in de **molaire massa**. Voor {FeSO4·7H2O} is dat 151,91 + 7 × 18,015 = 278,02 g/mol.',
+      '**Massapercentage kristalwater.** Reken met 1 mol: deel de massa van het water door de massa van het hele hydraat en vermenigvuldig met 100%.',
+      '**Het aantal watermoleculen bepalen.** Weet je niet hoeveel kristalwater er in een zout zit, dan verwarm je een afgewogen hoeveelheid tot de massa niet meer verandert. Al het water is dan weg.',
+      '**Stap 1** De massa die verdwenen is, is de massa van het water. Reken die om naar mol.',
+      '**Stap 2** De massa die overblijft, is de massa van het watervrije zout. Reken die ook om naar mol.',
+      '**Stap 3** Deel het aantal mol water door het aantal mol zout en rond af op een heel getal. Dat is n in de formule.'
+    ],
+    regel: ['**n = «mol water|mol watervrij zout»**'],
+    regelVoorbeeld: {
+      naam: 'ijzer(II)sulfaatheptahydraat',
+      breuk: ['massapercentage water', '7 × 18,015', '278,02', '× 100% = 45,4%'],
+      regels: ['Bijna de helft van de massa van dit zout is dus water.']
+    },
+    sim: ['oven'],
+    voorbeeld: {
+      naam: 'de formule van een hydraat',
+      vraag: 'Je verwarmt 5,00 g {Na2SO4·nH2O} tot de massa constant is. Er blijft 2,20 g over. Bereken n. Molaire massa: {Na2SO4} 142,04 g/mol en {H2O} 18,015 g/mol.',
+      regels: [
+        'Water: 5,00 – 2,20 = 2,80 g. Dat is «2,80|18,015» = 0,155 mol.',
+        'Watervrij zout: «2,20|142,04» = 0,0155 mol.',
+        'n = «0,155|0,0155» = 10,0. De formule is **{Na2SO4·10H2O}**.'
+      ]
+    },
+    opgaven: [
+      {
+        id: '7.1', type: 'getal',
+        vraag: 'Bereken het massapercentage kristalwater in {Al(NO3)3·9H2O}.',
+        geg: 'Molaire massa: {Al(NO3)3} 213,00 g/mol en {H2O} 18,015 g/mol.',
+        antwoord: 43.22, eenheid: '%', signif: 3, marge: .006,
+        hint: 'Bereken eerst de molaire massa van het hele hydraat.',
+        uitwerking: '9 × 18,015 = 162,14 g water per mol. Het hydraat is 213,00 + 162,14 = 375,14 g/mol. «162,14|375,14» × 100% = 43,2%.',
+        fouten: [[76.12, 'Je hebt gedeeld door de massa van het watervrije zout. Deel door de massa van het hele hydraat.'], [56.78, 'Dit is het massapercentage van het zout zonder water.'], [7.8, 'Er zijn 9 watermoleculen per formule.'], [4.802, 'Er zijn 9 watermoleculen per formule.']]
+      },
+      {
+        id: '7.2', type: 'getal',
+        vraag: 'In een practicumkast staat alleen tin(II)chloridedihydraat, {SnCl2·2H2O}. Voor een proef is 0,0500 mol tin(II)chloride nodig. Hoeveel gram van het hydraat moet je afwegen?',
+        geg: 'Molaire massa: {SnCl2} 189,62 g/mol en {H2O} 18,015 g/mol.',
+        antwoord: 11.2825, eenheid: 'g', signif: 3, marge: .006,
+        hint: '1 mol hydraat bevat 1 mol {SnCl2}. Welke molaire massa heb je nodig?',
+        uitwerking: 'Het hydraat is 189,62 + 2 × 18,015 = 225,65 g/mol. 0,0500 × 225,65 = 11,3 g.',
+        fouten: [[9.481, 'Dit is de massa van het watervrije zout. Je weegt het hydraat af, dus het water telt mee.'], [10.3818, 'Er zijn 2 watermoleculen per formule.']]
+      },
+      {
+        id: '7.3', type: 'getal',
+        vraag: 'Hoeveel gram water komt er vrij als je 25,0 g {Ba(OH)2·8H2O} verwarmt tot al het kristalwater weg is?',
+        geg: 'Molaire massa: {Ba(OH)2} 171,34 g/mol en {H2O} 18,015 g/mol.',
+        antwoord: 11.4215, eenheid: 'g', signif: 3, marge: .006,
+        hint: 'Reken 25,0 g hydraat om naar mol. Uit 1 mol hydraat komt 8 mol water.',
+        uitwerking: 'Het hydraat is 171,34 + 8 × 18,015 = 315,46 g/mol. «25,0|315,46» = 0,07925 mol. Er komt 8 × 0,07925 = 0,6340 mol water vrij. 0,6340 × 18,015 = 11,4 g.',
+        fouten: [[1.4277, 'Uit 1 mol hydraat komt 8 mol water, niet 1 mol.'], [21.028, 'Je hebt de molaire massa van het watervrije zout gebruikt. 25,0 g is de massa van het hydraat.'], [13.5785, 'Dit is de massa van het zout dat overblijft.']]
+      },
+      {
+        id: '7.4', type: 'stappen',
+        vraag: 'Een schoonmaakmiddel bevat {Na3PO4·nH2O}. Je verwarmt 3,61 g van dit zout tot de massa niet meer verandert. Er blijft 1,56 g over.',
+        geg: 'Molaire massa: {Na3PO4} 163,94 g/mol en {H2O} 18,015 g/mol.',
+        hint: 'De massa die verdwijnt, is water.',
+        stappen: [
+          {
+            label: 'Hoeveel mol water is er vrijgekomen?',
+            type: 'getal', antwoord: .113794, eenheid: 'mol', signif: 3, marge: .008,
+            uitwerking: '3,61 – 1,56 = 2,05 g water. «2,05|18,015» = 0,114 mol.',
+            fouten: [[.200389, 'Je hebt de massa van het hele hydraat gebruikt. Alleen het verschil in massa is water.'], [.086595, 'Dit is de massa die overblijft. Water is juist wat verdwijnt.'], [2.05, 'Dit is de massa in gram. Reken nog om naar mol.']]
+          },
+          {
+            label: 'Hoeveel mol watervrij {Na3PO4} is er over?',
+            type: 'getal', antwoord: .0095157, eenheid: 'mol', signif: 3, marge: .008,
+            uitwerking: '«1,56|163,94» = 0,00952 mol.',
+            fouten: [[.02202, 'Je hebt de massa van het hydraat gebruikt. Er blijft 1,56 g watervrij zout over.']]
+          },
+          {
+            label: 'Bepaal n. Rond af op een heel getal.',
+            type: 'getal', antwoord: 12, eenheid: '',
+            uitwerking: '«0,114|0,00952» = 12,0. De formule is {Na3PO4·12H2O}.'
+          }
+        ]
+      },
+      {
+        id: '7.5', type: 'keuze',
+        vraag: 'Je bepaalt n van een hydraat, maar je stopt te vroeg met verwarmen. Er zit nog wat kristalwater in het zout. Wat is het gevolg voor je uitkomst van n?',
+        opties: [
+          ['n wordt te groot, want je meet te veel water.', 'Er is juist minder water verdwenen dan zou moeten.'],
+          ['n wordt te klein, want je meet te weinig water en te veel watervrij zout.', 'Klopt. De teller is te klein en de noemer te groot, dus n komt te laag uit.'],
+          ['n verandert niet, want de verhouding blijft gelijk.', 'De verhouding verandert wel: een deel van het water tel je mee als zout.'],
+          ['n wordt te groot, want er blijft te veel watervrij zout over.', 'Het aantal mol watervrij zout staat onder de deelstreep. Wat gebeurt er met n als dat groter wordt?']
+        ],
+        antwoord: 'B',
+        hint: 'Kijk naar de breuk voor n. Wat gebeurt er met de teller, en wat met de noemer?',
+        uitwerking: 'Het achtergebleven water ontbreekt bij het aantal mol water en telt mee bij de massa van het zout. Beide fouten maken n kleiner.'
+      }
+    ]
+  }
+];
+
+const EXITTICKET = [
+  { id: 'E1', bij: 1, type: 'getal', eenheid: '', vraag: 'Zwavel heeft atoomnummer 16 en zuurstof atoomnummer 8. Hoeveel elektronen heeft een thiosulfaat-ion, {S2O3^2-}?' },
+  { id: 'E2', bij: 2, type: 'formule', vraag: 'Geef de verhoudingsformule van tin(IV)fosfaat.' },
+  { id: 'E3', bij: 3, type: 'naam', groot: 'CrPO4', vraag: 'Chroom kan verschillende ladingen hebben. Geef de systematische naam van dit zout.' },
+  { id: 'E4', bij: 3, type: 'koppel', vraag: 'Bestaat de stof uit ionen of uit moleculen? Kies bij elke stof.', rijen: [['{SO3}'], ['{NH4I}'], ['{CuS}'], ['{NF3}']], opties: ['zout', 'moleculaire stof'] },
+  { id: 'E5', bij: 4, type: 'getal', eenheid: '', vraag: 'Leadhilliet is een mineraal met de formule {Pb4SO4(CO3)2(OH)_n}. Het bevat lood(II)-ionen. Bepaal de waarde van n.' },
+  { id: 'E6', bij: 4, type: 'formule', vraag: 'Een dubbelzout bestaat uit natrium-ionen, calcium-ionen en carbonaat-ionen. Er zijn twee keer zoveel natrium-ionen als calcium-ionen. Geef de verhoudingsformule.' },
+  { id: 'E7', bij: 5, type: 'formule', ion: true, vraag: 'Een zout heeft de formule {Fe2(WO4)3} en bevat ijzer(III)-ionen. Geef de formule van het negatieve ion, met de lading.' },
+  { id: 'E8', bij: 5, type: 'getal', eenheid: '', vraag: 'In het zout {Mn3O4} zitten {Mn^2+}-ionen en {Mn^3+}-ionen. Hoeveel {Mn^3+}-ionen zijn er per formule {Mn3O4}?' },
+  { id: 'E9', bij: 6, type: 'formule', kristalwater: true, vraag: 'Geef de verhoudingsformule van kobalt(II)nitraathexahydraat.' },
+  { id: 'E10', bij: 7, type: 'getal', eenheid: '', vraag: 'Je verwarmt 2,63 g {NiSO4·nH2O} tot de massa constant is. Er blijft 1,55 g over. Bepaal n en rond af op een heel getal.', geg: 'Molaire massa: {NiSO4} 154,75 g/mol en {H2O} 18,015 g/mol.' }
+];
+
+
+/* ===================== EINDE DEEL 1 ===================== */
+</script>
+<style>
+:root{--geel:#FFE094;--geel-licht:#FFF6DF;--inkt:#001343;--zacht:#4A5678;--lijn:#D9DCE6;--teal:#68C1C5;--teal-donker:#0A6468;--teal-licht:#E4F4F5;--goed:#1B6B3A;--goed-bg:#E5F4EA;--fout:#A32A1E;--fout-bg:#FCEBE8;--let:#7A4B00;--let-bg:#FFF0C9;--wit:#fff}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:76px;overflow-y:scroll}
+body{margin:0;background:var(--geel-licht);color:var(--inkt);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:.7em 0;max-width:68ch}
+sub{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;bottom:-.28em}
+.f{white-space:nowrap}
+sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.45em}
+.groot{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:700;margin:10px 0}
+.blokjes{margin:16px 0}
+.lrij{display:grid;gap:0}
+.lblok{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--inkt);border-radius:7px;font-weight:700;font-size:clamp(.8rem,2.6vw,1rem);overflow:hidden}
+.lblok.pos{background:var(--geel)}.lblok.neg{background:#BFE3E5}
+.lsom{margin:3px 0 12px;font-size:.95rem}
+.tellers{display:flex;flex-wrap:wrap;gap:12px 28px;margin:16px 0}
+.teller{display:flex;align-items:center;gap:9px;font-weight:700}
+.teller .knop{width:44px;padding:0;justify-content:center;font-size:1.3rem;line-height:1}
+.teller output{min-width:1.3em;text-align:center;font-size:1.15rem}
+.tweetab{display:flex;flex-wrap:wrap;gap:0 56px}
+.opl td,.opl th{padding:6px 0;min-width:52px;text-align:center;border:2px solid var(--wit);font-weight:700}
+.vb .opl td,.vb .opl th,.regel .opl td,.regel .opl th{border-color:var(--teal-licht)}
+.opl th[scope=row]{text-align:left;padding-right:8px}
+@media(max-width:560px){.opl td,.opl th{min-width:0;width:43px;font-size:.9rem}}
+.opl .lg{background:#DDEFE3;color:#0F4F28}.opl .lm{background:var(--let-bg);color:var(--let)}.opl .ls{background:var(--inkt);color:#fff}.opl .l-{background:#EEF0F5;color:var(--zacht)}
+.tabelknop{margin:10px 0 14px}.tabelknop summary{cursor:pointer;font-weight:600;color:var(--teal-donker);padding:8px 0}
+input.form{width:9.5em}
+.prev{min-height:1.7em;font-size:1.15rem;font-weight:700}
+.vgl{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
+.vt{display:flex;gap:5px;align-items:center}
+.vt input.co{width:3em;padding:10px 4px;text-align:center}.vt input.form{width:7.2em}
+.vt select{min-height:48px;padding:6px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.vgl .op{font-weight:700;font-size:1.2rem}
+.beker{display:block;width:100%;max-width:600px;height:auto;margin:14px 0}
+.beker .glas{fill:none;stroke:var(--inkt);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.beker .water{fill:#7DBBEA}.beker .damp{fill:#4A9BD8}.beker .knipper circle{animation:knipper .7s ease-in-out 3}@keyframes knipper{50%{fill:#fff;stroke:#D9480F;stroke-width:6}}.beker .knipper text{animation:knippertekst .7s ease-in-out 3}@keyframes knippertekst{50%{fill:var(--inkt)}}.beker .stof path{stroke-linejoin:round;stroke-linecap:round}.beker .stof{transition:opacity .5s}.beker .stof.weg{opacity:0}.beker .korreltje{animation:verschijn .5s}@keyframes verschijn{from{opacity:0}}.beker .stofnaam text{font-size:15px;opacity:0;transition:opacity .6s}.beker .stofnaam text.zichtbaar{opacity:1}@media(max-width:600px){.beker .stofnaam text{font-size:20px}}.beker .vast circle{stroke-width:2.5}.beker .pos.vast circle{fill:#A84A08}.beker .neg.vast circle{fill:#0A6468}.beker .vast text{fill:#fff}.kleuren{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 10px;font-size:.95rem}.kleuren span{display:inline-flex;align-items:center;gap:6px}.kleuren i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--inkt);background:var(--geel)}.kleuren i+i{background:#BFE3E5}.kleuren .vast i{border-width:2.5px;background:#A84A08}.kleuren .vast i+i{background:#0A6468}.beker .wand,.beker .bij{transition:opacity .6s}.beker text.naam{font-size:18px}@media(max-width:600px){.beker text.naam{font-size:25px}}
+.beker g{transition:transform 1.4s ease-in-out,opacity .7s}
+.beker .ion circle{stroke:var(--inkt);stroke-width:1.5}.beker .pos circle{fill:var(--geel)}.beker .neg circle{fill:#BFE3E5}
+.beker text{font-size:11px;font-weight:700;fill:var(--inkt);text-anchor:middle}.beker .bij{font-size:14px}
+.bekzeg{min-height:3.3em}
+@media(prefers-reduced-motion:reduce){.beker g{transition:none}}
+.beker .korrel{stroke:var(--zacht);stroke-width:1.5}.beker .h2o circle{fill:#fff;stroke:#2A7F9E;stroke-width:1.5}.beker .h2o text{font-size:9px}
+.breuk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0;font-size:1.1rem;font-weight:600}
+.br{display:inline-flex;flex-direction:column;text-align:center}.br span{padding:2px 8px}.br span+span{border-top:2px solid var(--inkt)}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:18px 0}
+.vakje{border:2px solid var(--inkt);border-radius:9px;background:var(--geel);padding:10px 14px;font-weight:700;text-align:center;max-width:9.5em}
+.pijlen{display:flex;flex-direction:column;gap:6px;font-size:.95rem}.heen::before{content:'→'}.terug::before{content:'←'}
+@media(max-width:560px){.schema{flex-direction:column;align-items:stretch}.vakje{max-width:none}.pijlen{align-items:center}.heen::before{content:'↓'}.terug::before{content:'↑'}}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-donker)}
+:focus-visible{outline:3px solid var(--teal-donker);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.breed{max-width:1240px}
+header{background:var(--geel);padding:26px 0 22px}
+header p{margin:.35em 0 0;font-weight:500}
+header .wrap{max-width:1224px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+header .logo{grid-row:span 2;display:block}
+/* De erlenmeyer loopt van de bovenkant van de titel tot de onderkant van de ondertitel. --t en --o zijn de lettergroottes daarvan. */
+header{--t:clamp(1.9rem,4.5vw,2.8rem);--o:17px}
+header h1{font-size:var(--t)}
+header p{font-size:var(--o)}
+header .wrap{min-height:92px}
+header .logo img{display:block;width:auto;height:calc(.96*var(--t) + 1.73*var(--o));margin-top:calc(.24*var(--t))}
+@media(max-width:560px){header{--o:clamp(14px,3.9vw,17px)}header .wrap{column-gap:14px;min-height:72px}}
+nav{background:var(--inkt);position:sticky;top:0;z-index:5}
+#menuknop{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 20px;border:0;background:none;color:#fff;font-size:.95rem;font-weight:700;text-align:left;cursor:pointer}
+#menuknop:focus-visible{outline-color:var(--geel);outline-offset:-4px}
+#menuknop .alle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600}
+#menuknop .alle::after{content:"";width:8px;height:8px;border:solid var(--geel);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+#menuknop[aria-expanded=true] .alle::after{transform:translateY(2px) rotate(225deg)}
+#menu{display:none;position:absolute;right:0;top:100%;width:min(340px,100%);max-height:calc(100vh - 60px);overflow-y:auto;padding:10px;background:var(--wit);border:1px solid var(--lijn);border-radius:0 0 12px 12px;box-shadow:0 12px 28px #00134333}
+#menuknop[aria-expanded=true]+#menu{display:block}
+#menu a{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:8px;color:var(--inkt);text-decoration:none;font-size:.95rem;font-weight:600;line-height:1.35}
+#menu a:hover{background:var(--geel-licht)}
+#menu a[aria-current]{background:var(--geel)}
+#menu a:focus-visible{outline-offset:-3px}
+#menu .nr{flex:none;width:1.1em}
+#menu .st{flex:none;align-self:center;margin-left:auto;padding-left:6px;font-weight:500;color:var(--zacht);font-variant-numeric:tabular-nums}
+#menu [aria-current] .st{color:var(--inkt)}
+#menu .st.af{color:var(--goed);font-weight:800}
+.cil{flex:none;width:19px;height:30px;overflow:visible}
+#menu .cil{align-self:center;margin:-4px 0}
+#menuknop .glas{fill:none}#menu .glas{fill:var(--wit)}.cil .vocht{fill:var(--teal)}.cil.vol .vocht{fill:#3E9E63}
+.cil .rand{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#menu .lijn{margin:8px 12px;border-top:1px solid var(--lijn)}
+/* Vanaf 960 pixels breed staat het menu altijd open, rechts naast de tekst. */
+@media(min-width:960px){
+html{scroll-padding-top:20px}
+.vlak{display:grid;grid-template-columns:minmax(0,860px) 290px;gap:0 34px;justify-content:center;padding:0 20px}
+.vlak main{grid-area:1/1}.vlak main .wrap{max-width:none;padding:0}
+.vlak nav{grid-area:1/2;align-self:start;top:20px;margin:34px 0;background:none}
+footer .wrap{max-width:1224px}
+#menuknop{display:none}
+#menu{display:block;position:static;width:auto;max-height:calc(100vh - 40px);border-radius:12px;box-shadow:none}
+}
+main{padding:34px 0 60px}
+.doel{font-weight:600;color:var(--teal-donker);margin-top:.5em}
+.uitleg{margin:22px 0}
+.blok{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px 24px;margin:20px 0}
+.vb{background:var(--teal-licht);border-color:var(--teal)}
+.eq{font-size:clamp(1.15rem,2.9vw,1.5rem);font-weight:600;margin:14px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.eq .term{white-space:nowrap}
+.eq .co{display:inline-block;background:var(--geel);border-radius:6px;padding:0 9px;margin-right:6px;font-weight:800}
+.eq .cg{margin-right:7px}
+.eq .op{color:var(--zacht);font-weight:500}
+input[type=text].naam{width:min(17em,100%)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sch td,.sch th{padding:7px 16px 7px 0;text-align:left;border-bottom:1px solid #0a646833;white-space:nowrap}
+.sch th{font-weight:700}
+.sch td:first-child{color:var(--zacht)}
+.keer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vraag{font-weight:600}
+.geg{color:var(--zacht);font-size:.95rem}
+.kop{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.vink{font-weight:700;color:var(--goed);font-size:.95rem;white-space:nowrap}
+.stap{margin-top:18px;padding-top:16px;border-top:1px solid var(--lijn)}
+.stap>.lab{font-weight:600;margin:0 0 8px}
+.rij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=text]{width:8.5em;padding:10px 12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;min-height:48px}
+.verh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.verh label{display:grid;gap:4px;justify-items:center;font-weight:600}
+.verh input{width:3.8em;text-align:center}
+.verh .dp{padding-bottom:10px;font-weight:700}
+.knop{min-height:48px;padding:10px 20px;border:2px solid var(--inkt);border-radius:8px;background:var(--inkt);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.knop:hover{background:#1b3170}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:#0013430f}
+.knop.klein{min-height:44px;padding:6px 14px;font-size:.95rem}
+.knop[aria-pressed=true]{background:var(--geel);color:var(--inkt)}
+.knop:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px}
+.opts label{display:flex;gap:12px;padding:11px 14px;border:2px solid var(--lijn);border-radius:8px;cursor:pointer;background:#fff}
+.opts label:has(input:checked){border-color:var(--inkt);background:var(--geel-licht)}
+.opts input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--inkt);flex:none}
+.fb{border-radius:8px;padding:11px 15px;margin-top:12px;max-width:72ch}
+.fb p{margin:.3em 0}
+.fb.goed{background:var(--goed-bg);color:var(--goed)}
+.fb.fout{background:var(--fout-bg);color:var(--fout)}
+.fb.let{background:var(--let-bg);color:var(--let)}
+.fb.info{background:var(--teal-licht);color:#07484b}
+.regel{margin-top:20px;padding:14px 18px;border-left:5px solid var(--teal-donker)}
+.rvb{margin-top:12px;padding-top:10px;border-top:1px solid #0a646833}.rvb .tek{margin:10px 0}
+.verder{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+textarea{width:100%;padding:12px;border:2px solid var(--zacht);border-radius:8px;background:#fff;font:14px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.klein{font-size:.93rem;color:var(--zacht)}
+ol.stp{padding-left:1.3em}ol.stp>li{margin:18px 0;padding-left:4px}
+footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;color:var(--zacht)}
+/* docent */
+.tegels{display:flex;flex-wrap:wrap;gap:12px 44px;margin:20px 0}
+.tegels div{display:grid}.tegels b{font-size:1.9rem;font-weight:800;line-height:1.2}
+.dt{background:#fff;border:1px solid var(--lijn);border-radius:10px;overflow:auto;max-height:75vh;margin:14px 0}
+.dt.heel{max-height:none}
+.dt table{width:100%;font-size:.92rem}
+.dt th,.dt td{padding:7px 5px;border-bottom:1px solid var(--lijn);text-align:center;white-space:nowrap}
+.dt th{background:#fff;font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 var(--lijn)}
+.dt th:first-child,.dt td:first-child{padding-left:14px;text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.dt th:first-child{z-index:3}
+.dt td.txt,.dt th.txt{text-align:left;white-space:normal;min-width:15em}
+.nm{background:none;border:0;padding:6px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--teal-donker);text-align:left}
+.c{display:inline-block;min-width:34px;padding:3px 6px;border-radius:6px;font-weight:700}
+.c1{background:#CFE9D8;color:#0F4F28}.c2{background:#FFE7A8;color:#5E3A00}.c3{background:#F6CFC9;color:#7F1C12}.c0{color:#6b7590;font-weight:500}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.93rem}
+.balk{display:inline-block;width:70px;height:9px;border-radius:5px;background:#E6E8EF;overflow:hidden;vertical-align:middle;margin-right:8px}
+.balk i{display:block;height:100%;background:var(--teal-donker)}
+.pog{margin:4px 0;padding:0;list-style:none}.pog li{margin:3px 0}
+@media(max-width:560px){.blok{padding:18px 16px}.wrap{padding:0 14px}}
+@media print{nav,footer,.geenprint{display:none}.dt{max-height:none;overflow:visible}}
+/* zouten vwo */
+.br{vertical-align:middle;line-height:1.35;margin:4px 3px;font-size:.95em}.breuk .br{font-size:1em}.br>span+span{border-top-width:1.6px}
+.koppel{display:grid;gap:8px;margin:0 0 4px}.koppel label{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:9px 14px;border:2px solid var(--lijn);border-radius:8px;background:#fff}.koppel label>span{flex:1 1 13em}
+.koppel select{flex:0 1 13em;min-height:48px;padding:6px 8px;border:2px solid var(--zacht);border-radius:8px;background:#fff}
+.lblok.tik{cursor:pointer;font-family:inherit;padding:0;color:inherit}.lblok.tik:hover{background:#FFD25E}
+.beker.opstelling{max-width:640px}.beker.opstelling text{font-weight:600}
+@media(max-width:560px){.koppel label{padding:8px 11px;gap:6px 10px}.koppel label>span{flex:1 1 auto}.koppel select{flex:0 1 11.5em}}
+@media(max-width:560px){.beker.opstelling text{font-size:21px!important}.beker.opstelling text.stand{font-size:28px!important}.beker.opstelling .h2o text{font-size:10px!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="vwo.html" title="Terug naar alle opdrachten" aria-label="Terug naar alle opdrachten"><img src="logo.png?v=4" alt="" width="346" height="396"></a><h1></h1><p></p></div></header>
+<div class="vlak">
+<nav aria-label="Onderdelen"><button id="menuknop" aria-expanded="false" aria-controls="menu"></button><div id="menu"></div></nav>
+<main><div class="wrap"></div></main>
+</div>
+<noscript><p style="padding:20px">Zet JavaScript aan in je browser om deze pagina te gebruiken.</p></noscript>
+<script>
+/* =====================================================================
+   DEEL 2  -  DE MOTOR  (hier hoef je niets aan te veranderen)
+   =====================================================================
+   Tekst en formules, nakijken, voortgang bewaren, de pagina's en de resultaatcode.
+   Er staat hier geen antwoord van het exitticket in.
+   ===================================================================== */
+(() => {
+'use strict';
+
+/* ---------- A. Tekst en formules ---------- */
+
+const $ = (s, el = document) => el.querySelector(s);
+const veilig = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Cijfers achter een letter of haakje worden klein en laag. Wat achter ^ staat (de lading) wordt klein en hoog.
+const formule = s => '<span class="f">' + veilig(s).replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>').replace(/_n/g, '<sub><i>n</i></sub>')
+  .replace(/\^([-+\d]+)/g, (_, l) => `<sup>${l.replace('-', '–')}</sup>`) + '</span>';
+const tekst = s => veilig(s).replace(/«([^|»]+)\|([^»]+)»/g, '<span class="br"><span>$1</span><span>$2</span></span>').replace(/(\d) (?=g\b|mol\b|%)/g, '$1&nbsp;').replace(/\{([^}]+)\}/g, (_, f) => formule(f)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const kaal = s => String(s).replace(/«([^|»]+)\|([^»]+)»/g, '($1) / ($2)').replace(/[{}*^]/g, '');
+const komma = g => String(g).replace('.', ',');
+
+// accent = coëfficiënten geel markeren. Dat gebeurt alleen in voorbeelden, zodat opgaven niets verklappen.
+function vergelijking(eq, accent) {
+  const zijden = eq.split('->').map(z => z.split(' + ').map(term => {
+    const m = term.trim().match(/^(\d+|…)\s+(.+)$/);
+    return '<span class="term">' + (m ? `<span class="${accent ? 'co' : 'cg'}">${m[1]}</span>${formule(m[2])}` : formule(term.trim())) + '</span>';
+  }).join('<span class="op">+</span>'));
+  return `<div class="eq">${zijden.join('<span class="op">→</span>')}</div>`;
+}
+
+// Van een ion: de formule zonder lading, en de lading als getal ('SO4^2-' geeft 'SO4' en -2).
+const romp = ion => ion.split('^')[0];
+const lading = ion => { const m = (ion.split('^')[1] || '').match(/^(\d*)([+-])$/); return m ? (m[2] === '-' ? -1 : 1) * Number(m[1] || 1) : 0; };
+const alsLading = q => q ? (Math.abs(q)) + (q > 0 ? '+' : '–') : '0';
+
+// Ladingsblokken: positieve ionen boven, negatieve onder. Een blok is zo breed als de lading.
+function blokken(lijst, uitleg = true) {
+  const som = t => lijst.filter(([, i]) => lading(i) * t > 0).reduce((s, [n, i]) => s + n * Math.abs(lading(i)), 0);
+  const plus = som(1), min = som(-1), breed = Math.max(plus, min, 6);
+  const rij = (t, totaal) => `<div class="lrij" style="grid-template-columns:repeat(${breed},minmax(0,48px))">${lijst.filter(([, i]) => lading(i) * t > 0).map(([n, i]) =>
+    `<span class="lblok ${t > 0 ? 'pos' : 'neg'}" style="grid-column:span ${Math.abs(lading(i))}">${formule(i)}</span>`.repeat(n)).join('')}</div>${uitleg ? `<p class="lsom">samen <b>${alsLading(t * totaal)}</b></p>` : ''}`;
+  return `<div class="blokjes">${rij(1, plus)}${rij(-1, min)}</div>`;
+}
+const leesBlokken = s => s.split(' + ').map(t => { const [n, i] = t.trim().split(' '); return [Number(n), i]; });
+
+// Een berekening met een breuk, en een rij vakken met bewerkingen ertussen (heen en terug).
+const breuk = (links, teller, noemer, uitkomst) => `<div class="breuk"><span>${tekst(links)} =</span><span class="br"><span>${tekst(teller)}</span><span>${tekst(noemer)}</span></span>${uitkomst ? `<span>${tekst(uitkomst)}</span>` : ''}</div>`;
+const schema = s => `<div class="schema">${s.vakken.map((v, i) => (i ? `<div class="pijlen"><span>${veilig(s.heen[i - 1])} <b class="heen"></b></span><span><b class="terug"></b> ${veilig(s.terug[i - 1])}</span></div>` : '') + `<div class="vakje">${veilig(v)}</div>`).join('')}</div>`;
+
+// Het plaatje bij een vraag of voorbeeld.
+const beeld = (v, accent) => (v.groot ? `<div class="groot">${formule(v.groot)}</div>` : '') + (v.blokken ? blokken(leesBlokken(v.blokken)) : '') +
+  (v.breuk ? breuk(...v.breuk) : '') + (v.eq ? vergelijking(v.eq, accent) : '') + (v.geg ? `<p class="geg">${tekst(v.geg)}</p>` : '');
+
+/* ---------- B. Nakijken ---------- */
+
+// Leest "0,25", "0.25", "2,5·10^-1" en "3". Een eenheid, of een + of - achter het getal, mag. Geeft null als het geen getal is.
+function leesGetal(invoer) {
+  let s = String(invoer).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^n=/, '');
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '0123456789-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]);
+  s = s.replace(/(mol\/l|moll\^?-1|g\/mol|mmol|mol|ml|gram|mg|kg|g|l|m|%)$/, '').replace(/[·*x×]10\^?\(?([-+]?\d+)\)?$/, 'e$1').replace(/[+-]$/, '').replace(',', '.');
+  return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s) ? { waarde: Number(s), cijfers: s.replace(/e.*$/, '').replace(/[-+.]/g, '').replace(/^0+/, '').length } : null;
+}
+const ongeveer = (a, b, marge = 0.005) => Math.abs(a - b) <= Math.abs(b) * marge + 1e-9;
+
+// Namen: hoofdletters en spaties maken niet uit. Een vergeten streepje is goed, met een opmerking.
+const netjes = s => String(s).toLowerCase().replace(/[‐‑‒–—−]/g, '-').replace(/\s+/g, '');
+const zonderTekens = s => netjes(s).replace(/[-,.;']/g, '');
+function kijkNaamNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (netjes(waarde) === netjes(v.antwoord)) return { goed: true, uitleg: '' };
+  const zelfde = ([x]) => zonderTekens(x) === zonderTekens(waarde);
+  if (zelfde([v.antwoord])) return { goed: true, uitleg: `Let op het streepje. Je schrijft: ${v.antwoord}.` };
+  const ook = (v.ook || []).find(zelfde);
+  if (ook) return { goed: true, uitleg: ook[1] };
+  const f = (v.fouten || []).find(zelfde);
+  return { goed: false, uitleg: f ? f[1] : '' };
+}
+
+// Maakt van wat de leerling typt één vaste schrijfwijze: 'SO42-', 'SO4 2-', 'SO4^2-' en 'SO₄²⁻' worden allemaal 'SO4^2-'.
+function schoon(invoer) {
+  let s = String(invoer).trim().replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[−–—‐‑₋]/g, '-')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, m => '^' + [...m].map(c => '0123456789+-'['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c)]).join('')).replace(/\[/g, '(').replace(/\]/g, ')');
+  s = s.replace(/\s+(\d+)\s*(h2o)$/i, '·$1$2').replace(/\s*[.,*•∙⋅]\s*/g, '·').replace(/·+/g, '·');   // de punt voor kristalwater
+  if (!s.includes('^')) s = s.replace(/\s+(\d*[+-]\d?)$/, '^$1');
+  s = s.replace(/\s+/g, '').replace(/\^+/g, '^');
+  if (s.includes('^') || !/[+-]\d?$/.test(s)) return s;
+  const om = s.match(/^(.*[A-Za-z0-9)])([+-]\d)$/);                     // teken en getal omgedraaid: Ca+2
+  if (om) return om[1] + '^' + om[2];
+  const [, kop, cijfers, teken] = s.match(/^(.*?)(\d*)([+-])$/);
+  // Eén cijfer achter één element is de lading (Fe3+). Anders is het een index (NO3-). Bij twee cijfers is het laatste de lading (SO42-).
+  if (cijfers.length === 1) return /^[A-Z]?[a-z]?$/.test(kop) ? `${kop}^${cijfers}${teken}` : `${kop}${cijfers}^${teken}`;
+  return `${kop}${cijfers.slice(0, -1)}^${cijfers.slice(-1)}${teken}`;
+}
+
+const HOOFDLETTER = 'Let op hoofdletters en kleine letters. Elk symbool begint met een hoofdletter en een eventuele tweede letter is klein.';
+
+function kijkIonNa(antwoord, waarde) {
+  if (waarde === antwoord) return { goed: true, uitleg: '' };
+  const [r, l = ''] = waarde.split('^'), q = lading(antwoord), om = l.match(/^([+-])(\d)$/);
+  const gelijk = l && (om ? (om[1] === '-' ? -1 : 1) * om[2] : lading(waarde)) === q;
+  if (r === romp(antwoord)) {
+    if (!l) return { goed: false, uitleg: 'De atomen kloppen, maar de lading mist nog.' };
+    if (!gelijk) return { goed: false, uitleg: 'De atomen kloppen, maar de lading niet.' };
+    return { goed: true, uitleg: om ? `Schrijf het getal voor het teken: {${antwoord}}.` : `Een lading van 1 schrijf je zonder het getal: {${antwoord}}.` };
+  }
+  if (r.toLowerCase() === romp(antwoord).toLowerCase()) return { goed: false, uitleg: HOOFDLETTER };
+  return { goed: false, uitleg: '' };
+}
+
+// Splitst een zoutformule in ionen. Geeft per stukje: welk ion, hoeveel, met of zonder haakjes. Lukt het niet, dan null.
+function leesZout(s, ionen) {
+  const opLengte = [...ionen].sort((a, b) => romp(b).length - romp(a).length), uit = [];
+  while (s) {
+    const raak = opLengte.map(ion => [ion, s.match(new RegExp('^(?:(\\()' + romp(ion) + '\\)|' + romp(ion) + ')(\\d*)'))]).find(([, m]) => m);
+    if (!raak) return null;
+    const [ion, m] = raak;
+    uit.push({ ion, haak: !!m[1], index: m[2], n: Number(m[2] || 1), groep: /[A-Z].*[A-Z]|\d/.test(romp(ion)) });
+    s = s.slice(m[0].length);
+  }
+  return uit;
+}
+const deler = (a, b) => b ? deler(b, a % b) : a;
+
+function kijkZoutNa(antwoord, ionen, waarde) {
+  if (waarde === antwoord) return { goed: true, uitleg: '' };
+  const fout = uitleg => ({ goed: false, uitleg });
+  if (antwoord.includes('·')) {                                         // zouthydraat: eerst het zout, dan het kristalwater
+    const [zout, water] = antwoord.split('·'), [mijnZout, ...rest] = waarde.split('·'), mijn = rest.join('·');
+    if (!rest.length) return fout(/h2o/i.test(waarde) ? 'Zet een punt tussen het zout en het kristalwater. Typ daarvoor een gewone punt.' : 'Het kristalwater ontbreekt nog. Dat komt achter een punt.');
+    const z = kijkZoutNa(zout, ionen, mijnZout);
+    if (!z.goed) return fout(`Kijk nog eens naar het zout voor de punt. ${z.uitleg}`);
+    if (mijn === water) return z;
+    if (!/^\d*H2O$/i.test(mijn)) return fout('Het zout klopt. Achter de punt hoort het aantal watermoleculen, gevolgd door {H2O}.');
+    return fout(mijn.toLowerCase() === water.toLowerCase() ? HOOFDLETTER : 'Het zout klopt, maar het aantal watermoleculen niet.');
+  }
+  if (waarde.includes('·')) return fout('Hier hoort het zout zonder kristalwater.');
+  if (/[+^-]/.test(waarde)) return fout('In de verhoudingsformule van een zout schrijf je geen ladingen.');
+  if (waarde.toLowerCase() === antwoord.toLowerCase()) return fout(HOOFDLETTER);
+  const d = leesZout(waarde, ionen);
+  if (!d) return fout('Ga na of de formule van elk ion klopt. Zoek de ionen op in de tabellen van onderdeel 1.');
+  if (d.some(x => d.filter(y => y.ion === x.ion).length > 1)) return fout('Zet dezelfde ionen bij elkaar, met een index.');
+  const mist = ionen.length - d.length;
+  if (mist) return fout(mist === 1 ? 'Er mist een soort ion in je formule.' : 'Er missen soorten ionen in je formule.');
+  const los = d.find(x => x.groep && x.index && x.index !== '1' && !x.haak);
+  if (los) return fout(`Je hebt het hele ion {${romp(los.ion)}} vaker nodig. Zet er haakjes omheen, met de index achter het haakje.`);
+  if (d.some(x => x.n === 0)) return fout('Een index kan geen 0 zijn.');
+  const som = t => d.reduce((s, x) => s + (lading(x.ion) * t > 0 ? x.n * lading(x.ion) : 0), 0), plus = som(1), min = som(-1);
+  if (plus + min) return fout(`Dit zout is niet neutraal: de positieve ionen zijn samen ${alsLading(plus)} en de negatieve samen ${alsLading(min)}.`);
+  const kleinst = d.map(x => x.n).reduce(deler), goed = leesZout(antwoord, ionen);
+  if (d.some(x => goed.find(y => y.ion === x.ion).n * kleinst !== x.n)) return fout('Het zout is neutraal, maar de verhouding tussen de ionen past niet bij de opgave.');
+  if (kleinst > 1) return fout('Het zout is neutraal, maar gebruik de kleinste hele getallen.');
+  if (d.findIndex(x => lading(x.ion) < 0) < d.findLastIndex(x => lading(x.ion) > 0)) return fout('De verhouding klopt. Schrijf wel de positieve ionen vooraan.');
+  if (d.some(x => x.haak && x.n === 1 || x.haak && !x.groep)) return { goed: true, uitleg: `Haakjes zijn alleen nodig om een samengesteld ion dat vaker dan één keer voorkomt. Je schrijft: {${antwoord}}.` };
+  if (d.some(x => x.index === '1')) return { goed: true, uitleg: `Een index 1 laat je weg: {${antwoord}}.` };
+  return { goed: true, uitleg: `Je mag de ionen met dezelfde soort lading ook in een andere volgorde zetten. Vaak zie je: {${antwoord}}.` };
+}
+
+// Vergelijkingen worden bewaard als tekst: '3 Ag^+ (aq) + PO4^3- (aq) -> Ag3PO4 (s)'.
+const leesVergelijking = s => String(s).split('->').map(z => z.split(' + ').map(t => {
+  const m = t.trim().match(/^(?:(\S+) )?(\S+) \((\w*)\)$/);
+  return m ? { n: m[1] === undefined ? 1 : Number(m[1]), f: m[2], t: m[3] } : { n: NaN, f: t.trim(), t: '' };
+}));
+
+function kijkVergelijkingNa(v, waarde) {
+  const goed = leesVergelijking(v.antwoord), mijn = leesVergelijking(waarde), fout = uitleg => ({ goed: false, uitleg });
+  if (mijn.length !== 2) return fout('');
+  const formules = goed.flat().map(x => x.f), ionen = v.ionen || formules.filter(f => lading(f)), zout = formules.find(f => f.includes('·')) || formules.find(f => !lading(f)), oplossen = !lading(goed[0][0].f);
+  const past = (a, b) => a.f === b.f || b.f !== 'H2O' && (lading(b.f) ? kijkIonNa(b.f, a.f) : kijkZoutNa(b.f, ionen, a.f)).goed;
+  const paren = [];                                                     // [ingevuld, bedoeld]
+  for (const k of [0, 1]) {
+    const over = [...goed[k]];
+    for (const x of mijn[k]) { const i = over.findIndex(y => past(x, y)); if (i >= 0) paren.push([x, over.splice(i, 1)[0]]); else paren.push([x, null, k, over]); }
+  }
+  const mis = paren.find(p => !p[1]);
+  if (mis) {
+    const [x, , k, over] = mis, doel = over[0].f, vast = (v.fouten || []).find(([f]) => f === x.f);
+    if (vast) return fout(vast[1]);
+    if (v.water) {                                                      // opnemen of afstaan van kristalwater
+      if (goed[1 - k].some(y => past(x, y))) return fout('Kijk wat er voor en na de pijl hoort. Wat heb je aan het begin, en wat ontstaat er?');
+      const z = over.find(y => y.f !== 'H2O');
+      if (!z || /^\d*h2o$/i.test(x.f)) return fout(z && !over.some(y => y.f === 'H2O') ? 'Aan deze kant van de pijl hoort geen los water.' : 'Het water schrijf je als {H2O}. Zet het aantal in het smalle vak ervoor.');
+      return fout(`Kijk nog eens naar {${x.f}}. ` + kijkZoutNa(z.f, ionen, x.f).uitleg);
+    }
+    if (goed[1 - k].some(y => past(x, y))) return fout(oplossen ? 'Kijk wat er voor en na de pijl hoort. Bij oplossen begin je met het vaste zout.' : 'Kijk wat er voor en na de pijl hoort, en of elk ion er één keer staat. ' + (v.indampen ? 'Bij indampen begin je met de losse ionen.' : 'Bij neerslaan begin je met de losse ionen.'));
+    const wie = `Kijk nog eens naar {${x.f}}. `;
+    if (over.every(y => lading(y.f))) {
+      const bijna = over.map(y => kijkIonNa(y.f, x.f).uitleg).find(Boolean);
+      if (bijna) return fout(wie + bijna);
+      if (oplossen && over.some(y => x.f.replace(/[()]/g, '').startsWith(romp(y.f)))) return fout(wie + 'Schrijf het losse ion op en zet het aantal ervoor, niet als index.');
+      return fout(wie + (lading(x.f) ? 'Dit ion hoort hier niet.' : 'Hier hoort een ion, met zijn lading.'));
+    }
+    return fout(wie + (kijkZoutNa(doel, ionen, x.f).uitleg || (oplossen || v.indampen ? 'Dit is niet de formule van het zout.' : 'Dit is niet de formule van de neerslag.')));
+  }
+  if (paren.some(([a, b]) => a.t !== b.t)) {
+    const [a, b] = paren.find(([a, b]) => a.t !== b.t);
+    return fout(`De formules kloppen. Kijk nog eens naar de toestandsaanduiding van {${a.f}}. ${{ s: 'Dit is een vaste stof.', l: 'Dit is vloeibaar water.', g: 'Dit is waterdamp.', aq: 'Dit ion is opgelost in water.' }[b.t]}`);
+  }
+  const factor = paren[0][0].n / paren[0][1].n;
+  if (paren.some(([a, b]) => !(a.n > 0) || !ongeveer(a.n, b.n * factor))) return fout(`De formules en toestandsaanduidingen kloppen. De vergelijking is nog niet kloppend. Tel hoeveel ${v.water ? 'watermoleculen' : 'ionen'} er in {${zout}} zitten.`);
+  if (factor !== 1) return { goed: true, uitleg: 'De vergelijking is kloppend. Gebruik wel de kleinste hele getallen.' };
+  const anders = paren.find(([a, b]) => a.f !== b.f);
+  return { goed: true, uitleg: anders ? `Je schrijft meestal {${anders[1].f}} in plaats van {${anders[0].f}}.` : '' };
+}
+
+// Koppelen: per rij een letter, zoals 'ABA'.
+const keuzeVan = (v, w, i) => v.opties['ABCDEFGH'.indexOf(String(w)[i])] || '…';
+function kijkKoppelNa(v, waarde) {
+  if (waarde === v.antwoord) return { goed: true, uitleg: '' };
+  const mis = v.rijen.map((_, i) => i).filter(i => waarde[i] !== v.antwoord[i]), goed = v.rijen.length - mis.length;
+  return { goed: false, uitleg: `Je hebt ${goed} van de ${v.rijen.length} rijen goed. Kijk nog eens naar ‘${v.rijen[mis[0]][0]}’. ${v.rijen[mis[0]][1] || ''}` };
+}
+
+// Geeft { goed, uitleg } terug. De leerlingpagina gebruikt dit voor de oefenopgaven, het docentbestand ook voor het exitticket.
+function kijkNa(v, waarde) {
+  if (v.antwoord === undefined) return { goed: false, uitleg: '' };
+  if (v.type === 'keuze') {
+    const nr = String(waarde).charCodeAt(0) - 65, optie = v.opties[nr];
+    return { goed: waarde === v.antwoord, uitleg: optie ? optie[1] || '' : '' };
+  }
+  if (v.type === 'koppel') return kijkKoppelNa(v, waarde);
+  if (v.type === 'naam') return kijkNaamNa(v, waarde);
+  if (v.type === 'vergelijking') return kijkVergelijkingNa(v, waarde);
+  if (v.type === 'formule') {
+    const w = schoon(waarde), f = (v.fouten || []).find(([x]) => x === w);
+    if (f) return { goed: false, uitleg: f[1] };
+    return v.ion ? kijkIonNa(v.antwoord, w) : kijkZoutNa(v.antwoord, v.ionen, w);
+  }
+  const g = leesGetal(waarde);
+  if (!g) return { goed: false, uitleg: '' };
+  const marge = v.marge || (v.signif ? 0.02 : 0.005);
+  if (ongeveer(g.waarde, v.antwoord, marge)) return { goed: true, uitleg: v.signif && g.cijfers !== v.signif ? `Je getal klopt. Noteer het in ${v.signif} significante cijfers.` : '' };
+  const f = (v.fouten || []).find(([w]) => ongeveer(g.waarde, w, marge));
+  if (f) return { goed: false, uitleg: f[1] };
+  const tien = v.signif && [10, 100, 1000].find(k => ongeveer(g.waarde * k, v.antwoord, marge) || ongeveer(g.waarde / k, v.antwoord, marge));
+  return { goed: false, uitleg: tien ? `Je zit er precies een factor ${tien} naast. Controleer de komma en het omrekenen van eenheden.` : '' };
+}
+
+const meld = (soort, html) => `<div class="fb ${soort}">${html}</div>`;
+// Het antwoord van een leerling, netjes opgemaakt. Alles gaat eerst door veilig().
+const toonWaarde = (v, w) => v.type === 'koppel' ? v.rijen.map((r, i) => `${tekst(r[0])}: ${veilig(keuzeVan(v, w, i))}`).join('; ') : v.type === 'formule' ? formule(schoon(w)) : v.type === 'getal' ? veilig(komma(w).replace(/[+-]$/, '') + (/^[a-z]/i.test(v.eenheid) ? ' ' : '') + v.eenheid)
+  : v.type === 'vergelijking' ? leesVergelijking(w).map(z => z.map(x => `${x.n === 1 ? '' : veilig(x.n) + ' '}${formule(x.f)} (${veilig(x.t)})`).join(' + ')).join(' → ') : veilig(w);
+const nieuw = () => ({ id: Math.random().toString(36).slice(2, 8), start: Date.now(), tijd: {}, a: {} });
+
+/* ---------- Lijst van alle vragen die aan staan ---------- */
+
+const delen = ONDERDELEN.filter(d => INSTELLINGEN.onderdelen.includes(d.nr));
+const exitVragen = EXITTICKET.filter(v => INSTELLINGEN.onderdelen.includes(v.bij));
+// Elke opgave bestaat uit 1 of meer stappen. Een stap heeft een eigen code, zoals 3.1a.
+const stappenVan = o => o.type === 'stappen'
+  ? o.stappen.map((s, i) => ({ ...s, sid: o.id + 'abcdefgh'[i] }))
+  : [{ ...o, sid: o.id, label: '' }];
+const oefenOpgaven = delen.flatMap(d => d.opgaven);
+const alleOpgaven = [...oefenOpgaven, ...exitVragen];
+const stapInfo = Object.fromEntries(alleOpgaven.flatMap(stappenVan).map(s => [s.sid, s]));
+
+/* ---------- E. Resultaatcode ----------
+   De voortgang wordt in 4 stappen een code:
+   1. alleen de nodige gegevens, als tekst (JSON)
+   2. die tekst inpakken, net als een zip-bestand
+   3. omzetten naar letters en cijfers (base64)
+   4. een controlegetal erachter, zodat een kapotte code opvalt
+   Het docentbestand leest de code door dit precies andersom te doen. */
+
+const pak = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
+function controle(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
+// Vingerafdruk van deel 1. Zo merkt het docentbestand dat de leerlingpagina andere opgaven heeft.
+const afdruk = () => controle(JSON.stringify([INSTELLINGEN.onderdelen, ONDERDELEN, EXITTICKET]));
+
+// Past de code niet in het formulier (4000 tekens), dan gaan er per vraag minder tussenpogingen mee. De laatste poging gaat altijd mee.
+async function maakCode(st, max = 6) {
+  const a = {};
+  for (const [sid, l] of Object.entries(st.a)) if (stapInfo[sid]) a[sid] = [l.n, l.g, l.h, l.u, l.p.length > max ? [...l.p.slice(0, max - 1), l.p[l.p.length - 1]] : l.p];
+  const json = JSON.stringify({ s: INSTELLINGEN.versie, d: afdruk(), i: st.id, b: Math.round(st.start / 1000), e: Math.round((st.eind || Date.now()) / 1000), t: st.tijd, a });
+  let bytes = new TextEncoder().encode(json), soort = 'MV0';
+  try { bytes = await pak(bytes, new CompressionStream('deflate-raw')); soort = 'MV1'; } catch (e) { /* oudere browser: zonder inpakken */ }
+  const b64 = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const code = `${soort}.${b64}.${controle(b64)}`;
+  return code.length > 4000 && max > 1 ? maakCode(st, max - 1) : code;
+}
+
+/* ---------- C. Voortgang bewaren ---------- */
+
+const SLEUTEL = 'oefenpagina-' + INSTELLINGEN.versie;
+let staat = nieuw();
+let bewaren = true;
+try {
+  const oud = JSON.parse(localStorage.getItem(SLEUTEL));
+  if (oud && oud.a && oud.tijd) staat = oud;
+} catch (e) { /* geen of onleesbare voortgang: opnieuw beginnen */ }
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(staat)); bewaren = true; } catch (e) { bewaren = false; }
+}
+// Per stap: n = aantal pogingen, g = goed, h = hint, u = uitwerking bekeken, p = pogingen [seconde, antwoord, goed]
+const log = sid => staat.a[sid] || (staat.a[sid] = { n: 0, g: 0, h: 0, u: 0, p: [] });
+const totaleTijd = () => Object.values(staat.tijd).reduce((s, x) => s + x, 0);
+function noteer(sid, waarde, goed, l = log(sid)) {
+  l.n++; if (goed) l.g = 1;
+  l.p.push([totaleTijd(), String(waarde).slice(0, 90), goed ? 1 : 0]);
+  if (l.p.length > 6) l.p.splice(3, 1);            // bewaar de eerste 3 en de laatste 3 pogingen
+  bewaar();
+}
+
+// Oefentijd telt alleen als de pagina zichtbaar is en er in de laatste minuut iets gebeurde.
+let laatst = Date.now(), pagina = 'start';
+for (const g of ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart']) addEventListener(g, () => { laatst = Date.now(); }, { passive: true });
+setInterval(() => {
+  if (document.hidden || Date.now() - laatst > 60000 || !/^(\d|exit)$/.test(pagina)) return;
+  staat.tijd[pagina] = (staat.tijd[pagina] || 0) + 1;
+  if (staat.tijd[pagina] % 5 === 0) bewaar();
+}, 1000);
+addEventListener('pagehide', bewaar);
+
+/* ---------- D. Leerlingpagina ---------- */
+
+const klaar = o => stappenVan(o).every(s => staat.a[s.sid] && (staat.a[s.sid].g || staat.a[s.sid].u));
+// Een opgave die opnieuw gemaakt wordt, krijgt een tijdelijk eigen logboek. De bewaarde voortgang en de resultaatcode veranderen daar niet door.
+const opnieuw = {};
+const logVan = (o, sid) => opnieuw[o.id] ? opnieuw[o.id][sid] || (opnieuw[o.id][sid] = { n: 0, g: 0, h: 0, u: 0, p: [] }) : log(sid);
+const nuAf = o => opnieuw[o.id] ? stappenVan(o).every(s => logVan(o, s.sid).g || logVan(o, s.sid).u) : klaar(o);
+const exitKlaar = () => exitVragen.every(v => staat.a[v.id] && staat.a[v.id].n);
+const tabs = () => [['start', 'Start', ''],
+  ...delen.map(d => [String(d.nr), d.nr + '. ' + d.kort, `${d.opgaven.filter(klaar).length}/${d.opgaven.length}`]),
+  ['exit', 'Exitticket', `${exitVragen.filter(v => staat.a[v.id] && staat.a[v.id].n).length}/${exitVragen.length}`],
+  ['inleveren', 'Inleveren', '']];
+
+// Maatcilinder die voller wordt naarmate er meer opgaven af zijn. Helemaal vol is groen.
+function maatcilinder(n, van) {
+  const h = 21 * n / van;
+  return `<svg class="cil${n === van ? ' vol' : ''}" viewBox="0 0 19 30" aria-hidden="true"><path class="glas" d="M5 2h9v24h-9z"/>${n ? `<rect class="vocht" x="5" y="${26 - h}" width="9" height="${h}"/>` : ''}<path class="rand" d="M2.5 1.5L5 4V26H14V1.5zM2 28.500H17M14 9.500h-3.500M14 14h-3.500M14 18.500h-3.500"/></svg>`;
+}
+function tekenMenu() {
+  const lijst = tabs().map(([id, naam, st]) => [id, naam, st, st ? maatcilinder(...st.split('/').map(Number)) : '']), nu = lijst.find(t => t[0] === pagina);
+  $('#menuknop').innerHTML = `${nu[3]}<span>${veilig(nu[1])}</span><span class="alle">Onderdelen</span>`;
+  $('#menu').innerHTML = lijst.map(([id, naam, st, cilinder]) => {
+    const [, nr, kort] = naam.match(/^(?:(\d+)\. )?(.*)$/), [n, van] = st.split('/'), af = st && n === van;
+    return `${id === '1' || id === 'exit' ? '<div class="lijn"></div>' : ''}<a href="#${id}"${id === pagina ? ' aria-current="page"' : ''}>${nr ? `<span class="nr">${nr}</span>` : ''}<span>${veilig(kort)}</span>${st ? `<span class="st${af ? ' af' : ''}" role="img" aria-label="${af ? 'klaar' : `${n} van de ${van} klaar`}">${af ? '✓' : st}</span>${cilinder}` : ''}</a>`;
+  }).join('');
+}
+// Op een smal scherm opent en sluit de knop het menu. Op een breed scherm staat het menu altijd open.
+const menuOpen = open => $('#menuknop').setAttribute('aria-expanded', open);
+$('#menuknop').onclick = () => menuOpen($('#menuknop').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', e => { if (!e.target.closest('#menuknop')) menuOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menuknop').getAttribute('aria-expanded') === 'true') { menuOpen(false); $('#menuknop').focus(); } });
+
+const tabel = rijen => `<div class="tw"><table class="sch">${rijen.map((r, i) => `<tr>${r.map(c => i ? `<td>${tekst(c)}</td>` : `<th>${tekst(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+// Geen spellingcontrole of automatische hoofdletters: die zitten bij namen en formules in de weg.
+const RUSTIG = 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+function invoerveld(v, naam) {
+  if (v.type === 'keuze') return `<fieldset class="opts" aria-label="Antwoordopties">${v.opties.map((o, i) =>
+    `<label><input type="radio" name="${naam}" value="${'ABCDEFGH'[i]}"><span><b>${'ABCDEFGH'[i]}</b>&ensp;${tekst(o[0])}</span></label>`).join('')}</fieldset>`;
+  if (v.type === 'koppel') return `<div class="koppel">${v.rijen.map(r => `<label><span>${tekst(r[0])}</span><select aria-label="${veilig(kaal(r[0]))}"><option value="">kies…</option>${v.opties.map((o, i) => `<option value="${'ABCDEFGH'[i]}">${veilig(o)}</option>`).join('')}</select></label>`).join('')}</div>`;
+  if (v.type === 'naam') return `<input type="text" class="naam" ${RUSTIG} maxlength="40" aria-label="Naam">`;
+  if (v.type === 'formule') return `<input type="text" class="form" ${RUSTIG} maxlength="24" aria-label="Formule"><span class="prev"></span>`;
+  if (v.type === 'vergelijking') {
+    const vak = nr => `<span class="vt"><input type="text" class="co" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Getal voor formule ${nr}"><input type="text" class="form" ${RUSTIG} maxlength="18" placeholder="formule" aria-label="Formule ${nr}"><select aria-label="Toestandsaanduiding ${nr}"><option value="">(…)</option><option value="s">(s)</option><option value="l">(l)</option><option value="g">(g)</option><option value="aq">(aq)</option></select></span>`;
+    let nr = 0;
+    return `<div><div class="vgl">${v.vakken.map(n => Array.from({ length: n }, () => vak(++nr)).join('<span class="op">+</span>')).join('<span class="op">→</span>')}</div><div class="prev" style="margin-top:10px"></div></div>`;
+  }
+  return `<input type="text" inputmode="text" autocomplete="off" maxlength="20" aria-label="Antwoord"><span>${veilig(v.eenheid)}</span>`;
+}
+const typtip = v => v.type === 'formule' ? `<p class="klein">${v.ion ? 'Typ de lading er gewoon achter, bijvoorbeeld Mg2+ of SO42-. Rechts zie je hoe de pagina je antwoord leest.' : 'Typ de cijfers gewoon, bijvoorbeeld H2O. Rechts zie je hoe de pagina je antwoord leest.'}${v.kristalwater ? ' Voor kristalwater typ je een gewone punt.' : ''}</p>`
+  : v.type === 'vergelijking' ? `<p class="klein">Zet het getal in het smalle vak. Is het 1, dan mag je dat leeg laten. ${v.kristalwater ? 'Voor kristalwater typ je een gewone punt.' : 'Typ een ion als Mg2+ of SO42-.'}</p>` : '';
+
+// Leest de vakken van een vergelijking en maakt er één regel tekst van.
+function leesVakken(el) {
+  const delenVan = [[]];
+  for (const k of $('.vgl', el).children) {
+    if (k.classList.contains('vt')) { const [co, f] = k.querySelectorAll('input'); delenVan[delenVan.length - 1].push({ co: co.value.trim().replace(/\s+/g, ''), f: schoon(f.value), t: $('select', k).value }); }
+    else if (k.textContent === '→') delenVan.push([]);
+  }
+  return delenVan;
+}
+const alsRegel = zijden => zijden.map(z => z.map(x => `${x.co && x.co !== '1' ? x.co + ' ' : ''}${x.f} (${x.t})`).join(' + ')).join(' -> ');
+
+// Leest wat de leerling heeft ingevuld. Geeft { waarde } of { melding } terug.
+function leesInvoer(v, el) {
+  if (v.type === 'keuze') { const k = $('input:checked', el); return k ? { waarde: k.value } : { melding: 'Kies eerst een antwoord.' }; }
+  if (v.type === 'koppel') { const w = [...el.querySelectorAll('select')].map(k => k.value); return w.every(Boolean) ? { waarde: w.join('') } : { melding: 'Maak eerst bij elke rij een keuze.' }; }
+  if (v.type === 'naam') { const w = $('input', el).value.trim(); return w ? { waarde: w } : { melding: 'Vul eerst een naam in.' }; }
+  if (v.type === 'formule') { const w = schoon($('input', el).value); return w ? { waarde: w } : { melding: 'Vul eerst een formule in.' }; }
+  if (v.type === 'vergelijking') {
+    const z = leesVakken(el), alle = z.flat();
+    if (alle.some(x => !x.f)) return { melding: 'Vul in elk vak een formule in.' };
+    if (alle.some(x => x.co && !/^[1-9]\d?$/.test(x.co))) return { melding: 'Voor een formule hoort een heel getal, of niets.' };
+    if (alle.some(x => !x.t)) return { melding: 'Kies achter elke formule een toestandsaanduiding.' };
+    return { waarde: alsRegel(z) };
+  }
+  const w = $('input', el).value.trim();
+  return leesGetal(w) ? { waarde: w.replace(/\s+/g, '').replace(/^n=/i, '') } : { melding: 'Vul een getal in, bijvoorbeeld 3 of 0,25.' };
+}
+// Laat tijdens het typen zien hoe de pagina de formule leest.
+function werkVoorbeeldBij(el) {
+  el.querySelectorAll('.prev').forEach(p => {
+    const vgl = p.previousElementSibling;
+    if (vgl.classList.contains('vgl')) {
+      const z = leesVakken(p.parentElement);
+      p.innerHTML = z.flat().some(x => x.f) ? z.map(d => d.map(x => `${x.co && x.co !== '1' ? veilig(x.co) + ' ' : ''}${x.f ? formule(x.f) : '…'}${x.t ? ` (${x.t})` : ''}`).join(' + ')).join(' → ') : '';
+    } else p.innerHTML = vgl.value.trim() ? formule(schoon(vgl.value)) : '';
+  });
+}
+for (const g of ['input', 'change']) addEventListener(g, e => { const vak = e.target.closest('.blok'); if (vak) werkVoorbeeldBij(vak); });
+
+function tekenOpgave(o, el) {
+  const stappen = stappenVan(o), meer = stappen.length > 1;
+  let html = `<div class="kop"><h3>Opgave ${o.id}</h3>${klaar(o) ? '<span class="vink">✓ Klaar</span>' : ''}</div>
+    <p class="vraag">${tekst(o.vraag)}</p>${beeld(o)}`;
+  let open = true;
+  for (const s of stappen) {
+    if (!open) break;                                       // volgende stap pas tonen als de vorige klaar is
+    const l = (opnieuw[o.id] || staat.a)[s.sid] || { n: 0, p: [] }, af = l.g || l.u;
+    html += `<div class="${meer ? 'stap' : ''}" data-sid="${s.sid}">${s.label ? `<p class="lab">${tekst(s.label)}</p>` : ''}`;
+    if (af) {
+      const juist = l.g ? l.p.filter(p => p[2]).pop() : null;
+      const r = juist ? kijkNa(s, juist[1]) : null;
+      html += juist
+        ? meld('goed', `${s.type === 'koppel' ? `<p><b>✓ Goed</b></p>${s.rijen.map((x, i) => `<p>${tekst(x[0])}: <b>${veilig(keuzeVan(s, juist[1], i))}</b></p>`).join('')}` : `<p><b>✓ Goed: ${(toonWaarde(s, juist[1]))}</b></p>`}${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}${s.uitwerking && !['keuze', 'vergelijking', 'koppel'].includes(s.type) ? `<p>${tekst(s.uitwerking)}</p>` : ''}`)
+        : meld('info', `<p><b>Uitwerking</b></p><p>${tekst(s.uitwerking || '')}</p>`);
+    } else {
+      html += (s.type === 'keuze' || s.type === 'koppel' ? invoerveld(s, s.sid) : `<div class="rij">${invoerveld(s, s.sid)}</div>${typtip(s)}`) +
+        `<div class="rij" style="margin-top:12px"><button class="knop" data-doe="check">Controleer</button>
+        ${o.hint && !l.h ? '<button class="knop licht" data-doe="hint">Hint</button>' : ''}
+        ${l.n >= 2 ? '<button class="knop licht" data-doe="uitw">Bekijk de uitwerking</button>' : ''}</div><div aria-live="polite" class="mld"></div>`;
+      if (l.h && o.hint) html += meld('info', `<p><b>Hint</b> ${tekst(o.hint)}</p>`);
+      open = false;
+    }
+    html += '</div>';
+  }
+  if (nuAf(o)) html += '<div class="rij" style="margin-top:12px"><button class="knop licht" data-doe="opnieuw">Opnieuw maken</button></div>';
+  el.innerHTML = html;
+}
+
+function koppelOpgave(o, el) {
+  delete opnieuw[o.id];
+  tekenOpgave(o, el);
+  const controleer = (s, vak) => {
+    const inv = leesInvoer(s, vak), mld = $('.mld', vak);
+    if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+    const r = kijkNa(s, inv.waarde);
+    noteer(s.sid, inv.waarde, r.goed, logVan(o, s.sid));
+    const tabelOpen = !!$('.tabelknop[open]', el), waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    tekenOpgave(o, el); tekenMenu();
+    if (tabelOpen) $('.tabelknop', el).open = true;
+    if (r.goed) {                                           // door naar het volgende invoervak van deze opgave
+      const v = [...el.querySelectorAll('[data-sid]')].pop(), i = v && $('input[type=text]', v);
+      if (i) i.focus();
+      return;
+    }
+    const nu = $(`[data-sid="${s.sid}"]`, el);
+    [...nu.querySelectorAll('input,select')].forEach((i, k) => { if (i.type === 'radio') i.checked = waarden[k][1]; else i.value = waarden[k][0]; });
+    werkVoorbeeldBij(nu);
+    $('.mld', nu).innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${r.uitleg ? tekst(r.uitleg) : 'Loop de stappen uit de uitleg nog eens na, of bekijk de hint.'}</p>`);
+    const eerste = $('input[type=text]', nu); if (eerste && s.type !== 'vergelijking') { eerste.focus(); eerste.select(); }
+  };
+  el.addEventListener('click', e => {
+    const k = e.target.closest('[data-doe]'); if (!k) return;
+    if (k.dataset.doe === 'opnieuw') {
+      opnieuw[o.id] = {}; tekenOpgave(o, el);
+      const eerste = $('input', el); if (eerste) eerste.focus();
+      return;
+    }
+    const vak = k.closest('[data-sid]'), s = stapInfo[vak.dataset.sid];
+    if (k.dataset.doe === 'check') return controleer(s, vak);
+    if (k.dataset.doe === 'hint') logVan(o, s.sid).h = 1; else logVan(o, s.sid).u = 1;
+    const tabelOpen = !!$('.tabelknop[open]', el), waarden = [...vak.querySelectorAll('input,select')].map(i => [i.value, i.checked]);
+    bewaar(); tekenOpgave(o, el); tekenMenu();
+    if (tabelOpen) $('.tabelknop', el).open = true;
+    if (k.dataset.doe === 'hint') {                         // wat al was ingevuld blijft staan
+      const nu = $(`[data-sid="${s.sid}"]`, el);
+      [...nu.querySelectorAll('input,select')].forEach((i, n) => { if (i.type === 'radio') i.checked = waarden[n][1]; else i.value = waarden[n][0]; });
+      werkVoorbeeldBij(nu);
+    }
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.type !== 'text') return;
+    const vak = e.target.closest('[data-sid]'); controleer(stapInfo[vak.dataset.sid], vak);
+  });
+}
+
+function paginaStart(m) {
+  m.innerHTML = `<h2>Wat ga je doen?</h2>
+    <p>${tekst(INSTELLINGEN.intro)}</p>
+    <div class="blok"><ol class="stp" style="margin:0">
+      ${delen.map(d => `<li style="margin:10px 0"><a href="#${d.nr}"><b>${veilig(d.titel)}</b></a><br>${veilig(d.leerdoel)}</li>`).join('')}
+      <li style="margin:10px 0"><a href="#exit"><b>Exitticket</b></a><br>${exitVragen.length} vragen om te laten zien wat je kunt. Je krijgt per vraag één poging. Je docent kijkt het na.</li>
+      <li style="margin:10px 0"><a href="#inleveren"><b>Inleveren</b></a><br>Je kopieert je resultaatcode en plakt die in het formulier van je docent.</li>
+    </ol></div>
+    <h3>Wat ziet je docent?</h3>
+    <p>De pagina onthoudt op dit apparaat je antwoorden, welke hints en uitwerkingen je bekijkt en hoelang je oefent. Je docent krijgt dat pas te zien als jij de code inlevert. Werk steeds op hetzelfde apparaat en in dezelfde browser, anders begin je opnieuw.</p>
+    ${bewaren ? '' : meld('let', '<p>Deze browser bewaart je voortgang niet. Sluit de pagina niet voordat je hebt ingeleverd.</p>')}
+    <div class="verder"><a class="knop" href="#${delen[0].nr}">${totaleTijd() ? 'Ga verder' : 'Begin'}</a>
+    <button class="knop licht" id="wis">Wis mijn voortgang</button></div><div id="wisvraag"></div>`;
+  $('#wis').onclick = () => {
+    $('#wisvraag').innerHTML = meld('let', '<p>Hiermee verdwijnen al je antwoorden op dit apparaat, ook je exitticket.</p><p><button class="knop klein" id="wisja">Ja, wis alles</button></p>');
+    $('#wisja').onclick = () => { staat = nieuw(); bewaar(); toon(); };
+  };
+}
+
+function paginaDeel(m, d) {
+  const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
+  const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
+  m.innerHTML = `<h2>${d.nr}. ${veilig(d.titel)}</h2><p class="doel">${veilig(d.leerdoel)}</p>
+    <div class="uitleg">${d.uitleg.map(u => `<p>${tekst(u)}</p>`).join('')}${d.tabellen ? `<div class="tweetab">${d.tabellen.map(t => `<div><h3>${veilig(t.kop)}</h3>${tabel(t.rijen)}</div>`).join('')}</div>` : ''}${d.schema ? schema(d.schema) : ''}${(d.uitlegNa || []).map(u => `<p>${tekst(u)}</p>`).join('')}${d.regel ? meld('info regel', d.regel.map(u => `<p>${tekst(u)}</p>`).join('') + (d.regelVoorbeeld ? `<div class="rvb"><p><b>Voorbeeld${d.regelVoorbeeld.naam ? ': ' + veilig(d.regelVoorbeeld.naam) : ''}</b></p>${beeld(d.regelVoorbeeld, true)}${regels(d.regelVoorbeeld)}</div>` : '')) : ''}</div>
+    ${d.verken || d.bouwen || d.kristal ? '<div class="blok" id="spelen"></div>' : ''}${d.sim && d.sim[0] !== 'trainer' ? '<div class="blok" id="spelen2"></div>' : ''}
+    ${vbn.map((v, k) => `<div class="blok vb"><h3>Voorbeeld${vbn.length > 1 ? ' ' + (k + 1) : ''}${v.naam ? ': ' + veilig(v.naam) : ''}</h3><p>${tekst(v.vraag)}</p>
+      ${beeld(v, true)}${regels(v)}</div>`).join('')}
+    <h2 style="margin-top:36px">Opgaven</h2><div id="opg"></div>${d.sim && d.sim[0] === 'trainer' ? '<div class="blok" id="spelen2"></div>' : ''}
+    <div class="verder"><a class="knop" href="#${volgende[0]}">Verder: ${veilig(volgende[1].replace(/^\d\. /, ''))}</a></div>`;
+  for (const o of d.opgaven) {
+    const el = document.createElement('section'); el.className = 'blok'; el.id = 'opg-' + o.id;
+    $('#opg').append(el); koppelOpgave(o, el);
+  }
+  if (d.verken) tekenVerken($('#spelen'), d.verken, 0);
+  if (d.bouwen) tekenBouwen($('#spelen'), d.bouwen);
+  if (d.kristal) tekenKristal($('#spelen'), d.kristal);
+  if (d.sim) SIMS[d.sim[0]]($('#spelen2'), d.sim[1]);
+}
+
+// Knoppen om formules van ionen te bekijken.
+function tekenVerken(el, ver, kies) {
+  const [f, naam, opmerking] = ver.keuzes[kies];
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(ver.tekst)}</p>
+    <div class="keer">${ver.keuzes.map((k, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${formule(k[0])}</button>`).join('')}</div>
+    <div aria-live="polite"><div class="groot">${formule(f)}</div><p><b>${veilig(naam)}</b></p><p>${tekst(opmerking)}</p></div>`;
+  el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenVerken(el, ver, i); el.querySelectorAll('.keer button')[i].focus(); }; });
+}
+
+// De leerling verandert de aantallen tot het zout neutraal is. Bij een dubbelzout is alleen het aantal met 0 te veranderen.
+function tekenBouwen(el, bouw, kies = 0, aantal = null) {
+  const [, ionen, vast, metN] = bouw.keuzes[kies], vrij = i => !vast || !vast[i];
+  aantal = aantal || ionen.map((_, i) => vast && vast[i] || 1);
+  const q = ionen.reduce((s, ion, i) => s + aantal[i] * lading(ion), 0), kleinst = aantal.reduce(deler);
+  const schrijf = metN ? metN.replace('_n', aantal[ionen.findIndex((_, i) => vrij(i))])
+    : ionen.map((ion, i) => aantal[i] === 1 ? romp(ion) : (/[A-Z].*[A-Z]|\d/.test(romp(ion)) ? `(${romp(ion)})` : romp(ion)) + aantal[i]).join('');
+  const zeg = q ? meld('let', `<p>${q > 0 ? 'Er is te veel pluslading.' : 'Er is te veel minlading.'} De lading is samen <b>${alsLading(q)}</b>.</p>`)
+    : kleinst > 1 && !metN ? meld('let', '<p>Dit is neutraal, maar het kan met kleinere aantallen in dezelfde verhouding.</p>')
+      : meld('goed', `<p><b>✓ Neutraal.</b> De formule is <b>${formule(schrijf)}</b>${metN ? `, dus n = ${aantal[ionen.findIndex((_, i) => vrij(i))]}` : ''}.</p>`);
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(bouw.tekst)}</p>
+    <div class="keer">${bouw.keuzes.map((k, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(k[0])}</button>`).join('')}</div>
+    ${metN ? `<div class="groot">${formule(metN)}</div>` : ''}
+    <div class="tellers">${ionen.map((ion, i) => `<div class="teller"><span>${formule(ion)}</span>${vrij(i) ? `<button class="knop licht" data-i="${i}" data-d="-1" aria-label="Eén ${kaal(ion)} minder"${aantal[i] <= 1 ? ' disabled' : ''}>–</button><output>${aantal[i]}</output><button class="knop licht" data-i="${i}" data-d="1" aria-label="Eén ${kaal(ion)} meer"${aantal[i] >= 5 ? ' disabled' : ''}>+</button>` : `<span>× ${aantal[i]}</span>`}</div>`).join('')}</div>
+    ${blokken(ionen.map((ion, i) => [aantal[i], ion]))}<div aria-live="polite">${zeg}</div>`;
+  el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenBouwen(el, bouw, i); el.querySelectorAll('.keer button')[i].focus(); }; });
+  el.querySelectorAll('[data-d]').forEach(b => { b.onclick = () => {
+    const n = [...aantal], { i, d } = b.dataset; n[i] += Number(d); tekenBouwen(el, bouw, kies, n);
+    const zelf = $(`[data-i="${i}"][data-d="${d}"]`, el); (zelf.disabled ? $(`[data-i="${i}"][data-d="${-d}"]`, el) : zelf).focus();
+  }; });
+}
+
+const inSvg = ion => romp(ion).replace(/\d+/g, '<tspan dy="3" font-size="9">$&</tspan><tspan dy="-3">\u200b</tspan>') +
+  `<tspan dy="-5" font-size="9">${ion.split('^')[1].replace('-', '–')}</tspan>`;
+
+// Een zout dat water in het rooster opneemt en bij verwarmen weer afstaat. Je ziet twee keer de formule van het zout.
+function tekenKristal(el, kr, kies = 0) {
+  const [naam, plus, min, n, zonder, met] = kr.keuzes[kies], ionen = [plus, min, min, plus], totaal = 4 + 2 * n, S = 46;
+  const kol = totaal <= 8 ? 4 : totaal <= 15 ? 5 : 6, rij = Math.ceil(totaal / kol), X = i => 320 + (i % kol - (kol - 1) / 2 + (Math.floor(i / kol) % 2 ? .25 : -.25)) * S, Y = i => 232 - (rij - 1 - Math.floor(i / kol)) * 43;
+  const ionplek = ionen.map((_, i) => Math.round((i + .5) * totaal / 4 - .5)), vrij = Array.from({ length: totaal }, (_, i) => i).filter(i => !ionplek.includes(i));
+  const droog = [[-.75, .25], [-.25, -.25], [.75, -.25], [.25, .25]].map(([x, y]) => [320 + x * 49, 220 + y * 49]), nat = ionplek.map(i => [X(i), Y(i)]);
+  const buiten = vrij.map((_, i) => [(i % 2 ? 478 : 162) + (i % 2 ? 1 : -1) * (Math.floor(i / 2) % 2) * 34, 215 - Math.floor(i / 4) * 38]), binnen = vrij.map(i => [X(i), Y(i)]), weg = binnen.map(([x], i) => [x, -30 - (i % 3) * 20]);
+  const formuleZout = kr.formules[kies], hydraat = `${formuleZout}·${n}H2O`, kleur = k => ({ blauw: '#8FB8F2', groen: '#A8D9B2' })[k] || '#F1F3F8';
+  const vlak = (p, r) => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) - Math.min(...xs) + 2 * r, Math.max(...ys) - Math.min(...ys) + 2 * r]; };
+  const zetVlak = ([x, y, b, h], k) => `x="${x}" y="${y}" width="${b}" height="${h}" fill="${kleur(k)}"`, vDroog = vlak(droog, 26), vNat = vlak([...nat, ...binnen], 26);
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>${tekst(kr.tekst)}</p>
+    <div class="keer">${kr.keuzes.map((x, i) => `<button class="knop licht klein" aria-pressed="${i === kies}">${veilig(x[0])}</button>`).join('')}</div>
+    <svg class="beker" viewBox="105 78 430 197" role="img" aria-label="Ionrooster van ${veilig(naam)} met watermoleculen">
+      <g class="vdroog"><rect rx="12" class="korrel" ${zetVlak(vDroog, zonder)}/></g><g class="vnat" style="opacity:0"><rect rx="12" class="korrel" ${zetVlak(vNat, met)}/></g>
+      ${ionen.map((ion, i) => `<g class="ion ${lading(ion) > 0 ? 'pos' : 'neg'}" style="transform:translate(${droog[i][0]}px,${droog[i][1]}px)"><circle r="17"/><text y="4"${romp(ion).length > 2 ? ' style="font-size:9.5px"' : ''}>${inSvg(ion)}</text></g>`).join('')}
+      ${buiten.map(([x, y]) => `<g class="h2o" style="transform:translate(${x}px,${y}px)"><circle r="14"/><text y="3">H<tspan dy="3" font-size="7">2</tspan><tspan dy="-3">O</tspan></text></g>`).join('')}</svg>
+    <p class="bekzeg" aria-live="polite"></p><button class="knop doe">Voeg water toe</button>`;
+  const zet = (kies, plek) => el.querySelectorAll(kies).forEach((g, i) => { g.style.transform = `translate(${plek[i][0]}px,${plek[i][1]}px)`; });
+  const zeg = t => { $('.bekzeg', el).innerHTML = tekst(t); }, knop = $('.doe', el), toon = natNu => { $('.vdroog', el).style.opacity = natNu ? 0 : 1; $('.vnat', el).style.opacity = natNu ? 1 : 0; };
+  el.querySelectorAll('.keer button').forEach((b, i) => { b.onclick = () => { tekenKristal(el, kr, i); el.querySelectorAll('.keer button')[i].focus(); }; });
+  let stap = 0;
+  zeg(`Watervrij ${naam}: {${formuleZout}} (s). Het is ${zonder}. De watermoleculen zitten nog niet in het rooster.`);
+  knop.onclick = () => {
+    stap++;
+    if (stap === 1) { zet('.ion', nat); zet('.h2o', binnen); toon(true); zeg(`Het zouthydraat {${hydraat}} (s). Het is ${met}. Per {${formuleZout}} zitten er **${n} watermoleculen** in het rooster.`); knop.textContent = 'Verwarm'; }
+    else if (stap === 2) { zet('.ion', droog); zet('.h2o', weg); el.querySelectorAll('.h2o').forEach(g => { g.style.opacity = 0; }); toon(false); zeg(`Het kristalwater is als waterdamp verdwenen. Je houdt watervrij {${formuleZout}} (s) over. Dat is ${zonder}.`); knop.textContent = 'Begin opnieuw'; }
+    else { tekenKristal(el, kr, kies); $('.doe', el).focus(); }
+  };
+}
+
+/* ---------- Oefenmachine, ladingen verdelen en kristal op de balans ---------- */
+
+const willekeurig = lijst => lijst[Math.floor(Math.random() * lijst.length)];
+const SIMS = {};
+
+// Oefenmachine: steeds een nieuw zout. Bij 'formule' geef je de formule bij een naam, bij 'naam' andersom. Telt niet mee voor de voortgang.
+const PLUS = [['natrium', 'Na^+'], ['kalium', 'K^+'], ['ammonium', 'NH4^+'], ['zilver', 'Ag^+'], ['magnesium', 'Mg^2+'], ['calcium', 'Ca^2+'], ['barium', 'Ba^2+'], ['zink', 'Zn^2+'], ['aluminium', 'Al^3+'],
+  ['ijzer', 'Fe^2+', 'II'], ['ijzer', 'Fe^3+', 'III'], ['koper', 'Cu^2+', 'II'], ['lood', 'Pb^2+', 'II'], ['tin', 'Sn^2+', 'II'], ['mangaan', 'Mn^2+', 'II'], ['kobalt', 'Co^2+', 'II'], ['chroom', 'Cr^3+', 'III']];
+const MIN = [['fluoride', 'F^-'], ['chloride', 'Cl^-'], ['bromide', 'Br^-'], ['jodide', 'I^-'], ['oxide', 'O^2-'], ['sulfide', 'S^2-'], ['hydroxide', 'OH^-'], ['nitraat', 'NO3^-'], ['sulfaat', 'SO4^2-'], ['sulfiet', 'SO3^2-'], ['carbonaat', 'CO3^2-'], ['fosfaat', 'PO4^3-'], ['acetaat', 'CH3COO^-']];
+// Deze combinaties bestaan niet of zijn heel instabiel.
+const bestaatNiet = (p, n) => p === 'NH4^+' && /^(O|OH)\^/.test(n) || p === 'Ag^+' && n === 'OH^-' || lading(p) === 3 && /^(CO3|SO3|S)\^/.test(n) || p === 'Fe^3+' && n === 'I^-' || p === 'Cu^2+' && /^(I|SO3)\^/.test(n) || p === 'Cr^3+' && /^PO4/.test(n);
+const stukje = (ion, n) => n === 1 ? romp(ion) : (/[A-Z].*[A-Z]|\d/.test(romp(ion)) ? `(${romp(ion)})` : romp(ion)) + n;
+function nieuwZout(vorige) {
+  for (;;) {
+    const [pn, p, r] = willekeurig(PLUS), [nn, n] = willekeurig(MIN), a = lading(p), b = -lading(n), g = deler(a, b), f = stukje(p, b / g) + stukje(n, a / g);
+    if (!bestaatNiet(p, n) && f !== vorige) return { p, n, a, x: b / g, y: a / g, formule: f, kaleNaam: pn + nn, naam: pn + (r ? `(${r})` : '') + nn, r, stam: pn, nn };
+  }
+}
+SIMS.trainer = (el, soort) => {
+  let zout = nieuwZout(), reeks = 0, klaarNu = false;
+  const teken = (html = '') => {
+    const v = soort === 'formule' ? { type: 'formule', antwoord: zout.formule, ionen: [zout.p, zout.n] } : { type: 'naam', antwoord: zout.naam };
+    el.innerHTML = `<h3>Meer oefenen</h3><p>${soort === 'formule' ? 'Geef de verhoudingsformule. Je krijgt steeds een nieuw zout.' : 'Geef de systematische naam. Je krijgt steeds een nieuw zout.'} Dit telt niet mee voor je resultaat.</p>
+      <div class="groot">${soort === 'formule' ? veilig(zout.naam) : formule(zout.formule)}</div>
+      <div class="rij">${invoerveld(v, 'trainer')}</div>
+      <div class="rij" style="margin-top:12px"><button class="knop" data-t="check">Controleer</button><button class="knop licht" data-t="nieuw">Ander zout</button><span class="klein">Achter elkaar goed: <b>${reeks}</b></span></div>
+      <div aria-live="polite" class="mld">${html}</div>`;
+    const inp = $('input', el), check = () => {
+      if (klaarNu) return;
+      const inv = leesInvoer(v, el), mld = $('.mld', el);
+      if (inv.melding) { mld.innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      let r = kijkNa(v, inv.waarde);
+      if (soort === 'naam' && !r.goed) r = naamTip(inv.waarde);
+      if (r.goed) {
+        reeks++; klaarNu = true; teken(meld('goed', `<p><b>✓ Goed: ${soort === 'formule' ? formule(zout.formule) : veilig(zout.naam)}</b></p>${r.uitleg ? `<p>${tekst(r.uitleg)}</p>` : ''}`));
+        $('input', el).value = inv.waarde.replace('^', ''); $('input', el).disabled = true; $('[data-t=check]', el).disabled = true; $('[data-t=nieuw]', el).textContent = 'Volgende'; $('[data-t=nieuw]', el).className = 'knop'; $('[data-t=nieuw]', el).focus();
+      } else {
+        reeks = 0; $('.rij b', el).textContent = 0; mld.innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${tekst(r.uitleg || 'Splits het zout eerst in ionen.')}</p>`); inp.focus(); inp.select();
+      }
+    };
+    $('[data-t=check]', el).onclick = check;
+    $('[data-t=nieuw]', el).onclick = () => { zout = nieuwZout(zout.formule); klaarNu = false; teken(); $('input', el).focus(); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+  };
+  // Gerichte tip bij een foute naam.
+  const naamTip = w => {
+    const m = netjes(w), fout = uitleg => ({ goed: false, uitleg }), haak = m.match(/\(([ivx]+)\)/);
+    if (zout.r) {
+      if (m === zout.kaleNaam) return fout('Dit metaal kan verschillende ladingen hebben. Zet de lading als Romeins cijfer in de naam.');
+      if (m === netjes(zout.stam + zout.r + zout.nn)) return { goed: true, uitleg: `Zet het Romeinse cijfer tussen haakjes: ${zout.naam}.` };
+      if (/\(\d\)/.test(m)) return fout('Gebruik een Romeins cijfer.');
+      if (haak && m.startsWith(zout.stam) && m.endsWith(zout.nn)) return fout('Het Romeinse cijfer klopt niet. Reken de lading van één metaalion uit met de lading van het negatieve ion.');
+    } else if (haak && m.replace(/\([ivx]+\)/, '') === zout.naam) return fout('Dit positieve ion heeft altijd dezelfde lading. Een Romeins cijfer is niet nodig.');
+    if (/(^|[^a-z])(mono|di|tri|tetra)|(^di|^tri)/.test(m) || /(di|tri|tetra)(fluoride|chloride|bromide|jodide|oxide|sulfide)/.test(m)) return fout('Dit is een zout. Gebruik geen telwoorden, maar de namen van de ionen.');
+    if (m.startsWith(zout.stam) && !m.endsWith(zout.nn)) return fout('Het positieve ion klopt. Kijk nog eens naar de naam van het negatieve ion.');
+    if (m.endsWith(zout.nn)) return fout('Het negatieve ion klopt. Kijk nog eens naar het positieve ion.');
+    return fout('');
+  };
+  teken();
+};
+
+// Een metaaloxide waarin hetzelfde metaal twee ladingen heeft. De leerling tikt op de metaalionen tot het zout neutraal is.
+SIMS.wissel = (el, _, kies = 0, hoog = null) => {
+  const [naam, f, metaal, n, laagQ, hoogQ, oxide] = [
+    ['menie', 'Pb3O4', 'Pb', 3, 2, 4, 4], ['het blauwzwarte titaanoxide', 'Ti4O7', 'Ti', 4, 3, 4, 7], ['paramelaconiet', 'Cu4O3', 'Cu', 4, 1, 2, 3]][kies];
+  hoog = hoog || Array(n).fill(false);
+  const ion = h => { const q = h ? hoogQ : laagQ; return `${metaal}^${q === 1 ? '' : q}+`; }, plus = hoog.reduce((s, h) => s + (h ? hoogQ : laagQ), 0), aantal = hoog.filter(Boolean).length;
+  const breed = Math.max(n * hoogQ, 2 * oxide), q = plus - 2 * oxide;
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>In deze stoffen zit één metaal met twee ladingen. Tik op een metaalion om de lading te veranderen. Wanneer is de stof neutraal?</p>
+    <div class="keer">${['Pb3O4', 'Ti4O7', 'Cu4O3'].map((x, i) => `<button class="knop licht klein" data-k="${i}" aria-pressed="${i === kies}">${formule(x)}</button>`).join('')}</div>
+    <div class="groot">${formule(f)}</div>
+    <div class="blokjes"><div class="lrij" style="grid-template-columns:repeat(${breed},minmax(0,48px))">${hoog.map((h, i) => `<button class="lblok pos tik" data-m="${i}" style="grid-column:span ${h ? hoogQ : laagQ}" aria-label="metaalion ${i + 1}: ${kaal(ion(h))}, tik om te veranderen">${formule(ion(h))}</button>`).join('')}</div><p class="lsom">samen <b>${alsLading(plus)}</b></p>
+    <div class="lrij" style="grid-template-columns:repeat(${breed},minmax(0,48px))">${`<span class="lblok neg" style="grid-column:span 2">${formule('O^2-')}</span>`.repeat(oxide)}</div><p class="lsom">samen <b>${alsLading(-2 * oxide)}</b></p></div>
+    <div aria-live="polite">${q ? meld('let', `<p>${q > 0 ? 'Er is te veel pluslading.' : 'Er is te weinig pluslading.'} De lading is samen <b>${alsLading(q)}</b>.</p>`)
+    : meld('goed', `<p><b>✓ Neutraal.</b> In ${veilig(naam)} zitten per ${formule(f)} <b>${n - aantal} × ${formule(ion(false))}</b> en <b>${aantal} × ${formule(ion(true))}</b>.</p>`)}</div>`;
+  el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { SIMS.wissel(el, _, Number(b.dataset.k)); $(`[data-k="${b.dataset.k}"]`, el).focus(); }; });
+  el.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => { const i = Number(b.dataset.m); SIMS.wissel(el, _, kies, hoog.map((h, j) => j === i ? !h : h)); $(`[data-m="${i}"]`, el).focus(); }; });
+};
+
+// Een hydraat op een balans verwarmen tot de massa constant is, en daarmee n berekenen.
+let ovenKlok = 0;
+SIMS.oven = (el, _, kies = 0) => {
+  cancelAnimationFrame(ovenKlok);
+  const ZOUTEN = [['ZnSO4', 7, 161.44], ['BaCl2', 2, 208.23], ['MnSO4', 4, 151.00]], [f, n, M] = ZOUTEN[kies];
+  const begin = Math.round((4 + 3 * Math.random()) * 100) / 100, eind = Math.round(begin * M / (M + n * 18.015) * 100) / 100, DUUR = 9, g2 = x => komma(x.toFixed(2));
+  const massa = t => t >= DUUR ? eind : eind + (begin - eind) * (Math.exp(-3.2 * t / DUUR) - Math.exp(-3.2)) / (1 - Math.exp(-3.2));
+  // grafiek: links de opstelling, rechts massa tegen tijd
+  const X = t => 330 + t / 12 * 230, Y = m => 200 - m / 8 * 160;
+  let t = 0, vorige = 0, aan = false;
+  el.innerHTML = `<h3>Probeer het zelf</h3><p>Hoeveel kristalwater zit er in dit hydraat? Verwarm het op de balans tot de massa niet meer verandert. Bereken daarna n.</p>
+    <div class="keer">${ZOUTEN.map((z, i) => `<button class="knop licht klein" data-k="${i}" aria-pressed="${i === kies}">${formule(z[0] + '·nH2O')}</button>`).join('')}</div>
+    <svg class="beker opstelling" viewBox="0 0 600 250" role="img" aria-label="Een kroesje met een zouthydraat op een balans, met een grafiek van de massa tegen de tijd">
+      <g class="wolkjes"></g>
+      <path class="zoutje" fill="#F6F7FB" stroke="#4A5678" stroke-width="1.5"/>
+      <path class="glas" d="M88 92l12 62h70l12-62"/><path class="glas" d="M75 160h120M135 160v14"/>
+      <rect x="45" y="174" width="180" height="58" rx="10" fill="#001343"/><rect x="72" y="186" width="126" height="34" rx="5" fill="#E4F4F5"/><text class="stand" x="135" y="210" style="font-size:20px">${g2(begin)} g</text>
+      <path d="M330 36V200H568" fill="none" stroke="#001343" stroke-width="2"/>${[0, 2, 4, 6, 8].map(m => `<path d="M325 ${Y(m)}h5" stroke="#001343" stroke-width="2"/><text x="318" y="${Y(m) + 5}" style="font-size:14px;text-anchor:end">${m}</text>`).join('')}
+      <text x="330" y="24" style="font-size:14px">massa (g)</text><text x="568" y="222" style="font-size:14px;text-anchor:end">tijd</text>
+      <path class="lijntje" fill="none" stroke="#0A6468" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <div class="rij"><button class="knop" data-o="aan">Verwarm</button><button class="knop licht" data-o="weer">Nieuw monster</button></div>
+    <p class="bekzeg" aria-live="polite"></p>
+    <p class="geg">Molaire massa: ${formule(f)} ${komma(M.toFixed(2))} g/mol en ${formule('H2O')} 18,015 g/mol.</p>
+    <div class="rij"><label class="rij"><b><i>n</i> =</b> <input type="text" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="waarde van n" style="width:5em"></label><button class="knop" data-o="kijk">Controleer</button></div><div aria-live="polite" class="mld"></div>`;
+  const punten = [[X(0), Y(begin)]], zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, aanknop = $('[data-o=aan]', el);
+  const teken = () => {
+    const m = massa(t), h = 14 + 24 * m / begin; $('.stand', el).textContent = g2(m) + ' g';
+    $('.zoutje', el).setAttribute('d', `M101.500 152.500L${(101.5 - h * .15).toFixed(1)} ${152 - h * .8}Q135 ${152 - h * 1.5} ${(168.5 + h * .15).toFixed(1)} ${152 - h * .8}L168.500 152.500z`);
+    $('.lijntje', el).setAttribute('d', 'M' + punten.map(p => p.map(z => z.toFixed(1)).join(' ')).join('L'));
+    $('.wolkjes', el).innerHTML = aan && t < DUUR ? [0, 1, 2].map(i => { const d = (t * .55 + i / 3) % 1; return `<g class="h2o" style="transition:none" transform="translate(${135 + (i - 1) * 30 + 6 * Math.sin(6 * d + i)} ${84 - 58 * d})" opacity="${Math.min(1, 3 * d, 2.2 * (1 - d)).toFixed(2)}"><circle r="13"/><text y="3">H<tspan dy="3" font-size="7">2</tspan><tspan dy="-3">O</tspan></text></g>`; }).join('') : '';
+  };
+  const stap = nu => {
+    if (!el.isConnected || !aan) return;
+    const dt = Math.min((nu - (vorige || nu)) / 1000, .1); vorige = nu; t = Math.min(t + dt, 12); punten.push([X(t), Y(massa(t))]); teken();
+    if (t >= 12) { aan = false; aanknop.disabled = true; aanknop.textContent = 'Klaar'; zeg(`De massa is constant: **${g2(eind)} g**. Al het kristalwater is weg. De beginmassa was ${g2(begin)} g.`); return; }
+    ovenKlok = requestAnimationFrame(stap);
+  };
+  aanknop.onclick = () => {
+    aan = !aan; aanknop.textContent = aan ? 'Stop' : 'Verwarm verder'; vorige = 0;
+    if (aan) { zeg(`Beginmassa: **${g2(begin)} g**. Er komt waterdamp vrij…`); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { for (; t < 11.9; t += .1) punten.push([X(t), Y(massa(t))]); t = 12; } ovenKlok = requestAnimationFrame(stap); }
+    else { zeg(`Je bent gestopt bij **${g2(massa(t))} g**. De beginmassa was ${g2(begin)} g. ${t < DUUR ? 'De massa daalde nog. Is al het water al weg?' : 'De massa veranderde niet meer.'}`); teken(); }
+  };
+  const kijk = () => {
+    const g = leesGetal($('input', el).value), mld = $('.mld', el), w = begin - eind;
+    if (!g) { mld.innerHTML = meld('let', '<p>Vul een getal in.</p>'); return; }
+    if (g.waarde === n) { mld.innerHTML = meld('goed', `<p><b>✓ Goed: ${formule(`${f}·${n}H2O`)}</b></p><p>${tekst(`Water: ${g2(begin)} – ${g2(eind)} = ${g2(w)} g, dat is «${g2(w)}|18,015» = ${komma((w / 18.015).toPrecision(3))} mol.`)}</p><p>${tekst(`Zout: «${g2(eind)}|${komma(M.toFixed(2))}» = ${komma((eind / M).toPrecision(3))} mol. Dus n = «${komma((w / 18.015).toPrecision(3))}|${komma((eind / M).toPrecision(3))}» ≈ ${n}.`)}</p>`); return; }
+    const tip = t < DUUR ? 'Verwarm eerst tot de massa niet meer verandert.' : ongeveer(g.waarde, n, .06) ? 'Rond n af op een heel getal.' : g.waarde === Math.round(begin / 18.015 / (eind / M)) ? 'Je hebt de beginmassa gebruikt als massa van het water. Neem het verschil.' : g.waarde === Math.round(w / eind) || ongeveer(g.waarde, w / eind, .02) ? 'Je hebt de massa’s gedeeld. Reken ze eerst om naar mol.' : 'Reken het massaverlies om naar mol water en de eindmassa naar mol zout. Deel daarna mol water door mol zout.';
+    mld.innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${tip}</p>`);
+  };
+  $('[data-o=kijk]', el).onclick = kijk; $('input', el).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); kijk(); } };
+  $('[data-o=weer]', el).onclick = () => { SIMS.oven(el, _, kies); $('[data-o=aan]', el).focus(); };
+  el.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { SIMS.oven(el, _, Number(b.dataset.k)); $(`[data-k="${b.dataset.k}"]`, el).focus(); }; });
+  zeg('Het monster ligt klaar op de balans.'); teken();
+};
+
+function paginaExit(m) {
+  const af = exitKlaar();
+  m.innerHTML = `<h2>Exitticket</h2><p>Maak deze vragen zelfstandig. Je krijgt per vraag <b>één poging</b>, dus controleer je antwoord voordat je het vastlegt. Je docent kijkt het exitticket na. Je ziet hier dus niet of een antwoord goed is.</p>
+    ${af ? meld('info', '<p><b>Je exitticket is af.</b></p><p>Lever nu je resultaat in. Daarna kan je docent het nakijken.</p>') : ''}
+    ${exitVragen.map((v, i) => {
+      const l = staat.a[v.id], w = l && l.p[0];
+      const onder = w ? meld('info', `<p>Vastgelegd: <b>${(toonWaarde(v, w[1]))}</b></p>`)
+        : `${v.type === 'keuze' || v.type === 'koppel' ? invoerveld(v, v.id) : `<div class="rij">${invoerveld(v, v.id)}</div>${typtip(v)}`}<div class="rij" style="margin-top:12px"><button class="knop">Antwoord vastleggen</button></div><div aria-live="polite" class="mld"></div>`;
+      return `<section class="blok" data-ex="${v.id}"><h3>Vraag ${i + 1}</h3><p class="vraag">${tekst(v.vraag)}</p>${beeld(v)}${onder}</section>`;
+    }).join('')}
+    <div class="verder"><a class="knop${af ? '' : ' licht'}" href="#inleveren">Naar inleveren</a></div>`;
+  m.querySelectorAll('[data-ex]').forEach(el => {
+    const v = stapInfo[el.dataset.ex], knop = $('button', el); if (!knop) return;
+    const leg = () => {
+      const inv = leesInvoer(v, el);
+      if (inv.melding) { $('.mld', el).innerHTML = meld('let', `<p>${inv.melding}</p>`); return; }
+      // De andere, nog niet vastgelegde antwoorden blijven staan.
+      const rest = [...m.querySelectorAll('[data-ex]')].filter(x => x !== el).map(x => [x.dataset.ex, [...x.querySelectorAll('input,select')].map(i => [i.value, i.checked])]);
+      noteer(v.id, inv.waarde, false);                      // de pagina weet niet of dit goed is; de docent kijkt na
+      paginaExit(m); tekenMenu();
+      for (const [id, w] of rest) $(`[data-ex="${id}"]`, m).querySelectorAll('input,select').forEach((i, k) => { if (i.type === 'radio') i.checked = w[k][1]; else i.value = w[k][0]; });
+      m.querySelectorAll('[data-ex]').forEach(werkVoorbeeldBij);
+      if (exitKlaar()) scrollTo(0, 0);
+    };
+    knop.onclick = leg;
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'text') leg(); });
+  });
+}
+
+async function paginaInleveren(m) {
+  bewaar();
+  const code = await maakCode(staat), open = oefenOpgaven.filter(o => !klaar(o)).length;
+  const link = /^https:\/\//.test(INSTELLINGEN.formulierLink) ? INSTELLINGEN.formulierLink : '';
+  if (pagina !== 'inleveren') return;
+  m.innerHTML = `<h2>Inleveren</h2>
+    ${!exitKlaar() ? meld('let', '<p>Je exitticket is nog niet af. Je kunt wel inleveren, maar maak het liever eerst af.</p>') : ''}
+    ${open ? `<p>Je hebt nog ${open} van de ${oefenOpgaven.length} opgaven niet afgerond.</p>` : ''}
+    <ol class="stp"><li><b>Kopieer je resultaatcode.</b> Verander niets aan de code.
+      <p><textarea id="code" rows="6" readonly aria-label="Resultaatcode">${code}</textarea></p>
+      <button class="knop" id="kop">Kopieer de code</button> <span id="kopok" aria-live="polite"></span></li>
+    <li><b>Plak de code in het formulier.</b><p>${link ? `<a class="knop" href="${veilig(link)}" target="_blank" rel="noopener">Open het formulier</a>` : 'Je docent geeft je de link naar het formulier.'}</p></li>
+    <li><b>Verstuur het formulier.</b> Je bent pas klaar als je op Verzenden hebt geklikt.</li></ol>
+    <p class="klein">Ga je daarna nog verder met oefenen? Lever dan opnieuw in. Je docent ziet de nieuwste code.</p>
+    ${code.length > 4000 ? meld('let', '<p>Deze code is te lang voor het formulier. Vraag je docent om hulp.</p>') : ''}`;
+  $('#kop').onclick = async () => {
+    const t = $('#code'); let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* hieronder gemeld */ } }
+    $('#kopok').textContent = ok ? '✓ Gekopieerd' : 'Kopiëren lukt niet vanzelf. Selecteer de code en kopieer hem zelf.';
+  };
+}
+
+/* ---------- Welke pagina is open? Dat staat achter het # in de adresbalk. ---------- */
+
+// Het logo gaat een stap terug: van een onderdeel naar Start, en van Start naar de lijst met opdrachten.
+const logo = $('header .logo'), LIJST = logo.getAttribute('href');
+function zetLogo() {
+  const start = pagina === 'start', naam = start ? 'Terug naar alle opdrachten' : 'Terug naar Start';
+  logo.setAttribute('href', start ? LIJST : '#start');
+  logo.title = naam; logo.setAttribute('aria-label', naam);
+}
+
+function toon() {
+  const h = decodeURIComponent(location.hash.slice(1)), m = $('main .wrap');
+  pagina = tabs().some(t => t[0] === h) ? h : 'start';
+  zetLogo();
+  menuOpen(false); tekenMenu(); m.innerHTML = '';
+  if (pagina === 'exit') paginaExit(m);
+  else if (pagina === 'inleveren') paginaInleveren(m);
+  else if (pagina === 'start') paginaStart(m);
+  else paginaDeel(m, delen.find(d => String(d.nr) === pagina));
+  scrollTo(0, 0);
+}
+
+document.title = INSTELLINGEN.titel + ' oefenen';
+$('header h1').textContent = INSTELLINGEN.titel;
+$('header p').textContent = INSTELLINGEN.ondertitel;
+bewaar();
+addEventListener('hashchange', toon);
+toon();
+})();
+</script>
+<!-- Lettertype Plus Jakarta Sans (SIL Open Font License 1.1), ingebouwd zodat de pagina niets van buiten hoeft te laden -->
+<style>@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}</style>
+</body>
+</html>

@@ -246,6 +246,14 @@ const OPDRACHTEN = [
   /* ----- vwo ----- */
 
   {
+    titel: 'Zouten',
+    bestand: 'zouten-vwo.html',
+    onderwerp: 'Zouten',
+    klas: '4 vwo',
+    omschrijving: 'Stel formules en namen van zouten op, los dubbelzouten en onbekende ionen op met een ladingsbalans en verwarm een hydraat op de balans om het kristalwater te berekenen. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen',
     bestand: 'naamgeving-koolwaterstoffen-vwo.html',
     onderwerp: 'Koolstofchemie',
