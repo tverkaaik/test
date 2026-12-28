@@ -505,10 +505,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Verbrandingsreacties',
-    bestand: '',
+    bestand: 'verbrandingsreacties-mavo.html',
     onderwerp: 'Verbrandingen',
     klas: '4 mavo',
-    omschrijving: ''
+    omschrijving: 'Ontdek wanneer een vlam koolstofmono-oxide en roet maakt, stel de vergelijkingen op, benoem oxiden en toon verbrandingsproducten aan. Met exitticket.'
   },
 
   {
