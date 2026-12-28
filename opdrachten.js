@@ -384,6 +384,14 @@ const OPDRACHTEN = [
   /* ----- mavo ----- */
 
   {
+    titel: 'Stofeigenschappen',
+    bestand: 'stofeigenschappen.html',
+    onderwerp: 'Stoffen en scheiden',
+    klas: '3 mavo',
+    omschrijving: 'Zoek met proeven uit welke stof je hebt, herken stoffen aan hun kookpunt en dichtheid, reken eenheden om en voorspel of iets drijft of zinkt. Met exitticket.'
+  },
+
+  {
     titel: 'Fase-overgangen',
     bestand: 'fase-overgangen.html',
     onderwerp: 'Stoffen en scheiden',
