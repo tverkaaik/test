@@ -332,7 +332,7 @@ const ONDERDELEN = [
     ],
     uitlegNa: [
       'In de spuitfles zit **gedestilleerd water**. Dat is water waar de opgeloste stoffen uit zijn gehaald. Het is dus een zuivere stof. Kraanwater is een mengsel: er zitten onder andere kalk en zouten in. Die kunnen je proef verstoren.',
-      'Een **gasbrander** heeft twee knoppen. Met de **gastoevoer** maak je de vlam groter of kleiner. Met de **luchttoevoer** bepaal je welke soort vlam je krijgt. Hoe meer lucht erbij komt, hoe heter de vlam.'
+      'Een **gasbrander** kun je op twee plekken instellen. Met de **gastoevoer** maak je de vlam groter of kleiner. Met de **luchttoevoer** bepaal je welke soort vlam je krijgt. Dat doe je met de **luchtregelschijf**, de ronde schijf onder de schoorsteen. Draai je de schijf naar beneden, dan komt er meer lucht bij. Hoe meer lucht erbij komt, hoe heter de vlam.'
     ],
     tabellen: [
       { kop: 'Drie soorten vlammen', rijen: [
@@ -764,10 +764,12 @@ const verhoudingstabel = rijen => `<div class="tw"><table class="vht">${rijen.ma
 const LIJN = 'fill="none" stroke="#001343" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
 const GLASV = 'fill="#EAF6F8" stroke="#001343" stroke-width="3" stroke-linejoin="round"';
 // De brander. Nulpunt: het midden van de voet. De bovenkant van de buis ligt op y = -112. lucht en gas lopen van 0 tot 1.
+// Onder de schoorsteen zit de luchtregelschijf. Hoe verder die naar beneden is gedraaid, hoe meer lucht erbij komt.
+const schijfZak = lucht => (11 * lucht).toFixed(1);
 function branderTek(lucht) {
-  const o = 3 + 9 * lucht;
   return `<path d="M-16 -22C-50 -20 -46 -2 -92 -4" fill="none" stroke="#E08A3C" stroke-width="7"/><path d="M-30 0H30L22 -12H8V-30H-8V-12H-22z" fill="#8892AB" stroke="#001343" stroke-width="2"/><rect x="-22" y="-27" width="14" height="9" fill="#B9C0D0" stroke="#001343" stroke-width="2"/><rect x="8" y="-26" width="12" height="7" fill="#B9C0D0" stroke="#001343" stroke-width="2"/><circle cx="24" cy="-22.500" r="7" fill="#F2B705" stroke="#001343" stroke-width="2"/>
-    <rect x="-7" y="-112" width="14" height="82" fill="#B9C0D0" stroke="#001343" stroke-width="2"/><rect x="-11" y="-54" width="22" height="20" rx="2" fill="#8892AB" stroke="#001343" stroke-width="2"/><ellipse class="gat" cx="0" cy="-44" rx="${(o / 2).toFixed(1)}" ry="6" fill="#001343"/>`;
+    <path d="M-3.500 -30V-56H3.500V-30z" fill="#D5DAE5" stroke="#001343" stroke-width="1.500"/><path d="M-3.500 -34L3.500 -36M-3.500 -38L3.500 -40M-3.500 -42L3.500 -44M-3.500 -46L3.500 -48" stroke="#001343" stroke-width="1"/>
+    <path d="M-7 -112H7V-66L17 -50H-17L-7 -66z" fill="#B9C0D0" stroke="#001343" stroke-width="2" stroke-linejoin="round"/><g class="schijf" transform="translate(0 ${schijfZak(lucht)})"><rect x="-21" y="-49" width="42" height="6" rx="2" fill="#8892AB" stroke="#001343" stroke-width="2"/><path d="M-14 -48V-44M-7 -48V-44M0 -48V-44M7 -48V-44M14 -48V-44" stroke="#001343" stroke-width="1"/></g>`;
 }
 // De vlam. Nulpunt: het midden van de bovenkant van de buis. t laat de vlam bewegen.
 // lucht loopt van 0 (geel) via ongeveer .35 (kleurloos) naar 1 (blauw en ruisend). De vlam verandert daartussen geleidelijk.
@@ -1342,7 +1344,7 @@ const SIMS = {
       <label class="schuif">Gas op de brander<input type="range" class="ga" min="0" max="100" value="0"><small><span>dicht</span><span>open</span></small></label>
       <label class="schuif">Luchttoevoer<input type="range" class="lt" min="0" max="100" value="0"><small><span>dicht</span><span>open</span></small></label>
       <p class="bekzeg" aria-live="polite"></p></div></div>`;
-    const zeg = s => { const p = $('.bekzeg', el), h = tekst(s); if (p.innerHTML !== h) p.innerHTML = h; }, wolk = $('.wolk', el), gat = el.querySelector('.gat');
+    const zeg = s => { const p = $('.bekzeg', el), h = tekst(s); if (p.innerHTML !== h) p.innerHTML = h; }, wolk = $('.wolk', el), schijf = $('.schijf', el);
     const toonOpdracht = () => { $('.opdr', el).innerHTML = opdracht < 4 ? `<b>Opdracht ${opdracht + 1} van 4.</b> ${tekst(opdrachten[opdracht])}` : '<b>Alle opdrachten zijn klaar.</b> Je kunt nu zelf verder proberen.'; };
     const stroomt = () => kraan && gas > .04, NAAM = { geel: 'De vlam is **geel** en goed te zien. Deze vlam is het minst heet.', bleker: 'De vlam is **bleekgeel**. Met meer lucht verdwijnt het geel en wordt de vlam heter.', kleurloos: 'De vlam is **kleurloos**. Je ziet hem bijna niet, dus pas op.', blauwer: 'De vlam is **lichtblauw** en ruist zacht. Met meer lucht wordt hij blauwer en heter en ruist hij harder.', ruis: 'De vlam is **blauw** en je hoort hem **ruisen**. Deze vlam is het heetst.' };
     const kijk = wat => {
@@ -1373,7 +1375,7 @@ const SIMS = {
     const geluid = () => { const r = ruisen(lucht); return r > 0 ? [0, 1, 2].map(i => { const b = 22 + 9 * i, o = Math.min(1, Math.max(0, r * 3 - i)) * (.75 + .25 * Math.sin(t / 110 - i * 1.5)); return `<path d="M${b} ${-34 - 5 * i}Q${b + 7} -24 ${b} ${-14 + 5 * i}M${-b} ${-34 - 5 * i}Q${-b - 7} -24 ${-b} ${-14 + 5 * i}" fill="none" stroke="#C6D7FA" stroke-width="2" stroke-linecap="round" opacity="${o.toFixed(3)}"/>`; }).join('') : ''; };
     const teken = () => {
       $('.vuurtje', el).innerHTML = brandt ? vlamTek(lucht, gas, t) + geluid() : '';
-      gat.setAttribute('rx', ((1 + 9 * lucht) / 2).toFixed(1));
+      schijf.setAttribute('transform', `translate(0 ${schijfZak(lucht)})`);
       zet($('.hendel', el), { transform: kraan ? 'rotate(90 0 -46)' : '' });
       const l = $('.luc', el); l.style.opacity = lucifer > 0 ? 1 : 0; zet(l, { transform: `translate(${184 + (rustig ? 0 : 2 * Math.sin(t / 200))} 158)` });
       wolk.innerHTML = weg > 0 ? [0, 1, 2, 3].map(i => { const f = ((t / 1400 + i / 4) % 1); return `<circle cx="${(168 + 16 * Math.sin(i * 2 + f * 4)).toFixed(1)}" cy="${(155 - 120 * f).toFixed(1)}" r="${(6 + 16 * f).toFixed(1)}" fill="#fff" opacity="${(.35 * (1 - f)).toFixed(2)}"/>`; }).join('') : '';
