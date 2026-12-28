@@ -84,7 +84,7 @@ const OPDRACHTEN = [
   },
 
   {
-    titel: 'Verbrandingen',
+    titel: 'Verbrandingsreacties',
     bestand: 'verbrandingen.html',
     onderwerp: 'Chemische reacties',
     klas: '3 havo',
