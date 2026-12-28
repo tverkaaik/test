@@ -254,6 +254,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Zoutoplossingen',
+    bestand: 'zoutoplossingen-vwo.html',
+    onderwerp: 'Zouten',
+    klas: '4 vwo',
+    omschrijving: 'Los zouten op en damp ze weer in, stel oplosvergelijkingen op en bereken de molariteit van ionen, ook na verdunnen en mengen. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen',
     bestand: 'naamgeving-koolwaterstoffen-vwo.html',
     onderwerp: 'Koolstofchemie',
