@@ -231,7 +231,7 @@ const ONDERDELEN = [
     uitlegNa: [
       '**Benzine en petroleum** drijven op water. De brandende laag stroomt met het water mee.',
       '**Heet vet** is veel heter dan 100 °C. Water zakt erin naar de bodem en verdampt meteen. Van 1 liter water ontstaat meer dan 1600 liter stoom. De stoom slingert het vet omhoog in kleine druppels. Die druppels branden allemaal tegelijk: een **steekvlam**.',
-      'Ook een **blusdeken** is bij heet vet geen goed idee. Bij tests vatten sommige dekens zelf vlam. Schuif een passend deksel over de pan, zet het vuur uit en laat de pan staan tot hij is afgekoeld.',
+      'Ook een **blusdeken** is bij heet vet geen goed idee. De kans is groot dat je de pan met de deken van het vuur trekt of stoot. Het brandende vet stroomt dan over de vloer en de brand verspreidt zich. Ook vatten bij tests sommige dekens zelf vlam. Schuif een passend deksel over de pan, zet het vuur uit en laat de pan staan tot hij is afgekoeld.',
       '**Koolstofdioxide** brandt niet en is zwaarder dan lucht. Het zakt over het vuur en houdt de zuurstof weg. Het laat geen water achter in een apparaat.'
     ],
     regel: ['**Kijk eerst wat er brandt. Kies daarna het blusmiddel.**', 'Geen water bij: brandend vet, benzine, apparaten op stroom en metalen.'],
@@ -286,7 +286,7 @@ const ONDERDELEN = [
         opties: ['goed idee', 'slecht idee'],
         rijen: [
           ['Je blust een prullenbak met brandend papier met een emmer water.', 'goed idee', 'Papier mag je met water blussen.'],
-          ['Je legt een blusdeken over een brandende frituurpan.', 'slecht idee', 'De deken kan zelf vlam vatten. Neem een deksel.'],
+          ['Je legt een blusdeken over een brandende frituurpan.', 'slecht idee', 'De pan kan omvallen en dan verspreidt het brandende vet zich. Ook kan de deken vlam vatten. Neem een deksel.'],
           ['Je haalt eerst de stekker van een rokende stofzuiger uit het stopcontact.', 'goed idee', 'De stroom maakt het apparaat dan niet verder heet en de kans op een schok is weg.'],
           ['Je tilt na één minuut het deksel op om te zien of het vet nog brandt.', 'slecht idee', 'Het vet is nog heet genoeg. Met nieuwe zuurstof gaat het weer branden.']
         ],
@@ -1100,7 +1100,7 @@ const SIMS = {
     const BRAND = [
       ['pan met vet', 'Je ziet een doorsnede van een pan. Het vet is ongeveer 350 °C en brandt.', [
         ['water erin', 'fout', 'Het water zakt in het vet en verdampt meteen. De stoom slingert het vet omhoog. Alle druppels branden tegelijk: een **steekvlam**.', 'steek'],
-        ['blusdeken erop', 'fout', 'Het vet is zo heet dat de deken zelf kan gaan **branden**. Een blusdeken is niet voor heet vet.', 'deken'],
+        ['blusdeken erop', 'fout', 'De pan kan met de deken van het vuur vallen. Dan **verspreidt** het brandende vet zich. Ook kan de deken zelf gaan branden. Een blusdeken is niet voor heet vet.', 'deken'],
         ['deksel erop, vuur uit', 'goed', 'Het deksel sluit de **zuurstof** af. Laat het erop tot het vet is afgekoeld. Anders begint de brand opnieuw.', 'deksel'],
         ['pan naar buiten dragen', 'fout', 'Brandend vet kan over je heen gaan en je loopt met de vlam door het huis. **Laat de pan staan.**', 'til']]],
       ['prullenbak', 'In een klaslokaal brandt een metalen prullenbak met papier.', [
