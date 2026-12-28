@@ -253,6 +253,14 @@ const OPDRACHTEN = [
     omschrijving: 'Teken zelf structuurformules, ga op isomerenjacht en geef een systematische naam aan ringen, aromaten, esters en stoffen met meer karakteristieke groepen. Met exitticket.'
   },
 
+  {
+    titel: 'Evenwichtsreacties',
+    bestand: 'evenwichten-vwo.html',
+    onderwerp: 'Evenwichten',
+    klas: '4 vwo',
+    omschrijving: 'Stel evenwichtsvoorwaarden op, bereken K en reken met oplosbaarheidsproducten en de abc-formule. Verstoor daarna zelf een evenwicht en voorspel met Q en K welke kant het op schuift. Met exitticket.'
+  },
+
   /* ----- mavo ----- */
 
   {
