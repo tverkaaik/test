@@ -100,6 +100,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Reagentia',
+    bestand: '',
+    onderwerp: 'Chemische reacties',
+    klas: '3 havo',
+    omschrijving: ''
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen 1',
     bestand: 'naamgeving-koolwaterstoffen-havo3.html',
     onderwerp: 'Koolstofchemie',
@@ -262,6 +270,14 @@ const OPDRACHTEN = [
   /* ----- vwo ----- */
 
   {
+    titel: 'Reagentia',
+    bestand: '',
+    onderwerp: 'Chemische reacties',
+    klas: '3 vwo',
+    omschrijving: ''
+  },
+
+  {
     titel: 'Zouten',
     bestand: 'zouten-vwo.html',
     onderwerp: 'Zouten',
@@ -389,6 +405,14 @@ const OPDRACHTEN = [
     onderwerp: 'Reacties en formules',
     klas: '3 mavo',
     omschrijving: 'Bepaal of er een chemische reactie plaatsvindt, stel reactieschema’s op en herken ontledings-, verbrandings- en vormingsreacties.'
+  },
+
+  {
+    titel: 'Reagentia',
+    bestand: '',
+    onderwerp: 'Reacties en formules',
+    klas: '3 mavo',
+    omschrijving: ''
   },
 
   {
