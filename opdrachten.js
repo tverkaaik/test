@@ -503,4 +503,28 @@ const OPDRACHTEN = [
     omschrijving: 'Maak van monomeren een polymeer, vergelijk thermoplasten met thermoharders en bekijk wat er met plastic afval kan gebeuren.'
   },
 
+  {
+    titel: 'Verbrandingsreacties',
+    bestand: '',
+    onderwerp: 'Verbrandingen',
+    klas: '4 mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Branden blussen',
+    bestand: '',
+    onderwerp: 'Verbrandingen',
+    klas: '4 mavo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Milieu-effecten',
+    bestand: '',
+    onderwerp: 'Verbrandingen',
+    klas: '4 mavo',
+    omschrijving: ''
+  },
+
 ];
