@@ -102,7 +102,7 @@ const OPDRACHTEN = [
   {
     titel: 'Reagentia',
     bestand: '',
-    onderwerp: 'Chemische reacties',
+    onderwerp: 'Analyse',
     klas: '3 havo',
     omschrijving: ''
   },
@@ -408,14 +408,6 @@ const OPDRACHTEN = [
   },
 
   {
-    titel: 'Reagentia',
-    bestand: '',
-    onderwerp: 'Reacties en formules',
-    klas: '3 mavo',
-    omschrijving: ''
-  },
-
-  {
     titel: 'Molecuulformules',
     bestand: 'molecuulformules.html',
     onderwerp: 'Reacties en formules',
@@ -429,6 +421,14 @@ const OPDRACHTEN = [
     onderwerp: 'Reacties en formules',
     klas: '3 mavo',
     omschrijving: 'Schrijf een reactie op in formules en maak de vergelijking stap voor stap kloppend.'
+  },
+
+  {
+    titel: 'Reagentia',
+    bestand: '',
+    onderwerp: 'Analyse',
+    klas: '3 mavo',
+    omschrijving: ''
   },
 
   {
