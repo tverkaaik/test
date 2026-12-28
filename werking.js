@@ -23,7 +23,7 @@ const heeft = (k, n) => zoekbaar(k).includes(n);
 const hoortHier = o => klassenVan(o).some(k => heeft(k, niveau)) || !klassenVan(o).some(k => NIVEAUS.some(n => heeft(k, n)));
 
 // Deze klassen krijgen altijd een knop, ook als er nog geen opdrachten voor zijn.
-const VASTEKLASSEN = ['3 mavo', '4 mavo', '3 havo', '4 havo', '5 havo'];
+const VASTEKLASSEN = ['3 mavo', '4 mavo', '3 havo', '4 havo', '5 havo', '3 vwo', '4 vwo', '5 vwo', '6 vwo'];
 // Bij deze klassen staat ook de stof van eerdere klassen, als voorkennis.
 const VOORKENNIS = { '4 mavo': ['3 mavo'], '5 havo': ['4 havo'] };
 const inKlas = (o, k) => klassenVan(o).some(x => x === k || (VOORKENNIS[k] || []).includes(x));
