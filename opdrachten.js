@@ -351,10 +351,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Basen en basische oplossingen',
-    bestand: '',
+    bestand: 'basen-vwo.html',
     onderwerp: 'Zuren en Basen',
     klas: '5 vwo',
-    omschrijving: ''
+    omschrijving: 'Herken sterke en zwakke basen, voorspel of een zout een basische oplossing geeft en noteer oplossingen zoals natronloog en ammonia goed. Met exitticket.'
   },
 
   {
