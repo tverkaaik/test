@@ -278,6 +278,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Zuur-basetitraties',
+    bestand: 'zuur-basetitraties-vwo.html',
+    onderwerp: 'Analyse',
+    klas: '5 vwo',
+    omschrijving: 'Titreer zelf een zuur of een base, lees titratiecurven, kies de juiste indicator en reken aan verdunningen en terugtitraties. Met verdieping en exitticket.'
+  },
+
+  {
     titel: 'Zouten',
     bestand: 'zouten-vwo.html',
     onderwerp: 'Zouten',
