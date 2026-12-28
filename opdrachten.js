@@ -15,6 +15,7 @@
                  Staat er geen niveau bij, dan komt de opdracht op alle drie.
                  Vul alleen de klas in waar de stof bij hoort. Wat bij 4 havo staat, verschijnt
                  vanzelf ook onder de knop 5 havo, en 3 mavo ook onder 4 mavo (als voorkennis).
+                 Zo staat 4 vwo ook onder 5 en 6 vwo, en 5 vwo ook onder 6 vwo.
    omschrijving  een of twee zinnen
 
    Let op:
