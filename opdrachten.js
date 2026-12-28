@@ -262,6 +262,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Neerslagreacties',
+    bestand: 'neerslagreacties-vwo.html',
+    onderwerp: 'Zouten',
+    klas: '4 vwo',
+    omschrijving: 'Voorspel neerslagen, haal ionen uit water, maak zelf zouten, zoek uit wat er in onbekende buizen zit en reken met overmaat. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen',
     bestand: 'naamgeving-koolwaterstoffen-vwo.html',
     onderwerp: 'Koolstofchemie',
