@@ -373,14 +373,6 @@ const OPDRACHTEN = [
     omschrijving: ''
   },
 
-  {
-    titel: 'Zuur-basetitraties',
-    bestand: '',
-    onderwerp: 'Zuren en Basen',
-    klas: '5 vwo',
-    omschrijving: ''
-  },
-
   /* ----- mavo ----- */
 
   {
