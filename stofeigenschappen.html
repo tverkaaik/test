@@ -60,8 +60,8 @@ const INSTELLINGEN = {
   // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 6 weg om massa en volume uitrekenen te verbergen.
   onderdelen: [1, 2, 3, 4, 5, 6],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'stofeig-m3-v2'.
-  versie: 'stofeig-m3-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'stofeig-m3-v3'.
+  versie: 'stofeig-m3-v2'
 };
 
 const ONDERDELEN = [
@@ -199,11 +199,11 @@ const ONDERDELEN = [
         uitwerking: 'Handvat: geleidt warmte slecht. Vizier: doorzichtig. Kabel: geleidt geen stroom. Verf: lost niet op in water.'
       },
       {
-        id: '2.4', type: 'keuze', vraag: 'Lars wil een pannetje maken dat in een kampvuur kan staan. Het vuur kan 1100 K worden. Welke stof uit de tabel is geschikt?',
-        tabel: [['stof', 'smelt bij', 'brandbaar'], ['aluminium', '933 K', 'nee'], ['plexiglas', '–', 'ja'], ['staal', '1780 K', 'nee'], ['tin', '505 K', 'nee']],
-        opties: [['aluminium', 'Het vuur kan heter worden dan 933 K. Dan smelt het pannetje.'], ['plexiglas', 'Deze stof kan zelf gaan branden.'], ['staal', 'Staal brandt niet en smelt pas ver boven 1100 K.'], ['tin', 'Tin smelt al bij 505 K.']], antwoord: 'C',
+        id: '2.4', type: 'keuze', vraag: 'Lars wil een pannetje maken dat in een kampvuur kan staan. Het vuur kan 830 °C worden. Welke stof uit de tabel is geschikt?',
+        tabel: [['stof', 'smelt bij', 'brandbaar'], ['aluminium', '660 °C', 'nee'], ['plexiglas', '–', 'ja'], ['staal', '1507 °C', 'nee'], ['tin', '232 °C', 'nee']],
+        opties: [['aluminium', 'Het vuur kan heter worden dan 660 °C. Dan smelt het pannetje.'], ['plexiglas', 'Deze stof kan zelf gaan branden.'], ['staal', 'Staal brandt niet en smelt pas ver boven 830 °C.'], ['tin', 'Tin smelt al bij 232 °C.']], antwoord: 'C',
         hint: 'De stof mag niet branden en niet smelten.',
-        uitwerking: 'C: staal is niet brandbaar en smelt pas bij 1780 K. Dat is veel hoger dan 1100 K.'
+        uitwerking: 'C: staal is niet brandbaar en smelt pas bij 1507 °C. Dat is veel hoger dan 830 °C.'
       },
       {
         id: '2.5', type: 'stappen', vraag: 'In een practicumkast staan twee flessen zonder etiket. In de ene fles zit water, in de andere alcohol.',
@@ -235,12 +235,12 @@ const ONDERDELEN = [
       '**Smeltpunt:** de temperatuur waarbij een stof smelt.',
       '**Kookpunt:** de temperatuur waarbij een stof kookt.',
       '**Dichtheid:** hoeveel gram 1 cm³ van de stof weegt. Daarmee ga je in onderdeel 5 rekenen.',
-      'Stofconstanten zoek je op in een **tabellenboek**. Het smeltpunt en het kookpunt staan daar in kelvin (K). Van °C naar K tel je er 273 bij op.'
+      'Stofconstanten zoek je op in een **tabellenboek**. Staat het smeltpunt of kookpunt daar in kelvin (K)? Trek er dan 273 af. Je hebt dan de temperatuur in graden Celsius (°C).'
     ],
     regel: ['**Stofconstante = stofeigenschap met een getal.**', 'Meet je het smeltpunt, het kookpunt of de dichtheid? Dan kun je in een tabel opzoeken welke stof het is.'],
     sim: 'koken',
     voorbeeld: [
-      { vraag: 'Een blokje van een grijs metaal smelt bij 505 K. Je twijfelt tussen lood, tin en zink. Welk metaal is het?', tabel: [['stof', 'smeltpunt'], ['lood', '601 K'], ['tin', '505 K'], ['zink', '693 K']], regels: ['Alle drie zijn ze grijs. Aan de kleur heb je dus niet genoeg.', 'In de tabel hoort 505 K bij **tin**.'] }
+      { vraag: 'Een blokje van een grijs metaal smelt bij 232 °C. Je twijfelt tussen lood, tin en zink. Welk metaal is het?', tabel: [['stof', 'smeltpunt'], ['lood', '328 °C'], ['tin', '232 °C'], ['zink', '420 °C']], regels: ['Alle drie zijn ze grijs. Aan de kleur heb je dus niet genoeg.', 'In de tabel hoort 232 °C bij **tin**.'] }
     ],
     opgaven: [
       {
@@ -250,17 +250,17 @@ const ONDERDELEN = [
           ['Zwavel is geel.', 'andere stofeigenschap', 'Een kleur geef je aan met een woord.'],
           ['Magnesium heeft een dichtheid van 1,74 g/cm³.', 'stofconstante', 'Je geeft de dichtheid aan met een getal.'],
           ['Azijn heeft een scherpe geur.', 'andere stofeigenschap', 'Bij een geur hoort geen getal.'],
-          ['Stikstof kookt bij 77 K.', 'stofconstante', 'Het kookpunt is een getal.']
+          ['Stikstof kookt bij −196 °C.', 'stofconstante', 'Het kookpunt is een getal.']
         ],
         hint: 'Staat er een getal bij?',
         uitwerking: 'De dichtheid van magnesium en het kookpunt van stikstof zijn getallen, dus stofconstanten. Kleur en geur niet.'
       },
       {
         id: '3.2', type: 'stappen', vraag: 'Zoek de stofconstanten op in de tabel.',
-        uitklap: { kop: 'Tabel met gegevens van stoffen', rijen: [['stof', 'smeltpunt (K)', 'kookpunt (K)', 'dichtheid (g/cm³)'], ['alcohol', '159', '351', '0,80'], ['kwik', '234', '630', '13,5'], ['petroleum', '203', '423', '0,79'], ['water', '273', '373', '1,00'], ['zwavelzuur', '284', '603', '1,84']], onder: 'Dichtheid bij kamertemperatuur.' },
+        uitklap: { kop: 'Tabel met gegevens van stoffen', rijen: [['stof', 'smeltpunt (°C)', 'kookpunt (°C)', 'dichtheid (g/cm³)'], ['alcohol', '−114', '78', '0,80'], ['kwik', '−39', '357', '13,5'], ['petroleum', '−70', '150', '0,79'], ['water', '0', '100', '1,00'], ['zwavelzuur', '11', '330', '1,84']], onder: 'Dichtheid bij kamertemperatuur.' },
         stappen: [
-          { type: 'getal', label: 'a. Wat is het kookpunt van alcohol?', eenheid: 'K', antwoord: 351, marge: 0, fouten: [[159, 'Dit is het smeltpunt. Kijk een kolom verder.'], [0.8, 'Dit is de dichtheid.'], [373, 'Dit hoort bij water.']], uitwerking: 'Alcohol kookt bij 351 K.' },
-          { type: 'getal', label: 'b. Wat is het smeltpunt van zwavelzuur?', eenheid: 'K', antwoord: 284, marge: 0, fouten: [[603, 'Dit is het kookpunt.'], [234, 'Dit hoort bij kwik.']], uitwerking: 'Zwavelzuur smelt bij 284 K.' },
+          { type: 'getal', label: 'a. Wat is het kookpunt van alcohol?', eenheid: '°C', antwoord: 78, marge: 0, fouten: [[-114, 'Dit is het smeltpunt. Kijk een kolom verder.'], [0.8, 'Dit is de dichtheid.'], [100, 'Dit hoort bij water.']], uitwerking: 'Alcohol kookt bij 78 °C.' },
+          { type: 'getal', label: 'b. Wat is het smeltpunt van zwavelzuur?', eenheid: '°C', antwoord: 11, marge: 0, fouten: [[330, 'Dit is het kookpunt.'], [-39, 'Dit hoort bij kwik.']], uitwerking: 'Zwavelzuur smelt bij 11 °C.' },
           { type: 'naam', label: 'c. Welke stof heeft een dichtheid van 13,5 g/cm³?', antwoord: 'kwik', ook: [], fouten: [['zwavelzuur', 'De dichtheid van zwavelzuur is 1,84 g/cm³.'], ['water', 'De dichtheid van water is 1,00 g/cm³.']], uitwerking: 'Dat is kwik.' }
         ],
         hint: 'Klik op de tabel. Zoek eerst de goede kolom en daarna de goede rij.'
@@ -269,36 +269,36 @@ const ONDERDELEN = [
         id: '3.3', type: 'keuze', vraag: 'Je kookt een pannetje met 0,5 liter water en een grote pan met 4 liter water. Wat is bij de grote pan anders?',
         opties: [['Het water kookt bij een hogere temperatuur.', 'Het kookpunt is een stofconstante. Het hangt niet af van de hoeveelheid.'], ['Het duurt langer voordat het water kookt.', 'Er moet meer water warm worden. Het kookpunt is hetzelfde.'], ['Het water kookt bij een lagere temperatuur.', 'Het kookpunt is een stofconstante. Het hangt niet af van de hoeveelheid.'], ['Er is niets anders.', 'Kijk in de animatie wat er gebeurt als je meer vloeistof neemt.']], antwoord: 'B',
         hint: 'Kies in de animatie eerst weinig en dan veel vloeistof.',
-        uitwerking: 'B: het water kookt in beide pannen bij 373 K. In de grote pan duurt het alleen langer.'
+        uitwerking: 'B: het water kookt in beide pannen bij 100 °C. In de grote pan duurt het alleen langer.'
       },
       {
-        id: '3.4', type: 'koppel', vraag: 'Een soldeerbout kan 650 K worden. Kun je deze metalen ermee laten smelten?',
-        uitklap: { kop: 'Tabel met smeltpunten', rijen: [['metaal', 'smeltpunt (K)'], ['aluminium', '933'], ['lood', '601'], ['magnesium', '922'], ['tin', '505'], ['zink', '693']] },
+        id: '3.4', type: 'koppel', vraag: 'Een soldeerbout kan 380 °C worden. Kun je deze metalen ermee laten smelten?',
+        uitklap: { kop: 'Tabel met smeltpunten', rijen: [['metaal', 'smeltpunt (°C)'], ['aluminium', '660'], ['lood', '328'], ['magnesium', '649'], ['tin', '232'], ['zink', '420']] },
         opties: ['ja', 'nee'],
         rijen: [
-          ['lood', 'ja', 'Lood smelt al bij 601 K.'],
-          ['zink', 'nee', 'Zink smelt pas bij 693 K. De soldeerbout komt net te kort.'],
-          ['tin', 'ja', 'Tin smelt al bij 505 K.'],
-          ['magnesium', 'nee', 'Magnesium smelt pas bij 922 K.']
+          ['lood', 'ja', 'Lood smelt al bij 328 °C.'],
+          ['zink', 'nee', 'Zink smelt pas bij 420 °C. De soldeerbout komt net te kort.'],
+          ['tin', 'ja', 'Tin smelt al bij 232 °C.'],
+          ['magnesium', 'nee', 'Magnesium smelt pas bij 649 °C.']
         ],
         hint: 'De soldeerbout moet heter zijn dan het smeltpunt van het metaal.',
-        uitwerking: 'Lood (601 K) en tin (505 K) smelten onder 650 K. Zink (693 K) en magnesium (922 K) smelten pas bij een hogere temperatuur.'
+        uitwerking: 'Lood (328 °C) en tin (232 °C) smelten onder 380 °C. Zink (420 °C) en magnesium (649 °C) smelten pas bij een hogere temperatuur.'
       },
       {
         id: '3.5', type: 'stappen', vraag: 'Een fabriek heeft twee grijze draden. De ene is van nikkel, de andere van constantaan. De etiketten zijn weg.',
-        tabel: [['stof', 'dichtheid (g/cm³)', 'smeltpunt (K)'], ['constantaan', '8,90', '1540'], ['nikkel', '8,90', '1726']],
+        tabel: [['stof', 'dichtheid (g/cm³)', 'smeltpunt (°C)'], ['constantaan', '8,90', '1267'], ['nikkel', '8,90', '1453']],
         stappen: [
           { type: 'keuze', label: 'a. De fabriek meet de dichtheid van beide draden. Weet ze nu welke draad van nikkel is?', opties: [['Ja, want de dichtheid is een stofconstante.', 'Dat klopt, maar vergelijk de twee getallen eens.'], ['Nee, want beide stoffen hebben dezelfde dichtheid.', 'Met deze meting zie je geen verschil.'], ['Nee, want de dichtheid hangt af van de lengte van de draad.', 'De dichtheid hoort bij de stof. De lengte maakt niet uit.']], antwoord: 'B', uitwerking: 'B: beide stoffen hebben een dichtheid van 8,90 g/cm³.' },
-          { type: 'keuze', label: 'b. Een stukje van draad 1 smelt bij 1726 K. Van welke stof is draad 1?', opties: [['nikkel', 'Het smeltpunt klopt met de tabel.'], ['constantaan', 'Kijk welk smeltpunt er bij constantaan staat.']], antwoord: 'A', uitwerking: 'A: 1726 K is het smeltpunt van nikkel.' }
+          { type: 'keuze', label: 'b. Een stukje van draad 1 smelt bij 1453 °C. Van welke stof is draad 1?', opties: [['nikkel', 'Het smeltpunt klopt met de tabel.'], ['constantaan', 'Kijk welk smeltpunt er bij constantaan staat.']], antwoord: 'A', uitwerking: 'A: 1453 °C is het smeltpunt van nikkel.' }
         ],
         hint: 'Zoek in de tabel naar een getal dat bij de twee stoffen verschilt.'
       },
       {
-        id: '3.6', type: 'naam', vraag: 'Zilversmid Noa smelt een oud sieraad. Het metaal smelt bij 1234 K. Van welk metaal is het sieraad?', antwoord: 'zilver',
-        uitklap: { kop: 'Tabel met smeltpunten', rijen: [['metaal', 'smeltpunt (K)'], ['goud', '1337'], ['koper', '1356'], ['messing', '1170'], ['nikkel', '1726'], ['zilver', '1234']] },
-        ook: [], fouten: [['goud', 'Goud smelt bij 1337 K.'], ['messing', 'Messing smelt bij 1170 K.'], ['koper', 'Koper smelt bij 1356 K.'], ['nikkel', 'Nikkel smelt bij 1726 K.']],
+        id: '3.6', type: 'naam', vraag: 'Zilversmid Noa smelt een oud sieraad. Het metaal smelt bij 961 °C. Van welk metaal is het sieraad?', antwoord: 'zilver',
+        uitklap: { kop: 'Tabel met smeltpunten', rijen: [['metaal', 'smeltpunt (°C)'], ['goud', '1064'], ['koper', '1083'], ['messing', '897'], ['nikkel', '1453'], ['zilver', '961']] },
+        ook: [], fouten: [['goud', 'Goud smelt bij 1064 °C.'], ['messing', 'Messing smelt bij 897 °C.'], ['koper', 'Koper smelt bij 1083 °C.'], ['nikkel', 'Nikkel smelt bij 1453 °C.']],
         hint: 'Open de tabel en zoek 1234 op.',
-        uitwerking: 'In de tabel hoort 1234 K bij zilver.'
+        uitwerking: 'In de tabel hoort 961 °C bij zilver.'
       }
     ]
   },
@@ -314,7 +314,7 @@ const ONDERDELEN = [
       'Je zegt: “De **massa** van het pak meel is 1 **kilogram**.” Eerst komt de grootheid, dan het getal en dan de eenheid.'
     ],
     tabellen: [
-      { kop: 'Grootheden', rijen: [['grootheid', 'letter', 'eenheden'], ['massa', 'm', 'g, kg'], ['volume', 'V', 'cm³, mL, L'], ['temperatuur', 'T', 'K, °C'], ['dichtheid', 'ρ (rho)', 'g/cm³']] },
+      { kop: 'Grootheden', rijen: [['grootheid', 'letter', 'eenheden'], ['massa', 'm', 'g, kg'], ['volume', 'V', 'cm³, mL, L'], ['temperatuur', 'T', '°C, K'], ['dichtheid', 'ρ (rho)', 'g/cm³']] },
       { kop: 'Voorvoegsels', rijen: [['letter', 'naam', 'betekenis'], ['k', 'kilo', '1000 keer'], ['m', 'milli', '1000 keer zo klein']] }
     ],
     uitlegNa: [
@@ -336,12 +336,12 @@ const ONDERDELEN = [
         rijen: [
           ['volume', 'grootheid', 'Je kunt een volume meten, bijvoorbeeld in liter.'],
           ['milligram', 'eenheid', 'In milligram meet je een kleine massa.'],
-          ['kelvin', 'eenheid', 'In kelvin meet je de temperatuur.'],
+          ['graden Celsius', 'eenheid', 'In graden Celsius meet je de temperatuur.'],
           ['massa', 'grootheid', 'Je meet de massa met een weegschaal.'],
           ['liter', 'eenheid', 'In liter meet je een volume.']
         ],
         hint: 'Kun je er een getal voor zetten, zoals “3 …”? Dan is het een eenheid.',
-        uitwerking: 'Volume en massa zijn grootheden. Milligram, kelvin en liter zijn eenheden.'
+        uitwerking: 'Volume en massa zijn grootheden. Milligram, graden Celsius en liter zijn eenheden.'
       },
       {
         id: '4.2', type: 'stappen', vraag: 'Reken deze massa’s om.',
@@ -501,7 +501,7 @@ const ONDERDELEN = [
       },
       {
         id: '6.3', type: 'koppel', vraag: 'Van een schip vallen vier dingen in zee. Zeewater heeft een dichtheid van 1,02 g/cm³. Wat drijft en wat zinkt?',
-        uitklap: { kop: 'Tabel met dichtheden', rijen: [['stof', 'dichtheid (g/cm³)'], ['eikenhout', '0,78'], ['plexiglas', '1,20'], ['rubber', '1,2'], ['staal', '7,80'], ['ijs', '0,92']], onder: 'Dichtheid bij kamertemperatuur. Voor ijs: bij 269 K.' },
+        uitklap: { kop: 'Tabel met dichtheden', rijen: [['stof', 'dichtheid (g/cm³)'], ['eikenhout', '0,78'], ['plexiglas', '1,20'], ['rubber', '1,2'], ['staal', '7,80'], ['ijs', '0,92']], onder: 'Dichtheid bij kamertemperatuur. Voor ijs: bij −4 °C.' },
         opties: ['drijft', 'zinkt'],
         rijen: [
           ['een massieve rubberen bal', 'zinkt', '1,2 is groter dan 1,02.'],
@@ -561,7 +561,7 @@ const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'koppel', vraag: 'Je bekijkt een glazen vaas. Is dit een stofeigenschap van glas?', opties: ['ja', 'nee'], rijen: [['De vaas is doorzichtig.'], ['De vaas is 30 cm hoog.'], ['De vaas lost niet op in water.'], ['De vaas heeft een massa van 850 g.']] },
   { id: 'E2', bij: 2, type: 'keuze', vraag: 'Je hebt een plaatje ijzer en een plaatje aluminium. Ze zijn allebei grijs. Met welke proef zie je zeker welk plaatje van ijzer is?', opties: [['Kijken of het plaatje stroom geleidt.'], ['Een magneet bij elk plaatje houden.'], ['Kijken of het plaatje oplost in water.'], ['Meten hoe lang elk plaatje is.']] },
   { id: 'E3', bij: 3, type: 'naam', vraag: 'Het kookpunt en de dichtheid zijn stofeigenschappen die je met een getal aangeeft. Hoe heet zo’n stofeigenschap?' },
-  { id: 'E4', bij: 3, type: 'keuze', vraag: 'Een kleurloze vloeistof kookt bij 308 K. Welke vloeistof kan dit zijn?', tabel: [['stof', 'smeltpunt (K)', 'kookpunt (K)'], ['alcohol', '159', '351'], ['ether', '157', '308'], ['water', '273', '373']], opties: [['alcohol'], ['ether'], ['water'], ['Dat hangt af van de hoeveelheid vloeistof.']] },
+  { id: 'E4', bij: 3, type: 'keuze', vraag: 'Een kleurloze vloeistof kookt bij 35 °C. Welke vloeistof kan dit zijn?', tabel: [['stof', 'smeltpunt (°C)', 'kookpunt (°C)'], ['alcohol', '−114', '78'], ['ether', '−116', '35'], ['water', '0', '100']], opties: [['alcohol'], ['ether'], ['water'], ['Dat hangt af van de hoeveelheid vloeistof.']] },
   { id: 'E5', bij: 4, type: 'getal', vraag: 'Een muis heeft een massa van 0,021 kg. Hoeveel gram is dat?', eenheid: 'g' },
   { id: 'E6', bij: 4, type: 'getal', vraag: 'In een vaas past 640 mL water. Hoeveel liter is dat?', eenheid: 'L' },
   { id: 'E7', bij: 5, type: 'getal', vraag: 'Een stenen blokje is 6 cm lang, 5 cm breed en 2 cm hoog. De massa is 108 g. Bereken de dichtheid.', eenheid: 'g/cm³' },
@@ -1190,7 +1190,7 @@ const SIMS = {
   // Onderdeel 1: verander de grootte, de vorm of de stof van een voorwerp. Wat blijft gelijk?
   stuk(el) {
     // naam, dichtheid, kleur, tekst bij de kleur, geleidt stroom, smeltpunt, op water
-    const STOF = [['koper', 8.96, '#C9764A', 'roodbruin', 'ja', '1356 K', 'zinkt'], ['aluminium', 2.7, '#C3C9D6', 'grijs', 'ja', '933 K', 'zinkt'], ['paraffine', .85, '#F6F1E4', 'wit', 'nee', '325 K', 'drijft']], VORM = ['blok', 'staaf', 'bol'];
+    const STOF = [['koper', 8.96, '#C9764A', 'roodbruin', 'ja', '1083 °C', 'zinkt'], ['aluminium', 2.7, '#C3C9D6', 'grijs', 'ja', '660 °C', 'zinkt'], ['paraffine', .85, '#F6F1E4', 'wit', 'nee', '52 °C', 'drijft']], VORM = ['blok', 'staaf', 'bol'];
     const RIJ = ['vorm', 'volume', 'massa', 'kleur', 'geleidt stroom', 'smeltpunt', 'op water'];
     let s = 0, v = 0, V = 60, gedaan = {}, oud = null, tik = 0;
     el.innerHTML = `<h3>Wat verandert er, en wat niet?</h3><p>Verander de grootte en de vorm van het voorwerp. Welke rijen in de tabel worden geel? Kies daarna een andere stof.</p>
@@ -1274,41 +1274,41 @@ const SIMS = {
 
   // Onderdeel 3: verwarm drie kleurloze vloeistoffen en herken ze aan het kookpunt.
   koken(el) {
-    const STOF = [['alcohol', 351], ['ether', 308], ['water', 373]], HOEV = [50, 100, 200], EIND = 17;
+    const STOF = [['alcohol', 78], ['ether', 35], ['water', 100]], HOEV = [50, 100, 200], EIND = 17;
     const fles = [0, 1, 2]; for (let i = 2; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [fles[i], fles[j]] = [fles[j], fles[i]]; }
-    let n = 0, h = 1, T = 293, tijd = 0, aan = false, klok = 0, lijn = [], oude = [], goed = [], gezegd = '';
+    let n = 0, h = 1, T = 20, tijd = 0, aan = false, klok = 0, lijn = [], oude = [], goed = [], gezegd = '';
     el.innerHTML = `<h3>Meet het kookpunt</h3><p>In drie flessen zit een kleurloze vloeistof. Verwarm elke vloeistof en lees af waar de temperatuur blijft staan. Kook dezelfde vloeistof ook eens met een andere hoeveelheid.</p>
       <p class="kies">Vloeistof uit:</p><div class="k1">${knoppen(['fles 1', 'fles 2', 'fles 3'], 0)}</div><p class="kies">Hoeveelheid:</p><div class="k2">${knoppen(HOEV.map(x => x + ' mL'), 1)}</div>
       <svg class="breedbeeld" viewBox="0 0 600 330" role="img" aria-label="Een erlenmeyer op een elektrische kookplaat met een thermometer, en een grafiek van de temperatuur"></svg>
-      <div class="keer acties"></div><p class="bekzeg" aria-live="polite"></p>${tabel([['stof', 'kookpunt'], ...STOF.map(x => [x[0], x[1] + ' K'])])}<p class="kies">Welke vloeistof zit er in deze fles?</p><div class="k3">${knoppen(STOF.map(x => x[0]), -1)}</div><div class="mld" aria-live="polite"></div><p class="doelen"></p>`;
+      <div class="keer acties"></div><p class="bekzeg" aria-live="polite"></p>${tabel([['stof', 'kookpunt'], ...STOF.map(x => [x[0], x[1] + ' °C'])])}<p class="kies">Welke vloeistof zit er in deze fles?</p><div class="k3">${knoppen(STOF.map(x => x[0]), -1)}</div><div class="mld" aria-live="polite"></div><p class="doelen"></p>`;
     const zeg = x => { if (x !== gezegd) { gezegd = x; $('.bekzeg', el).innerHTML = tekst(x); } }, kp = () => STOF[fles[n]][1];
     const stand = () => doelen(el, 'Herkend:', [0, 1, 2].map(i => ['fles ' + (i + 1), goed[i]]));
-    const start = () => { if (lijn.length > 5) oude = [...oude.filter(o => o.h !== h), { h: lijn.h, p: lijn }].filter(o => o.h !== h); T = 293; tijd = 0; lijn = []; lijn.h = h; };
+    const start = () => { if (lijn.length > 5) oude = [...oude.filter(o => o.h !== h), { h: lijn.h, p: lijn }].filter(o => o.h !== h); T = 20; tijd = 0; lijn = []; lijn.h = h; };
     const knop = () => acties(el, [[aan ? 'Zet de plaat uit' : 'Zet de plaat aan', () => { if (!aan) start(); aan = !aan; knop(); }]]);
-    const leeg = () => { aan = false; T = 293; tijd = 0; knop(); zeg('Zet de plaat aan. We gebruiken een elektrische plaat en geen vlam, want sommige vloeistoffen zijn brandbaar.'); };
+    const leeg = () => { aan = false; T = 20; tijd = 0; knop(); zeg('Zet de plaat aan. We gebruiken een elektrische plaat en geen vlam, want sommige vloeistoffen zijn brandbaar.'); };
     $('.k1', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => { n = i; lijn = []; oude = []; drukIn($('.k1', el), i); drukIn($('.k3', el), goed[i] ? fles[i] : -1); $('.mld', el).innerHTML = ''; leeg(); }; });
     $('.k2', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => { if (i === h) return; if (lijn.length > 5) oude = [...oude.filter(o => o.h !== lijn.h), { h: lijn.h, p: lijn }]; lijn = []; h = i; oude = oude.filter(o => o.h !== i); drukIn($('.k2', el), i); leeg(); }; });
     $('.k3', el).querySelectorAll('button').forEach((b, i) => { b.onclick = () => {
       drukIn($('.k3', el), i); const gemeten = [lijn, ...oude.map(o => o.p)].some(l => l.some(q => q[1] >= kp()));
       if (!gemeten) { $('.mld', el).innerHTML = meld('let', '<p>Verwarm de vloeistof eerst tot hij kookt.</p>'); return; }
       const ok = i === fles[n]; if (ok) goed[n] = 1; stand();
-      $('.mld', el).innerHTML = meld(ok ? 'goed' : 'fout', `<p><b>${ok ? `✓ Goed, het is ${STOF[i][0]}.` : 'Dat klopt niet.'}</b> ${ok ? `Het kookpunt is ${kp()} K.` : 'Vergelijk de temperatuur bij het koken met de tabel.'}${ok && goed[0] && goed[1] && goed[2] ? ' Je hebt alle drie de flessen herkend.' : ''}</p>`);
+      $('.mld', el).innerHTML = meld(ok ? 'goed' : 'fout', `<p><b>${ok ? `✓ Goed, het is ${STOF[i][0]}.` : 'Dat klopt niet.'}</b> ${ok ? `Het kookpunt is ${kp()} °C.` : 'Vergelijk de temperatuur bij het koken met de tabel.'}${ok && goed[0] && goed[1] && goed[2] ? ' Je hebt alle drie de flessen herkend.' : ''}</p>`);
     }; });
     leeg(); stand();
-    const X = q => 372 + 212 * q / EIND, Y = q => 268 - 220 * (q - 285) / 100;
+    const X = q => 372 + 212 * q / EIND, Y = q => 268 - 220 * (q - 12) / 100;
     lus(el, dt => {
       klok += dt;
       if (aan) {
         tijd += dt / 1000; T = Math.min(kp(), T + dt / 1000 * 2000 / HOEV[h]);
         if (!lijn.length || tijd - lijn.at(-1)[0] > .1) lijn.push([tijd, T]);
-        zeg(T >= kp() ? `De vloeistof kookt. De temperatuur blijft staan op **${kp()} K**, ook al verwarm je door.` : 'De temperatuur stijgt.');
+        zeg(T >= kp() ? `De vloeistof kookt. De temperatuur blijft staan op **${kp()} °C**, ook al verwarm je door.` : 'De temperatuur stijgt.');
         if (tijd >= EIND) { aan = false; knop(); }
       }
       const kook = aan && T >= kp(), hoog = [34, 54, 88][h], y0 = 244, br = q => 62 - .44 * q;
       let s = `<rect x="66" y="252" width="190" height="34" rx="6" fill="#5C678A" stroke="#001343" stroke-width="3"/><rect x="92" y="244" width="138" height="9" rx="3" fill="${aan ? '#E8502C' : '#3A4568'}"/><path d="M${161 - br(0)} ${y0}L${161 - br(hoog)} ${y0 - hoog}H${161 + br(hoog)}L${161 + br(0)} ${y0}z" fill="#CFE9F5"/>`;
       if (kook) s += Array.from({ length: 12 }, (_, i) => { const f = (klok / 900 + i * .37) % 1; return `<circle cx="${(161 + ((i * 41) % 80 - 40) * (1 - .3 * f)).toFixed(1)}" cy="${(y0 - 6 - (hoog - 12) * f).toFixed(1)}" r="${(3 + 4 * f).toFixed(1)}" fill="#fff" stroke="#6FA7B8" stroke-width="1.500"/>`; }).join('') + [0, 1, 2].map(i => { const f = (klok / 1800 + i / 3) % 1; return `<circle cx="${(148 + 14 * Math.sin(f * 5 + i)).toFixed(1)}" cy="${(92 - 60 * f).toFixed(1)}" r="${(7 + 9 * f).toFixed(1)}" fill="#C9D6E8" opacity="${(.8 * (1 - f)).toFixed(2)}"/>`; }).join('');
-      s += `<path d="M140 96V130L98 236a8 8 0 0 0 8 10H216a8 8 0 0 0 8 -10L182 130V96M134 96H188" fill="none" stroke="#001343" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M170 34V232" stroke="#001343" stroke-width="9" stroke-linecap="round"/><path d="M170 34V232" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="182" y="22" width="104" height="42" rx="8" fill="#001343"/><text class="licht" x="234" y="51" style="font-size:23px">${Math.round(T)} K</text>`;
-      s += `<path class="as" d="M372 34V268H590"/><text class="links" x="346" y="24">temperatuur</text><text class="rechts" x="590" y="296">tijd</text>${[300, 340, 380].map(q => `<path d="M366 ${Y(q)}H372" stroke="#001343" stroke-width="3"/><text class="rechts" x="362" y="${Y(q) + 6}">${q}</text>`).join('')}`;
+      s += `<path d="M140 96V130L98 236a8 8 0 0 0 8 10H216a8 8 0 0 0 8 -10L182 130V96M134 96H188" fill="none" stroke="#001343" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M170 34V232" stroke="#001343" stroke-width="9" stroke-linecap="round"/><path d="M170 34V232" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="182" y="22" width="104" height="42" rx="8" fill="#001343"/><text class="licht" x="234" y="51" style="font-size:23px">${Math.round(T)} °C</text>`;
+      s += `<path class="as" d="M372 34V268H590"/><text class="links" x="346" y="24">temperatuur</text><text class="rechts" x="590" y="296">tijd</text>${[20, 60, 100].map(q => `<path d="M366 ${Y(q)}H372" stroke="#001343" stroke-width="3"/><text class="rechts" x="362" y="${Y(q) + 6}">${q}</text>`).join('')}`;
       const pad = p => 'M' + p.map(q => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L');
       s += oude.map(o => `<path d="${pad(o.p)}" fill="none" stroke="#7C859C" stroke-width="3" stroke-dasharray="7 6"/>`).join('') + (lijn.length > 1 ? `<path class="lijntje" d="${pad(lijn)}"/>` : '') + (oude.length ? `<path d="M380 316H412" stroke="#7C859C" stroke-width="3" stroke-dasharray="7 6"/><text class="links" x="420" y="322" style="font-size:17px">eerdere meting</text>` : '');
       $('svg', el).innerHTML = s;
