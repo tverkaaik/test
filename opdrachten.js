@@ -359,10 +359,10 @@ const OPDRACHTEN = [
 
   {
     titel: 'Rekenen aan pH',
-    bestand: '',
+    bestand: 'ph-berekeningen-vwo.html',
     onderwerp: 'Zuren en Basen',
     klas: '5 vwo',
-    omschrijving: ''
+    omschrijving: 'Bereken de pH van sterke en zwakke zuren en basen, ook na verdunnen en mengen, en reken terug van pH naar molariteit. Met exitticket.'
   },
 
   {
