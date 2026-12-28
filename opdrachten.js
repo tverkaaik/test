@@ -341,6 +341,46 @@ const OPDRACHTEN = [
     omschrijving: 'Verander een concentratie, het volume of de temperatuur, voorspel welke kant het evenwicht op schuift en kies de beste omstandigheden voor een fabriek. Met exitticket.'
   },
 
+  {
+    titel: 'Zuren en zure oplossingen',
+    bestand: '',
+    onderwerp: 'Zuren en Basen',
+    klas: '5 vwo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Basen en basische oplossingen',
+    bestand: '',
+    onderwerp: 'Zuren en Basen',
+    klas: '5 vwo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Rekenen aan pH',
+    bestand: '',
+    onderwerp: 'Zuren en Basen',
+    klas: '5 vwo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Zuur-basereacties',
+    bestand: '',
+    onderwerp: 'Zuren en Basen',
+    klas: '5 vwo',
+    omschrijving: ''
+  },
+
+  {
+    titel: 'Zuur-basetitraties',
+    bestand: '',
+    onderwerp: 'Zuren en Basen',
+    klas: '5 vwo',
+    omschrijving: ''
+  },
+
   /* ----- mavo ----- */
 
   {
