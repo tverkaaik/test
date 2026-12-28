@@ -235,6 +235,14 @@ const OPDRACHTEN = [
     omschrijving: 'Voer zelf een titratie uit met buret en indicator en bereken de molariteit of het gehalte. Met exitticket.'
   },
 
+  {
+    titel: 'Redoxreacties',
+    bestand: 'redoxreacties.html',
+    onderwerp: 'Redox',
+    klas: '5 havo',
+    omschrijving: 'Herken redoxreacties, stel ze op uit halfreacties en bekijk hoe een batterij, een brandstofcel en een accu werken. Met exitticket.'
+  },
+
   /* ----- vwo ----- */
 
   {
