@@ -40,7 +40,7 @@ const OPDRACHTEN = [
     bestand: 'onderzoek-doen.html',
     onderwerp: 'Practicum en onderzoek',
     klas: '3 havo',
-    omschrijving: 'Leer de stappen van een onderzoek, houd handelingen, waarnemingen en conclusies uit elkaar en zoek uit welk wit poeder in welk potje zit. Met exitticket.'
+    omschrijving: 'Leer de stappen van een onderzoek, houd handelingen, waarnemingen en conclusies uit elkaar en zoek met proeven en een naslagboek uit wat een onbekend wit poeder is. Met exitticket.'
   },
 
   {
@@ -153,6 +153,14 @@ const OPDRACHTEN = [
     onderwerp: 'Koolstofchemie',
     klas: '5 havo',
     omschrijving: 'Bouw en splits koolhydraten, vetten en eiwitten, lees hun structuurformules en ontdek wanneer een enzym werkt. Met verdieping over DNA en exitticket.'
+  },
+
+  {
+    titel: 'Kunststoffen',
+    bestand: 'kunststoffen-havo.html',
+    onderwerp: 'Koolstofchemie',
+    klas: '5 havo',
+    omschrijving: 'Bouw zelf stukjes additie- en condensatiepolymeer, leid de monomeren af en verklaar waarom een kunststof smelt, veert of buigt. Met exitticket.'
   },
 
   {
