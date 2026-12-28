@@ -63,7 +63,7 @@ const INSTELLINGEN = {
   onderdelen: [1, 2, 3, 4, 5],
 
   // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'ph-berekeningen-v5-v2'.
-  versie: 'ph-berekeningen-v5-v1'
+  versie: 'ph-berekeningen-v5-v2'
 };
 
 const ONDERDELEN = [
@@ -236,14 +236,14 @@ const ONDERDELEN = [
     eq: 'HZ (aq) + H2O (l) <-> H3O^+ (aq) + Z^- (aq)',
     uitlegNa: [
       '**{K_z} = «{[H3O^+]} {[Z^-]}|{[HZ]}»**',
-      'Water staat niet in de breuk. Noem de beginconcentratie c en stel dat er **x** mol/L ioniseert. Dan is bij evenwicht {[H3O^+]} = x, {[Z^-]} = x en {[HZ]} = c − x. Invullen geeft {K_z} = «{x^2}|c − x». Dat werk je om tot **{x^2} + {K_z}·x − {K_z}·c = 0**, en dan gebruik je de abc-formule.',
-      'Soms mag het sneller. Is x heel klein vergeleken met c, dan is c − x bijna gelijk aan c. Je houdt over: x ≈ √({K_z}·c). **Controleer achteraf:** is x meer dan 5% van c, reken dan alsnog met de abc-formule.',
+      'Water staat niet in de breuk. Noem de beginconcentratie c en stel dat er **x** mol/L ioniseert. Dan is bij evenwicht {[H3O^+]} = x, {[Z^-]} = x en {[HZ]} = c − x. Invullen geeft {K_z} = «{x^2}|c − x». Dat werk je om tot **{x^2} + {K_z}·x − {K_z}·c = 0**, en dan gebruik je de abc-formule. **Zo exact rekenen is de norm.** Het is altijd goed.',
+      '**Extra handigheidje: x verwaarlozen.** Is de beginconcentratie minstens 100 keer zo groot als de zuurconstante, dus «c|{K_z}» ≥ 100, dan mag je x in de noemer weglaten. Je houdt over: x ≈ √({K_z}·c). Dit mag, maar het hoeft nooit. Is «c|{K_z}» kleiner dan 100, dan moet je exact rekenen.',
       'Het deel dat geïoniseerd is, druk je uit in procenten: «{[H3O^+]}|c» × 100%.'
     ],
     regel: ['**De pH neem je altijd van x, nooit van de molariteit.** Een zwak zuur heeft een hogere pH dan een sterk zuur met dezelfde molariteit.'],
     sim: ['zoekx', 'verdund'],
     voorbeeld: [
-      { naam: 'methaanzuur', vraag: 'Een spray tegen mijten in bijenkasten bevat 0,25 mol/L methaanzuur, {HCOOH}. {K_z} = {1,8·10^-4}. Bereken de pH.', eq: 'HCOOH (aq) + H2O (l) <-> H3O^+ (aq) + HCOO^- (aq)', tabel: [['mol/L', '{[HCOOH]}', '{[H3O^+]}', '{[HCOO^-]}'], ['begin', '0,25', '0', '0'], ['omgezet', '−x', '+x', '+x'], ['evenwicht', '0,25 − x', 'x', 'x']], regels: ['{K_z} = «{x^2}|0,25 − x» = {1,8·10^-4}', '{x^2} + {1,8·10^-4}·x − {4,5·10^-5} = 0', 'x = «−{1,8·10^-4} + √({(1,8·10^-4)^2} + 4 × {4,5·10^-5})|2» = {6,6·10^-3} mol/L', 'pH = −log({6,6·10^-3}) = **2,18**', 'Er is {6,6·10^-3} : 0,25 × 100% = 2,6% geïoniseerd. Dat is minder dan 5%, dus de snelle methode had ook gemogen: x ≈ √({1,8·10^-4} × 0,25) = {6,7·10^-3} mol/L geeft pH 2,17. Dat scheelt maar 0,01.'] }
+      { naam: 'methaanzuur', vraag: 'Een spray tegen mijten in bijenkasten bevat 0,25 mol/L methaanzuur, {HCOOH}. {K_z} = {1,8·10^-4}. Bereken de pH.', eq: 'HCOOH (aq) + H2O (l) <-> H3O^+ (aq) + HCOO^- (aq)', tabel: [['mol/L', '{[HCOOH]}', '{[H3O^+]}', '{[HCOO^-]}'], ['begin', '0,25', '0', '0'], ['omgezet', '−x', '+x', '+x'], ['evenwicht', '0,25 − x', 'x', 'x']], regels: ['{K_z} = «{x^2}|0,25 − x» = {1,8·10^-4}', '{x^2} + {1,8·10^-4}·x − {4,5·10^-5} = 0', 'x = «−{1,8·10^-4} + √({(1,8·10^-4)^2} + 4 × {4,5·10^-5})|2» = {6,6·10^-3} mol/L', 'pH = −log({6,6·10^-3}) = **2,18**', 'Er is {6,6·10^-3} : 0,25 × 100% = 2,6% geïoniseerd.', '**Handigheidje:** 0,25 : {1,8·10^-4} = 1400. Dat is meer dan 100, dus x verwaarlozen had hier ook gemogen: x ≈ √({1,8·10^-4} × 0,25) = {6,7·10^-3} mol/L geeft pH 2,17. Dat scheelt maar 0,01.'] }
     ],
     opgaven: [
       {
@@ -251,7 +251,7 @@ const ONDERDELEN = [
         eq: 'HClO (aq) + H2O (l) <-> H3O^+ (aq) + ClO^- (aq)',
         stappen: [
           { type: 'voorwaarde', label: 'a. Stel de evenwichtsvoorwaarde op.', naam: '{K_z}', deeltjes: ['HClO', 'H2O', 'H3O^+', 'ClO^-'], antwoord: 'N1 X0 T1 T1', uitwerking: 'Water is het oplosmiddel en valt weg.' },
-          { type: 'getal', label: 'b. Bereken {[H3O^+]} in een oplossing van 0,050 mol/L {HClO}.', antwoord: 4.47014e-5, eenheid: 'mol/L', signif: 2, fouten: [[2e-9, 'Neem nog de wortel.'], [.05, 'Dit is de molariteit. {HClO} is een zwak zuur.']], uitwerking: '«{x^2}|0,050 − x» = {4,0·10^-8}. x is hier heel klein, dus {x^2} ≈ {4,0·10^-8} × 0,050 = {2,0·10^-9}. x = {4,5·10^-5} mol/L.' },
+          { type: 'getal', label: 'b. Bereken {[H3O^+]} in een oplossing van 0,050 mol/L {HClO}.', antwoord: 4.47014e-5, eenheid: 'mol/L', signif: 2, fouten: [[2e-9, 'Neem nog de wortel.'], [.05, 'Dit is de molariteit. {HClO} is een zwak zuur.']], uitwerking: '«{x^2}|0,050 − x» = {4,0·10^-8}, dus {x^2} + {4,0·10^-8}·x − {2,0·10^-9} = 0. Dat geeft x = {4,5·10^-5} mol/L. x verwaarlozen mag hier ook, want 0,050 : {4,0·10^-8} is veel groter dan 100.' },
           { type: 'getal', label: 'c. Bereken de pH.', antwoord: 4.34968, eenheid: '', dec: 2, fouten: [[1.30103, 'Je hebt de molariteit gebruikt. Neem −log van {[H3O^+]}.'], [7.39794, 'Dit is −log {K_z}.']], uitwerking: 'pH = −log({4,47·10^-5}) = 4,35' }
         ],
         hint: 'Noem {[H3O^+]} en {[ClO^-]} allebei x.'
@@ -268,18 +268,18 @@ const ONDERDELEN = [
       {
         id: '3.3', type: 'stappen', vraag: 'Met chloorethaanzuur, {CH2ClCOOH}, worden wratten behandeld. Je onderzoekt een sterk verdunde oplossing van 0,020 mol/L. {K_z} = {1,3·10^-3}.',
         stappen: [
-          { type: 'getal', label: 'a. Bereken x eerst met de snelle methode, dus zonder x in de noemer.', antwoord: .00509902, eenheid: 'mol/L', signif: 2, fouten: [[2.6e-5, 'Neem nog de wortel.'], [.00449029, 'Dit is het antwoord met de abc-formule. Laat hier x in de noemer weg.']], uitwerking: 'x ≈ √({1,3·10^-3} × 0,020) = {5,1·10^-3} mol/L.' },
-          { type: 'keuze', label: 'b. Mag je deze methode hier gebruiken?', opties: [['Ja, want {K_z} is kleiner dan 1.', 'Dat geldt voor elk zwak zuur. Vergelijk x met de molariteit.'], ['Ja, want x is kleiner dan 0,020.', 'x is altijd kleiner dan c. De vraag is hoeveel kleiner.'], ['Nee, want x is ongeveer een kwart van 0,020.', 'c − x is dus veel kleiner dan c.'], ['Nee, die methode geldt alleen voor basen.', 'Hij werkt bij zuren en basen, zolang x klein genoeg is.']], antwoord: 'C', uitwerking: 'C: {5,1·10^-3} : 0,020 = 25%. Dat is veel meer dan 5%.' },
-          { type: 'getal', label: 'c. Bereken de pH met de abc-formule.', antwoord: 2.34773, eenheid: '', dec: 2, fouten: [[2.29251, 'Dit is de pH volgens de snelle methode.'], [1.69897, 'Dit is de pH van een sterk zuur met deze molariteit.']], uitwerking: '{x^2} + {1,3·10^-3}·x − {2,6·10^-5} = 0 geeft x = {4,5·10^-3} mol/L. pH = 2,35.' }
+          { type: 'getal', label: 'a. Hoeveel keer zo groot als {K_z} is de beginconcentratie? Bereken c : {K_z}.', antwoord: 15.3846, eenheid: '', signif: 2, fouten: [[.065, 'Je hebt de deling omgedraaid. Deel c door {K_z}.'], [2.6e-5, 'Je hebt vermenigvuldigd. Deel c door {K_z}.']], uitwerking: '0,020 : {1,3·10^-3} = 15' },
+          { type: 'keuze', label: 'b. Mag je x in de noemer verwaarlozen?', opties: [['Ja, want {K_z} is kleiner dan 1.', 'Dat geldt voor elk zwak zuur. Kijk naar je antwoord op a.'], ['Ja, want c is groter dan {K_z}.', 'Groter is niet genoeg. Hoeveel keer zo groot moet c minstens zijn?'], ['Nee, want c : {K_z} is kleiner dan 100.', 'x is hier te groot vergeleken met c.'], ['Nee, dat mag alleen bij basen.', 'De vuistregel geldt voor zwakke zuren en voor zwakke basen.']], antwoord: 'C', uitwerking: 'C: c : {K_z} = 15 en dat is kleiner dan 100. Je moet dus exact rekenen.' },
+          { type: 'getal', label: 'c. Bereken de pH.', antwoord: 2.34773, eenheid: '', dec: 2, fouten: [[2.29251, 'Je hebt x in de noemer verwaarloosd. Dat mag hier niet.'], [1.69897, 'Dit is de pH van een sterk zuur met deze molariteit.']], uitwerking: '{x^2} + {1,3·10^-3}·x − {2,6·10^-5} = 0 geeft x = {4,5·10^-3} mol/L. pH = 2,35. Met verwaarlozen zou je 2,29 vinden, en dat is fout.' }
         ],
-        hint: 'Vergelijk x met de molariteit: hoeveel procent is het?'
+        hint: 'De vuistregel: x verwaarlozen mag alleen als c minstens 100 keer zo groot is als {K_z}.'
       },
       {
         id: '3.4', type: 'stappen', vraag: 'Kunstmest bevat vaak ammoniumnitraat. Een tuinder lost 4,0 g {NH4NO3} (80,04 g/mol) op in water tot 200 mL. Het ammoniumion is een zwak zuur met {K_z} = {5,6·10^-10}. Het nitraation doet niets met de pH.',
         eq: 'NH4^+ (aq) + H2O (l) <-> H3O^+ (aq) + NH3 (aq)',
         stappen: [
           { type: 'getal', label: 'a. Bereken de beginconcentratie {NH4^+}.', antwoord: .249875, eenheid: 'mol/L', signif: 2, fouten: [[.049975, 'Dit is het aantal mol. Deel nog door het volume.']], uitwerking: '4,0 : 80,04 = 0,0500 mol. 0,0500 : 0,200 = 0,25 mol/L.' },
-          { type: 'getal', label: 'b. Bereken de pH.', antwoord: 4.92706, eenheid: '', dec: 2, fouten: [[.60228, '{NH4^+} is een zwak zuur. Gebruik {K_z}.'], [9.07294, 'Dit is de pOH.'], [9.85412, 'Je bent de wortel vergeten.']], uitwerking: '{x^2} ≈ {5,6·10^-10} × 0,25 = {1,4·10^-10}, dus x = {1,18·10^-5} mol/L. Dat is veel minder dan 5% van 0,25. pH = 4,93.' }
+          { type: 'getal', label: 'b. Bereken de pH.', antwoord: 4.92706, eenheid: '', dec: 2, fouten: [[.60228, '{NH4^+} is een zwak zuur. Gebruik {K_z}.'], [9.07294, 'Dit is de pOH.'], [9.85412, 'Je bent de wortel vergeten.']], uitwerking: '{x^2} + {5,6·10^-10}·x − {1,4·10^-10} = 0 geeft x = {1,18·10^-5} mol/L. pH = 4,93. x verwaarlozen mag hier ook, want 0,25 : {5,6·10^-10} is veel groter dan 100.' }
         ],
         hint: 'Een ion rekent net zo als een molecuul: {[H3O^+]} = x en {[NH4^+]} = 0,25 − x.'
       },
@@ -287,7 +287,7 @@ const ONDERDELEN = [
         id: '3.5', type: 'stappen', vraag: 'Een bakker gebruikt propaanzuur, {CH3CH2COOH}, tegen schimmel. {K_z} = {1,4·10^-5}. Je vergelijkt oplossing P van 0,50 mol/L met oplossing Q, die 100 keer verdund is: 0,0050 mol/L.',
         stappen: [
           { type: 'getal', label: 'a. Hoeveel procent van het zuur is geïoniseerd in oplossing P?', antwoord: .527755, eenheid: '%', signif: 2, marge: .006, fouten: [[.00527755, 'Vermenigvuldig nog met 100%.'], [.263878, 'Dit is {[H3O^+]} keer 100. Deel nog door de molariteit.']], uitwerking: 'x = {2,64·10^-3} mol/L. {2,64·10^-3} : 0,50 × 100% = 0,53%.' },
-          { type: 'getal', label: 'b. En in oplossing Q?', antwoord: 5.15333, eenheid: '%', signif: 2, marge: .06, fouten: [[5.2915, 'Je zit dicht bij 5%, dus gebruik de abc-formule.'], [.527755, 'De concentratie is kleiner, dus het evenwicht ligt anders.'], [52.7755, 'Reken x opnieuw uit met c = 0,0050.']], uitwerking: '{x^2} + {1,4·10^-5}·x − {7,0·10^-8} = 0 geeft x = {2,58·10^-4} mol/L. {2,58·10^-4} : 0,0050 × 100% = 5,2%.' },
+          { type: 'getal', label: 'b. En in oplossing Q?', antwoord: 5.15333, eenheid: '%', signif: 2, marge: .06, ook: [[5.2915, 'Je hebt x in de noemer verwaarloosd. Dat mag hier, want c : {K_z} = 360. Exact is het 5,2%.']], fouten: [[.527755, 'De concentratie is kleiner, dus het evenwicht ligt anders.'], [52.7755, 'Reken x opnieuw uit met c = 0,0050.']], uitwerking: '{x^2} + {1,4·10^-5}·x − {7,0·10^-8} = 0 geeft x = {2,58·10^-4} mol/L. {2,58·10^-4} : 0,0050 × 100% = 5,2%.' },
           { type: 'keuze', label: 'c. Wat klopt er over het verdunnen van een zwak zuur?', opties: [['Een groter deel ioniseert en de pH stijgt.', 'Het evenwicht schuift naar de kant met meer opgeloste deeltjes, maar per liter zijn er toch minder {H3O^+}-ionen.'], ['Een groter deel ioniseert en de pH daalt.', '{[H3O^+]} ging van {2,6·10^-3} naar {2,6·10^-4} mol/L.'], ['Een kleiner deel ioniseert en de pH stijgt.', 'Vergelijk je antwoorden op a en b.'], ['Hetzelfde deel ioniseert en de pH blijft gelijk.', 'Vergelijk je antwoorden op a en b.']], antwoord: 'A', uitwerking: 'A: het percentage stijgt van 0,53% naar 5,2%. {[H3O^+]} wordt 10 keer zo klein, dus de pH stijgt met 1. Bij een sterk zuur zou de pH met 2 stijgen.' }
         ],
         hint: 'percentage = x : c × 100%'
@@ -295,7 +295,7 @@ const ONDERDELEN = [
       {
         id: '3.6', type: 'stappen', vraag: 'Fenol, {C6H5OH}, was het eerste ontsmettingsmiddel in operatiekamers. Een arts loste 2,0 g fenol (94,11 g/mol) op tot 250 mL. {K_z} = {1,0·10^-10}.',
         stappen: [
-          { type: 'getal', label: 'a. Bereken de pH.', antwoord: 5.53529, eenheid: '', dec: 2, fouten: [[1.07055, 'Fenol is een zwak zuur. Gebruik {K_z}.'], [5.83632, 'Deel het aantal mol eerst door het volume.'], [11.07058, 'Je bent de wortel vergeten.']], uitwerking: '2,0 : 94,11 : 0,250 = 0,0850 mol/L. {x^2} ≈ {1,0·10^-10} × 0,0850, dus x = {2,9·10^-6} mol/L. pH = 5,54.' },
+          { type: 'getal', label: 'a. Bereken de pH.', antwoord: 5.53529, eenheid: '', dec: 2, fouten: [[1.07055, 'Fenol is een zwak zuur. Gebruik {K_z}.'], [5.83632, 'Deel het aantal mol eerst door het volume.'], [11.07058, 'Je bent de wortel vergeten.']], uitwerking: '2,0 : 94,11 : 0,250 = 0,0850 mol/L. {x^2} + {1,0·10^-10}·x − {8,5·10^-12} = 0 geeft x = {2,9·10^-6} mol/L. pH = 5,54.' },
           { type: 'keuze', label: 'b. Zoutzuur met dezelfde pH als deze fenoloplossing heeft een molariteit van …', opties: [['0,0850 mol/L', 'Dan zou de pH 1,07 zijn.'], ['{2,9·10^-6} mol/L', 'Bij een sterk zuur is de molariteit gelijk aan {[H3O^+]}.'], ['{1,0·10^-10} mol/L', 'Dit is {K_z} van fenol.']], antwoord: 'B', uitwerking: 'B: dezelfde pH betekent dezelfde {[H3O^+]}. Bij een sterk zuur is dat ook de molariteit.' }
         ],
         hint: 'Reken eerst de molariteit uit.'
@@ -316,6 +316,7 @@ const ONDERDELEN = [
     uitlegNa: [
       '**{K_b} = «{[HB^+]} {[OH^-]}|{[B]}»**',
       'De berekening gaat net als bij een zwak zuur. Alleen is x nu **{[OH^-]}**. Uit x volgt dus eerst de **pOH** en daarna de pH.',
+      'Ook hier is **exact berekenen de norm**. Het handigheidje mag alleen als de beginconcentratie minstens 100 keer zo groot is als de baseconstante: «c|{K_b}» ≥ 100.',
       'Is de base een ion uit een zout, zoals {CO3^2-} in {Na2CO3}, los het zout dan eerst op papier op. Zo weet je de beginconcentratie van het ion.',
       'Een zuur en de base die ervan overblijft, horen bij elkaar. Hun constanten hangen samen: **{K_z} × {K_b} = {K_w}**. Weet je de ene, dan kun je de andere berekenen. Een sterker zuur hoort dus bij een zwakkere base.'
     ],
@@ -362,7 +363,7 @@ const ONDERDELEN = [
       },
       {
         id: '4.4', type: 'keuze', vraag: 'Lotte berekent de pH van 0,20 mol/L ethylamine, {C2H5NH2}, met {K_b} = {4,5·10^-4}. Ze schrijft: “{x^2} + {4,5·10^-4}·x − {9,0·10^-5} = 0, dus x = {9,3·10^-3} mol/L. De pH is −log({9,3·10^-3}) = 2,03.” Wat gaat er mis?',
-        opties: [['De abc-formule had niet gehoeven, want x is klein.', 'x is 4,6% van 0,20. De snelle methode mag net, maar de abc-formule is nooit fout.'], ['x is hier {[OH^-]}. Ze heeft de pOH berekend.', 'De pH is 14,00 − 2,03 = 11,97.'], ['Ze had {K_z} van ethylamine moeten gebruiken.', 'Ethylamine is een base, dus {K_b} is goed.'], ['Ze had 0,20 mol/L direct moeten invullen in de formule voor de pOH.', 'Dat mag alleen bij een sterke base.']], antwoord: 'B',
+        opties: [['De abc-formule had niet gehoeven, want x is klein.', '0,20 : {4,5·10^-4} = 440, dus x verwaarlozen mag. Maar exact rekenen is de norm en nooit fout.'], ['x is hier {[OH^-]}. Ze heeft de pOH berekend.', 'De pH is 14,00 − 2,03 = 11,97.'], ['Ze had {K_z} van ethylamine moeten gebruiken.', 'Ethylamine is een base, dus {K_b} is goed.'], ['Ze had 0,20 mol/L direct moeten invullen in de formule voor de pOH.', 'Dat mag alleen bij een sterke base.']], antwoord: 'B',
         hint: 'Past een pH van 2,03 bij een base?',
         uitwerking: 'B: x = {[OH^-]}, dus pOH = 2,03. De pH is 14,00 − 2,03 = 11,97.'
       },
@@ -370,8 +371,8 @@ const ONDERDELEN = [
         id: '4.5', type: 'stappen', vraag: 'Een schoonmaakmiddel bevat 0,70 mol/L natriumhypochloriet, {NaClO}. Het hypochlorietion is een zwakke base met {K_b} = {2,5·10^-7}.',
         eq: 'ClO^- (aq) + H2O (l) <-> HClO (aq) + OH^- (aq)',
         stappen: [
-          { type: 'getal', label: 'a. Bereken de pH.', antwoord: 10.62139, eenheid: '', dec: 2, fouten: [[3.37861, 'Dit is de pOH.'], [13.8451, 'Dit is de pH van een sterke base met deze molariteit.']], uitwerking: '{x^2} ≈ {2,5·10^-7} × 0,70 = {1,75·10^-7}, dus x = {4,2·10^-4} mol/L. pOH = 3,38 en pH = 10,62.' },
-          { type: 'getal', label: 'b. Hoeveel procent van de {ClO^-}-ionen is omgezet in {HClO}?', antwoord: .0597444, eenheid: '%', signif: 2, fouten: [[5.97444e-4, 'Vermenigvuldig nog met 100%.'], [.0418211, 'Deel door de beginconcentratie.']], uitwerking: '{4,18·10^-4} : 0,70 × 100% = 0,060%. Je mocht x in de noemer dus zeker weglaten.' }
+          { type: 'getal', label: 'a. Bereken de pH.', antwoord: 10.62139, eenheid: '', dec: 2, fouten: [[3.37861, 'Dit is de pOH.'], [13.8451, 'Dit is de pH van een sterke base met deze molariteit.']], uitwerking: '{x^2} + {2,5·10^-7}·x − {1,75·10^-7} = 0 geeft x = {4,2·10^-4} mol/L. pOH = 3,38 en pH = 10,62.' },
+          { type: 'getal', label: 'b. Hoeveel procent van de {ClO^-}-ionen is omgezet in {HClO}?', antwoord: .0597444, eenheid: '%', signif: 2, fouten: [[5.97444e-4, 'Vermenigvuldig nog met 100%.'], [.0418211, 'Deel door de beginconcentratie.']], uitwerking: '{4,18·10^-4} : 0,70 × 100% = 0,060%. x is dus heel klein. Dat past bij de vuistregel: 0,70 : {2,5·10^-7} is veel groter dan 100.' }
         ],
         hint: '{[HClO]} is even groot als {[OH^-]}.'
       },
@@ -379,7 +380,7 @@ const ONDERDELEN = [
         id: '4.6', type: 'stappen', vraag: 'In brood zit soms calciumpropanoaat, {Ca(CH3CH2COO)2}. Dat houdt schimmels weg. Je hebt een oplossing van 0,10 mol/L. Van propaanzuur is {K_z} = {1,4·10^-5}.',
         stappen: [
           { type: 'getal', label: 'a. Bereken {K_b} van het propanoaation, {CH3CH2COO^-}.', antwoord: 7.14286e-10, eenheid: '', signif: 2, marge: 2.7e-11, fouten: [[1.4e-19, 'Deel {K_w} door {K_z}. Je hebt vermenigvuldigd.'], [1.4e9, 'Je hebt de breuk omgedraaid.']], uitwerking: '{K_b} = {K_w} : {K_z} = {1,0·10^-14} : {1,4·10^-5} = {7,1·10^-10}.' },
-          { type: 'getal', label: 'b. Bereken de pH van de oplossing.', antwoord: 9.07743, eenheid: '', dec: 2, fouten: [[4.92257, 'Dit is de pOH.'], [8.92692, 'Per mol zout komen er 2 mol propanoaationen vrij.']], uitwerking: '{[CH3CH2COO^-]} = 2 × 0,10 = 0,20 mol/L. {x^2} ≈ {7,14·10^-10} × 0,20, dus x = {1,20·10^-5} mol/L. pOH = 4,92 en pH = 9,08.' }
+          { type: 'getal', label: 'b. Bereken de pH van de oplossing.', antwoord: 9.07743, eenheid: '', dec: 2, fouten: [[4.92257, 'Dit is de pOH.'], [8.92692, 'Per mol zout komen er 2 mol propanoaationen vrij.']], uitwerking: '{[CH3CH2COO^-]} = 2 × 0,10 = 0,20 mol/L. {x^2} + {7,14·10^-10}·x − {1,43·10^-10} = 0 geeft x = {1,20·10^-5} mol/L. pOH = 4,92 en pH = 9,08.' }
         ],
         hint: '{K_z} × {K_b} = {K_w} = {1,0·10^-14}. Let bij b op de formule van het zout.'
       }
@@ -393,7 +394,7 @@ const ONDERDELEN = [
     titel: 'Terugrekenen vanuit de pH',
     leerdoel: 'Je kunt uit een gemeten pH de molariteit, de zuurconstante of de baseconstante berekenen.',
     uitleg: [
-      'Met een pH-meter weet je {[H3O^+]} of {[OH^-]} bij evenwicht. Daarmee is **x bekend**. Je hebt nu geen abc-formule meer nodig.',
+      'Met een pH-meter weet je {[H3O^+]} of {[OH^-]} bij evenwicht. Daarmee is **x bekend**. Je hebt nu geen abc-formule meer nodig. x verwaarlozen heeft hier dus geen zin: reken altijd exact.',
       '**Zoek je {K_z}?** Vul x en c in: {K_z} = «{x^2}|c − x».',
       '**Zoek je de molariteit c?** Draai de formule om: c − x = «{x^2}|{K_z}», dus c = «{x^2}|{K_z}» + x. Vergeet die laatste x niet: dat is het deel van het zuur dat al geïoniseerd is.',
       'Bij een base doe je hetzelfde met {K_b}. Reken de pH dan wel eerst om naar de pOH, want x is {[OH^-]}.'
@@ -448,7 +449,7 @@ const ONDERDELEN = [
         stappen: [
           { type: 'getal', label: 'a. Welke molariteit {Na3PO4} is nodig?', antwoord: .0147619, eenheid: 'mol/L', signif: 2, marge: 3.5e-4, fouten: [[.0047619, 'Dit is {[PO4^3-]} bij evenwicht. Tel het deel dat is omgezet erbij op.'], [.01, 'Dit is {[OH^-]}. Niet al het fosfaat is omgezet.']], uitwerking: 'pOH = 2,00, dus x = 0,010 mol/L. c = «{0,010^2}|{2,1·10^-2}» + 0,010 = 0,0048 + 0,010 = 0,015 mol/L.' },
           { type: 'getal', label: 'b. Hoeveel gram {Na3PO4} moet hij afwegen?', antwoord: 4.84013, eenheid: 'g', signif: 2, marge: .13, fouten: [[2.42007, 'Dit is voor 1 liter.']], uitwerking: '0,01476 × 2,0 = 0,0295 mol. 0,0295 × 163,94 = 4,8 g.' },
-          { type: 'keuze', label: 'c. Hoeveel procent van het fosfaat is omgezet, en wat betekent dat?', opties: [['Ongeveer 1%, dus x mag je in de noemer weglaten.', 'x is 0,010 en c is 0,0148.'], ['Ongeveer 32%, dus het is een vrij sterke base.', 'Dit is het deel dat juist niet is omgezet.'], ['Ongeveer 68%, dus x mag je hier zeker niet weglaten.', '0,010 : 0,0148 × 100% = 68%']], antwoord: 'C', uitwerking: 'C: 0,010 : 0,0148 × 100% = 68%. Fosfaat is een zwakke base, maar wel een van de sterkste zwakke basen.' }
+          { type: 'keuze', label: 'c. Hoeveel procent van het fosfaat is omgezet, en wat betekent dat?', opties: [['Ongeveer 1%, dus x mag je in de noemer verwaarlozen.', 'x is 0,010 en c is 0,0148.'], ['Ongeveer 32%, dus het is een vrij sterke base.', 'Dit is het deel dat juist niet is omgezet.'], ['Ongeveer 68%, dus x mag je hier zeker niet verwaarlozen.', '0,010 : 0,0148 × 100% = 68%']], antwoord: 'C', uitwerking: 'C: 0,010 : 0,0148 × 100% = 68%. Ook volgens de vuistregel mag het niet, want c : {K_b} is maar 0,70. Fosfaat is een zwakke base, maar wel een van de sterkste zwakke basen.' }
         ],
         hint: 'c = «{x^2}|{K_b}» + x, met x = {[OH^-]}.'
       },
@@ -865,6 +866,7 @@ function kijkGetalNa(v, waarde) {
   const raak = (x, m = speling(x)) => Math.abs(g.waarde - x) <= m + 1e-15 || rond(x);
   const vorm = v.dec !== undefined ? (g.dec === v.dec ? '' : `Je getal klopt. Noteer het met ${v.dec} ${v.dec === 1 ? 'decimaal' : 'decimalen'}.`) : v.signif && g.cijfers !== v.signif ? `Je getal klopt. Noteer het in ${v.signif} ${v.signif === 1 ? 'significant cijfer' : 'significante cijfers'}.` : '';
   if (raak(v.antwoord, v.marge)) return { goed: true, uitleg: vorm };
+  const tweede = (v.ook || []).find(([w]) => raak(w)); if (tweede) return { goed: true, uitleg: `${tweede[1]} ${vorm}`.trim() };
   const f = (v.fouten || []).find(([w]) => raak(w)); if (f) return { goed: false, uitleg: f[1] };
   if (v.dec !== undefined) return { goed: false, uitleg: Math.abs(g.waarde - v.antwoord) < .11 ? 'Je zit er heel dichtbij. Rond pas af bij het eindantwoord en reken nog eens na.' : '' };
   const tien = [10, 100, 1000].find(k => raak(v.antwoord * k) || raak(v.antwoord / k));
@@ -1471,9 +1473,13 @@ const meter = (x, y, pH) => `<rect x="${x}" y="${y}" width="86" height="56" rx="
 const beker = (x0, x1, onder, peil) => `<path d="M${x0 - 4} ${peil.toFixed(1)}H${x1 + 4}V${onder - 8}a14 14 0 0 1 -14 14H${x0 + 10}a14 14 0 0 1 -14 -14z" fill="#E3F1F8"/>`;
 const bekerrand = (x0, x1, onder) => `<path d="M${x0 - 16} 26L${x0 - 4} 38V${onder - 8}a14 14 0 0 0 14 14H${x1 - 10}a14 14 0 0 0 14 -14V38L${x1 + 16} 26" fill="none" stroke="var(--inkt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
 // Een som voor een oefenmachine. Foute antwoorden die te dicht bij het goede liggen, vallen weg.
-const somGetal = (label, antwoord, eenheid, uitwerking, fouten = [], extra = {}) => ({ type: 'getal', label, eenheid, antwoord, uitwerking, ...extra, fouten: fouten.filter(f => extra.dec ? Math.abs(f[0] - antwoord) > .03 : Math.abs(f[0] / antwoord - 1) > .05) });
+const somGetal = (label, antwoord, eenheid, uitwerking, fouten = [], extra = {}) => ({ type: 'getal', label, eenheid, antwoord, uitwerking, ...extra, fouten: fouten.filter(f => extra.dec ? Math.abs(f[0] - antwoord) > .022 : Math.abs(f[0] / antwoord - 1) > .05) });
 const somPH = (label, antwoord, uitwerking, fouten) => somGetal(label, antwoord, '', uitwerking, fouten, { dec: 2 });
 const somC = (label, antwoord, eenheid, uitwerking, fouten) => somGetal(label, antwoord, eenheid, uitwerking, fouten, { signif: 2, marge: Math.abs(antwoord) * .03 });
+
+// Vuistregel: x in de noemer verwaarlozen mag als beginconcentratie : constante minstens 100 is.
+const magWeg = (K, c) => c / K >= 100 - 1e-9;
+const keer = r => r < 1000 ? cijf(Number(r.toPrecision(2))) : tekstGetal(r);
 
 const SIMS = {
   // Onderdeel 1: [H3O+] en [OH-] op één schaal, met een neutraal punt dat verschuift met de temperatuur.
@@ -1572,7 +1578,7 @@ const SIMS = {
       $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="144" rx="10"/><rect x="36" y="66" width="528" height="18" rx="9" fill="#DCE3EE"/><path d="M300 56V94" stroke="var(--inkt)" stroke-width="4"/><text x="300" y="120" style="font-size:16px">K<tspan dy="4" style="font-size:12px">z</tspan><tspan dy="-4"> = ${g(K)}</tspan></text>
         <circle cx="${X.toFixed(1)}" cy="75" r="14" fill="${raak ? '#1B6B3A' : ROOD}" stroke="var(--inkt)" stroke-width="2.500"/><text x="${klem(X, 90, 510).toFixed(1)}" y="40" style="font-size:16px">breuk = ${g(Q)}</text><text class="as links" x="36" y="120">te klein</text><text class="as rechts" x="564" y="120">te groot</text>`;
       $('.schuif span', el).innerHTML = `x = ${tekst(wet(x, 2))} mol/L`;
-      zeg(raak ? `**Gevonden!** x = ${wet(x, 2)} mol/L, dus de pH is ${cijf(-Math.log10(x), 2)}. Er is ${cijf(Number((100 * x / c).toPrecision(2)))}% geïoniseerd. ${x / c < .05 ? 'In de noemer had je x dus mogen weglaten.' : x / c < .09 ? 'Dat is net te veel om x in de noemer weg te laten.' : 'In de noemer mag je x hier zeker niet weglaten.'} De abc-formule vindt deze x in één keer.` : r < 0 ? 'De breuk is te klein. De reactie naar rechts heeft de overhand: er ioniseert nog meer zuur, dus **x moet groter**.' : 'De breuk is te groot. De reactie naar links heeft de overhand, dus **x moet kleiner**.');
+      zeg(raak ? `**Gevonden!** x = ${wet(x, 2)} mol/L, dus de pH is ${cijf(-Math.log10(x), 2)}. Er is ${cijf(Number((100 * x / c).toPrecision(2)))}% geïoniseerd. De abc-formule vindt deze x in één keer. ${magWeg(K, c) ? `Het handigheidje mag hier ook, want c : {K_z} = ${keer(c / K)}. Dat is minstens 100.` : `x verwaarlozen mag hier niet, want c : {K_z} is maar ${keer(c / K)}. Dat is minder dan 100.`}` : r < 0 ? 'De breuk is te klein. De reactie naar rechts heeft de overhand: er ioniseert nog meer zuur, dus **x moet groter**.' : 'De breuk is te groot. De reactie naar links heeft de overhand, dus **x moet kleiner**.');
     };
     el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => { nr = i; drukIn(el, i); kies(); }; });
     sch.oninput = teken; kies();
@@ -1649,7 +1655,9 @@ const SIMS = {
       const [, b, z, K, n, c] = S[nr], x = z ? losOp(K, c) : n * c, p = -Math.log10(x), pH = b ? 14 - p : p, w = $('input', vak).value.trim(), mld = $('.mld', vak);
       if (!leesGetal(w)) { mld.innerHTML = meld('let', '<p>Vul een getal in, bijvoorbeeld 3,25.</p>'); return; }
       const f = [...(b ? [[p, 'Dit is de pOH.']] : [[14 - p, 'Dit is de pOH.']]), ...(z ? [[b ? 14 + Math.log10(c) : -Math.log10(c), 'Je hebt met de molariteit gerekend alsof alles reageert.']] : []), ...(n > 1 ? [[14 + Math.log10(c), 'Er ontstaat twee keer zoveel {OH^-}.']] : [])];
-      const r = kijkNa(somPH('', pH, '', f), w), uit = `${b ? '{[OH^-]}' : '{[H3O^+]}'} = ${tekstGetal(x)} mol/L, ${b ? `pOH = ${cijf(p, 2)} en ` : 'dus '}pH = **${cijf(pH, 2)}**.`;
+      const ps = -Math.log10(Math.sqrt(K * c)), pHs = b ? 14 - ps : ps, mag = z && magWeg(K, c), wat = `c : ${b ? '{K_b}' : '{K_z}'} = ${z ? keer(c / K) : ''}`;
+      if (z && !mag) f.push([pHs, `Je hebt x in de noemer verwaarloosd. Dat mag hier niet, want ${wat}. Dat is minder dan 100.`]);
+      const r = kijkNa({ ...somPH('', pH, '', f), ook: mag ? [[pHs, 'Je hebt x in de noemer verwaarloosd. Dat mag hier, want ' + wat + '. Exact:']] : [] }, w), uit = `${b ? '{[OH^-]}' : '{[H3O^+]}'} = ${tekstGetal(x)} mol/L, ${b ? `pOH = ${cijf(p, 2)} en ` : 'dus '}pH = **${cijf(pH, 2)}**.`;
       if (!r.goed) { mld.innerHTML = meld('fout', `<p><b>Nog niet goed.</b> ${tekst(r.uitleg || 'Reken nog eens na.')}</p>`); if (++aan >= 2) mld.innerHTML += meld('info', `<p>${tekst(uit)}</p>`); }
       else mld.innerHTML = meld('goed', `<p><b>✓ Goed.</b> ${tekst(`${r.uitleg} ${uit}`)}</p>`);
       if (r.goed || aan >= 2) acties(el, [[nr < S.length - 1 ? 'Volgende oplossing' : 'Begin opnieuw', () => { nr = (nr + 1) % S.length; start(); }]]);
@@ -1661,11 +1669,11 @@ const SIMS = {
   // Onderdeel 4: oefenmachine voor zwakke zuren en basen.
   zwak(el) {
     const Z = [['methaanzuur', 1.8e-4], ['propeenzuur', 5.6e-5], ['ethaanzuur', 1.7e-5], ['chloorethaanzuur', 1.3e-3], ['2-chloorpropaanzuur', 1.5e-3], ['waterstofcyanide', 6.1e-10], ['waterstofhypobromiet', 2.8e-9]], B = [['dimethylamine', 5.4e-4], ['trimethylamine', 6.3e-5], ['fenylamine', 7.4e-10], ['methylamine', 4.6e-4], ['ammoniak', 1.8e-5]];
-    trainer(el, 'Oefenmachine: zwakke zuren en basen', 'Reken met de abc-formule, of met de snelle methode als x kleiner is dan 5% van de molariteit.', ['zwak zuur', 'zwakke base'], nr => {
-      const [n, K] = kiesUit(nr ? B : Z), c = kiesUit([.012, .02, .035, .05, .075, .12, .15, .24, .4]), x = losOp(K, c), p = -Math.log10(x), ion = nr ? '{[OH^-]}' : '{[H3O^+]}', k = nr ? '{K_b}' : '{K_z}', snel = x / c < .01;
-      const st = [somC(`${ion} =`, x, 'mol/L', `${snel ? `{x^2} ≈ ${tekstGetal(K)} × ${twee(c)} = ${tekstGetal(K * c)}` : `{x^2} + ${tekstGetal(K)}·x − ${tekstGetal(K * c)} = 0`} geeft x = **${tekstGetal(x)} mol/L**`, [[c, `Dit is de molariteit. ${nr ? 'Deze base' : 'Dit zuur'} is zwak.`], [K * c, 'Neem nog de wortel.'], [Math.sqrt(K * c), 'x is hier te groot om in de noemer weg te laten.']])];
-      if (nr) st.push(somPH('pOH =', p, `pOH = −log(${wet(x, 3)}) = **${cijf(p, 2)}**`, []));
-      st.push(somPH('pH =', nr ? 14 - p : p, nr ? `pH = 14,00 − ${cijf(p, 2)} = **${cijf(14 - p, 2)}**` : `pH = −log(${wet(x, 3)}) = **${cijf(p, 2)}**`, [[nr ? p : 14 - p, 'Dit is de pOH.']]));
+    trainer(el, 'Oefenmachine: zwakke zuren en basen', 'Reken exact met de abc-formule. Dat is de norm. x verwaarlozen mag alleen als c minstens 100 keer zo groot is als {K_z} of {K_b}.', ['zwak zuur', 'zwakke base'], nr => {
+      const [n, K] = kiesUit(nr ? B : Z), c = kiesUit([.012, .02, .035, .05, .075, .12, .15, .24, .4]), x = losOp(K, c), p = -Math.log10(x), ion = nr ? '{[OH^-]}' : '{[H3O^+]}', k = nr ? '{K_b}' : '{K_z}', mag = magWeg(K, c), xs = Math.sqrt(K * c), ps = -Math.log10(xs), ook = (v, a) => mag ? { ...v, ook: [[a, `Je hebt x in de noemer verwaarloosd. Dat mag hier, want c : ${k} = ${keer(c / K)}.`]] } : v, niet = `Je hebt x in de noemer verwaarloosd. Dat mag hier niet, want c : ${k} is maar ${keer(c / K)}.`;
+      const st = [ook(somC(`${ion} =`, x, 'mol/L', `{x^2} + ${tekstGetal(K)}·x − ${tekstGetal(K * c)} = 0 geeft x = **${tekstGetal(x)} mol/L**`, [[c, `Dit is de molariteit. ${nr ? 'Deze base' : 'Dit zuur'} is zwak.`], [K * c, 'Neem nog de wortel.'], ...(mag ? [] : [[xs, niet]])]), xs)];
+      if (nr) st.push(ook(somPH('pOH =', p, `pOH = −log(${wet(x, 3)}) = **${cijf(p, 2)}**`, mag ? [] : [[ps, niet]]), ps));
+      st.push(ook(somPH('pH =', nr ? 14 - p : p, nr ? `pH = 14,00 − ${cijf(p, 2)} = **${cijf(14 - p, 2)}**` : `pH = −log(${wet(x, 3)}) = **${cijf(p, 2)}**`, [[nr ? p : 14 - p, 'Dit is de pOH.'], ...(mag ? [] : [[nr ? 14 - ps : ps, niet]])]), nr ? 14 - ps : ps));
       return { vraag: `Een oplossing van ${twee(c)} mol/L ${n}. ${k} = ${tekstGetal(K)}.`, stappen: st };
     });
   },
