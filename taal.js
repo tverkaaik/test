@@ -31,7 +31,6 @@ const VERTAALD = {
   'kraken': 'zh',
   'naamgeving-koolwaterstoffen': 'zh',
   'evenwichten': 'zh',
-  'bindingen': 'zh',
   'zouten': 'zh',
   'molariteit-zoutoplossingen': 'zh',
 };
