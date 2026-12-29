@@ -544,6 +544,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Water',
+    bestand: 'water-mavo.html',
+    onderwerp: 'Water',
+    klas: '4 mavo',
+    omschrijving: 'Reis mee met een waterdruppel, los zout op tot het niet meer past, maak drinkwater van slootwater, reken met concentratie en hardheid en ontdek hoe zeep vet laat verdwijnen. Met exitticket.'
+  },
+
+  {
     titel: 'Zouten',
     bestand: 'zouten-mavo.html',
     onderwerp: 'Zouten',
