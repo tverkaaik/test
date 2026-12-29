@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atoombindingen</title>
+<title>Atoombinding</title>
 <link rel="icon" href="icoon-192.png?v=2" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icoon-180.png?v=2">
 <script src="taal.js?v=2"></script>
 <!--
-  Oefenpagina atoombindingen voor leerlingen. Dit bestand mag online.
+  Oefenpagina atoombinding voor leerlingen. Dit bestand mag online.
     DEEL 1   instellingen en opgaven    hier pas je zelf dingen aan
     DEEL 2   de motor                   nakijken, bewaren, resultaatcode
   De antwoorden van het exitticket staan hier niet in. Die staan alleen in het docentbestand.
@@ -46,18 +46,18 @@
    ===================================================================== */
 
 const INSTELLINGEN = {
-  titel: 'Atoombindingen',
-  ondertitel: 'Havo 4 · Bindingen tussen deeltjes',
+  titel: 'Atoombinding',
+  ondertitel: 'Havo 4 · Moleculaire stoffen',
   intro: 'Waarom bestaat {H2O} wel en {H5O} niet? Waarom doet stikstof in een zak chips niets, terwijl een vonk genoeg is om waterstof te laten knallen? Het antwoord zit in de binding tussen de atomen. Je brengt hier zelf atomen bij elkaar, bouwt moleculen en breekt ze weer af.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om de polaire atoombinding te verbergen.
-  onderdelen: [1, 2, 3, 4, 5],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 4 weg om het breken en vormen van bindingen te verbergen.
+  onderdelen: [1, 2, 3, 4],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'atoombindingen-h4-v2'.
-  versie: 'atoombindingen-h4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'atoombinding-h4-v2'.
+  versie: 'atoombinding-h4-v1'
 };
 
 const ONDERDELEN = [
@@ -338,73 +338,6 @@ const ONDERDELEN = [
         hint: 'Verbroken: alles voor de pijl. Gevormd: alles na de pijl.'
       }
     ]
-  },
-
-  /* ------------------------------ 5 ------------------------------ */
-  {
-    nr: 5,
-    kort: 'Polaire atoombinding',
-    titel: 'Eerlijk delen of niet?',
-    leerdoel: 'Je kunt met de trekkracht van atomen bepalen of een atoombinding polair is en welk atoom δ− wordt.',
-    uitleg: [
-      'Niet elk atoom trekt even hard aan een gemeenschappelijk elektronenpaar. Van sterk naar zwak: **F > O > Cl > N > C > H**. De tabel laat die trekkracht als getal zien. In een tabellenboek heet dit de **elektronegativiteit**.',
-      'Trekt het ene atoom duidelijk harder, dan zit het elektronenpaar dichter bij dat atoom. Dat atoom wordt een beetje negatief: **δ−** (delta min). Het andere atoom wordt een beetje positief: **δ+** (delta plus). Zo’n binding heet een **polaire atoombinding**.',
-      'Bij twee dezelfde atomen zit het paar precies in het midden. Ook C en H trekken bijna even hard. Die bindingen zijn **niet polair**.',
-      'Een polaire atoombinding is nog steeds een atoombinding. Het paar wordt gedeeld, maar niet helemaal eerlijk.'
-    ],
-    tabellen: [{ kop: 'Hoe hard trekt een atoom aan het elektronenpaar?', rijen: [['atoom', 'H', 'C', 'N', 'Cl', 'O', 'F'], ['trekkracht', '2,1', '2,5', '3,0', '3,2', '3,5', '4,0']] }],
-    regel: ['**Duidelijk verschil in trekkracht → polaire atoombinding.** Hoe groter het verschil, hoe sterker polair.', '**Het atoom dat het hardst trekt, wordt δ−.**'],
-    sim: 'trek',
-    voorbeeld: [
-      { naam: 'chloormethaan', vraag: 'Welke atoombinding in chloormethaan is polair? Geef de ladingen.', struct: ['chloormethaan'], regels: ['**C–H:** 2,5 en 2,1. Dat verschil is klein, dus niet polair.', '**C–Cl:** 2,5 en 3,2. Cl trekt duidelijk harder. Deze binding is **polair**.', 'Het Cl-atoom wordt **δ−** en het C-atoom **δ+**.'] }
-    ],
-    opgaven: [
-      {
-        id: '5.1', type: 'koppel', vraag: 'Is deze atoombinding polair? Gebruik de tabel met trekkrachten.',
-        opties: ['polair', 'niet polair'],
-        rijen: [
-          ['H–Cl', 'polair', 'Vergelijk 2,1 met 3,2.'],
-          ['N≡N', 'niet polair', 'Twee dezelfde atomen trekken even hard. Het aantal streepjes maakt niet uit.'],
-          ['C–F', 'polair', 'Vergelijk 2,5 met 4,0.'],
-          ['C–H', 'niet polair', 'Het verschil tussen 2,5 en 2,1 is klein.'],
-          ['C=O', 'polair', 'Vergelijk 2,5 met 3,5. Ook een dubbele binding kan polair zijn.']
-        ],
-        hint: 'Zoek de trekkracht van beide atomen op en vergelijk ze.',
-        uitwerking: 'Polair: H–Cl, C–F en C=O. Niet polair: N≡N (gelijke atomen) en C–H (bijna gelijke trekkracht).'
-      },
-      {
-        id: '5.2', type: 'koppel', vraag: 'Welk atoom wordt δ− in deze polaire bindingen?',
-        opties: ['het linker atoom', 'het rechter atoom'],
-        rijen: [
-          ['F–H', 'het linker atoom', 'F trekt het hardst van alle atomen.'],
-          ['C–Cl', 'het rechter atoom', 'Cl (3,2) trekt harder dan C (2,5).'],
-          ['O=C', 'het linker atoom', 'O (3,5) trekt harder dan C (2,5).'],
-          ['H–N', 'het rechter atoom', 'N (3,0) trekt harder dan H (2,1).']
-        ],
-        hint: 'δ− hoort bij het atoom dat het elektronenpaar naar zich toe trekt.',
-        uitwerking: 'F, Cl, O en N trekken harder dan hun buuratoom en worden δ−.'
-      },
-      {
-        id: '5.3', type: 'keuze', vraag: 'Welke van deze atoombindingen is het sterkst polair?',
-        opties: [['H–Cl', 'Het verschil is 3,2 − 2,1 = 1,1.'], ['O–H', 'Het verschil is 3,5 − 2,1 = 1,4.'], ['H–F', 'Het verschil is 4,0 − 2,1 = 1,9. Dat is het grootste verschil.'], ['F–F', 'F trekt hard, maar aan beide kanten even hard.']], antwoord: 'C',
-        hint: 'Bereken bij elke binding het verschil in trekkracht.',
-        uitwerking: 'C: de verschillen zijn 1,1 (H–Cl), 1,4 (O–H), 1,9 (H–F) en 0 (F–F).'
-      },
-      {
-        id: '5.4', type: 'stappen', vraag: 'Bekijk nog eens difluormethaan, het koelmiddel uit warmtepompen.', struct: ['difluormethaan'],
-        stappen: [
-          { type: 'getal', label: 'a. Hoeveel polaire atoombindingen heeft het molecuul?', eenheid: 'bindingen', antwoord: 2, fouten: [[4, 'De C–H-bindingen zijn niet polair.'], [1, 'Er zitten twee F-atomen in het molecuul.']], uitwerking: 'De twee C–F-bindingen zijn polair. De twee C–H-bindingen niet.' },
-          { type: 'koppel', label: 'b. Welke lading hoort bij de atomen?', opties: ['δ+', 'δ−', 'geen lading'], rijen: [['de F-atomen', 'δ−', 'F trekt het elektronenpaar naar zich toe.'], ['het C-atoom', 'δ+', 'De F-atomen trekken elektronen van C weg.'], ['de H-atomen', 'geen lading', 'De C–H-binding is niet polair.']], uitwerking: 'F: δ−. C: δ+. H: geen lading.' }
-        ],
-        hint: 'Vergelijk F en C, en daarna C en H.'
-      },
-      {
-        id: '5.5', type: 'keuze', vraag: 'Milan zegt: ‘Zuurstof trekt hard aan elektronen, dus de binding in {O2} is polair.’ Wat is er mis met deze uitspraak?',
-        opties: [['Zuurstof trekt juist zwak aan elektronen.', 'Alleen F trekt harder dan O.'], ['De twee O-atomen trekken even hard, dus het paar zit in het midden.', 'Het gaat om het verschil tussen de twee atomen.'], ['In {O2} zit geen atoombinding.', 'De O-atomen delen twee elektronenparen.'], ['Een dubbele binding kan nooit polair zijn.', 'C=O is ook dubbel en wel polair.']], antwoord: 'B',
-        hint: 'Denk aan touwtrekken met twee even sterke teams.',
-        uitwerking: 'B: het gaat om het verschil in trekkracht. Bij twee dezelfde atomen is dat 0.'
-      }
-    ]
   }
 ];
 
@@ -416,9 +349,7 @@ const EXITTICKET = [
   { id: 'E5', bij: 3, type: 'getal', vraag: 'Hoeveel gemeenschappelijke elektronenparen heeft een molecuul propyn?', struct: ['propyn'], eenheid: 'elektronenparen' },
   { id: 'E6', bij: 3, type: 'keuze', vraag: 'Welke structuurformule klopt voor {HNO}, een molecuul met één H-atoom, één N-atoom en één O-atoom?', opties: [['H–N–O'], ['H=N–O'], ['N–H=O'], ['H–N=O']] },
   { id: 'E7', bij: 4, type: 'getal', vraag: 'Stikstoftrichloride kan ontploffen: 2 {NCl3} → {N2} + 3 {Cl2}. Hoeveel atoombindingen worden er verbroken?', struct: ['stikstoftrichloride'], eenheid: 'bindingen' },
-  { id: 'E8', bij: 4, type: 'keuze', vraag: 'Bij welk proces breken er atoombindingen?', opties: [['Natte verf wordt droog doordat het oplosmiddel verdampt.'], ['Een blokje droogijs, {CO2}(s), wordt gas.'], ['Een lucifer vat vlam.'], ['Kaarsvet stolt op een schoteltje.']] },
-  { id: 'E9', bij: 5, type: 'koppel', vraag: 'Is de atoombinding polair? De trekkrachten zijn: H 2,1; C 2,5; O 3,5; F 4,0.', opties: ['polair', 'niet polair'], rijen: [['O–H'], ['F–F'], ['C–H'], ['C–O']] },
-  { id: 'E10', bij: 5, type: 'koppel', vraag: 'Kijk naar de atoombindingen in fluormethaan. Welke lading krijgen de atomen? De trekkrachten zijn: H 2,1; C 2,5; F 4,0.', opties: ['δ+', 'δ−', 'geen lading'], struct: ['fluormethaan'], rijen: [['het F-atoom'], ['het C-atoom'], ['de H-atomen']] }
+  { id: 'E8', bij: 4, type: 'keuze', vraag: 'Bij welk proces breken er atoombindingen?', opties: [['Natte verf wordt droog doordat het oplosmiddel verdampt.'], ['Een blokje droogijs, {CO2}(s), wordt gas.'], ['Een lucifer vat vlam.'], ['Kaarsvet stolt op een schoteltje.']] }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -598,9 +529,8 @@ figure{margin:0}figure svg{display:block}figcaption{font-size:.93rem;color:var(-
 @media(prefers-reduced-motion:reduce){.vuur path{animation:none}}
 .tweetab>div{max-width:100%}
 @media(max-width:560px){.sch td,.sch th{white-space:normal;padding-right:12px}.breedbeeld text.tk{font-size:26px}.breedbeeld .kleinl{font-size:20px}.koppel label span{flex:1 1 auto}.koppel select{flex:0 1 11.5em}.koppel label{padding:8px 11px;gap:6px 10px}.keer .knop.klein{padding:6px 11px}.racers{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}.duo.smal{grid-template-columns:110fr 420fr;gap:8px}.structs{gap:14px 22px}}
-/* atoombindingen */
+/* atoombinding */
 .raaklijn{stroke:transparent;stroke-width:34;stroke-linecap:round}.tik:hover .raaklijn{stroke:#FFE094}.tik:focus-visible .raaklijn{stroke:#FFE094}
-.regelrij>span{flex-basis:4em}
 </style>
 </head>
 <body>
@@ -646,8 +576,6 @@ const MOL = {
   hypochloorzuur: M('O,0,0 H,-.79,.62 Cl,.85,.65', [[0, 1, 1], [0, 2, 1]]),
   methaanthiol: M('C,0,0 H,0,-1 H,0,1 H,-1,0 S,1.05,0 H,1.8,.7', [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [4, 5, 1]]),
   difluormethaan: M('C,0,0 H,0,-1 H,0,1 F,-1,0 F,1,0', [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]),
-  fluormethaan: M('C,0,0 H,0,-1 H,0,1 H,-1,0 F,1,0', [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]),
-  chloormethaan: M('C,0,0 H,0,-1 H,0,1 H,-1,0 Cl,1.05,0', [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]),
   ethyn: M('H,-1,0 C,0,0 C,1.15,0 H,2.15,0', [[0, 1, 1], [1, 2, 3], [2, 3, 1]]),
   propyn: M('H,-1,0 C,0,0 C,1.15,0 C,2.15,0 H,2.15,-1 H,2.15,1 H,3.15,0', [[0, 1, 1], [1, 2, 3], [2, 3, 1], [3, 4, 1], [3, 5, 1], [3, 6, 1]]),
   propeennitril: M('C,0,0 C,1.1,0 C,1.7,.95 N,2.32,1.92 H,-.6,-.85 H,-.6,.85 H,1.7,-.85', [[0, 1, 2], [1, 2, 1], [2, 3, 3], [0, 4, 1], [0, 5, 1], [1, 6, 1]]),
@@ -1221,30 +1149,6 @@ const SIMS = {
       at.forEach(a => { a.x = a.x0 + (a.x1 - a.x0) * u; a.y = a.y0 + (a.y1 - a.y0) * u; });
       if (t === 1) { fase = 'klaar'; tel(); zeg(`Er zijn nieuwe atoombindingen gevormd: **${S[nr][6]}**. Daarbij komt energie vrij. Het zijn nog precies dezelfde atomen, maar in andere moleculen.`); acties(el, [['Begin opnieuw', begin]]); }
       teken();
-    });
-    begin();
-  },
-
-  // Onderdeel 5: voorspel eerst waar het elektronenpaar zit.
-  trek(el) {
-    const A = ['H', 'C', 'N', 'Cl', 'O', 'F'], EN = { H: 2.1, C: 2.5, N: 3, Cl: 3.2, O: 3.5, F: 4 };
-    el.innerHTML = `<h3>Touwtrekken om een elektronenpaar</h3><p>Kies twee atomen. Voorspel daarna waar het elektronenpaar gaat zitten.</p>
-      <div class="regelrij k0"><span>links</span>${knoppen(A, 0)}</div><div class="regelrij k1"><span>rechts</span>${knoppen(A, 5)}</div>
-      <svg class="breedbeeld" viewBox="0 0 600 220" role="img" aria-label="Twee atomen met een gedeeld elektronenpaar"></svg><p class="kleuren"></p><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div>`;
-    legenda(el, [['#FFD24A', 'gemeenschappelijk elektronenpaar (negatief)']]);
-    const kies = [0, 5], zeg = zegIn(el); let p = 0, doel = 0, t = 0, open = false;
-    const begin = () => { doel = 0; open = false; zeg(`Waar gaat het elektronenpaar zitten in ${A[kies[0]]}–${A[kies[1]]}?`); acties(el, [['Dichter bij links', () => klaar(-1)], ['Ongeveer in het midden', () => klaar(0)], ['Dichter bij rechts', () => klaar(1)]]); };
-    const klaar = gok => {
-      const [a, b] = kies.map(i => A[i]), d = Math.round((EN[b] - EN[a]) * 10) / 10, kant = Math.abs(d) < .45 ? 0 : Math.sign(d); doel = d / 1.9; open = true;
-      const sterk = d > 0 ? b : a, zwak = d > 0 ? a : b, g = x => komma(EN[x].toFixed(1));
-      zeg(`${gok === kant ? '**Goed voorspeld!**' : '**Anders dan je dacht.**'} ${a === b ? 'Twee dezelfde atomen trekken precies even hard. Deze binding is **niet polair**.' : kant ? `${sterk} trekt harder (${g(sterk)}) dan ${zwak} (${g(zwak)}). ${sterk} wordt δ− en ${zwak} wordt δ+. Dit is een **${Math.abs(d) < .6 ? 'zwak ' : ''}polaire atoombinding**.` : `${a} (${g(a)}) en ${b} (${g(b)}) trekken bijna even hard. Deze binding is **niet polair**.`}`);
-      acties(el, [['Voorspel opnieuw', begin]]);
-    };
-    [0, 1].forEach(k => el.querySelectorAll(`.k${k} button`).forEach((b, i) => { b.onclick = () => { kies[k] = i; drukIn($(`.k${k}`, el), i); begin(); }; }));
-    lus(el, dt => {
-      t += dt; p += (doel - p) * (1 - Math.pow(.997, dt)); const [a, b] = kies.map(i => A[i]), r = x => x === 'H' ? 42 : 56, xa = 170, xb = 430, l = xa + r(a), h = xb - r(b), mid = (l + h) / 2, half = (h - l) / 2, x = mid + klem(p, -1, 1) * (half - 16) + (rustig ? 0 : Math.sin(t * .004) * 4), y = 112;
-      const pol = open && Math.abs(doel) > .24, label = (X, min) => `<g><circle class="${min ? 'dmin' : 'dplus'}" cx="${X}" cy="36" r="21"/><text class="dt" x="${X}" y="43" style="font-size:20px">${min ? 'δ−' : 'δ+'}</text></g>`;
-      $('svg', el).innerHTML = `<rect class="doos" x="3" y="3" width="594" height="214" rx="10"/><path d="M${l} ${y}H${h}" stroke="var(--inkt)" stroke-width="4"/><ellipse cx="${x.toFixed(1)}" cy="${y}" rx="${(half + 12).toFixed(1)}" ry="36" fill="#FFD24A" opacity=".35"/>${atoomBol(a, xa, y, r(a))}${atoomBol(b, xb, y, r(b))}${[-10, 10].map(o => bol(x.toFixed(1), y + o, 8, '#FFD24A', 2)).join('')}${pol ? label(xa - 62, doel < 0) + label(xb + 62, doel > 0) : ''}`;
     });
     begin();
   }
