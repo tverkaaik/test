@@ -570,7 +570,7 @@ const OPDRACHTEN = [
   {
     titel: 'Delfstoffen en metalen',
     bestand: 'metalen-mavo.html',
-    onderwerp: 'Metalen',
+    onderwerp: 'Onze aarde',
     klas: '4 mavo',
     omschrijving: 'Herken metalen, laat een spijker roesten, maak legeringen, win ijzer in een hoogoven en aluminium met elektrolyse, maak een ets en reken met ertsen en de ADI. Met exitticket.'
   },
