@@ -54,16 +54,16 @@
 const INSTELLINGEN = {
   titel: 'Water',
   ondertitel: 'Mavo 4 · Water',
-  intro: 'Je drinkt het, je wast je ermee en je bestaat er voor meer dan de helft uit. Toch is water een vreemde stof: het drijft als het bevriest en het neemt meer warmte op dan bijna elke andere vloeistof. Je ontdekt hier waarom, je rekent aan oplossingen, je maakt van slootwater drinkwater en je ziet hoe zeep vet laat verdwijnen. Elk onderdeel heeft uitleg, voorbeelden, opgaven en iets om zelf uit te proberen. Je hoeft niet alles in één keer te doen. Houd een kladblaadje en een rekenmachine bij de hand.',
+  intro: 'Je drinkt het, je wast je ermee en je bestaat er voor meer dan de helft uit. Toch is water een vreemde stof: het drijft als het bevriest en het neemt meer warmte op dan bijna elke andere vloeistof. Je ontdekt hier waarom, je rekent aan oplossingen, je ontdekt waar kalkaanslag vandaan komt en je ziet hoe zeep vet laat verdwijnen. Elk onderdeel heeft uitleg, voorbeelden, opgaven en iets om zelf uit te proberen. Je hoeft niet alles in één keer te doen. Houd een kladblaadje en een rekenmachine bij de hand.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
 
-  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 11 weg om cosmetica te verbergen.
-  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 9 weg om cosmetica te verbergen.
+  onderdelen: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'water-m4-v2'.
-  versie: 'water-m4-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'water-m4-v3'.
+  versie: 'water-m4-v2'
 };
 
 // Uit het tabellenboek: dichtheid in g/cm³, smeltpunt en kookpunt in K, soortelijke warmte in J/(g·K). null = staat niet in de tabel.
@@ -558,83 +558,6 @@ const ONDERDELEN = [
   /* ------------------------------ 7 ------------------------------ */
   {
     nr: 7,
-    kort: 'Drinkwater maken',
-    titel: 'Van sloot tot kraan: drinkwater maken',
-    leerdoel: 'Je kunt uitleggen hoe je van oppervlaktewater, grondwater en zeewater drinkwater maakt en je kunt bij een mengsel een passende scheidingsmethode kiezen.',
-    uitleg: [
-      'In een glas rivierwater zit van alles: blaadjes, slib, stoffen die je ruikt en bacteriën die je niet ziet. Een waterbedrijf haalt dat er stap voor stap uit. Eerst het grove vuil, daarna steeds kleinere deeltjes.'
-    ],
-    tabellen: [
-      { kop: 'Van rivierwater naar drinkwater', rijen: [['stap', 'wat gebeurt er?', 'wat gaat eruit?'], ['1. zeven', 'het water stroomt door roosters en zeven', 'takken, blad, vissen'], ['2. vlokken en bezinken', 'een hulpstof laat slib samenklonteren, de vlokken zakken', 'fijn slib'], ['3. zandfilter', 'filtreren door een laag zand', 'laatste vaste deeltjes'], ['4. actieve kool', 'stoffen hechten aan de kool: adsorberen', 'geur-, kleur- en smaakstoffen'], ['5. ontsmetten', 'uv-licht of ozon', 'levende bacteriën en virussen']] },
-      { kop: 'Welke methode past bij welk mengsel?', rijen: [['mengsel', 'methode'], ['suspensie, zoals modderwater', 'bezinken, centrifugeren of filtreren'], ['emulsie, zoals slaolie in water', 'laten staan tot er twee lagen zijn, dan afschenken'], ['oplossing waaruit je de vaste stof wilt, zoals zout uit pekel', 'indampen'], ['oplossing waaruit je een vloeistof wilt, zoals water uit pekel', 'destilleren'], ['oplossing met een beetje kleur- of geurstof', 'adsorberen']] }
-    ],
-    uitlegNa: [
-      '**Zo kies je een methode.** Is het mengsel troebel, dan zweven er korrels of druppels in. Die kun je laten zakken, opdrijven of tegenhouden met een filter. Is het mengsel helder, dan is de stof opgelost. Dan heb je indampen, destilleren of adsorberen nodig.',
-      '**Grondwater** is al veel schoner. Het is als regen door dikke lagen zand gezakt, en dat werkt als een natuurlijk filter. Er zitten wel opgeloste ijzer- en calciumionen in. Bij het **beluchten** valt het water door de lucht. Het opgeloste ijzer reageert met zuurstof en wordt vaste roest. Die houdt een zandfilter tegen.',
-      '**Zeewater** moet je ontzouten. Dat kan door **destilleren**: het water verdampt en condenseert, het zout blijft achter. Het kan ook met een **membraan**, een vlies met zulke kleine gaatjes dat bijna alleen watermoleculen erdoor kunnen. Beide manieren kosten veel energie.'
-    ],
-    regel: ['**Filtreren** werkt op deeltjesgrootte, **bezinken** op dichtheid, **adsorberen** op het hechten aan kool en **destilleren** op het kookpunt.', '**Een filter houdt geen opgeloste stoffen tegen.**'],
-    spelen: [['zuiveren', { tekst: 'Maak van dit bakje slootwater drinkwater. Kies de stappen in een handige volgorde en kijk steeds wat er nog in zit.' }]],
-    voorbeeld: [
-      {
-        naam: 'bruin putwater',
-        vraag: 'Een boer pompt helder water uit een put. Na een uur in een emmer is het bruin. Hoe krijgt de boer het weer helder?',
-        regels: ['In het grondwater zat opgelost ijzer. Dat heeft met zuurstof uit de lucht gereageerd tot vaste roest.', 'Vaste roest kun je **filtreren**. Eerst beluchten en dan filteren dus.']
-      }
-    ],
-    opgaven: [
-      {
-        id: '7.1', type: 'koppel', vraag: 'Van welk verschil tussen stoffen maak je gebruik?',
-        opties: ['aanhechtingsvermogen', 'deeltjesgrootte', 'dichtheid', 'kookpunt'],
-        rijen: [['Slibvlokken zakken in een bak naar de bodem.', 'Waarom zakt iets naar beneden?'], ['Water loopt door een zandbed en het vuil blijft hangen.', 'Welke deeltjes passen niet tussen de zandkorrels door?'], ['Actieve kool haalt een muffe geur weg.', 'De geurstof blijft aan de kool plakken.'], ['Op een jacht maakt een kookinstallatie drinkwater van zeewater.', 'Water verdampt en zout niet.']],
-        antwoord: 'CBAD',
-        hint: 'Bezinken, filtreren, adsorberen en destilleren: welke is welke?',
-        uitwerking: 'Bezinken: dichtheid. Filtreren: deeltjesgrootte. Adsorberen: aanhechtingsvermogen. Destilleren: kookpunt.'
-      },
-      {
-        id: '7.2', type: 'koppel', vraag: 'Een waterfabriek aan een rivier heeft een storing: één stap valt uit. Welke stap is dat?',
-        opties: ['actieve kool', 'ontsmetten', 'zandfilter', 'zeven'],
-        rijen: [['Het water is helder en geurloos, maar je kunt er ziek van worden.', 'Wat kun je niet zien of ruiken?'], ['Er drijven waterplanten in de eerste bak.', 'Wat houdt grof vuil tegen?'], ['Het water is helder, maar het smaakt naar modder.', 'Een smaakstof is opgelost.'], ['Er zitten nog kleine zwevende korreltjes in het water.', 'Welke stap houdt de laatste vaste deeltjes tegen?']],
-        antwoord: 'BDAC',
-        hint: 'Kijk in de tabel wat elke stap weghaalt.',
-        uitwerking: 'Bacteriën: ontsmetten. Waterplanten: zeven. Smaak: actieve kool. Korreltjes: zandfilter.'
-      },
-      {
-        id: '7.3', type: 'keuze', vraag: 'In het bos vult een wandelaar een fles met beekwater. Hij giet het door een koffiefilter met fijngemaakte actieve kool. Het water is nu helder en ruikt fris. Is het veilig om te drinken?',
-        opties: [['Ja, want de kool haalt alles eruit.', 'Kool haalt geur- en kleurstoffen weg. Wat blijft er over?'], ['Ja, want helder water is schoon water.', 'Bacteriën zijn te klein om te zien.'], ['Nee, want er kunnen nog bacteriën in zitten.', 'Klopt. Die gaan door de gaatjes van een koffiefilter. Eerst koken helpt.'], ['Nee, want er zit nog slib in.', 'Dan zou het water troebel zijn.']],
-        antwoord: 'C',
-        hint: 'Welke stap uit de tabel heeft de wandelaar overgeslagen?',
-        uitwerking: 'C: het water is niet ontsmet. Bacteriën zijn kleiner dan de gaatjes in het filter.'
-      },
-      {
-        id: '7.4', type: 'keuze', vraag: 'Een waterbedrijf pompt grondwater op en laat het van een soort trap vallen. Pas daarna gaat het door een zandfilter. Waarom niet andersom?',
-        opties: [['Het zand zou door het water worden opgelost.', 'Zand lost niet op in water.'], ['Het opgeloste ijzer gaat door het filter heen. Het moet eerst vast worden.', 'Klopt. Door de zuurstof uit de lucht ontstaat vaste roest. Die blijft in het zand achter.'], ['Het water moet eerst afkoelen.', 'Grondwater is al koel.'], ['Bij het vallen gaan alle bacteriën dood.', 'Vallen doodt geen bacteriën.']],
-        antwoord: 'B',
-        hint: 'Wat doet zuurstof met opgelost ijzer?',
-        uitwerking: 'B: een filter houdt geen opgeloste ionen tegen. Vaste roest wel.'
-      },
-      {
-        id: '7.5', type: 'stappen', vraag: 'Een ontziltingsmachine met een membraan neemt 800 L zeewater in met 35 g/L zout. Er komt 320 L drinkwater uit. We doen alsof daar geen zout meer in zit. De rest is pekel en gaat terug naar zee.',
-        stappen: [
-          { type: 'getal', eenheid: 'kg', label: 'a. Hoeveel kg zout gaat de machine in?', antwoord: 28, fouten: [[28000, 'Dit is het aantal gram. Reken nog om naar kg.'], [22.86, 'Je hebt gedeeld. Doe de concentratie keer het volume.'], [11.2, 'Gebruik het volume van het zeewater, niet van het drinkwater.']], uitwerking: '35 × 800 = 28 000 g = 28 kg.' },
-          { type: 'getal', eenheid: 'g/L', label: 'b. Bereken de concentratie zout in de pekel.', antwoord: 58.33, marge: .01, fouten: [[35, 'Al het zout zit nu in minder water.'], [87.5, 'Je hebt door het drinkwater gedeeld. Hoeveel liter pekel is er?'], [.05833, 'Gebruik gram in plaats van kg.']], uitwerking: 'Er is 800 – 320 = 480 L pekel. 28 000 : 480 = 58 g/L.' }
-        ],
-        hint: 'Al het zout komt in de pekel terecht.'
-      },
-      {
-        id: '7.6', type: 'koppel', vraag: 'Welke scheidingsmethode past het best?',
-        opties: ['adsorberen', 'destilleren', 'filtreren', 'indampen'],
-        rijen: [['Je wilt kristallen kopersulfaat terug uit een blauwe, heldere oplossing.', 'De vaste stof moet overblijven. Het water mag weg.'], ['Je wilt fijn krijt uit troebel water halen.', 'Is krijt opgelost of zweeft het?'], ['Je wilt een beetje rode kleurstof uit helder water halen.', 'De kleurstof moet ergens aan blijven plakken.'], ['Je wilt alcohol halen uit een mengsel van alcohol en water.', 'Alcohol en water hebben een verschillend kookpunt.']],
-        antwoord: 'DCAB',
-        hint: 'Kijk eerst: is het mengsel troebel of helder? Bedenk daarna welke stof je wilt overhouden.',
-        uitwerking: 'Kopersulfaat: indampen, het water verdampt. Krijt: filtreren, want het is een suspensie. Kleurstof: adsorberen aan actieve kool. Alcohol: destilleren, want alcohol kookt eerder dan water.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 8 ------------------------------ */
-  {
-    nr: 8,
     kort: 'Hard water',
     titel: 'Hard water en kalkaanslag',
     leerdoel: 'Je kunt uitleggen wat hard water is, rekenen met de hardheid en beschrijven hoe je kalkaanslag weghaalt.',
@@ -668,7 +591,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '8.1', type: 'koppel', vraag: 'Is dit water hard of zacht?',
+        id: '7.1', type: 'koppel', vraag: 'Is dit water hard of zacht?',
         opties: ['hard', 'zacht'],
         rijen: [['regenwater uit een ton', 'Heeft dit water door kalk gestroomd?'], ['bronwater uit een berg van kalksteen', 'Wat lost er onderweg op?'], ['water dat een witte korst achterlaat in een bloempot', 'Welke stof is wit en blijft achter?'], ['water uit een destilleerapparaat', 'Welke stoffen verdampen niet mee?']],
         antwoord: 'BAAB',
@@ -676,13 +599,13 @@ const ONDERDELEN = [
         uitwerking: 'Regenwater en gedestilleerd water bevatten bijna geen calciumionen: zacht. Bronwater uit kalksteen en water dat een korst geeft: hard.'
       },
       {
-        id: '8.2', type: 'getal', eenheid: 'mg/L', vraag: 'Een aquariumwinkel meet een hardheid van 6,0 °dH. Hoeveel mg calciumionen zit er in 1 liter? 1 °dH is 7,1 mg/L.',
+        id: '7.2', type: 'getal', eenheid: 'mg/L', vraag: 'Een aquariumwinkel meet een hardheid van 6,0 °dH. Hoeveel mg calciumionen zit er in 1 liter? 1 °dH is 7,1 mg/L.',
         antwoord: 42.6, fouten: [[1.18, 'Je hebt andersom gedeeld. Elke graad telt voor 7,1 mg.'], [.845, 'Je hebt gedeeld. Vermenigvuldig de hardheid met 7,1.'], [13.1, 'Je hebt opgeteld. Vermenigvuldig.']],
         hint: 'Bij 1 °dH hoort 7,1 mg. Hoeveel hoort er dan bij 6,0 °dH?',
         uitwerking: '6,0 × 7,1 = 42,6 mg/L.'
       },
       {
-        id: '8.3', type: 'stappen', vraag: 'Op het etiket van een fles mineraalwater staat: {Ca^2+} 99,4 mg/L.',
+        id: '7.3', type: 'stappen', vraag: 'Op het etiket van een fles mineraalwater staat: {Ca^2+} 99,4 mg/L.',
         stappen: [
           { type: 'getal', eenheid: '°dH', label: 'a. Bereken de hardheid.', antwoord: 14, fouten: [[705.7, 'Je hebt vermenigvuldigd. Hoe vaak past 7,1 in 99,4?'], [.0714, 'Je deelde andersom.']], uitwerking: '99,4 : 7,1 = 14 °dH.' },
           { type: 'keuze', label: 'b. Welke naam hoort daarbij?', opties: [['zacht', 'Zacht water heeft een hardheid tussen 4 en 8 °dH.'], ['gemiddeld', 'Gemiddeld is 8 tot 12 °dH.'], ['vrij hard', 'Klopt. 14 °dH ligt tussen 12 en 18.'], ['hard', 'Hard begint bij 18 °dH.']], antwoord: 'C', uitwerking: '14 °dH ligt tussen 12 en 18 °dH: vrij hard.' }
@@ -690,7 +613,7 @@ const ONDERDELEN = [
         hint: 'Deel de concentratie door 7,1.'
       },
       {
-        id: '8.4', type: 'stappen', vraag: 'Een gezin kookt elke dag 1,5 L water. Het water heeft een hardheid van 9,0 °dH.',
+        id: '7.4', type: 'stappen', vraag: 'Een gezin kookt elke dag 1,5 L water. Het water heeft een hardheid van 9,0 °dH.',
         stappen: [
           { type: 'getal', eenheid: 'mg/L', label: 'a. Hoeveel mg calciumionen zit er in 1 liter water?', antwoord: 63.9, fouten: [[1.268, 'Je hebt gedeeld. Vermenigvuldig de hardheid met 7,1.']], uitwerking: '9,0 × 7,1 = 63,9 mg/L.' },
           { type: 'getal', eenheid: 'g', label: 'b. Hoeveel gram calciumionen gaat er in een jaar (365 dagen) door de waterkoker?', antwoord: 34.99, marge: .01, fouten: [[34985, 'Dit is het aantal mg. Reken om naar gram.'], [23.32, 'Er gaat elke dag 1,5 L in de waterkoker.'], [.0959, 'Dit is voor één dag.']], uitwerking: '1,5 × 365 = 547,5 L. 547,5 × 63,9 = 34 985 mg = 35 g.' },
@@ -699,14 +622,14 @@ const ONDERDELEN = [
         hint: 'Reken eerst uit hoeveel liter er per jaar gekookt wordt.'
       },
       {
-        id: '8.5', type: 'keuze', vraag: 'Femke haalt de kalk van een kraan met azijn. De buurman zegt: ‘Neem toch groene zeep, dat is ook een schoonmaakmiddel.’ Waarom werkt zeep hier niet?',
+        id: '7.5', type: 'keuze', vraag: 'Femke haalt de kalk van een kraan met azijn. De buurman zegt: ‘Neem toch groene zeep, dat is ook een schoonmaakmiddel.’ Waarom werkt zeep hier niet?',
         opties: [['Zeep is te duur.', 'Dat zegt niets over de werking.'], ['Kalk reageert alleen met een zuur, en zeep is niet zuur.', 'Klopt. Zeepoplossing is licht basisch en laat kalk met rust.'], ['Zeep is hydrofoob en mengt niet met water.', 'Zeep mengt juist wel met water.'], ['Kalk is een vet.', 'Tegen vet zou zeep wel helpen. Kalk is een zout.']],
         antwoord: 'B',
         hint: 'Met welk soort stof reageert calciumcarbonaat?',
         uitwerking: 'B: het carbonaat in kalk reageert met {H^+}-ionen uit een zuur. In zeepoplossing zijn die er bijna niet.'
       },
       {
-        id: '8.6', type: 'vergelijking', vakken: [2, 3], vraag: 'In sommige leidingen zit ook een beetje magnesiumcarbonaat, {MgCO3}, tussen de kalk. Dat reageert net zo met een zuur als calciumcarbonaat. Geef de reactievergelijking met {H^+}. Er ontstaan magnesiumionen, water en koolstofdioxide.',
+        id: '7.6', type: 'vergelijking', vakken: [2, 3], vraag: 'In sommige leidingen zit ook een beetje magnesiumcarbonaat, {MgCO3}, tussen de kalk. Dat reageert net zo met een zuur als calciumcarbonaat. Geef de reactievergelijking met {H^+}. Er ontstaan magnesiumionen, water en koolstofdioxide.',
         antwoord: 'MgCO3 (s) + 2 H^+ (aq) -> Mg^2+ (aq) + H2O (l) + CO2 (g)', fouten: [['Mg', 'Het vaste zout {MgCO3} staat voor de pijl.'], ['MgCO', 'Een carbonaation is {CO3^2-}. Hoeveel O-atomen zijn dat?']],
         hint: 'Kijk naar voorbeeld 2 en zet magnesium op de plek van calcium.',
         uitwerking: '{MgCO3} (s) + 2 {H^+} (aq) → {Mg^2+} (aq) + {H2O} (l) + {CO2} (g)'
@@ -714,88 +637,19 @@ const ONDERDELEN = [
     ]
   },
 
-  /* ------------------------------ 9 ------------------------------ */
+  /* ------------------------------ 8 ------------------------------ */
   {
-    nr: 9,
-    kort: 'Afvalwater',
-    titel: 'Wat gebeurt er met afvalwater?',
-    leerdoel: 'Je kunt beschrijven hoe een rioolwaterzuivering werkt en uitleggen wat bacteriën en zuurstof daarbij doen.',
-    uitleg: [
-      'Alles wat door de wc, het putje en de gootsteen gaat, komt in het riool. Dat brengt het naar een **rioolwaterzuiveringsinstallatie**, afgekort **rwzi**. Die maakt het water zo schoon dat het de rivier in mag. Drinkwater is het dan nog niet.'
-    ],
-    tabellen: [
-      { kop: 'De stappen in een rwzi', rijen: [['stap', 'wat gebeurt er?'], ['1. rooster', 'zeeft grof vuil uit het water'], ['2. voorbezinktank', 'zand en ander zwaar vuil zinkt'], ['3. beluchtingstank', 'bacteriën breken opgelost vuil af, er wordt lucht door geblazen'], ['4. nabezinktank', 'de klontjes bacteriën (slib) zakken uit het schone water']] }
-    ],
-    uitlegNa: [
-      '**Biologische zuivering.** Stap 1, 2 en 4 zijn scheidingen: het vuil verandert niet, je haalt het er alleen uit. In stap 3 gebeurt iets anders. Bacteriën gebruiken het opgeloste vuil als voedsel. Ze zetten het met zuurstof om in koolstofdioxide en water. Dat is een **chemische reactie**. Zonder zuurstof gaan de goede bacteriën dood. Daarom borrelt er dag en nacht lucht door het water.',
-      '**Wat niet in het riool mag.** Vet stolt in de buizen. Doekjes klonteren samen en laten pompen vastlopen. Medicijnen en verfresten kunnen de bacteriën niet goed afbreken. Die komen dus in de rivier terecht.'
-    ],
-    regel: ['**Rooster → bezinken → bacteriën met zuurstof → bezinken → rivier.**', '**Scheiden: de stoffen blijven dezelfde. Reactie: er ontstaan nieuwe stoffen.**'],
-    spelen: [['rwzi', { tekst: 'Jij hebt dienst in de rwzi. Zet onderdelen uit en kijk wat er in de rivier terechtkomt.' }]],
-    voorbeeld: [
-      {
-        naam: 'vergeten thee',
-        vraag: 'Iemand gooit een pot thee met suiker en losse blaadjes in de gootsteen. Waar in de rwzi verdwijnen de blaadjes en de suiker?',
-        regels: ['De blaadjes zijn vast. Ze blijven achter het rooster hangen of **bezinken** in de eerste tank.', 'De suiker is opgelost. Die wordt pas door de **bacteriën** afgebroken.']
-      }
-    ],
-    opgaven: [
-      {
-        id: '9.1', type: 'koppel', vraag: 'In welke stap verdwijnt dit uit het rioolwater?',
-        opties: ['beluchtingstank', 'nabezinktank', 'rooster', 'voorbezinktank'],
-        rijen: [['een wattenstaafje', 'Dit is groot genoeg om te zeven.'], ['zand dat van modderige laarzen is gespoeld', 'Zand is klein en zwaar.'], ['opgeloste suiker uit een restje limonade', 'Dit is voedsel voor bacteriën.'], ['klontjes bacteriën', 'Deze ontstaan pas in stap 3.']],
-        antwoord: 'CDAB',
-        hint: 'Is het groot of klein, vast of opgelost?',
-        uitwerking: 'Wattenstaafje: rooster. Zand: voorbezinktank. Suiker: beluchtingstank. Klontjes bacteriën: nabezinktank.'
-      },
-      {
-        id: '9.2', type: 'koppel', vraag: 'Mag dit door de wc of de gootsteen?',
-        opties: ['mag wel', 'mag niet'],
-        rijen: [['afwaswater', 'Hier zijn riolen voor.'], ['het vet uit een frituurpan', 'Wat gebeurt er met vet als het afkoelt?'], ['een restje medicijn', 'Kunnen bacteriën dit goed afbreken?'], ['wc-papier', 'Dit valt in water snel uit elkaar.'], ['vochtige schoonmaakdoekjes', 'Deze vallen niet uit elkaar.']],
-        antwoord: 'ABBAB',
-        hint: 'Kan het de buizen verstoppen? Kunnen bacteriën het afbreken?',
-        uitwerking: 'Afwaswater en wc-papier mogen. Vet stolt, doekjes verstoppen de pompen en medicijnen worden niet goed afgebroken.'
-      },
-      {
-        id: '9.3', type: 'vergelijking', vakken: [2, 2], vraag: 'Bacteriën in de beluchtingstank eten glucose, {C6H12O6}. De glucose en de zuurstof zijn allebei opgelost in water. Er ontstaan koolstofdioxidegas en vloeibaar water. Geef de reactievergelijking.',
-        antwoord: 'C6H12O6 (aq) + 6 O2 (aq) -> 6 CO2 (g) + 6 H2O (l)', fouten: [['CO', 'Er ontstaat koolstof**di**oxide.'], ['O', 'Zuurstof bestaat uit moleculen van twee atomen.']],
-        hint: 'Maak eerst C kloppend, dan H en als laatste O. Opgelost in water is (aq).',
-        uitwerking: '{C6H12O6} (aq) + 6 {O2} (aq) → 6 {CO2} (g) + 6 {H2O} (l)'
-      },
-      {
-        id: '9.4', type: 'stappen', vraag: 'In een beluchtingstank zit 3000 m³ water. Een meter geeft aan dat er 2,0 mg zuurstof per liter is opgelost.',
-        stappen: [
-          { type: 'getal', eenheid: 'kg', label: 'a. Hoeveel kg zuurstof is er in de tank opgelost? (1 m³ = 1000 L)', antwoord: 6, fouten: [[6000, 'Dit is het aantal gram. Reken om naar kg.'], [6000000, 'Dit is het aantal mg. Reken om naar kg.'], [.006, 'Reken m³ eerst om naar liter.']], uitwerking: '3 000 000 L × 2,0 mg = 6 000 000 mg = 6,0 kg.' },
-          { type: 'getal', eenheid: 'minuten', label: 'b. De blaaspomp valt uit. De bacteriën gebruiken 0,15 kg zuurstof per minuut. Na hoeveel minuten is de zuurstof op?', antwoord: 40, fouten: [[.9, 'Je hebt vermenigvuldigd. Hoe vaak past 0,15 in 6,0?'], [.025, 'Je deelde andersom.']], uitwerking: '6,0 : 0,15 = 40 minuten.' },
-          { type: 'keuze', label: 'c. Wat merkt de rivier als de pomp een dag stilstaat?', opties: [['Niets, want de bezinktanks werken nog.', 'Bezinktanks halen geen opgelost vuil weg.'], ['Er komt opgelost vuil in de rivier.', 'Klopt. Zonder zuurstof breken de bacteriën het niet meer af.'], ['Er komt extra zuurstof in de rivier.', 'De zuurstof is juist op.']], antwoord: 'B', uitwerking: 'De bacteriën sterven en het opgeloste vuil wordt niet afgebroken.' }
-        ],
-        hint: '1 kg = 1 000 000 mg.'
-      },
-      {
-        id: '9.5', type: 'koppel', vraag: 'Is dit een scheiding of een chemische reactie?',
-        opties: ['chemische reactie', 'scheiding'],
-        rijen: [['Een hark schraapt takjes van het rooster.', 'Veranderen de takjes in een andere stof?'], ['Bacteriën zetten eiwitten om in andere stoffen.', 'Ontstaan er nieuwe stoffen?'], ['Slib zakt naar de bodem van een ronde tank.', 'Het slib blijft slib.'], ['In een gistingstank ontstaat uit slib het gas methaan.', 'Was het methaan er eerst ook al?']],
-        antwoord: 'BABA',
-        hint: 'Zijn er na afloop nieuwe stoffen?',
-        uitwerking: 'Schrapen en bezinken zijn scheidingen. Bij het omzetten van eiwitten en bij het gisten ontstaan nieuwe stoffen: reacties.'
-      }
-    ]
-  },
-
-  /* ------------------------------ 10 ------------------------------ */
-  {
-    nr: 10,
+    nr: 8,
     kort: 'Zeep',
     titel: 'Hoe zeep vet laat verdwijnen',
-    leerdoel: 'Je kunt met een tekening van een zeepmolecuul uitleggen hoe een emulgator werkt, hoe je een emulsie scheidt en waarom zeep slecht werkt in hard water.',
+    leerdoel: 'Je kunt met een tekening van een zeepmolecuul uitleggen hoe een emulgator werkt en waarom zeep slecht werkt in hard water.',
     uitleg: [
       'Vette vingers onder de koude kraan: het water parelt eraf en het vet blijft zitten. Vet is hydrofoob en water niet. Met een beetje zeep gaat het wel. Zeep is een **emulgator**: een stof die water en vet bij elkaar houdt.',
       'Een zeepmolecuul heeft twee verschillende uiteinden. De **kop** is hydrofiel en zit graag in water. De lange **staart** is hydrofoob en zit graag in vet.'
     ],
     plaat: 'zeep',
     uitlegNa: [
-      '**Zo werkt het.** De staarten prikken in het vet, terwijl de koppen naar het water wijzen. Door te wrijven breekt het vet in kleine druppels, met om elke druppel een jasje van zeepmoleculen. De druppels kunnen niet meer samenklonteren en spoelen weg. Het mengsel is een **emulsie**: troebel en heterogeen.',
-      '**Hoe haal je het weer uit elkaar?** Een emulsie met emulgator lijkt homogeen, maar onder een microscoop zie je druppeltjes. Je kunt dus scheiden op dichtheid. Laten staan duurt lang, want de druppels komen niet vanzelf samen. Een **centrifuge** draait het mengsel heel snel rond. Dat werkt als bezinken, maar dan veel sneller. Bij een oplossing, zoals pekel, helpt dat niet. Daar kies je indampen of destilleren.',
+      '**Zo werkt het.** De staarten prikken in het vet, terwijl de koppen naar het water wijzen. Door te wrijven breekt het vet in kleine druppels, met om elke druppel een jasje van zeepmoleculen. De druppels kunnen niet meer samenklonteren en spoelen weg. Het mengsel is een **emulsie**. Die lijkt homogeen, maar onder een microscoop zie je druppeltjes.',
       '**Olie-in-water of water-in-olie.** In melk zweven vetdruppels in water. In roomboter is het andersom: daar zweven waterdruppels in vet. De emulgator draait dan ook om: de koppen steken naar binnen, het water in.',
       '**Zeep en hard water.** Calciumionen reageren met zeep tot **kalkzeep**. Dat is een vaste, witgrijze stof die niet schuimt en niet wast. Je bent dan een deel van je zeep kwijt. In modern wasmiddel zit daarom een stof die de calciumionen wegvangt.'
     ],
@@ -810,7 +664,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '10.1', type: 'koppel', vraag: 'Hoort dit bij de kop of bij de staart van een zeepmolecuul?',
+        id: '8.1', type: 'koppel', vraag: 'Hoort dit bij de kop of bij de staart van een zeepmolecuul?',
         opties: ['kop', 'staart'],
         rijen: [['Dit deel is hydrofiel.', 'Hydrofiel: mengt met water.'], ['Dit deel lijkt op een lange keten uit aardolie.', 'Olie is hydrofoob.'], ['Dit deel steekt bij de afwas in een klodder boter.', 'Boter is een vet.'], ['Dit deel wijst bij een vetdruppel in sop naar buiten.', 'Wat zit er buiten de druppel?']],
         antwoord: 'ABBA',
@@ -818,7 +672,7 @@ const ONDERDELEN = [
         uitwerking: 'De kop is hydrofiel en wijst naar het water. De staart is hydrofoob, lijkt op een olieketen en steekt in het vet.'
       },
       {
-        id: '10.2', type: 'koppel', vraag: 'Je schudt het mengsel goed en wacht een uur. Wat zie je?',
+        id: '8.2', type: 'koppel', vraag: 'Je schudt het mengsel goed en wacht een uur. Wat zie je?',
         opties: ['blijft gemengd', 'ontmengt'],
         rijen: [['lampolie en water', 'Is er een emulgator?'], ['vette soep met afwasmiddel', 'Afwasmiddel is een emulgator.'], ['slaolie en azijn', 'Azijn is vooral water.'], ['slaolie, azijn en mosterd', 'Kijk naar het voorbeeld.'], ['alcohol en water', 'Alcohol is hydrofiel. Is hier een emulgator nodig?']],
         antwoord: 'BABAA',
@@ -826,34 +680,27 @@ const ONDERDELEN = [
         uitwerking: 'Lampolie met water en slaolie met azijn ontmengen. Met afwasmiddel of mosterd blijft het gemengd. Alcohol lost gewoon op in water.'
       },
       {
-        id: '10.3', type: 'keuze', vraag: 'In roomboter zweven kleine druppels water in vet. Hoe zitten de moleculen van de emulgator om zo’n waterdruppel?',
+        id: '8.3', type: 'keuze', vraag: 'In roomboter zweven kleine druppels water in vet. Hoe zitten de moleculen van de emulgator om zo’n waterdruppel?',
         opties: [['Met de koppen in de druppel en de staarten naar buiten.', 'Klopt. De koppen zitten in het water, de staarten in het vet eromheen.'], ['Met de staarten in de druppel en de koppen naar buiten.', 'Zo zit het bij een vetdruppel in water. Hier is de druppel van water.'], ['Helemaal in de druppel.', 'De staart is hydrofoob en wil niet in het water.'], ['Ze zitten alleen in het vet, niet bij de druppel.', 'Dan zouden de druppels samenkomen.']],
         antwoord: 'A',
         hint: 'Waar is het water? Daar zitten de koppen.',
         uitwerking: 'A: de hydrofiele koppen steken naar binnen in het water, de hydrofobe staarten naar buiten in het vet.'
       },
       {
-        id: '10.4', type: 'stappen', vraag: 'Iemand wast een wollen trui met de hand, in 12 L water van 10 °dH. Dat water bevat 71 mg calciumionen per liter. Ga uit van de massaverhouding calciumionen : zeep = 1 : 15 bij het ontstaan van kalkzeep.',
+        id: '8.4', type: 'stappen', vraag: 'Iemand wast een wollen trui met de hand, in 12 L water van 10 °dH. Dat water bevat 71 mg calciumionen per liter. Ga uit van de massaverhouding calciumionen : zeep = 1 : 15 bij het ontstaan van kalkzeep.',
         stappen: [
           { type: 'getal', eenheid: 'mg', label: 'a. Hoeveel mg calciumionen zit er in het waswater?', antwoord: 852, fouten: [[5.92, 'Je hebt gedeeld. Vermenigvuldig met het aantal liter.'], [120, 'Je hebt de hardheid gebruikt. Gebruik 71 mg/L.']], uitwerking: '71 × 12 = 852 mg.' },
           { type: 'getal', eenheid: 'g', label: 'b. Hoeveel gram zeep gaat er verloren als alle calciumionen reageren?', antwoord: 12.78, marge: .01, fouten: [[12780, 'Dit is het aantal mg. Reken om naar gram.'], [.0568, 'Je hebt gedeeld door 15. Er is juist 15 keer zoveel zeep nodig.']], uitwerking: '852 × 15 = 12 780 mg = 12,8 g.' },
           { type: 'keuze', label: 'c. Hoe kun je dit verlies voorkomen?', opties: [['Met regenwater wassen.', 'Klopt. In regenwater zitten bijna geen calciumionen.'], ['Met heter water wassen.', 'Dan ontstaat er alleen maar meer kalkaanslag, en de wol krimpt.'], ['Meer water gebruiken.', 'Dan zijn er nog meer calciumionen.']], antwoord: 'A', uitwerking: 'Regenwater is zacht. Er ontstaat dan bijna geen kalkzeep.' }
         ],
         hint: 'Bereken eerst de calciumionen in 12 L.'
-      },
-      {
-        id: '10.5', type: 'keuze', vraag: 'In verse melk zweven kleine vetdruppels in water. Eiwitten in de melk werken als emulgator. Een zuivelfabriek wil het vet eruit halen om er slagroom van te maken. Welke scheidingsmethode past het best?',
-        opties: [['adsorberen met actieve kool', 'Dat gebruik je voor een klein beetje opgeloste geur- of kleurstof.'], ['centrifugeren', 'Klopt. Vet heeft een kleinere dichtheid dan water. Door het snelle draaien komen vet en water apart.'], ['filtreren', 'De meeste vetdruppels zijn zo klein dat ze door het filter gaan.'], ['indampen', 'Dan verdwijnt alleen het water. Vet, suiker en eiwit blijven door elkaar achter.']],
-        antwoord: 'B',
-        hint: 'Melk is een emulsie. In welke eigenschap verschillen vet en water?',
-        uitwerking: 'B: melk is een emulsie. Vet en water verschillen in dichtheid. Met een centrifuge scheid je ze snel, ook al zit er een emulgator in.'
       }
     ]
   },
 
-  /* ------------------------------ 11 ------------------------------ */
+  /* ------------------------------ 9 ------------------------------ */
   {
-    nr: 11,
+    nr: 9,
     kort: 'Cosmetica',
     titel: 'Cosmetica: wat zit er in dat potje?',
     leerdoel: 'Je kunt uitleggen waar de stoffen in crème, zonnebrand, tandpasta en lippenbalsem voor dienen.',
@@ -878,7 +725,7 @@ const ONDERDELEN = [
     ],
     opgaven: [
       {
-        id: '11.1', type: 'koppel', vraag: 'Dit staat op een tube tandpasta. Wat is de functie van elke stof?',
+        id: '9.1', type: 'koppel', vraag: 'Dit staat op een tube tandpasta. Wat is de functie van elke stof?',
         opties: ['laat vet en water mengen', 'geeft smaak', 'maakt het glazuur sterker', 'polijst de tanden'],
         rijen: [['fijn calciumcarbonaat', 'Dit is een poeder van kleine, harde korrels.'], ['menthol', 'Je kent dit uit pepermunt.'], ['natriumfluoride', 'Een tandarts strijkt fluoride op je tanden tegen gaatjes.'], ['natriumlaurylsulfaat', 'Deze stof schuimt, net als zeep.']],
         antwoord: 'DBCA',
@@ -886,7 +733,7 @@ const ONDERDELEN = [
         uitwerking: 'Calciumcarbonaat polijst, menthol geeft smaak, fluoride maakt het glazuur sterker en natriumlaurylsulfaat is de emulgator.'
       },
       {
-        id: '11.2', type: 'stappen', vraag: 'Een pot handcrème van 75 g bestaat voor 64 massa% uit water. Een zalf voor kloven bevat maar 20 massa% water. De rest is vooral vet.',
+        id: '9.2', type: 'stappen', vraag: 'Een pot handcrème van 75 g bestaat voor 64 massa% uit water. Een zalf voor kloven bevat maar 20 massa% water. De rest is vooral vet.',
         stappen: [
           { type: 'getal', eenheid: 'g', label: 'a. Hoeveel gram water zit er in de pot handcrème?', antwoord: 48, fouten: [[27, 'Dit is de massa van alle andere stoffen.'], [117.2, 'Er kan niet meer water in zitten dan de hele pot weegt.'], [15, 'Je hebt het percentage van de zalf gebruikt.']], uitwerking: '64 : 100 × 75 = 48 g.' },
           { type: 'keuze', label: 'b. Welke van de twee voelt het vetst en trekt het langzaamst in?', opties: [['de handcrème', 'De handcrème bestaat vooral uit water.'], ['de zalf', 'Klopt. De zalf bevat veel meer vet.']], antwoord: 'B', uitwerking: 'De zalf bevat weinig water en dus veel vet.' }
@@ -894,13 +741,13 @@ const ONDERDELEN = [
         hint: 'massa water = massa% : 100 × massa van de pot.'
       },
       {
-        id: '11.3', type: 'getal', eenheid: '%', vraag: 'Hoeveel procent van de uv-B-straling komt er door een goede laag zonnebrandcrème met factor 25?',
+        id: '9.3', type: 'getal', eenheid: '%', vraag: 'Hoeveel procent van de uv-B-straling komt er door een goede laag zonnebrandcrème met factor 25?',
         antwoord: 4, fouten: [[25, 'Bij factor 25 komt 1 op de 25 stralen erdoor. Hoeveel procent is dat?'], [96, 'Dit is het deel dat wordt tegengehouden.'], [.04, 'Vermenigvuldig nog met 100.']],
         hint: 'Factor 25 betekent: 1 op de 25 komt erdoor.',
         uitwerking: '100 : 25 = 4%.'
       },
       {
-        id: '11.4', type: 'stappen', vraag: 'Sem verbrandt zonder crème op een dag in juni al na 12 minuten. Sem smeert zich in met factor 20.',
+        id: '9.4', type: 'stappen', vraag: 'Sem verbrandt zonder crème op een dag in juni al na 12 minuten. Sem smeert zich in met factor 20.',
         stappen: [
           { type: 'getal', eenheid: 'uur', label: 'a. Hoeveel uur zou Sem volgens de factor in de zon kunnen blijven?', antwoord: 4, fouten: [[240, 'Dit is het aantal minuten. Reken om naar uren.'], [.6, 'Je hebt gedeeld. De tijd wordt 20 keer zo lang.']], uitwerking: '12 × 20 = 240 minuten = 4 uur.' },
           { type: 'keuze', label: 'b. Sem gaat zwemmen en droogt zich af. Waarom is het niet slim om daarna nog uren te blijven liggen?', opties: [['Water maakt de zon sterker.', 'De zon verandert niet. Wat gebeurt er met de crème?'], ['Een deel van de crème is weg, dus de bescherming is kleiner.', 'Klopt. Na het zwemmen moet je opnieuw smeren.'], ['De crème werkt alleen in de schaduw.', 'In de schaduw heb je minder crème nodig, niet meer.']], antwoord: 'B', uitwerking: 'Door water en afdrogen verdwijnt een deel van de crème.' }
@@ -908,7 +755,7 @@ const ONDERDELEN = [
         hint: 'Vermenigvuldig de tijd met de factor.'
       },
       {
-        id: '11.5', type: 'koppel', vraag: 'Welke soort uv-straling is dit?',
+        id: '9.5', type: 'koppel', vraag: 'Welke soort uv-straling is dit?',
         opties: ['uv-A', 'uv-B', 'uv-C'],
         rijen: [['Je schouders zijn rood na een dag zeilen.', 'Welke soort geeft zonnebrand?'], ['Deze soort bereikt de grond niet.', 'De ozonlaag houdt deze tegen.'], ['Een vrachtwagenchauffeur krijgt na jaren meer rimpels aan de kant van het raam.', 'Deze soort gaat door glas en dringt diep in de huid.']],
         antwoord: 'BCA',
@@ -916,7 +763,7 @@ const ONDERDELEN = [
         uitwerking: 'Rode schouders: uv-B. Tegengehouden door de ozonlaag: uv-C. Rimpels: uv-A.'
       },
       {
-        id: '11.6', type: 'keuze', vraag: 'In dagcrème zit een conserveermiddel. In een flesje zuivere amandelolie voor de huid niet. Waarom heeft de crème dat wel nodig?',
+        id: '9.6', type: 'keuze', vraag: 'In dagcrème zit een conserveermiddel. In een flesje zuivere amandelolie voor de huid niet. Waarom heeft de crème dat wel nodig?',
         opties: [['Olie bederft nooit.', 'Olie kan wel ranzig worden. Wat zit er in crème en niet in olie?'], ['In crème zit water, en daarin kunnen bacteriën groeien.', 'Klopt. Bacteriën kunnen niet leven zonder water.'], ['Het conserveermiddel houdt water en vet gemengd.', 'Dat doet de emulgator.'], ['Zonder conserveermiddel verdampt de olie.', 'Een conserveermiddel houdt geen verdamping tegen.']],
         antwoord: 'B',
         hint: 'Wat hebben bacteriën nodig om te groeien?',
@@ -934,11 +781,9 @@ const EXITTICKET = [
   { id: 'E4', bij: 4, type: 'keuze', vraag: 'Op een jas zit een vlek van schoensmeer. Met water gaat hij er niet uit, met wasbenzine wel. Wat weet je nu van schoensmeer?', opties: [['Schoensmeer is hydrofiel, want het mengt met wasbenzine.'], ['Schoensmeer is hydrofoob, want het mengt met wasbenzine.'], ['Schoensmeer is hydrofoob, want wasbenzine is hydrofiel.'], ['Schoensmeer is een emulgator.']] },
   { id: 'E5', bij: 5, type: 'getal', eenheid: 'g', vraag: 'De oplosbaarheid van kaliumchloride is 355 g/L bij 25 °C. Je doet 100 g kaliumchloride in 200 mL water van 25 °C en roert goed. Hoeveel gram blijft er op de bodem liggen?' },
   { id: 'E6', bij: 6, type: 'getal', eenheid: 'g/L', vraag: 'Je hebt 150 mL oplossing met 64 g/L suiker. Je doet er 250 mL water bij. Bereken de nieuwe concentratie.' },
-  { id: 'E7', bij: 7, type: 'koppel', vraag: 'Met welke stap haal je dit uit rivierwater?', opties: ['actieve kool', 'ontsmetten', 'zandfilter'], rijen: [['fijne zwevende korreltjes'], ['een opgeloste geurstof'], ['ziekmakende bacteriën']] },
-  { id: 'E8', bij: 8, type: 'getal', eenheid: '°dH', vraag: 'In 1 liter leidingwater zit 78,1 mg calciumionen. 1 °dH is 7,1 mg calciumionen per liter. Bereken de hardheid.' },
-  { id: 'E9', bij: 9, type: 'keuze', vraag: 'Waarom wordt er in een rwzi lucht door een van de tanks geblazen?', opties: [['Dan zakt het zand sneller naar de bodem.'], ['Dan verdampt het vuile water.'], ['Dan krijgen de bacteriën zuurstof om opgelost vuil af te breken.'], ['Dan gaan de bacteriën dood en is het water ontsmet.']] },
-  { id: 'E10', bij: 10, type: 'keuze', vraag: 'In sop zweeft een druppel frituurvet. Hoe zitten de zeepmoleculen eromheen?', opties: [['Met de hydrofobe staart in het vet en de hydrofiele kop in het water.'], ['Met de hydrofiele staart in het vet en de hydrofobe kop in het water.'], ['Met de hydrofiele kop in het vet en de hydrofobe staart in het water.'], ['Helemaal in het vet, want zeep is hydrofoob.']] },
-  { id: 'E11', bij: 11, type: 'getal', eenheid: '%', vraag: 'Hoeveel procent van de uv-B-straling komt er door een goede laag zonnebrandcrème met factor 50?' }
+  { id: 'E7', bij: 7, type: 'getal', eenheid: '°dH', vraag: 'In 1 liter leidingwater zit 78,1 mg calciumionen. 1 °dH is 7,1 mg calciumionen per liter. Bereken de hardheid.' },
+  { id: 'E8', bij: 8, type: 'keuze', vraag: 'In sop zweeft een druppel frituurvet. Hoe zitten de zeepmoleculen eromheen?', opties: [['Met de hydrofobe staart in het vet en de hydrofiele kop in het water.'], ['Met de hydrofiele staart in het vet en de hydrofobe kop in het water.'], ['Met de hydrofiele kop in het vet en de hydrofobe staart in het water.'], ['Helemaal in het vet, want zeep is hydrofoob.']] },
+  { id: 'E9', bij: 9, type: 'getal', eenheid: '%', vraag: 'Hoeveel procent van de uv-B-straling komt er door een goede laag zonnebrandcrème met factor 50?' }
 ];
 
 /* ===================== EINDE DEEL 1 ===================== */
@@ -1872,33 +1717,7 @@ function tekenSiroop(el, d) {
   el.querySelectorAll('[data-a]').forEach(b => { b.onclick = DOE[b.dataset.a]; }); toon('In de kan zit 200 mL water.');
 }
 
-// Onderdeel 7: zuiver slootwater. De volgorde telt.
-const ZUIVER = ['zeven', 'vlokken en bezinken', 'zandfilter', 'actieve kool', 'uv-licht'];
-function tekenZuiveren(el, d) {
-  let s; const nieuw = () => ({ blad: 1, slib: 2, geur: 1, bac: 1, stap: 0 });
-  const BAC = strooiVrij(9, 70, 80, 220, 140, [], 34), SLIB = strooiVrij(46, 62, 74, 236, 152, [], 17);
-  el.innerHTML = `<h3>Probeer het zelf: jouw waterfabriek</h3><p>${tekst(d.tekst)}</p>
-    <svg class="sim" viewBox="20 20 320 226" style="max-width:400px" role="img" aria-label="Bak met water"><rect class="nat" x="51" y="62" width="258" height="174"/><g class="in"></g><path d="M44 34l6 6V226q0 11 11 11H299q11 0 11 -11V40l6 -6" class="lijn"/></svg>
-    <ul class="vuil"></ul><div class="keer">${ZUIVER.map((z, i) => `<button class="knop licht klein" data-z="${i}">${z}</button>`).join('')}</div>${ZEGVAK}<button class="knop licht opnieuw">Nieuw slootwater</button>`;
-  const toon = zin => {
-    $('.nat', el).setAttribute('fill', s.slib === 2 ? '#B9A77E' : s.slib ? '#D3CFAE' : s.geur ? '#DDE6B4' : '#D3ECFA');
-    const blad = [[96, 74, 20], [180, 66, -12], [250, 80, 30]].map(([x, y, h]) => `<path transform="translate(${x} ${y}) rotate(${h})" d="M-22 0Q0 -15 22 0Q0 15 -22 0zM-28 0H20" fill="#5E9A4B" stroke="#2C5A22" stroke-width="2"/>`).join('');
-    $('.in', el).innerHTML = SLIB.slice(0, [0, 14, 46][s.slib]).map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#6E5A36"/>`).join('') + (s.bac && !s.slib ? BAC.map(([x, y], i) => `<rect x="${(x - 9).toFixed(1)}" y="${(y - 4).toFixed(1)}" width="18" height="8" rx="4" transform="rotate(${i * 47} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#B07CC6" stroke="var(--inkt)" stroke-width="1.2"/>`).join('') : '') + (s.blad ? blad : '');
-    $('.vuil', el).innerHTML = [['bladeren en takken', s.blad], ['slib', s.slib], ['geur- en kleurstoffen', s.geur], ['levende bacteriën', s.bac]].map(([n, x]) => `<li class="${x ? '' : 'weg'}">${x ? '✗' : '✓'} ${n}${x ? '' : ': weg'}</li>`).join('');
-    const klaar = !(s.blad || s.slib || s.geur || s.bac); zeg(el, zin + (klaar ? ` **Dit is drinkwater.** Je had ${s.stap} stappen nodig.${s.stap > 5 ? ' Het kan ook in 5 stappen.' : ''}` : ''));
-  };
-  const DOE = [
-    () => s.blad ? (s.blad = 0, '**Het grove vuil is weg.** Slib is te fijn voor de zeef.') : 'Er zit geen grof vuil meer in. De zeef houdt niets tegen.',
-    () => s.blad ? '**Niet handig.** De takken en bladeren zitten in de weg en verstoppen de pomp. Haal die er eerst uit.' : s.slib === 2 ? (s.slib = 1, '**Het meeste slib is gezakt.** De vlokken hebben een grotere dichtheid dan water. Een paar korreltjes zweven nog.') : 'Er zakt niets meer. De laatste korreltjes zijn te licht.',
-    () => s.blad || s.slib === 2 ? '**Het zandfilter raakt verstopt.** Er zit nog te veel vuil in het water.' : s.slib ? (s.slib = 0, '**Het water is helder.** De korreltjes blijven tussen het zand hangen. Opgeloste stoffen en bacteriën gaan erdoor.') : 'Er zitten geen vaste deeltjes meer in.',
-    () => s.slib || s.blad ? '**De kool raakt bedekt met vuil.** De geurstoffen kunnen er niet meer bij. Maak het water eerst helder.' : s.geur ? (s.geur = 0, '**De geur en de kleur zijn weg.** De stoffen zitten vast aan de kool.') : 'Er zijn geen geurstoffen meer.',
-    () => s.slib || s.blad ? '**Het licht komt niet door het troebele water.** De bacteriën overleven het.' : s.geur ? '**Het werkt nog niet goed.** De kleurstoffen houden een deel van het uv-licht tegen.' : s.bac ? (s.bac = 0, '**De bacteriën zijn gedood.** Dit is geen scheiding: je maakt ze onschadelijk.') : 'Er zijn geen levende bacteriën meer.'
-  ];
-  el.querySelectorAll('[data-z]').forEach((b, i) => { b.onclick = () => { s.stap++; toon(DOE[i]()); }; });
-  $('.opnieuw', el).onclick = () => { s = nieuw(); toon('Vers slootwater. Waar begin je mee?'); }; $('.opnieuw', el).onclick();
-}
-
-// Onderdeel 8: kalk in een waterkoker. Per keer 1 L. We nemen aan dat een derde van de calciumionen neerslaat; 1 mg Ca geeft 2,5 mg kalk.
+// Onderdeel 7: kalk in een waterkoker. Per keer 1 L. We nemen aan dat een derde van de calciumionen neerslaat; 1 mg Ca geeft 2,5 mg kalk.
 const DORPEN = [['3 °dH', 3], ['9 °dH', 9], ['15 °dH', 15], ['22 °dH', 22]];
 function tekenKetel(el, d, kies = 1, keer = 0, azijn = false) {
   const H = DORPEN[kies][1], g = azijn ? 0 : H * 7.1 * 2.5 / 3 * keer / 1000, dik = g * .5;
@@ -1911,20 +1730,7 @@ function tekenKetel(el, d, kies = 1, keer = 0, azijn = false) {
   $('.zuur', el).onclick = () => { tekenKetel(el, d, kies, keer, true); $('input', el).focus(); };
 }
 
-// Onderdeel 9: zet onderdelen van een rwzi uit. naam, wat er dan in de rivier komt, uitleg.
-const RWZI = [['rooster', 'doekjes en plastic', 'Het grove vuil gaat door. Doekjes draaien zich om de pompen.'], ['voorbezinktank', 'zand', 'Zand schuurt door de leidingen en komt in de rivier.'], ['lucht', 'opgelost vuil', 'De bacteriën krijgen geen zuurstof en gaan dood. Het opgeloste vuil stroomt zo de rivier in.'], ['nabezinktank', 'slib', 'De klontjes bacteriën worden niet van het water gescheiden. De rivier wordt troebel.']];
-function tekenRwzi(el, d, aan = [1, 1, 1, 1]) {
-  const uit = RWZI.filter((_, i) => !aan[i]), x = i => 14 + i * 94;
-  const bak = (i, kleur, extra) => `<rect x="${x(i)}" y="70" width="80" height="84" fill="${aan[i] ? kleur : '#B9A77E'}"/><path d="M${x(i)} 56v98h80V56" class="lijn"/>${aan[i] ? extra : `<path d="M${x(i) + 26} 92l28 28m0 -28l-28 28" stroke="#D3473B" stroke-width="6" stroke-linecap="round"/>`}<text x="${x(i) + 40}" y="178" text-anchor="middle">${i + 1}</text>`;
-  const bodem = i => `<path d="M${x(i) + 4} 152Q${x(i) + 40} 130 ${x(i) + 76} 152z" fill="#6E5A36"/>`;
-  el.innerHTML = `<h3>Probeer het zelf: dienst in de rwzi</h3><p>${tekst(d.tekst)}</p><div class="keus"><b>Zet onderdelen aan of uit</b><div class="keer">${RWZI.map((r, i) => `<button class="knop licht klein" data-deel="${i}" aria-pressed="${!!aan[i]}">${i + 1}. ${r[0]}: ${aan[i] ? 'aan' : 'uit'}</button>`).join('')}</div></div>
-    <svg class="sim" viewBox="0 0 480 214" role="img" aria-label="Vier bakken van een rwzi en daarna de rivier"><text x="14" y="30">riool →</text>${bak(0, '#B9A77E', [16, 30, 44, 58].map(a => `<path d="M${x(0) + a} 60V152" stroke="var(--inkt)" stroke-width="4"/>`).join(''))}${bak(1, '#C9BE97', bodem(1))}${bak(2, '#C6D3A6', [[16, 138], [34, 120], [52, 140], [66, 116], [22, 98], [46, 94]].map(([a, b]) => `<circle cx="${x(2) + a}" cy="${b}" r="5" fill="#fff" stroke="var(--inkt)" stroke-width="1.5"/>`).join(''))}${bak(3, '#BFE0F5', bodem(3))}
-      <path d="M392 78Q412 70 432 78T480 78V160H392z" fill="${uit.length ? ['#A9C3B8', '#A3A886', '#9A8D62', '#7F6E45'][uit.length - 1] : '#7DBBEA'}"/><text x="410" y="178">rivier</text>${uit.length ? '' : '<path d="M412 124Q428 112 444 124Q428 136 412 124zM443 124l12 -8v16z" fill="#F28C28" stroke="var(--inkt)" stroke-width="1.5"/>'}</svg>${ZEGVAK}`;
-  zeg(el, uit.length ? `**In de rivier komt: ${uit.map(r => r[1]).join(', ')}.** ${uit[uit.length > 1 && !aan[2] ? uit.findIndex(r => r[0] === 'lucht') : 0][2]}` : '**Alles werkt.** Bacteriën breken het opgeloste vuil af en het water dat de rivier in stroomt is schoon genoeg voor de vissen.');
-  koppelKeus(el, 'deel', i => tekenRwzi(el, d, aan.map((a, k) => k === i ? 1 - a : a)));
-}
-
-// Onderdeel 10: olie en water schudden, met en zonder zeep. Zonder zeep worden de druppels steeds groter tot er weer een laag ligt.
+// Onderdeel 8: olie en water schudden, met en zonder zeep. Zonder zeep worden de druppels steeds groter tot er weer een laag ligt.
 function tekenZeep(el, d) {
   let zeep = false, stand = 3, klok = 0;                           // stand 0, 1, 2 = druppels van klein naar groot, 3 = weer twee lagen
   const DR = [[30, 9], [12, 14], [5, 21]];
@@ -1944,7 +1750,7 @@ function tekenZeep(el, d) {
   teken(); zeg(el, 'De olie heeft een kleinere dichtheid dan water en drijft.');
 }
 
-// Onderdeel 11: hoeveel uv-B komt er door de crème?
+// Onderdeel 9: hoeveel uv-B komt er door de crème?
 const FACTOR = [['geen crème', 1], ['factor 6', 6], ['factor 15', 15], ['factor 30', 30], ['factor 50', 50]];
 function tekenZon(el, d, kies = 0) {
   const f = FACTOR[kies][1], n = Math.round(100 / f), diep = Array.from({ length: 100 }, (_, i) => i * 37 % 100);
@@ -1954,7 +1760,7 @@ function tekenZon(el, d, kies = 0) {
   koppelKeus(el, 'f', i => tekenZon(el, d, i));
 }
 
-const SPELEN = { kringloop: tekenKringloop, vijver: tekenVijver, opwarmen: tekenOpwarmen, mengen: tekenMengen, oplossen: tekenOplossen, siroop: tekenSiroop, zuiveren: tekenZuiveren, ketel: tekenKetel, rwzi: tekenRwzi, zeep: tekenZeep, zon: tekenZon };
+const SPELEN = { kringloop: tekenKringloop, vijver: tekenVijver, opwarmen: tekenOpwarmen, mengen: tekenMengen, oplossen: tekenOplossen, siroop: tekenSiroop, ketel: tekenKetel, zeep: tekenZeep, zon: tekenZon };
 
 function paginaExit(m) {
   const af = exitKlaar();

@@ -548,7 +548,7 @@ const OPDRACHTEN = [
     bestand: 'water-mavo.html',
     onderwerp: 'Water',
     klas: '4 mavo',
-    omschrijving: 'Reis mee met een waterdruppel, los zout op tot het niet meer past, maak drinkwater van slootwater, reken met concentratie en hardheid en ontdek hoe zeep vet laat verdwijnen. Met exitticket.'
+    omschrijving: 'Reis mee met een waterdruppel, los zout op tot het niet meer past, reken met concentratie en hardheid en ontdek hoe zeep vet laat verdwijnen. Met exitticket.'
   },
 
   {
@@ -573,6 +573,14 @@ const OPDRACHTEN = [
     onderwerp: 'Onze aarde',
     klas: '4 mavo',
     omschrijving: 'Herken metalen, laat een spijker roesten, maak legeringen, win ijzer in een hoogoven en aluminium met elektrolyse, maak een ets en reken met ertsen en de ADI. Met exitticket.'
+  },
+
+  {
+    titel: 'Waterzuivering',
+    bestand: 'waterzuivering-mavo.html',
+    onderwerp: 'Onze aarde',
+    klas: '4 mavo',
+    omschrijving: 'Kies bij vuil water de goede scheidingsmethode, maak drinkwater uit een rivier, uit de grond en uit de zee, controleer of het schoon genoeg is en draai een dienst in een rioolwaterzuivering. Met exitticket.'
   },
 
 ];
