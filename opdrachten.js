@@ -140,11 +140,11 @@ const OPDRACHTEN = [
   },
 
   {
-    titel: 'Atoombindingen',
-    bestand: 'atoombindingen.html',
-    onderwerp: 'Bindingen tussen deeltjes',
+    titel: 'Atoombinding',
+    bestand: 'atoombinding.html',
+    onderwerp: 'Moleculaire stoffen',
     klas: '4 havo',
-    omschrijving: 'Breng atomen bij elkaar tot ze een elektronenpaar delen, bouw moleculen met enkele, dubbele en drievoudige bindingen, breek ze weer af en ontdek wanneer een binding polair is. Met exitticket.'
+    omschrijving: 'Breng atomen bij elkaar tot ze een elektronenpaar delen, bouw moleculen met enkele, dubbele en drievoudige bindingen en breek ze weer af in een reactie. Met exitticket.'
   },
 
   {
