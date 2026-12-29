@@ -61,8 +61,8 @@ const INSTELLINGEN = {
   // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 5 weg om het laatste onderdeel te verbergen.
   onderdelen: [1, 2, 3, 4, 5],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'chromatografie-h3-v2'.
-  versie: 'chromatografie-h3-v1'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'chromatografie-h3-v3'.
+  versie: 'chromatografie-h3-v2'
 };
 
 const ONDERDELEN = [
@@ -521,15 +521,7 @@ const ONDERDELEN = [
         uitwerking: 'C: bij loopvloeistof 3 is het verschil 0,68 − 0,21 = 0,47. Bij de andere is het verschil hooguit 0,04.'
       },
       {
-        id: '5.5', type: 'stappen', vraag: 'Een dopinglaboratorium gebruikt gaschromatografie. Een beetje van het monster verdampt in een lange, dunne buis. Heliumgas blaast de stoffen door de buis. Aan de binnenkant van de buis zit een laagje waaraan stoffen kunnen hechten.',
-        stappen: [
-          { type: 'koppel', label: 'a. Wat is hier de mobiele fase en wat de stationaire fase?', opties: ['mobiele fase', 'stationaire fase'], rijen: [['het heliumgas', 'mobiele fase', 'Welke fase beweegt?'], ['het laagje in de buis', 'stationaire fase', 'Welke fase blijft op zijn plek?']], uitwerking: 'Het heliumgas beweegt en neemt de stoffen mee. Het laagje blijft op zijn plek.' },
-          { type: 'keuze', label: 'b. Welke stof komt als laatste uit de buis?', opties: [['de stof die het sterkst aan het laagje hecht', 'Die stof staat het vaakst stil.'], ['de stof die het zwakst aan het laagje hecht', 'Die stof staat bijna nooit stil en is er dus juist snel.'], ['alle stoffen komen tegelijk aan', 'Dan zou er niets gescheiden worden.']], antwoord: 'A', uitwerking: 'A: een stof die sterk hecht, staat vaak stil en doet er het langst over.' }
-        ],
-        hint: 'De mobiele fase hoeft geen vloeistof te zijn.'
-      },
-      {
-        id: '5.6', type: 'stappen', vraag: '**Verdieping.** Bij de ingang van een festival twijfelt iemand aan een toegangskaartje. De blauwe inkt van echte kaartjes heeft een Rf-waarde van 0,56. Van de inkt op het verdachte kaartje maakt een laborant dit chromatogram, bij dezelfde omstandigheden. De liniaal is in centimeters.',
+        id: '5.5', type: 'stappen', vraag: '**Verdieping.** Bij de ingang van een festival twijfelt iemand aan een toegangskaartje. De blauwe inkt van echte kaartjes heeft een Rf-waarde van 0,56. Van de inkt op het verdachte kaartje maakt een laborant dit chromatogram, bij dezelfde omstandigheden. De liniaal is in centimeters.',
         chrom: { front: 7.5, liniaal: true, bw: 80, banen: [{ n: '', v: [[.4, 'blauw']] }], namen: true },
         stappen: [
           { type: 'getal', label: 'a. Bereken de Rf-waarde van de inkt op het verdachte kaartje.', eenheid: '', antwoord: .4, marge: .025, fouten: [[2.5, 'Je hebt de deling omgedraaid. Deel de afstand van de stof door de afstand van de vloeistof.'], [.375, 'Lees het vloeistoffront nog eens precies af. Het zit niet bij 8,0 cm.'], [3, 'Dat is de afstand van de vlek. Deel die nog door de afstand van de vloeistof.']], uitwerking: 'De vlek zit bij 3,0 cm en het front bij 7,5 cm. Rf-waarde = 3,0 : 7,5 = 0,40.' },
