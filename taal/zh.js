@@ -72,7 +72,7 @@ zinnen: {
 "Herken zuur-basereacties en wijs aan welk deeltje het zuur is en welk de base. Met verdieping over sterke en zwakke zuren en basen en exitticket.": "识别酸碱反应，并指出哪个粒子是酸，哪个粒子是碱。附强弱酸碱的拓展内容和课后小测。",
 "Voer zelf een titratie uit met buret en indicator en bereken de molariteit of het gehalte. Met exitticket.": "亲自用滴定管和指示剂做滴定，并计算浓度或含量。附课后小测。",
 "Benoem de overgangen tussen vast, vloeibaar en gas, reken om tussen graden Celsius en kelvin en lees smelt- en kookpunten af uit een diagram.": "说出固态、液态和气态之间变化的名称，在摄氏度和开尔文之间换算，并从图中读出熔点和沸点。",
-"Herken oplossingen, suspensies, emulsies en andere mengsels en leg uit of ze homogeen of heterogeen zijn. Reken ook met massapercentage, volumepercentage en oplosbaarheid.": "识别溶液、悬浊液、乳浊液和其他混合物，并说明它们是均匀的还是不均匀的。还要用质量百分数、体积百分数和溶解度进行计算。",
+"Herken oplossingen, suspensies, emulsies en andere mengsels en kies een passende scheidingsmethode. Reken ook met massapercentage, volumepercentage en oplosbaarheid.": "识别溶液、悬浊液、乳浊液和其他混合物，并选择合适的分离方法。还要用质量百分数、体积百分数和溶解度进行计算。",
 "Kies bij elk mengsel een passende scheidingsmethode, zoals filtreren, extraheren of destilleren, en leg uit waarom die werkt.": "为每种混合物选择合适的分离方法，例如过滤、萃取或蒸馏，并说明为什么有效。",
 "Voorspel of een reactie sneller of langzamer gaat als je iets verandert, zoals de temperatuur, de concentratie of de verdelingsgraad.": "预测当你改变某个条件（例如温度、浓度或颗粒大小）时，反应会变快还是变慢。",
 "Bereken met een verhoudingstabel hoeveel stof er reageert of ontstaat en ontdek welke stof in overmaat is.": "用比例表计算有多少物质反应或生成，并找出哪种物质过量。",

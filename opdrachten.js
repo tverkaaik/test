@@ -404,7 +404,7 @@ const OPDRACHTEN = [
     bestand: 'mengsels.html',
     onderwerp: 'Stoffen en scheiden',
     klas: '3 mavo',
-    omschrijving: 'Herken oplossingen, suspensies, emulsies en andere mengsels en leg uit of ze homogeen of heterogeen zijn. Reken ook met massapercentage, volumepercentage en oplosbaarheid.'
+    omschrijving: 'Herken oplossingen, suspensies, emulsies en andere mengsels en kies een passende scheidingsmethode. Reken ook met massapercentage, volumepercentage en oplosbaarheid.'
   },
 
   {
