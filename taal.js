@@ -13,6 +13,20 @@
    VERTAALD is de lijst met pagina's die een vertaling hebben, met de talen erachter. In een andere
    taal ziet de leerling een korte melding in de eigen taal, en verder de Nederlandse tekst.
    ===================================================================== */
+/* ---------- De sitetitel van de testsite ----------
+   Zet "Scheikunde - TEST" boven de titel van elke opdracht en in het browsertabblad.
+   Dit werkt alleen op een adres met /test/ erin, dus niet op de site voor leerlingen.
+   Op de startpagina's (index, mavo, havo en vwo) staat de titel in de pagina zelf. */
+if (location.pathname.includes('/test/')) addEventListener('DOMContentLoaded', () => {
+  const SITETITEL = 'Scheikunde - TEST', kop = document.querySelector('header');
+  if (!kop || kop.textContent.includes(SITETITEL)) return;
+  const p = document.createElement('p');
+  p.className = 'sitetitel geenprint'; p.textContent = SITETITEL;
+  p.style.cssText = 'max-width:1224px;margin:-12px auto 8px;padding:0 ' + getComputedStyle(kop.querySelector('.wrap')).paddingLeft + ';font-weight:700';
+  kop.prepend(p);
+  document.title += ' | ' + SITETITEL;
+});
+
 (() => {
 'use strict';
 const VERTAALD = {
