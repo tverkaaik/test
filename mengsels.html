@@ -48,7 +48,7 @@
 const INSTELLINGEN = {
   titel: 'Mengsels',
   ondertitel: 'Mavo 3 · Stoffen en scheiden',
-  intro: 'Je leert welke soorten mengsels er zijn en hoe je ze herkent. Je weet straks wanneer een mengsel homogeen of heterogeen is. Daarna reken je uit hoeveel van een stof er in een mengsel zit en hoeveel van een stof je kunt oplossen. Elk onderdeel heeft uitleg, een animatie, voorbeelden en opgaven.',
+  intro: 'Je leert welke soorten mengsels er zijn en hoe je ze herkent. Je weet straks ook met welke methode je een mengsel kunt scheiden. Daarna reken je uit hoeveel van een stof er in een mengsel zit en hoeveel van een stof je kunt oplossen. Elk onderdeel heeft uitleg, een animatie, voorbeelden en opgaven.',
 
   // Plak tussen de aanhalingstekens de link naar je Microsoft Forms-formulier.
   formulierLink: '',
@@ -56,8 +56,8 @@ const INSTELLINGEN = {
   // Welke onderdelen zien de leerlingen? Haal bijvoorbeeld de 4 en de 5 weg om het rekenen te verbergen.
   onderdelen: [1, 2, 3, 4, 5],
 
-  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'mengsels-m3-v2'.
-  versie: 'mengsels-m3-v2'
+  // Verander dit als je opgaven toevoegt of weghaalt, bijvoorbeeld in 'mengsels-m3-v4'.
+  versie: 'mengsels-m3-v3'
 };
 
 const ONDERDELEN = [
@@ -67,19 +67,21 @@ const ONDERDELEN = [
     nr: 1,
     kort: 'Oplossing en suspensie',
     titel: 'Oplossing en suspensie',
-    leerdoel: 'Je kunt een oplossing en een suspensie herkennen en je weet wat homogeen en heterogeen betekenen.',
+    leerdoel: 'Je kunt een oplossing en een suspensie herkennen en je weet hoe je ze kunt scheiden.',
     uitleg: [
       'Doe je twee of meer stoffen bij elkaar, dan heb je een **mengsel**.',
       'Roer je suiker door water, dan verdwijnt de suiker uit het zicht. De suiker is **opgelost**. Je hebt nu een **oplossing**. Het water heet het **oplosmiddel**, de suiker is de **opgeloste stof**. Een oplossing is **helder**: je kijkt er dwars doorheen. Een oplossing mag wel een kleur hebben.',
       'Roer je zand door water, dan lost het zand niet op. De korrels zweven even rond en zakken daarna naar de bodem. Een vloeistof met korrels van een vaste stof heet een **suspensie**. Een suspensie is **troebel**: je kijkt er niet doorheen.',
-      'Kun je de stoffen in een mengsel niet los van elkaar zien, zelfs niet met een microscoop? Dan is het mengsel **homogeen**. Kun je ze wel los van elkaar zien? Dan is het mengsel **heterogeen**.'
+      'Een mengsel kun je weer **scheiden**: je haalt de stoffen uit elkaar. De korrels in een suspensie laat je **bezinken**, en daarna kun je de vloeistof **afgieten**. Sneller gaat het met een filter: dat houdt de korrels tegen. Dit heet **filtreren**.',
+      'Een oplossing gaat helemaal door het filter. Je verwarmt de oplossing dan tot de vloeistof verdampt. De opgeloste vaste stof blijft achter: dat is **indampen**. Vang je de damp op en maak je die weer vloeibaar, dan heet het **destilleren**.',
+      'Een mengsel waarin je de stoffen niet los van elkaar ziet, zoals een oplossing, heet **homogeen**. Zie je ze wel los, soms met een microscoop, dan heet het **heterogeen**.'
     ],
     tabellen: [
       { kop: 'Het verschil', rijen: [
         ['', 'oplossing', 'suspensie'],
         ['wat is het?', 'stof opgelost in een vloeistof', 'korrels in een vloeistof'],
         ['hoe ziet het eruit?', 'helder, soms gekleurd', 'troebel, altijd een kleur'],
-        ['soort mengsel', 'homogeen', 'heterogeen']
+        ['hoe scheid je het?', 'indampen of destilleren', 'filtreren, of bezinken en afgieten']
       ] }
     ],
     regel: ['**Helder? Dan is het een oplossing. Troebel met korrels? Dan is het een suspensie.**', 'Let op: helder is iets anders dan kleurloos. Rode limonade is helder én gekleurd. Wit telt ook als kleur.'],
@@ -87,11 +89,11 @@ const ONDERDELEN = [
     voorbeeld: [
       {
         naam: 'groene thee', vraag: 'Je zet een kop groene thee en haalt het theezakje eruit. Is de thee een oplossing of een suspensie?',
-        regels: ['De thee is groen, maar je kunt de bodem van de kop zien. De thee is dus helder.', 'Een helder mengsel is een **oplossing**. Het is een **homogeen** mengsel.']
+        regels: ['De thee is groen, maar je kunt de bodem van de kop zien. De thee is dus helder.', 'Een helder mengsel is een **oplossing**. Met een filter haal je de kleurstof er dus niet uit.']
       },
       {
         naam: 'cacao in water', vraag: 'Je roert cacaopoeder door water. Na een kwartier ligt er een bruin laagje op de bodem. Is dit een oplossing of een suspensie?',
-        regels: ['Het mengsel is troebel en het poeder zakt naar de bodem. De cacao is dus niet opgelost.', 'Het is een **suspensie**. Dat is een **heterogeen** mengsel.']
+        regels: ['Het mengsel is troebel en het poeder zakt naar de bodem. De cacao is dus niet opgelost.', 'Het is een **suspensie**. Je kunt de cacao uit het water halen door te **filtreren**.']
       }
     ],
     opgaven: [
@@ -146,9 +148,9 @@ const ONDERDELEN = [
         id: '1.5', type: 'stappen', vraag: 'Je hebt keelpijn. Je roert een theelepel zout door een glas warm water tot je het zout niet meer ziet.',
         stappen: [
           { type: 'keuze', label: 'a. Welke stof is het oplosmiddel?', opties: [['het water', 'Het zout lost op in het water.'], ['het zout', 'Het zout is de opgeloste stof.'], ['het zoute water', 'Dit is de oplossing: het hele mengsel.']], antwoord: 'A', uitwerking: 'A: het zout lost op in het water. Water is dus het oplosmiddel.' },
-          { type: 'naam', label: 'b. Is het mengsel homogeen of heterogeen?', antwoord: 'homogeen', ook: [['homogeen mengsel', '']], fouten: [['heterogeen', 'Kun je het zout en het water nog los van elkaar zien?']], uitwerking: 'Je kunt het zout en het water niet los van elkaar zien. Het mengsel is homogeen.' }
+          { type: 'keuze', label: 'b. Je wilt het zout weer als vaste stof terugkrijgen. Welke methode kies je?', opties: [['filtreren', 'Het zout is opgelost en gaat met het water mee door het filter.'], ['indampen', 'Het water verdampt en het zout blijft achter.'], ['bezinken en afgieten', 'Een opgeloste stof zakt niet naar de bodem.']], antwoord: 'B', uitwerking: 'B: het zout is opgelost. Je laat het water verdampen en het zout blijft over.' }
         ],
-        hint: 'Het oplosmiddel is de vloeistof waarin iets oplost.'
+        hint: 'Het oplosmiddel is de vloeistof waarin iets oplost. Kijk voor vraag b in de tabel bij de uitleg.'
       },
       {
         id: '1.6', type: 'koppel', vraag: 'Juist of onjuist?',
@@ -157,10 +159,10 @@ const ONDERDELEN = [
           ['Een oplossing is altijd kleurloos.', 'onjuist', 'Denk aan rode limonade.'],
           ['Een mengsel bestaat uit minstens twee stoffen.', 'juist'],
           ['Een heldere vloeistof is altijd zuiver water.', 'onjuist', 'Suikerwater is ook helder.'],
-          ['Een suspensie is een heterogeen mengsel.', 'juist', 'Je kunt de korrels zien, soms met een microscoop.']
+          ['Een suspensie kun je scheiden met een filter.', 'juist', 'De korrels zijn te groot voor de gaatjes in het filter.']
         ],
         hint: 'Helder betekent dat je erdoorheen kunt kijken. Het zegt niets over de kleur.',
-        uitwerking: 'Onjuist: een oplossing kan een kleur hebben. Juist. Onjuist: ook suikerwater is helder. Juist: de korrels zijn los te zien.'
+        uitwerking: 'Onjuist: een oplossing kan een kleur hebben. Juist. Onjuist: ook suikerwater is helder. Juist: het filter houdt de korrels tegen.'
       }
     ]
   },
@@ -173,8 +175,8 @@ const ONDERDELEN = [
     leerdoel: 'Je kunt een emulsie herkennen en uitleggen wat een emulgator doet.',
     uitleg: [
       'Olie en water willen niet mengen. Giet je ze bij elkaar, dan drijft de olie als een laag op het water.',
-      'Schud je hard, dan breekt de olie in kleine druppels. De druppels zweven in het water en het mengsel wordt troebel. Zo’n mengsel van druppels in een andere vloeistof heet een **emulsie**. Een emulsie is **heterogeen**.',
-      'Laat je de fles staan, dan komen de druppels weer bij elkaar. Na een tijd heb je weer twee lagen. Dat heet **ontmengen**.',
+      'Schud je hard, dan breekt de olie in kleine druppels. De druppels zweven in het water en het mengsel wordt troebel. Zo’n mengsel van druppels in een andere vloeistof heet een **emulsie**.',
+      'Laat je de fles staan, dan komen de druppels weer bij elkaar. Na een tijd heb je weer twee lagen. Dat heet **ontmengen**. De bovenste laag kun je dan **afgieten**. Zo scheid je een emulsie.',
       'Met een hulpstof kun je dat voorkomen. Die hulpstof heet een **emulgator**. De emulgator gaat om elke druppel heen zitten. De druppels kunnen dan niet meer samenkomen. De emulsie blijft gemengd: hij is **stabiel**.'
     ],
     tabellen: [
@@ -256,29 +258,29 @@ const ONDERDELEN = [
     nr: 3,
     kort: 'Andere mengsels',
     titel: 'Andere mengsels',
-    leerdoel: 'Je kent de mengsels legering, gasmengsel, rook, nevel en schuim en je weet welke homogeen zijn.',
+    leerdoel: 'Je kent de mengsels legering, gasmengsel, rook, nevel en schuim en je kiest een methode om een mengsel te scheiden.',
     uitleg: [
       'Er zijn ook mengsels zonder water. Je ziet ze in de tabel.',
       'Een **legering** maak je door metalen te smelten en door elkaar te roeren. Na het afkoelen heb je één vast metaal. Een legering is vaak harder dan de metalen waar hij van gemaakt is.',
-      'Gassen mengen altijd helemaal. Een **gasmengsel** is dus homogeen. Lucht is een gasmengsel van vooral stikstof en zuurstof.',
-      'Zit er iets vasts of vloeibaars in een gas, of een gas in iets anders? Dan is het mengsel **heterogeen**. Ook de meeste mengsels van vaste stoffen zijn heterogeen, zoals muesli.'
+      'Gassen mengen altijd helemaal. Zo’n mengsel heet een **gasmengsel**. Lucht is een gasmengsel van vooral stikstof en zuurstof.',
+      'Ook zonder water kun je mengsels scheiden. De korrels in rook houd je tegen met een filter: **filtreren**. Een geurstof in de lucht gaat door een gewoon filter heen. Die laat je vastplakken aan actieve koolstof: **adsorberen**. Zitten er grote en kleine stukken vaste stof door elkaar? Dan kun je **zeven**.'
     ],
     tabellen: [
       { kop: 'Vijf mengsels', rijen: [
-        ['naam', 'wat is het?', 'homogeen?', 'voorbeeld'],
-        ['legering', 'metalen door elkaar', 'ja', 'brons'],
-        ['gasmengsel', 'gassen door elkaar', 'ja', 'lucht'],
-        ['rook', 'vaste stof in een gas', 'nee', 'boven een kampvuur'],
-        ['nevel', 'vloeistof in een gas', 'nee', 'mist'],
-        ['schuim', 'gas in een vloeistof of vaste stof', 'nee', 'badschuim']
+        ['naam', 'wat is het?', 'voorbeeld'],
+        ['legering', 'metalen door elkaar', 'brons'],
+        ['gasmengsel', 'gassen door elkaar', 'lucht'],
+        ['rook', 'vaste stof in een gas', 'boven een kampvuur'],
+        ['nevel', 'vloeistof in een gas', 'mist'],
+        ['schuim', 'gas in een vloeistof of vaste stof', 'badschuim']
       ] }
     ],
-    regel: ['**Zijn alle deeltjes één voor één door elkaar gemengd? Dan is het homogeen.**', '**Zitten er korrels, druppels of bellen in? Dan is het heterogeen.**'],
+    regel: ['**Korrels in een gas: rook. Druppels in een gas: nevel. Bellen met gas: schuim.**', '**Korrels houd je tegen met een filter. Een geurstof plakt aan actieve koolstof.**'],
     sim: 'soorten',
     voorbeeld: [
       {
-        vraag: 'Je spuit parfum uit een flesje. Welk soort mengsel hangt er in de lucht? Is het homogeen of heterogeen?',
-        regels: ['Parfum is een vloeistof. Uit het flesje komen heel kleine druppels in de lucht.', 'Een vloeistof in een gas is een **nevel**. Je kunt de druppels zien, dus het mengsel is **heterogeen**.']
+        vraag: 'Je spuit parfum uit een flesje. Welk soort mengsel hangt er in de lucht? En hoe haal je de geur later weer weg?',
+        regels: ['Parfum is een vloeistof. Uit het flesje komen heel kleine druppels in de lucht.', 'Een vloeistof in een gas is een **nevel**.', 'Na een tijd zijn de druppels verdampt. De geurstof is dan een gas. Je haalt hem weg met actieve koolstof: **adsorberen**.']
       }
     ],
     opgaven: [
@@ -321,22 +323,22 @@ const ONDERDELEN = [
         uitwerking: 'Plaatje 1 heeft bellen in een vloeistof: schuim. Plaatje 2 is een vaste stof met twee soorten deeltjes: een legering. Plaatje 3 heeft druppels in een gas: nevel.'
       },
       {
-        id: '3.4', type: 'koppel', vraag: 'Homogeen of heterogeen?',
-        opties: ['homogeen', 'heterogeen'],
+        id: '3.4', type: 'koppel', vraag: 'Welke scheidingsmethode past het best?',
+        opties: ['adsorberen', 'afgieten', 'filtreren', 'indampen', 'zeven'],
         rijen: [
-          ['de lucht in een duikfles', 'homogeen', 'Gassen mengen helemaal.'],
-          ['muesli met rozijnen', 'heterogeen', 'Je kunt de rozijnen er zo uithalen.'],
-          ['een bronzen beeld', 'homogeen', 'Brons is een legering.'],
-          ['slagroom uit een spuitbus', 'heterogeen', 'Er zitten bellen gas in.'],
-          ['mist boven een weiland', 'heterogeen', 'Mist bestaat uit druppels in de lucht.']
+          ['Je haalt roet uit de uitlaatgassen van een vrachtwagen.', 'filtreren', 'Roet bestaat uit vaste korrels in een gas.'],
+          ['Je haalt hele pinda’s uit een zak met fijn vogelzaad.', 'zeven', 'De pinda’s zijn veel groter dan de zaadjes.'],
+          ['Je haalt een vislucht uit de lucht in de keuken.', 'adsorberen', 'Een geurstof plakt aan actieve koolstof.'],
+          ['Je haalt opgelost badzout uit helder water.', 'indampen', 'Het zout is opgelost. Een filter houdt het niet tegen.'],
+          ['Je haalt een laag frituurolie van het water.', 'afgieten', 'Het mengsel is ontmengd. De olie ligt bovenop.']
         ],
-        hint: 'Alleen een oplossing, een legering en een gasmengsel zijn homogeen.',
-        uitwerking: 'De lucht en het brons zijn homogeen. Muesli, slagroom en mist zijn heterogeen.'
+        hint: 'Bepaal eerst wat je weg wilt halen: korrels, grote stukken, een geur, een opgeloste stof of een laag vloeistof.',
+        uitwerking: 'Roet: filtreren. Pinda’s: zeven. Vislucht: adsorberen. Badzout: indampen. Frituurolie: afgieten.'
       },
       {
         id: '3.5', type: 'stappen', vraag: 'De schroef van een schip is gemaakt van brons. Brons is een mengsel van koper en tin.',
         stappen: [
-          { type: 'naam', label: 'a. Hoe noem je een mengsel van metalen?', antwoord: 'legering', ook: [['een legering', ''], ['legeringen', '']], fouten: [['homogeen', 'Dat is ook waar, maar hoe heet zo’n mengsel van metalen?'], ['brons', 'Brons is een voorbeeld. Wat is de algemene naam?']], uitwerking: 'Een mengsel van metalen is een legering.' },
+          { type: 'naam', label: 'a. Hoe noem je een mengsel van metalen?', antwoord: 'legering', ook: [['een legering', ''], ['legeringen', '']], fouten: [['brons', 'Brons is een voorbeeld. Wat is de algemene naam?']], uitwerking: 'Een mengsel van metalen is een legering.' },
           { type: 'keuze', label: 'b. Waarom maken ze de schroef niet van zuiver koper?', opties: [['Koper is een vloeistof.', 'Bij gewone temperatuur is koper vast.'], ['Koper lost op in water.', 'Metalen als koper lossen niet op in water.'], ['Koper is zachter dan brons en slijt sneller.', 'Een legering is vaak harder dan de losse metalen.']], antwoord: 'C', uitwerking: 'C: brons is harder dan koper. De schroef gaat dus langer mee.' }
         ],
         hint: 'Lees de uitleg over metalen nog eens.'
@@ -524,10 +526,10 @@ const ONDERDELEN = [
 
 const EXITTICKET = [
   { id: 'E1', bij: 1, type: 'keuze', vraag: 'Je roert poeder door water. Het water wordt groen, maar je kunt er goed doorheen kijken. Wat is dit?', opties: [['een suspensie, want het water heeft een kleur'], ['een zuivere stof, want je ziet geen korrels'], ['een oplossing, want het water is helder'], ['een emulsie, want het zijn twee stoffen']] },
-  { id: 'E2', bij: 1, type: 'naam', vraag: 'Met een microscoop zie je korrels klei in een glas water. Is dit mengsel homogeen of heterogeen?' },
+  { id: 'E2', bij: 1, type: 'naam', vraag: 'Je giet water met korrels klei door papier met heel kleine gaatjes. De klei blijft op het papier liggen. Hoe heet deze scheidingsmethode?' },
   { id: 'E3', bij: 2, type: 'keuze', vraag: 'Wat doet een emulgator?', opties: [['Hij laat olie oplossen in water.'], ['Hij zorgt dat druppels olie niet bij elkaar komen.'], ['Hij laat olie naar de bodem zakken.'], ['Hij maakt een troebel mengsel helder.']] },
   { id: 'E4', bij: 3, type: 'koppel', vraag: 'Welk soort mengsel is dit?', opties: ['gasmengsel', 'legering', 'nevel', 'rook', 'schuim'], rijen: [['druppels haarlak in de lucht'], ['een ketting van zilver met koper'], ['luchtbellen in een matras van kunststof']] },
-  { id: 'E5', bij: 3, type: 'keuze', vraag: 'Welk mengsel is homogeen?', mengsels: ['rook', 'gasmengsel', 'schuim'], opties: [['het mengsel in plaatje 1'], ['het mengsel in plaatje 2'], ['het mengsel in plaatje 3']] },
+  { id: 'E5', bij: 3, type: 'keuze', vraag: 'Een filter houdt korrels van een vaste stof tegen. Welk mengsel kun je met dit filter scheiden?', mengsels: ['rook', 'gasmengsel', 'schuim'], opties: [['het mengsel in plaatje 1'], ['het mengsel in plaatje 2'], ['het mengsel in plaatje 3']] },
   { id: 'E6', bij: 4, type: 'getal', eenheid: 'massa%', vraag: 'In 350 gram pindarepen zit 70 gram suiker. Bereken het massapercentage suiker.' },
   { id: 'E7', bij: 4, type: 'getal', eenheid: 'mL', vraag: 'Een fles van 600 mL ruitensproeiervloeistof bevat 25 volume% alcohol. Hoeveel mL alcohol zit erin?' },
   { id: 'E8', bij: 5, type: 'getal', eenheid: 'g/L', vraag: 'In 400 mL water van 20 °C lost hoogstens 86 gram van een zout op. Bereken de oplosbaarheid.' },
@@ -1316,7 +1318,7 @@ const SIMS = {
         const vast = m.d.filter(p => p.vast), weg = Math.min(15, Math.floor(t / 330));
         if (15 - vast.length < weg) { const p = vast.sort((a, b) => a.y - b.y || Math.abs(b.x - 180) - Math.abs(a.x - 180))[0]; p.vast = false; p.v = [p.x < 180 ? -.05 : .05, -.05]; p.naar = plekken.pop(); }
         op += (1 - vast.length / 15 - op) * Math.min(1, dt * .003);
-        if (!vast.length && t > 8500) { op = 1; stand = 'klaar'; knop.disabled = false; knop.textContent = 'Begin opnieuw'; zeg(`Je ziet de ${s.naam} niet meer. De letter A kun je nog **lezen**: het mengsel is **helder**${nr ? ' en rood' : ''}. Dit is een **oplossing**. De deeltjes zitten los door elkaar, dus het mengsel is **homogeen**.`); }
+        if (!vast.length && t > 8500) { op = 1; stand = 'klaar'; knop.disabled = false; knop.textContent = 'Begin opnieuw'; zeg(`Je ziet de ${s.naam} niet meer. De letter A kun je nog **lezen**: het mengsel is **helder**${nr ? ' en rood' : ''}. Dit is een **oplossing**. De deeltjes zitten los door elkaar, dus ze gaan allemaal door een filter. Scheiden doe je door in te dampen of te destilleren.`); }
       }
       if (!s.los) {
         vuil += roert ? (1 - vuil) * Math.min(1, dt * .003) : stand === 'zak' ? -dt * s.zak * .0045 : 0; vuil = Math.max(vuil, 0);
@@ -1325,8 +1327,8 @@ const SIMS = {
           if (roert) { const [zx, zy] = richt[g.g], a = Math.hypot(zx - p.x, zy - p.y) || 1, v = Math.min(.13, a * .003); return [(zx - p.x) / a * v + .02 * Math.sin(t / 300 + g.g), (zy - p.y) / a * v]; }
           return stand === 'zak' ? [(richt[g.g][0] - p.x) * .0006, s.zak] : [0, .01];
         };
-        if (roert && t > 4200) { stand = 'zak'; t = 0; zeg(`De letter A is niet meer te lezen: het mengsel is **troebel**. Dit is een **suspensie**. Je kunt de korrels los zien, dus het mengsel is **heterogeen**. Wacht even en kijk wat er gebeurt…`); }
-        if (stand === 'zak' && vuil <= 0 && t > 5000) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De ${s.naam} is **naar de bodem gezakt**. Dat gebeurt bij een suspensie als je hem laat staan.`); }
+        if (roert && t > 4200) { stand = 'zak'; t = 0; zeg(`De letter A is niet meer te lezen: het mengsel is **troebel**. Dit is een **suspensie**. Een filter houdt de korrels tegen. Wacht even en kijk wat er gebeurt…`); }
+        if (stand === 'zak' && vuil <= 0 && t > 5000) { stand = 'klaar'; knop.disabled = false; knop.textContent = 'Roer nog een keer'; zeg(`De ${s.naam} is **naar de bodem gezakt**. Dit heet **bezinken**. Het water kun je nu voorzichtig **afgieten**.`); }
       }
       m.stap(dt); m.teken(); beeldGlas();
     });
@@ -1398,30 +1400,30 @@ const SIMS = {
     begin(0);
   },
 
-  // Onderdeel 3: bekijk vijf mengsels en voorspel of ze homogeen zijn.
+  // Onderdeel 3: bekijk vijf mengsels en voorspel hoe de deeltjes gemengd zijn.
   soorten(el) {
     const lijn = 'stroke="var(--inkt)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
     const bol = (x, y, r, k, s = 1.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${k}" stroke="var(--inkt)" stroke-width="${s}"/>`;
     const soorten = [
-      { n: 'legering', homo: true, bij: 'een medaille van brons', leg: [['koper', 'koper'], ['tin', 'tin']],
+      { n: 'legering', los: true, bij: 'een medaille van brons', leg: [['koper', 'koper'], ['tin', 'tin']],
         plaat: `<path d="M62 30L88 142H112L138 30H112L100 84L88 30z" fill="#C0392B" ${lijn}/><circle cx="100" cy="186" r="52" fill="#C98242" ${lijn}/><circle cx="100" cy="186" r="40" fill="none" stroke="#8A5220" stroke-width="3"/><path d="M100 160l8 17l19 2l-14 13l4 19l-17 -9l-17 9l4 -19l-14 -13l19 -2z" fill="#F0B777" stroke="#8A5220" stroke-width="2"/>`,
-        zeg: 'De deeltjes koper en tin zitten **één voor één door elkaar** in een vaste stof. Een legering is **homogeen**.' },
-      { n: 'gasmengsel', homo: true, bij: 'lucht in een duikfles', leg: [['gas', 'stikstof'], ['stof', 'zuurstof']],
+        zeg: 'De deeltjes koper en tin zitten **één voor één door elkaar** in een vaste stof. Een zeef of filter helpt hier dus niet.' },
+      { n: 'gasmengsel', los: true, bij: 'lucht in een duikfles', leg: [['gas', 'stikstof'], ['stof', 'zuurstof']],
         plaat: `<rect x="62" y="82" width="76" height="184" rx="32" fill="#F2C84B" ${lijn}/><rect x="84" y="56" width="32" height="28" rx="4" fill="#8892AB" ${lijn}/><path d="M74 44H126" stroke="var(--inkt)" stroke-width="9" stroke-linecap="round"/><path d="M100 44V56" ${lijn}/><rect x="64" y="142" width="72" height="42" fill="#fff"/><text x="100" y="169">lucht</text>`,
-        zeg: 'De deeltjes van de gassen bewegen **één voor één door elkaar**. Een gasmengsel is **homogeen**.' },
-      { n: 'rook', homo: false, bij: 'rook boven een kampvuur', leg: [['gas', 'gas'], ['korrel', 'roet: een vaste stof']],
+        zeg: 'De deeltjes van de gassen bewegen **één voor één door elkaar**. Ze gaan allemaal door een filter. Een geurstof in de lucht haal je weg door te **adsorberen**.' },
+      { n: 'rook', los: false, bij: 'rook boven een kampvuur', leg: [['gas', 'gas'], ['korrel', 'roet: een vaste stof']],
         plaat: `${bol(92, 142, 15, '#A9B0C2', 0)}${bol(112, 118, 20, '#B7BDCC', 0)}${bol(90, 88, 25, '#C5CAD6', 0)}${bol(118, 56, 30, '#D3D7E0', 0)}<path d="M100 150c26 26 38 44 38 62a38 32 0 0 1 -76 0c0 -18 12 -36 38 -62z" fill="#E8622C"/><path d="M100 190c13 14 18 22 18 30a18 16 0 0 1 -36 0c0 -8 5 -16 18 -30z" fill="#FFD25E"/><path d="M48 262L152 238M48 238L152 262" stroke="#7A4A22" stroke-width="15" stroke-linecap="round"/>`,
-        zeg: 'De vaste stof zweeft als **korrels** in het gas. Rook is **heterogeen**.' },
-      { n: 'nevel', homo: false, bij: 'water uit een plantenspuit', leg: [['gas', 'lucht'], ['water', 'druppel water']],
+        zeg: 'De vaste stof zweeft als **korrels** in het gas. Een filter houdt de korrels tegen. Rook kun je dus **filtreren**.' },
+      { n: 'nevel', los: false, bij: 'water uit een plantenspuit', leg: [['gas', 'lucht'], ['water', 'druppel water']],
         plaat: `<path d="M84 152H140V250q0 10 -10 10H94q-10 0 -10 -10z" fill="#9FDADE" ${lijn}/><path d="M96 152V124H72V104H142q10 0 10 12V124H126V152z" fill="#C0392B" ${lijn}/><path d="M98 124q-4 20 -18 24" fill="none" ${lijn}/>${[[56, 112], [44, 98], [42, 124], [28, 86], [26, 110], [28, 136], [14, 72], [12, 98], [12, 122], [14, 150]].map(([x, y]) => bol(x, y, 4, '#68C1C5', 1)).join('')}`,
-        zeg: 'De vloeistof zweeft als **druppels** in het gas. Nevel is **heterogeen**.' },
-      { n: 'schuim', homo: false, bij: 'schuim in een bad', leg: [['gas', 'gas in een bel'], ['water', 'vloeistof']],
+        zeg: 'De vloeistof zweeft als **druppels** in het gas. Water heeft een grotere dichtheid dan lucht. Grote druppels zakken daarom vanzelf naar beneden.' },
+      { n: 'schuim', los: false, bij: 'schuim in een bad', leg: [['gas', 'gas in een bel'], ['water', 'vloeistof']],
         plaat: `${[[48, 158, 20], [80, 148, 25], [116, 146, 23], [150, 158, 20], [64, 122, 17], [98, 112, 21], [130, 120, 16], [92, 82, 13]].map(([x, y, r]) => bol(x, y, r, '#fff', 2)).join('')}<path d="M20 166H180V194q0 40 -40 40H60q-40 0 -40 -40z" fill="#fff" ${lijn}/><path d="M60 234l-8 20M140 234l8 20" ${lijn}/>`,
-        zeg: 'Het gas zit in **bellen** in de vloeistof. Schuim is **heterogeen**. Zit het gas in een vaste stof, zoals in een spons? Dan heet het ook schuim.' }];
+        zeg: 'Het gas zit in **bellen** in de vloeistof. Wacht je lang genoeg, dan knappen de bellen en ontsnapt het gas. Zit het gas in een vaste stof, zoals in een spons? Dan heet het ook schuim.' }];
     let nr = 0, m;
-    el.innerHTML = `<h3>Bekijk het zelf</h3><p>Kies een mengsel. Bekijk de deeltjes en voorspel: is het mengsel homogeen of heterogeen?</p>${knoppen(soorten.map(s => s.n), 0)}
+    el.innerHTML = `<h3>Bekijk het zelf</h3><p>Kies een mengsel. Bekijk de deeltjes. Hoe zijn ze gemengd? Dat helpt je om een scheidingsmethode te kiezen.</p>${knoppen(soorten.map(s => s.n), 0)}
       <div class="film"><figure><svg class="plaat" viewBox="0 0 200 300" role="img"></svg><figcaption class="bij"></figcaption></figure><figure>${DOOS()}<figcaption>De deeltjes, sterk vergroot</figcaption></figure></div><div class="leg1"></div>
-      <div class="keer raad"><button class="knop licht klein">homogeen</button><button class="knop licht klein">heterogeen</button></div><p class="bekzeg" aria-live="polite"></p>`;
+      <div class="keer raad"><button class="knop licht klein">één voor één door elkaar</button><button class="knop licht klein">in korrels, druppels of bellen</button></div><p class="bekzeg" aria-live="polite"></p>`;
     const rij = $('.keer', el), raad = $('.raad', el);
     const kies = i => {
       nr = i; const s = soorten[i], v = vulling(s.n, Math.random); drukIn(rij, i); drukIn(raad, -1);
@@ -1430,7 +1432,7 @@ const SIMS = {
       $('.leg1', el).innerHTML = legenda(s.leg); $('.bekzeg', el).innerHTML = 'Wat denk je?';
       m = maakDeeltjes($('.in', el), v, { vaart: { ...VAART, stof: .1 } });
     };
-    raad.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { const s = soorten[nr], goed = s.homo === (i === 0); drukIn(raad, i); $('.bekzeg', el).innerHTML = `<b>${goed ? '✓ Goed!' : 'Niet goed.'}</b> ${tekst(s.zeg)}`; }; });
+    raad.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { const s = soorten[nr], goed = s.los === (i === 0); drukIn(raad, i); $('.bekzeg', el).innerHTML = `<b>${goed ? '✓ Goed!' : 'Niet goed.'}</b> ${tekst(s.zeg)}`; }; });
     lus($('.film', el), dt => { if (!rustig) { m.stap(dt); m.teken(); } });
     rij.querySelectorAll('button').forEach((b, i) => { b.onclick = () => kies(i); });
     kies(0);
