@@ -148,6 +148,38 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Vanderwaalsbinding',
+    bestand: 'vanderwaalsbinding.html',
+    onderwerp: 'Moleculaire stoffen',
+    klas: '4 havo',
+    omschrijving: 'Breng stoffen aan de kook, schuif moleculen tegen elkaar aan en verklaar kookpunten met de massa en de vorm van moleculen. Met exitticket.'
+  },
+
+  {
+    titel: 'Polaire atoombinding',
+    bestand: 'polaire-atoombinding.html',
+    onderwerp: 'Moleculaire stoffen',
+    klas: '4 havo',
+    omschrijving: 'Zie welk atoom het hardst aan een elektronenpaar trekt en zet zelf δ+ en δ− in een molecuul. Met verdieping over elektronegativiteit en exitticket.'
+  },
+
+  {
+    titel: 'Waterstofbruggen',
+    bestand: 'waterstofbruggen.html',
+    onderwerp: 'Moleculaire stoffen',
+    klas: '4 havo',
+    omschrijving: 'Teken waterstofbruggen tussen moleculen, voorspel welke stof het eerst kookt en ontdek waarom ijs drijft. Met exitticket.'
+  },
+
+  {
+    titel: 'Oplosbaarheid',
+    bestand: 'oplosbaarheid.html',
+    onderwerp: 'Moleculaire stoffen',
+    klas: '4 havo',
+    omschrijving: 'Voorspel of vloeistoffen mengen, herken troebele mengsels en onderzoek hoeveel er oplost in koud en warm water. Met exitticket.'
+  },
+
+  {
     titel: 'Bindingen en oplosbaarheid',
     bestand: 'bindingen.html',
     onderwerp: 'Moleculaire stoffen',
