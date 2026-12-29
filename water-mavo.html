@@ -560,14 +560,16 @@ const ONDERDELEN = [
     nr: 7,
     kort: 'Drinkwater maken',
     titel: 'Van sloot tot kraan: drinkwater maken',
-    leerdoel: 'Je kunt uitleggen hoe je van oppervlaktewater, grondwater en zeewater drinkwater maakt en welke scheidingsmethoden je daarbij gebruikt.',
+    leerdoel: 'Je kunt uitleggen hoe je van oppervlaktewater, grondwater en zeewater drinkwater maakt en je kunt bij een mengsel een passende scheidingsmethode kiezen.',
     uitleg: [
       'In een glas rivierwater zit van alles: blaadjes, slib, stoffen die je ruikt en bacteriën die je niet ziet. Een waterbedrijf haalt dat er stap voor stap uit. Eerst het grove vuil, daarna steeds kleinere deeltjes.'
     ],
     tabellen: [
-      { kop: 'Van rivierwater naar drinkwater', rijen: [['stap', 'wat gebeurt er?', 'wat gaat eruit?'], ['1. zeven', 'het water stroomt door roosters en zeven', 'takken, blad, vissen'], ['2. vlokken en bezinken', 'een hulpstof laat slib samenklonteren, de vlokken zakken', 'fijn slib'], ['3. zandfilter', 'filtreren door een laag zand', 'laatste vaste deeltjes'], ['4. actieve kool', 'stoffen hechten aan de kool: adsorberen', 'geur-, kleur- en smaakstoffen'], ['5. ontsmetten', 'uv-licht of ozon', 'levende bacteriën en virussen']] }
+      { kop: 'Van rivierwater naar drinkwater', rijen: [['stap', 'wat gebeurt er?', 'wat gaat eruit?'], ['1. zeven', 'het water stroomt door roosters en zeven', 'takken, blad, vissen'], ['2. vlokken en bezinken', 'een hulpstof laat slib samenklonteren, de vlokken zakken', 'fijn slib'], ['3. zandfilter', 'filtreren door een laag zand', 'laatste vaste deeltjes'], ['4. actieve kool', 'stoffen hechten aan de kool: adsorberen', 'geur-, kleur- en smaakstoffen'], ['5. ontsmetten', 'uv-licht of ozon', 'levende bacteriën en virussen']] },
+      { kop: 'Welke methode past bij welk mengsel?', rijen: [['mengsel', 'methode'], ['suspensie, zoals modderwater', 'bezinken, centrifugeren of filtreren'], ['emulsie, zoals slaolie in water', 'laten staan tot er twee lagen zijn, dan afschenken'], ['oplossing waaruit je de vaste stof wilt, zoals zout uit pekel', 'indampen'], ['oplossing waaruit je een vloeistof wilt, zoals water uit pekel', 'destilleren'], ['oplossing met een beetje kleur- of geurstof', 'adsorberen']] }
     ],
     uitlegNa: [
+      '**Zo kies je een methode.** Is het mengsel troebel, dan zweven er korrels of druppels in. Die kun je laten zakken, opdrijven of tegenhouden met een filter. Is het mengsel helder, dan is de stof opgelost. Dan heb je indampen, destilleren of adsorberen nodig.',
       '**Grondwater** is al veel schoner. Het is als regen door dikke lagen zand gezakt, en dat werkt als een natuurlijk filter. Er zitten wel opgeloste ijzer- en calciumionen in. Bij het **beluchten** valt het water door de lucht. Het opgeloste ijzer reageert met zuurstof en wordt vaste roest. Die houdt een zandfilter tegen.',
       '**Zeewater** moet je ontzouten. Dat kan door **destilleren**: het water verdampt en condenseert, het zout blijft achter. Het kan ook met een **membraan**, een vlies met zulke kleine gaatjes dat bijna alleen watermoleculen erdoor kunnen. Beide manieren kosten veel energie.'
     ],
@@ -618,6 +620,14 @@ const ONDERDELEN = [
           { type: 'getal', eenheid: 'g/L', label: 'b. Bereken de concentratie zout in de pekel.', antwoord: 58.33, marge: .01, fouten: [[35, 'Al het zout zit nu in minder water.'], [87.5, 'Je hebt door het drinkwater gedeeld. Hoeveel liter pekel is er?'], [.05833, 'Gebruik gram in plaats van kg.']], uitwerking: 'Er is 800 – 320 = 480 L pekel. 28 000 : 480 = 58 g/L.' }
         ],
         hint: 'Al het zout komt in de pekel terecht.'
+      },
+      {
+        id: '7.6', type: 'koppel', vraag: 'Welke scheidingsmethode past het best?',
+        opties: ['adsorberen', 'destilleren', 'filtreren', 'indampen'],
+        rijen: [['Je wilt kristallen kopersulfaat terug uit een blauwe, heldere oplossing.', 'De vaste stof moet overblijven. Het water mag weg.'], ['Je wilt fijn krijt uit troebel water halen.', 'Is krijt opgelost of zweeft het?'], ['Je wilt een beetje rode kleurstof uit helder water halen.', 'De kleurstof moet ergens aan blijven plakken.'], ['Je wilt alcohol halen uit een mengsel van alcohol en water.', 'Alcohol en water hebben een verschillend kookpunt.']],
+        antwoord: 'DCAB',
+        hint: 'Kijk eerst: is het mengsel troebel of helder? Bedenk daarna welke stof je wilt overhouden.',
+        uitwerking: 'Kopersulfaat: indampen, het water verdampt. Krijt: filtreren, want het is een suspensie. Kleurstof: adsorberen aan actieve kool. Alcohol: destilleren, want alcohol kookt eerder dan water.'
       }
     ]
   },
@@ -777,7 +787,7 @@ const ONDERDELEN = [
     nr: 10,
     kort: 'Zeep',
     titel: 'Hoe zeep vet laat verdwijnen',
-    leerdoel: 'Je kunt met een tekening van een zeepmolecuul uitleggen hoe een emulgator werkt en waarom zeep slecht werkt in hard water.',
+    leerdoel: 'Je kunt met een tekening van een zeepmolecuul uitleggen hoe een emulgator werkt, hoe je een emulsie scheidt en waarom zeep slecht werkt in hard water.',
     uitleg: [
       'Vette vingers onder de koude kraan: het water parelt eraf en het vet blijft zitten. Vet is hydrofoob en water niet. Met een beetje zeep gaat het wel. Zeep is een **emulgator**: een stof die water en vet bij elkaar houdt.',
       'Een zeepmolecuul heeft twee verschillende uiteinden. De **kop** is hydrofiel en zit graag in water. De lange **staart** is hydrofoob en zit graag in vet.'
@@ -785,7 +795,7 @@ const ONDERDELEN = [
     plaat: 'zeep',
     uitlegNa: [
       '**Zo werkt het.** De staarten prikken in het vet, terwijl de koppen naar het water wijzen. Door te wrijven breekt het vet in kleine druppels, met om elke druppel een jasje van zeepmoleculen. De druppels kunnen niet meer samenklonteren en spoelen weg. Het mengsel is een **emulsie**: troebel en heterogeen.',
-      '**Homogeen of heterogeen?** Een emulsie met emulgator lijkt homogeen, maar onder een microscoop zie je druppeltjes. Dat verschil merk je bij het scheiden. Voor een heterogeen mengsel gebruik je bijvoorbeeld bezinken, filtreren of centrifugeren. Zo haal je met een centrifuge de room uit melk. Bij een homogeen mengsel, zoals zout water, werkt dat niet. Daar kies je bijvoorbeeld indampen of destilleren.',
+      '**Hoe haal je het weer uit elkaar?** Een emulsie met emulgator lijkt homogeen, maar onder een microscoop zie je druppeltjes. Je kunt dus scheiden op dichtheid. Laten staan duurt lang, want de druppels komen niet vanzelf samen. Een **centrifuge** draait het mengsel heel snel rond. Dat werkt als bezinken, maar dan veel sneller. Bij een oplossing, zoals pekel, helpt dat niet. Daar kies je indampen of destilleren.',
       '**Olie-in-water of water-in-olie.** In melk zweven vetdruppels in water. In roomboter is het andersom: daar zweven waterdruppels in vet. De emulgator draait dan ook om: de koppen steken naar binnen, het water in.',
       '**Zeep en hard water.** Calciumionen reageren met zeep tot **kalkzeep**. Dat is een vaste, witgrijze stof die niet schuimt en niet wast. Je bent dan een deel van je zeep kwijt. In modern wasmiddel zit daarom een stof die de calciumionen wegvangt.'
     ],
@@ -832,11 +842,11 @@ const ONDERDELEN = [
         hint: 'Bereken eerst de calciumionen in 12 L.'
       },
       {
-        id: '10.5', type: 'keuze', vraag: 'Een glas melk is wit en troebel. Wat vertelt je dat over melk?',
-        opties: [['Melk is een oplossing.', 'Een oplossing is altijd helder.'], ['Melk is een zuivere stof.', 'In melk zitten water, vet, suiker en eiwit.'], ['Melk is een heterogeen mengsel: er zweven druppels in.', 'Klopt. De vetdruppels weerkaatsen het licht. Eiwitten in de melk werken als emulgator.'], ['Melk is een homogeen mengsel, want je ziet geen druppels.', 'Onder een microscoop zie je de vetdruppels wel. Troebel betekent: niet overal hetzelfde.']],
-        antwoord: 'C',
-        hint: 'Wanneer is een mengsel helder en wanneer troebel?',
-        uitwerking: 'C: melk is een emulsie van vetdruppels in water. Een emulsie is troebel en heterogeen.'
+        id: '10.5', type: 'keuze', vraag: 'In verse melk zweven kleine vetdruppels in water. Eiwitten in de melk werken als emulgator. Een zuivelfabriek wil het vet eruit halen om er slagroom van te maken. Welke scheidingsmethode past het best?',
+        opties: [['adsorberen met actieve kool', 'Dat gebruik je voor een klein beetje opgeloste geur- of kleurstof.'], ['centrifugeren', 'Klopt. Vet heeft een kleinere dichtheid dan water. Door het snelle draaien komen vet en water apart.'], ['filtreren', 'De meeste vetdruppels zijn zo klein dat ze door het filter gaan.'], ['indampen', 'Dan verdwijnt alleen het water. Vet, suiker en eiwit blijven door elkaar achter.']],
+        antwoord: 'B',
+        hint: 'Melk is een emulsie. In welke eigenschap verschillen vet en water?',
+        uitwerking: 'B: melk is een emulsie. Vet en water verschillen in dichtheid. Met een centrifuge scheid je ze snel, ook al zit er een emulgator in.'
       }
     ]
   },
@@ -1142,7 +1152,7 @@ footer{border-top:1px solid var(--lijn);padding:20px 0 40px;font-size:.93rem;col
 .kleuren b span{display:inline;gap:0;margin:0}
 .uitleg .sch td,.uitleg .sch th{white-space:normal;vertical-align:top}.uitleg .sch td:first-child{min-width:6.5em}
 
-@media(max-width:560px){.uitleg .sch td,.uitleg .sch th{padding-right:8px;font-size:.92rem;overflow-wrap:anywhere}}
+@media(max-width:560px){.uitleg .sch td,.uitleg .sch th{padding-right:8px;font-size:.92rem;overflow-wrap:break-word}}
 </style>
 </head>
 <body>
