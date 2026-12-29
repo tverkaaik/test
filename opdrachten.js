@@ -140,6 +140,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Procent, ppm en ppb',
+    bestand: 'procent-ppm-ppb.html',
+    onderwerp: 'Rekenen aan reacties',
+    klas: '4 havo',
+    omschrijving: 'Verdun een kleurstof tot je niets meer ziet, breng een zwembad op peil en reken gehaltes uit in massa- en volumeprocent, ppm en ppb. Met exitticket.'
+  },
+
+  {
     titel: 'Atoombinding',
     bestand: 'atoombinding.html',
     onderwerp: 'Moleculaire stoffen',
