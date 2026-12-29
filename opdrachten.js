@@ -108,6 +108,14 @@ const OPDRACHTEN = [
   },
 
   {
+    titel: 'Chromatografie',
+    bestand: 'chromatografie.html',
+    onderwerp: 'Analyse',
+    klas: '3 havo',
+    omschrijving: 'Laat inkt en limonade uit elkaar lopen op papier, zoek uit met welke pen een briefje is geschreven, reken met Rf-waarden en maak kleurloze stoffen zichtbaar. Met exitticket.'
+  },
+
+  {
     titel: 'Naamgeving koolwaterstoffen 1',
     bestand: 'naamgeving-koolwaterstoffen-havo3.html',
     onderwerp: 'Koolstofchemie',
