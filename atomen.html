@@ -702,6 +702,8 @@ button.el{cursor:pointer}button.el:hover{border-color:var(--inkt);box-shadow:0 0
 .kopties{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kopties .knop{justify-content:center;min-height:60px;padding:8px;font-size:1.1rem;opacity:1}.kopties .juist{background:var(--goed-bg);border-color:var(--goed);color:var(--goed)}.kopties .mis{background:var(--fout-bg);border-color:var(--fout);color:var(--fout)}
 .kbalk{height:12px;max-width:600px;margin-top:16px;border-radius:6px;background:#E6E8EF;overflow:hidden}.kbalk i{display:block;height:100%;width:0;background:#3E9E63;transition:width .3s}.kstand{margin:.3em 0 0}
 .draai0{animation:draai0 .3s ease-out}.draai1{animation:draai1 .3s ease-out}@keyframes draai0{from{transform:rotateY(80deg)}}@keyframes draai1{from{transform:rotateY(80deg)}}
+/* massagetal */
+.invoer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 /* atoom bouwen */
 .bouw{display:grid;grid-template-columns:360fr 230fr;gap:18px;max-width:640px;align-items:center;margin:14px 0}.bouw>svg{display:block;width:100%;background:#F7F9FC;border:2.5px solid var(--inkt);border-radius:10px}.bouwinfo{min-height:205px}
 .regelrij{display:flex;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--lijn)}.regelrij>span{flex:0 0 6.2em;font-weight:600}.regelrij .knop{width:48px;justify-content:center;padding:6px;font-size:1.3rem}.mini{width:28px;height:28px}.aantal{min-width:1.6em;text-align:center;font-size:1.25rem;font-variant-numeric:tabular-nums}
@@ -1088,10 +1090,10 @@ function paginaStart(m) {
    Hieronder staat bij het nummer van een onderdeel de volgorde. Een | is het begin van een nieuw rondje.
    Staat een onderdeel er niet bij, dan komen eerst de voorbeelden, dan zelf doen en dan alle opgaven. */
 const OPBOUW = {
-  2: 'voorbeeld 1, zelf doen 1, opgave 1-4 | voorbeeld 2, opgave 5',
+  2: 'voorbeeld 1, zelf doen 1, opgave 1-4 | voorbeeld 2, zelf doen 2, opgave 5',
   3: 'voorbeeld 1, voorbeeld 2, zelf doen 1, opgave 1-6',
-  4: 'voorbeeld 1, opgave 1-2 | voorbeeld 2, zelf doen 1, opgave 3-6',
-  5: 'voorbeeld 1, zelf doen 1, opgave 1-2 | voorbeeld 2, opgave 3-6',
+  4: 'voorbeeld 1, zelf doen 2, opgave 1-2 | voorbeeld 2, zelf doen 1, opgave 3-6',
+  5: 'voorbeeld 1, zelf doen 1, opgave 1-2 | voorbeeld 2, zelf doen 2, opgave 3-6',
   6: 'voorbeeld 1, zelf doen 1, opgave 1-4 | voorbeeld 2, zelf doen 2, opgave 5-6',
 };
 function bouwOp(d) {
@@ -1241,6 +1243,121 @@ function zoek(p, q, dt, vaart) {
   p.drift = [dx / a * s, dy / a * s]; return false;
 }
 
+// Sommige onderdelen hebben twee oefeningen. bouwOp zet de tweede bij het voorbeeld dat erbij hoort.
+const tweeDelen = heel => { heel.innerHTML = '<div></div><div class="tweede"></div>'; return [...heel.children]; };
+const hussel = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+// Onderdeel 2: is het één symbool (Hf) of zijn het er twee (HF)?
+function symbolenTellen(el) {
+  const KAART = [['Hf'], ['HF', 'H', 'F'], ['No'], ['NO', 'N', 'O'], ['Cs'], ['CS2', 'C', 'S'], ['Ni'], ['NI3', 'N', 'I'], ['Sc'], ['SCl2', 'S', 'Cl']];
+  el.innerHTML = `<h3>Eén symbool of twee?</h3><p>Kijk goed naar de hoofdletters en de kleine letters. Is het één symbool, dus een element? Of zijn het twee symbolen, dus een molecuul?</p>
+    <div class="kvak"><div class="kaartje" aria-live="polite"></div><div class="kopties"><button class="knop licht">één symbool</button><button class="knop licht">twee symbolen</button></div></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div><div class="kbalk"><i></i></div><p class="klein kstand"></p>`;
+  const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, keus = [...el.querySelectorAll('.kopties button')];
+  let stapel = [], ken = 0;
+  const stand = () => { $('.kbalk i', el).style.width = 100 * ken / KAART.length + '%'; $('.kstand', el).textContent = `${ken} van de ${KAART.length} kaartjes goed`; };
+  const toon = () => {
+    stand(); $('.acties', el).innerHTML = '';
+    keus.forEach(b => { b.disabled = !stapel.length; b.className = 'knop licht'; });
+    if (!stapel.length) { $('.kaartje', el).innerHTML = '<b>✓</b>'; zeg('**Klaar!** Elke hoofdletter is het begin van een nieuw symbool.'); acties(el, [['Nog een keer', begin]]); return; }
+    $('.kaartje', el).innerHTML = `<b>${tekst(`{${stapel[0][0]}}`)}</b>`; zeg('Hoeveel symbolen zie je?');
+  };
+  const begin = () => { stapel = hussel(KAART); ken = 0; toon(); };
+  keus.forEach((b, i) => { b.onclick = () => {
+    const k = stapel.shift(), [f, x, y] = k, juist = x ? 1 : 0;
+    keus.forEach(q => { q.disabled = true; }); keus[juist].classList.add('juist');
+    const uitleg = x ? `**{${f}}** zijn twee symbolen: ${x} en ${y}. Dit is een molecuul met atomen ${element(x).naam} en ${element(y).naam}.` : `**${f}** is één symbool: een hoofdletter met een kleine letter. Het is het element ${element(f).naam}.`;
+    if (i === juist) { ken++; stand(); zeg(`**Goed!** ${uitleg}`); }
+    else { b.classList.add('mis'); stapel.splice(Math.min(3, stapel.length), 0, k); zeg(`Nog niet goed. ${x ? 'Tel de hoofdletters.' : 'Er is maar één hoofdletter.'} ${uitleg}`); }
+    acties(el, [[stapel.length ? 'Volgende kaartje' : 'Klaar', () => { toon(); (stapel.length ? keus[0] : $('.acties button', el)).focus({ preventScroll: true }); }]]); $('.acties button', el).focus({ preventScroll: true });
+  }; });
+  begin();
+}
+
+// Onderdeel 4: onderzoek een onbekend staafje met vier proefjes en beslis of het een metaal is.
+function metaalOfNiet(el) {
+  // symbool, kleur en of het staafje glimt, stroom geleidt, warmte geleidt en vervormbaar is. dof: het glimt pas na schuren.
+  const STAAF = [{ s: 'Ti', kleur: '#B9BFCB', ja: [1, 1, 1, 1] }, { s: 'I', kleur: '#5B4A73', ja: [1, 0, 0, 0] }, { s: 'Pb', kleur: '#8E96A6', ja: [1, 1, 1, 1], dof: true }, { s: 'Si', kleur: '#6E7A90', ja: [1, 0, 1, 0] }, { s: 'Mg', kleur: '#D5D9E2', ja: [1, 1, 1, 1] }];
+  const PROEF = ['Schijn er licht op', 'Sluit een lampje aan', 'Maak één kant heet', 'Buig het staafje'], EIGEN = ['glimt', 'geleidt stroom', 'geleidt warmte', 'vervormbaar'];
+  const ZEG = [['Het staafje glimt niet.', 'Het staafje **glimt**.'], ['Het lampje blijft **uit**. Er gaat geen stroom door het staafje.', 'Het lampje **brandt**. Er gaat stroom door het staafje.'], ['De andere kant blijft **koud**.', 'De andere kant wordt ook **heet**.'], ['Het staafje **breekt**.', 'Het staafje buigt en blijft **heel**.']];
+  el.innerHTML = `<h3>Is dit een metaal?</h3><p>Je hebt vijf onbekende staafjes. Onderzoek een staafje met de proefjes. Kies daarna: metaal of niet-metaal.</p>${knoppen(STAAF.map((_, i) => `staafje ${i + 1}`), 0)}
+    <svg class="breedbeeld" viewBox="0 0 600 180" role="img"></svg><div class="keer proefjes">${PROEF.map(p => `<button class="knop licht klein">${p}</button>`).join('')}</div><p class="bekzeg" aria-live="polite"></p><div class="uitkomst"></div><div class="uitslag" aria-live="polite"></div><div class="keer acties"></div>`;
+  const zeg = s => { $('.bekzeg', el).innerHTML = tekst(s); }, proefjes = [...el.querySelectorAll('.proefjes button')];
+  let nr = 0, gedaan = [], opgelost = false, klaar = STAAF.map(() => false);
+  const lijn = 'fill="none" stroke="var(--inkt)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"', rand = 'stroke="var(--inkt)" stroke-width="2.5" stroke-linejoin="round"';
+  const balk = (kleur, x = 180, y = 70, b = 240) => `<rect x="${x}" y="${y}" width="${b}" height="40" rx="5" fill="${kleur}" ${rand}/>`;
+  const teken = i => {
+    const { kleur, ja, dof } = STAAF[nr];
+    if (i === 0) return `${[230, 300, 370].map(x => `<path d="M${x - 34} 14L${x - 10} 54" stroke="#F2B200" stroke-width="5" stroke-linecap="round"/>`).join('')}${balk(kleur)}${ja[0] ? `<path d="M${dof ? 312 : 196} 81H404" stroke="#fff" stroke-width="8" stroke-linecap="round"/>` : ''}${dof ? '<path d="M182 72H298V108H182z" fill="#5E6470"/>' : ''}`;
+    if (i === 1) return `<path d="M180 90H70V150H270M300 150H530V118M530 62V40H470V90H420" ${lijn}/><path d="M270 132V168" ${lijn}/><path d="M300 141V159" stroke="var(--inkt)" stroke-width="8"/>${ja[1] ? '<circle cx="530" cy="90" r="44" fill="#FFE27A" fill-opacity=".75"/>' : ''}<circle cx="530" cy="90" r="28" fill="${ja[1] ? '#FFC400' : '#fff'}" ${rand}/><path d="M510 70L550 110M550 70L510 110" ${lijn}/>${balk(kleur)}`;
+    if (i === 2) return `<defs><linearGradient id="heetstaaf"><stop offset="0" stop-color="#E0341E"/><stop offset="${ja[2] ? 1 : .3}" stop-color="${ja[2] ? '#F08A3C' : kleur}"/></linearGradient></defs>${balk('url(#heetstaaf)', 180, 50)}<path d="M205 168C172 150 186 124 205 98C224 124 238 150 205 168z" fill="#F2A12B" ${rand}/><path d="M205 164C192 154 196 142 205 130C214 142 218 154 205 164z" fill="#FFE27A"/>`;
+    return ja[3] ? `<path d="M170 74Q300 176 430 74L446 108Q300 220 154 108z" transform="translate(0 -28)" fill="${kleur}" ${rand}/>` : `<g fill="${kleur}" ${rand}><path d="M176 52L292 92L282 106L296 114L288 132L164 90z"/><path d="M424 52L310 90L318 106L304 114L314 131L436 90z"/></g>`;
+  };
+  const toon = i => {
+    const b = $('.breedbeeld', el); b.innerHTML = i < 0 ? balk(STAAF[nr].dof ? '#5E6470' : STAAF[nr].kleur) : teken(i);
+    b.setAttribute('aria-label', i < 0 ? `Staafje ${nr + 1}` : `Staafje ${nr + 1}, proefje: ${PROEF[i]}`);
+    $('.uitkomst', el).innerHTML = tabel([['eigenschap', 'uitkomst'], ...EIGEN.map((e, k) => [e, gedaan[k] ? (STAAF[nr].ja[k] ? '**ja**' : '**nee**') : '?'])]);
+    proefjes.forEach((p, k) => p.setAttribute('aria-pressed', k === i));
+  };
+  const kies = i => {
+    nr = i; gedaan = [0, 0, 0, 0]; opgelost = false; $('.uitslag', el).innerHTML = ''; drukIn(el, i); toon(-1); zeg('Doe de proefjes. Weet je het zeker? Maak dan je keuze.');
+    acties(el, [['metaal', () => beslis(true)], ['niet-metaal', () => beslis(false)]]); $('.acties button', el).classList.add('licht');
+  };
+  const oordeel = (soort, t) => { $('.uitslag', el).innerHTML = meld(soort, `<p>${tekst(t)}</p>`); };
+  const beslis = metaal => {
+    const { s, ja } = STAAF[nr], echt = ja.every(Boolean), nee = EIGEN.filter((_, k) => gedaan[k] && !ja[k]);
+    if (metaal && nee.length) return oordeel('fout', `Nog niet goed. Een metaal heeft alle vier de eigenschappen. Kijk in de tabel waar nee staat.`);
+    if (metaal && !gedaan.every(Boolean)) return oordeel('let', 'Dat weet je nog niet zeker. Een metaal heeft alle vier de eigenschappen. Doe eerst alle proefjes.');
+    if (!metaal && !nee.length) return oordeel(gedaan.every(Boolean) ? 'fout' : 'let', gedaan.every(Boolean) ? 'Nog niet goed. Dit staafje heeft alle vier de eigenschappen.' : 'Dat weet je nog niet zeker. Zoek eerst een eigenschap die dit staafje niet heeft.');
+    klaar[nr] = opgelost = true; el.querySelectorAll('.keuze button').forEach((b, i) => { b.textContent = `staafje ${i + 1}${klaar[i] ? ' ✓' : ''}`; });
+    const alles = klaar.every(Boolean);
+    oordeel('goed', `**Goed!** ${echt ? 'Het staafje heeft alle vier de eigenschappen. Het is het metaal' : 'Eén keer nee is genoeg. Dit is geen metaal, maar het niet-metaal'} ${element(s).naam}.${alles ? ' Je hebt alle staafjes onderzocht.' : ''}`);
+    let v = klaar.findIndex((k, i) => !k && i > nr); if (v < 0) v = klaar.indexOf(false);
+    acties(el, [alles ? ['Begin opnieuw', () => { klaar = STAAF.map(() => false); el.querySelectorAll('.keuze button').forEach((b, i) => { b.textContent = `staafje ${i + 1}`; }); kies(0); }] : ['Volgend staafje', () => { kies(v); proefjes[0].focus({ preventScroll: true }); }]]);
+  };
+  proefjes.forEach((p, i) => { p.onclick = () => { gedaan[i] = 1; toon(i); if (!opgelost) $('.uitslag', el).innerHTML = ''; zeg(i === 0 && STAAF[nr].dof ? 'Eerst is het staafje dof. De rechterkant is geschuurd en die **glimt**.' : ZEG[i][STAAF[nr].ja[i]]); }; });
+  el.querySelectorAll('.keuze button').forEach((b, i) => { b.onclick = () => kies(i); });
+  kies(0);
+}
+
+// Onderdeel 5: het massagetal uitrekenen, eerst met en later zonder het aantal protonen.
+function massagetalOefenen(el) {
+  // symbool en aantal neutronen van atomen die in de natuur voorkomen
+  const ATOMEN = [['Ar', 22], ['Ti', 26], ['V', 28], ['Cr', 28], ['Mn', 30], ['Kr', 48], ['Rb', 48], ['Zr', 50], ['Sn', 70], ['Ba', 82]];
+  // De gegevens per ronde. Het wordt steeds een stapje moeilijker.
+  const RONDE = [
+    (p, n) => [['protonen', p], ['neutronen', n]],
+    (p, n) => [['protonen', p], ['neutronen', n], ['elektronen', p]],
+    (p, n) => [['elektronen', p], ['neutronen', n], ['protonen', p]],
+    (p, n) => [['atoomnummer', p], ['neutronen', n]],
+    (p, n) => [['neutronen', n], ['elektronen', p]]];
+  el.innerHTML = `<h3>Bereken het massagetal</h3><p>Kijk welke gegevens je nodig hebt en reken het massagetal uit. Het wordt steeds een stapje moeilijker.</p><p class="taak"></p><div class="gegevens"></div><form class="invoer"><input type="text" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Massagetal"> <button class="knop">Controleer</button></form><div class="uitslag" aria-live="polite"></div><div class="keer acties"></div>`;
+  const vak = $('input', el), knop = $('form button', el);
+  let ronde = 0, rij = hussel(ATOMEN), p = 0, n = 0, naam = '', geg = [];
+  const nieuw = () => {
+    if (!rij.length) rij = hussel(ATOMEN);
+    const [s, m] = rij.pop(), e = element(s); p = e.z; n = m; naam = e.naam; geg = RONDE[ronde % RONDE.length](p, n);
+    $('.taak', el).innerHTML = tekst(`**Vraag ${ronde % RONDE.length + 1} van ${RONDE.length}.** Wat is het massagetal van dit atoom ${naam}?`);
+    $('.gegevens', el).innerHTML = tabel([['gegeven', 'aantal'], ...geg.map(([a, b]) => [a, String(b)])]).replace('<th>aantal</th>', '<th></th>');
+    vak.value = ''; vak.disabled = knop.disabled = false; $('.uitslag', el).innerHTML = $('.acties', el).innerHTML = '';
+  };
+  $('form', el).onsubmit = ev => {
+    ev.preventDefault();
+    const g = leesGetal(vak.value), w = g && g.waarde, meldt = (s, t) => { $('.uitslag', el).innerHTML = meld(s, `<p>${tekst(t)}</p>`); };
+    const heeft = x => geg.some(q => q[0] === x);
+    if (!g) return meldt('let', 'Vul een getal in.');
+    if (w === p + n) {
+      const vooraf = heeft('protonen') ? '' : heeft('atoomnummer') ? `Het atoomnummer is ${p}, dus er zijn ${p} protonen. ` : `Er zijn ${p} elektronen, dus ook ${p} protonen. `;
+      meldt('goed', `**Goed!** ${vooraf}${p} protonen + ${n} neutronen = **${p + n}**.`);
+      vak.disabled = knop.disabled = true; ronde++;
+      acties(el, [[ronde % RONDE.length ? 'Volgende vraag' : 'Nog vijf vragen', () => { nieuw(); vak.focus({ preventScroll: true }); }]]); $('.acties button', el).focus({ preventScroll: true }); return;
+    }
+    meldt('fout', '**Nog niet goed.** ' + (w === 2 * p + n ? 'Elektronen tellen niet mee voor het massagetal.' : w === 2 * p ? 'Je hebt de protonen en de elektronen opgeteld. Welk deeltje zit ook in de kern?' : w === n - p ? 'Je hebt afgetrokken. Voor het massagetal moet je optellen.' : w === p || w === n ? 'Dit is maar één soort deeltjes. Tel de protonen en de neutronen op.'
+      : heeft('protonen') ? 'Massagetal = protonen + neutronen. Reken het nog eens na.' : heeft('atoomnummer') ? 'Het atoomnummer is gelijk aan het aantal protonen. Tel daar de neutronen bij op.' : 'Een atoom heeft evenveel protonen als elektronen. Tel daar de neutronen bij op.'));
+    vak.focus(); vak.select();
+  };
+  nieuw();
+}
+
 const SIMS = {
   // Onderdeel 1: een molecuul valt uit elkaar. De atomen gaan per soort op een rij staan.
   molecuul(el) {
@@ -1273,7 +1390,8 @@ const SIMS = {
   },
 
   // Onderdeel 2: kaartjes om de symbolen te leren. Een fout kaartje komt later terug.
-  kaartjes(el) {
+  kaartjes(heel) {
+    const [el, twee] = tweeDelen(heel); symbolenTellen(twee);
     const NIET = 'H He C N O F Ne Si P S Cl Ar Br I'.split(' '), WEL = 'Li Na K Mg Ca Al Cr Fe Ni Cu Zn Ag Cd Sn Ba Pt Au Hg Pb'.split(' '), SETS = [['niet-metalen', NIET], ['metalen', WEL], ['alles', [...NIET, ...WEL]]];
     el.innerHTML = `<h3>Oefen met kaartjes</h3><p>Kies welke kaartjes je wilt oefenen. Een kaartje dat je fout hebt, komt later terug.</p>${knoppen(SETS.map(s => s[0]), 0)}<div class="keer richting"><button class="knop licht klein" aria-pressed="true">naam → symbool</button><button class="knop licht klein" aria-pressed="false">symbool → naam</button></div>
       <div class="kvak"><div class="kaartje" aria-live="polite"></div><div class="kopties"></div></div><p class="bekzeg" aria-live="polite"></p><div class="keer acties"></div><div class="kbalk"><i></i></div><p class="klein kstand"></p>`;
@@ -1348,7 +1466,8 @@ const SIMS = {
   },
 
   // Onderdeel 4: vier metalen in vochtige lucht. De zuurstof reageert met de metaalatomen aan de buitenkant.
-  corrosie(el) {
+  corrosie(heel) {
+    const [el, twee] = tweeDelen(heel); metaalOfNiet(twee);
     const R = 10.500, RIJ = 6, TOP = 168, JAAR = 10, KEUS = [
       { naam: 'ijzer', kleur: '#A9B1C0', na: K.roest, diep: RIJ, duur: 15000, laag: 'roest' },
       { naam: 'aluminium', kleur: '#D7DCE6', na: '#8D93A3', diep: 1, duur: 8000, laag: 'dicht laagje' },
@@ -1421,7 +1540,8 @@ const SIMS = {
   },
 
   // Onderdeel 5: zelf een atoom bouwen met protonen, neutronen en elektronen.
-  bouwen(el) {
+  bouwen(heel) {
+    const [el, twee] = tweeDelen(heel); massagetalOefenen(twee);
     const MAX = [10, 12, 10], NAAM = ['protonen', 'neutronen', 'elektronen'], R = 12, BAAN = [92, 130], M = [180, 145];
     const meer = (a, b, wat) => a < b ? `Je hebt nog te weinig ${wat}.` : `Je hebt te veel ${wat}.`;
     const doel = (p, n, tips) => ({ p, n, tips });
