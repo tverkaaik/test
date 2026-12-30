@@ -1238,6 +1238,48 @@ function paginaStart(m) {
   };
 }
 
+/* ---------- De opbouw van een onderdeel ----------
+   Elk onderdeel gaat van makkelijk naar moeilijk: eerst een voorbeeld, dan zelf doen, dan de opgaven die erbij horen.
+   Hieronder staat bij het nummer van een onderdeel de volgorde. Een | is het begin van een nieuw rondje.
+   Staat een onderdeel er niet bij, dan komen eerst de voorbeelden, dan zelf doen en dan alle opgaven. */
+const OPBOUW = {
+  1: 'voorbeeld 1, zelf doen 1, opgave 1-3 | voorbeeld 2, zelf doen 2, opgave 4-6',
+  2: 'voorbeeld 1, zelf doen 1, opgave 1-2 | voorbeeld 2, zelf doen 2, opgave 3-6',
+  3: 'voorbeeld 1, zelf doen 1, opgave 1-2 | voorbeeld 2, voorbeeld 3, zelf doen 2, opgave 3-6',
+  4: 'voorbeeld 1, zelf doen 1, opgave 1-3 | voorbeeld 2, zelf doen 2, opgave 4-6',
+};
+function bouwOp(d) {
+  const opg = $('#opg'), kop = opg.previousElementSibling, ouder = opg.parentElement, plek = document.createComment('');
+  // Bestaat een blok uit twee oefeningen, dan wordt de tweede een eigen blok.
+  if (OPBOUW[d.nr]) ouder.querySelectorAll(':scope > .blok > .tweede').forEach(t => {
+    const b = document.createElement('div'); b.className = 'blok';
+    t.style.cssText = 'margin:0;padding:0;border:0'; t.parentElement.after(b); b.append(t);
+  });
+  const kinderen = [...ouder.children], isBlok = e => e.classList.contains('blok');
+  const voorbeeld = kinderen.filter(e => e.classList.contains('vb')), zelf = kinderen.filter(e => isBlok(e) && !e.classList.contains('vb'));
+  if (!OPBOUW[d.nr]) { kop.before(...zelf.filter(e => kinderen.indexOf(e) < kinderen.indexOf(kop))); return; }
+  const opgaven = [...opg.children];
+  let bak = null, nummer = 0, laatste = 0;
+  kop.before(plek);
+  OPBOUW[d.nr].split('|').forEach((rondje, r) => rondje.split(',').forEach((deel, k) => {
+    const [, soort, van, tot] = deel.match(/(voorbeeld|zelf doen|opgave) (\d+)(?:-(\d+))?/);
+    if (soort === 'opgave') {
+      const titel = bak ? kop.cloneNode(true) : kop;
+      bak = bak ? document.createElement('div') : opg;
+      plek.before(titel, bak);
+      bak.append(...opgaven.slice(van - 1, tot || van));
+      laatste = tot || van;
+      return;
+    }
+    const blok = (soort === 'voorbeeld' ? voorbeeld : zelf)[van - 1];
+    if (r && !k) blok.style.marginTop = '48px';
+    if (soort === 'voorbeeld') { const t = $('h3', blok).firstChild; t.data = t.data.replace(/^Voorbeeld \d+/, 'Voorbeeld ' + ++nummer); }
+    plek.before(blok);
+  }));
+  bak.append(...opgaven.slice(laatste));                  // een nieuwe opgave die nog niet in de lijst staat
+  plek.remove();
+}
+
 function paginaDeel(m, d) {
   const vbn = [].concat(d.voorbeeld), i = tabs().findIndex(t => t[0] === String(d.nr)), volgende = tabs()[i + 1];
   const regels = v => v.regels.map(r => `<p>${tekst(r)}</p>`).join('');
@@ -1253,6 +1295,7 @@ function paginaDeel(m, d) {
     $('#opg').append(el); koppelOpgave(o, el);
   }
   [].concat(d.sim || []).forEach((naam, k) => SIMS[naam]($('#spelen' + k)));
+  bouwOp(d);
 }
 
 /* ---------- G. Animaties ---------- */
